@@ -277,7 +277,7 @@ public sealed partial class StoryTests
     [Theory]
     [InlineData(Road, 366, 376)]
     [InlineData(War, 366, 384)]
-    [InlineData("old-faith", 366, 389)]
+    [InlineData("old-faith", 366, 397)]
     public void No_choice_in_the_stories_leads_nowhere(string story, int first, int last)
     {
         if (Files is null)
@@ -296,11 +296,11 @@ public sealed partial class StoryTests
             SetDate(game, 1400, 3, 1);
             for (var step = 0; step < 60; step++)
             {
-                TimePassage.AdvanceDays(s, random.Next(story == War ? 90 : 5));
+                TimePassage.AdvanceDays(s, random.Next(story == War ? 90 : story != Road && journey % 2 == 1 ? 220 : 5));
                 TimePassage.Advance(s, random.Next(24), _ => { });
                 s.CurrentLocation = story == Road ? random.Next(Danzig, Marienburg + 1)
                     : Town((story == War ? new[] { "raseiniai", "koenigsberg", "memel", "goldingen", "vilnius" }
-                        : ["kernave", "rambynas", "ragnit", "betygala", "vilnius", "maisiagala", "kukaveitis"])[random.Next(story == War ? 5 : 7)]);
+                        : ["kernave", "rambynas", "ragnit", "betygala", "vilnius", "maisiagala", "kukaveitis", "raseiniai", "satrija", "birutes-hill", "kaunas"])[random.Next(story == War ? 5 : 11)]);
                 s.Party.Purse = Money.From(random.Next(2) * 30, 0, 0);
                 foreach (var item in new[] { Bone, Token, "amber-road:safe-conduct", Amber, "old-faith:splinter", "old-faith:sword" }.Where(_ => random.Next(4) == 0))
                 {

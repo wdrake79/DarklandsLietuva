@@ -8,13 +8,17 @@
 // (a miller broke the real stone in 1811). The commander's plan, the weaver, the scenes and the numbers are invented.
 // The ashes of Algirdas: that eighteen horses were burned with him in 1377 is in Hermann of Wartberge's chronicle, and Dlugosz names the grove of
 // Kukaveitis, near Maisiagala. The digging, Master Albrecht and his church, the groom and the rider at the fire are invented.
+// The last fire of Samogitia: Dlugosz writes that the priests' fire in Vilnius was put out before the people's eyes in 1387, that Jogaila and Vytautas
+// baptised Samogitians by the Dubysa for about a week in November 1413, and that people argued with the king about how the world was made; the first
+// churches followed in 1416 and 1417. That Birute kept a holy fire at Palanga is a legend. The fire on Satrija and its journey are invented.
+// A date in an "if" is year * 10000 + month * 100 + day, with the month counted from 0: 13 March 1401 is 14010213.
 // Medeina's name is recorded, and a wood near Kernave still has the name Gojus, "the grove". The keeper, the rite and the words are invented.
 {
   "spec": 1,
   "id": "old-faith",
   "name": "The Old Faith",
-  "version": "0.5.0",
-  "description": "The keeper of the grove at Kernave, the rite of Medeina, the women who came to save the trees, the hammer that freed the sun, the stone at Rambynas, and the ashes of Algirdas.",
+  "version": "0.6.0",
+  "description": "The keeper of the grove at Kernave, the rite of Medeina, the women who came to save the trees, the hammer that freed the sun, the stone at Rambynas, the ashes of Algirdas, and the last fire of Samogitia.",
   "authors": ["Darklands Lietuva"],
   "licence": "GPL-3.0-or-later",
   "engine": ">=1.3.0 <2.0.0",
@@ -105,10 +109,59 @@
     "dukeTired": { "kind": "flag" },
     // the party keeps something out of the grove, and how often the dead have come for it
     "keeps": { "kind": "flag" },
-    "nights": { "kind": "counter" }
+    "nights": { "kind": "counter" },
+
+    // the last fire of Samogitia. Where it is: 1 on Birute's Hill, 2 there, but struck with flint, 3 a lamp in Kaunas, 4 it died with the party,
+    // 5 it died on Satrija; 0 not decided (from 1409 on: somebody else carried it)
+    "fire": { "kind": "counter" },
+    // the ember in the pot, 3 to 1; 0 none. How many nights it has been on the road, and whether it is only flint
+    "ember": { "kind": "counter" },
+    "road": { "kind": "counter" },
+    "flint": { "kind": "flag" },
+    // the patrol was given the pot, for money
+    "soldFire": { "kind": "flag" },
+    "keeperTired": { "kind": "flag" },
+    // the hearths of 1409: 1 the elders have asked, 2 lit from the fire, 3 from a false one, 4 the party owned up, 5 an ordinary fire;
+    // 9 the child of 1417 has been told
+    "hearths": { "kind": "counter" },
+    // the last evening by the Dubysa: 1 the party poured the water, 2 took an ember away, 3 it is to be a lamp, 4 it was put out without the party
+    "dubysa": { "kind": "counter" },
+    // a night by the fire has helped this month
+    "warmed": { "kind": "flag" }
   },
 
   "quests": {
+    "ember": {
+      "title": "The last fire of Samogitia",
+      "journal": {
+        "asked": "An old man on Satrija has kept a fire that has never gone out. The Order's riders are coming. Carry an ember, in a pot of ash, to the women at Birute's Hill, by the sea at Palanga in the west.",
+        "sea": "The women at Birute's Hill have lit their fire from the pot you carried.",
+        "lamp": "You gave the ember to a friar. It burns in the lamp of his church in Kaunas.",
+        "cold": "The ember from Satrija is out.",
+        "sold": "You gave the ember from Satrija to the Order's riders, for six florins."
+      }
+    },
+    "hearths": {
+      "title": "The hearths of Samogitia",
+      "journal": {
+        "hill": "Samogitia has risen again. The elders at Raseiniai want every hearth in the land lit from the fire at Birute's Hill, by the sea at Palanga. Fetch them an ember.",
+        "lamp": "Samogitia has risen again. The elders at Raseiniai want every hearth in the land lit from the fire of Satrija. It burns in the lamp of a church in Kaunas. Fetch them a light from it.",
+        "lit": "The hearths of Samogitia are lit from one fire.",
+        "owned": "You told the elders that the fire at Birute's Hill was struck with flint.",
+        "plain": "The elders have lit the hearths from an ordinary fire.",
+        "late": "The hearths of Samogitia were lit without you."
+      }
+    },
+    "dubysa": {
+      "title": "The king on the Dubysa",
+      "journal": {
+        "news": "King Jogaila and Grand Duke Vytautas are coming up the Dubysa in November, to baptise the Samogitians. They will be at Betygala. The holy fire is to be put out there, in front of everyone.",
+        "water": "You poured the water over the holy fire at Betygala.",
+        "stove": "You carried an ember away from the priests at Betygala. It burns under a farmhouse stove.",
+        "lamp": "The holy fire is to burn in a lamp, in the church that will be built at Betygala.",
+        "out": "The holy fire was put out at Betygala, in front of everyone."
+      }
+    },
     "ashes": {
       "title": "The ashes of Algirdas",
       "journal": {
@@ -181,14 +234,22 @@
     // Albrecht has what he needs
     { "id": "roof", "card": 389, "if": "quest.ashes.active and not state.goods" },
     // the dead come to the fire of whoever keeps what is theirs
-    { "id": "dead", "card": 388, "where": "road", "if": "state.keeps" }
+    { "id": "dead", "card": 388, "where": "road", "if": "state.keeps" },
+    // the Order's riders reach Satrija; the nights on the road with the ember
+    { "id": "riders", "card": 394, "if": "state.fire == 0 and not quest.ember.started" },
+    { "id": "ember", "card": 391, "where": "road", "if": "state.ember > 0" },
+    // the king comes up the Dubysa, and has gone home again
+    { "id": "king", "on": { "day": 20, "month": 10, "year": 1413 }, "card": 394, "within": { "days": 35 }, "if": "world(lithuania) and state.dubysa == 0" },
+    { "id": "gone", "on": { "day": 1, "month": 12, "year": 1413 }, "card": 394, "within": { "days": 90 }, "if": "quest.dubysa.active" }
   ],
 
   "arrivals": [
     { "at": "lithuania:kernave", "card": 366, "if": "not state.castDown or state.hired or state.fate == 2" },
     { "at": "lithuania:ravens-rest", "card": 375, "if": "quest.sun.active and state.hammer == 0 or state.fallen" },
     { "at": "lithuania:rambynas", "card": 377 },
-    { "at": "lithuania:kukaveitis", "card": 385, "if": "quest.ashes.started" }
+    { "at": "lithuania:kukaveitis", "card": 385, "if": "quest.ashes.started" },
+    { "at": "lithuania:satrija", "card": 390, "if": "state.fire == 0 and not quest.ember.started and year * 10000 + month * 100 + day >= 14010213 and year * 10000 + month * 100 + day < 14040422" },
+    { "at": "lithuania:birutes-hill", "card": 392, "if": "state.fire > 0 or state.ember > 0" }
   ],
 
   "attachments": [
@@ -205,7 +266,11 @@
     { "at": "fortress", "when": "day", "card": 383, "if": "at(lithuania:vilnius) and state.path == 3 and state.thanked and not quest.ashes.started and year < 1430", "text": "...Vytautas's clerk, who is waving at you." },
     { "at": "fortress", "when": "day", "card": 387, "if": "at(lithuania:vilnius) and quest.ashes.active and state.led and (state.sword or state.goods)", "text": "...the Grand Duke, about the grove of Kukaveitis." },
     { "at": "slums", "card": 386, "if": "at(lithuania:vilnius) and (state.led or state.ashes > 0)", "text": "...go and see the new church." },
-    { "at": "villageSquare", "card": 384, "if": "at(lithuania:maisiagala) and quest.ashes.started", "text": "...an old man brushing a horse." }
+    { "at": "villageSquare", "card": 384, "if": "at(lithuania:maisiagala) and quest.ashes.started", "text": "...an old man brushing a horse." },
+    { "at": "mainStreet", "when": "day", "card": 393, "if": "at(lithuania:raseiniai) and year * 10000 + month * 100 + day >= 14090426 and year < 1413 and state.hearths <= 1 and (state.ember == 0 or state.hearths == 1)", "text": "...the elders, who are talking about fire." },
+    { "at": "church", "card": 397, "if": "at(lithuania:kaunas) and state.fire == 3", "text": "...the lamp by the side altar." },
+    { "at": "villageSquare", "card": 395, "if": "at(lithuania:betygala) and year * 10000 + month * 100 + day >= 14131001 and year * 10000 + month * 100 + day < 14131101 and state.dubysa == 0", "text": "...the king's camp by the river." },
+    { "at": "villageSquare", "card": 396, "if": "at(lithuania:betygala) and (state.dubysa == 2 or state.dubysa > 0 and year * 10000 + month * 100 + day >= 14170901 and year * 10000 + month * 100 + day < 14300000)", "text": "...the place where the fire was." }
   ],
 
   "cards": [
@@ -308,7 +373,11 @@
           "next": "grove" },
 
         // friends of the old faith are taught sooner, go-betweens later
-        { "id": "rite", "if": "state.standing >= 10 and (state.fate != 3 or state.standing >= 16)", "next": "wood", "otherwise": "stranger" },
+        { "id": "rite", "if": "state.dubysa == 1", "next": "never", "otherwise": "rite2" },
+        { "id": "never",
+          "text": "\"I heard who carried the bucket at Betygala,\" says the keeper. She sweeps for a while. \"I am not angry. But I will not teach you. It would only be one more thing for you to pour water on.\"",
+          "next": "grove" },
+        { "id": "rite2", "if": "state.standing >= 10 and (state.fate != 3 or state.standing >= 16)", "next": "wood", "otherwise": "stranger" },
         { "id": "stranger",
           "text": "\"To whom should I teach it? I know your boots and your names.\" She is not angry. \"There is work here, and there are snares along the ditch. Let the wood get used to you. Then ask.\"",
           "next": "grove" },
@@ -1432,6 +1501,472 @@
         { "id": "kept",
           "text": "You still have the black sword. That night the horses will not go near the baggage.",
           "do": [ { "set": "keeps", "to": true }, { "later": "dead", "in": { "days": 7 } } ], "next": "previous" }
+      ]
+    },
+
+    // the last fire of Samogitia, part 1: the carrying
+    {
+      "number": 390, "title": "The fire on Satrija", "name": "$Fire00", "savesAs": 317, "picture": 90,
+      "pages": [
+        { "id": "hill",
+          "text": "On top of Satrija a small fire is burning between stones, though it is broad day. An old man sits beside it with a basket of oak splinters. He puts one in, and waits, and puts in another. He does it as one feeds a bird.",
+          "options": [
+            { "text": "...sit down by the fire.", "next": "sit" },
+            { "text": "...go on over the hill.", "next": 317 },
+            { "text": "...go back to the road.", "next": 12 }
+          ] },
+        { "id": "sit", "if": "state.path == 1", "next": "known", "otherwise": "old" },
+        { "id": "known",
+          "text": "\"You are the ones from Kernave,\" says the old man. He has already begun to fill a clay pot with ash. \"The Order's riders are ten days off. I can walk as far as that birch. This has never been out, not in my time, and not in my grandmother's. Somebody must take it to the sea.\"",
+          "next": "ask" },
+        { "id": "old",
+          "text": "\"This has never been out,\" says the old man. \"Not in my time, and not in my grandmother's. In Vilnius they had one too. The king had water poured on it, and everybody watched to see what would happen.\" He puts in a splinter. \"Nothing happened. It was dark, that is all.\"",
+          "next": "riders" },
+        { "id": "riders", "if": "state.path == 2", "next": "doubts", "otherwise": "need" },
+        { "id": "need",
+          "text": "\"The Order's riders are ten days off,\" he says. \"I can walk as far as that birch. The women at Birute's Hill, by the sea, would take it in.\" There is a clay pot beside him, half full of ash. He looks at your hands, one after another.",
+          "next": "ask" },
+        { "id": "doubts",
+          "text": "\"The Order's riders are ten days off,\" he says, \"and I can walk as far as that birch. But you stood by when they cut down Kernave.\" He moves the pot of ash a little further behind him. \"Why should I give you anything that burns?\"",
+          "options": [
+            { "text": "...tell him what it was like when the last oak fell.", "if": "not state.keeperTired", "do": { "hours": 1 },
+              "test": { "skill": "SpeakCommon", "who": "best", "chance": "(attr(chosen, Charisma) + skill(chosen, SpeakCommon)) / 2 + 20" }, "next": "moved", "otherwise": "unmoved" },
+            { "text": "...leave him to his fire.", "do": { "later": "riders", "in": { "days": 10 } }, "next": 12 }
+          ] },
+        { "id": "unmoved",
+          "text": "He listens politely. \"That is how you tell it,\" says the old man. He turns his back and feeds the fire. Perhaps he will have thought it over by tomorrow.",
+          "do": [ { "set": "keeperTired", "to": true, "for": { "days": 1 } }, { "later": "riders", "in": { "days": 10 } } ], "next": 12 },
+        { "id": "moved",
+          "text": "$ChosenOneName tells him about the sky, how much of it there was all at once. The old man is quiet for so long that the fire burns low, and he has to blow on it. \"Then you know,\" he says. He pulls out the pot.",
+          "next": "ask" },
+        { "id": "ask",
+          "text": "\"Feed it every night,\" says the old man. \"Oak, or dry birch. No pine, it spits. Do not let the rain in, and do not let anyone step over it. And do not lie when you are sitting near it. It does not like that.\"",
+          "options": [
+            { "text": "...take the pot.", "do": [ { "startQuest": "ember", "entry": "asked" }, { "set": "ember", "to": 3 }, { "cancelLater": "riders" }, { "later": "ember", "in": { "hours": 8 } } ], "next": "taken" },
+            { "text": "...say that you cannot.", "do": { "later": "riders", "in": { "days": 10 } }, "next": "refused" }
+          ] },
+        { "id": "taken",
+          "text": "He lifts one ember out with two sticks and lays it in the ash. $LeaderName takes the pot, and is ready to drop it, and it is only warm. \"To Birute's Hill,\" says the old man. \"It is by Palanga, on the shore.\" He puts another splinter on what is left. He does not watch you go.",
+          "next": 12 },
+        { "id": "refused",
+          "text": "\"No,\" he says. \"It is a great deal to ask.\" He sets the pot down again, and puts in a splinter, and waits, and puts in another.",
+          "next": 12 }
+      ]
+    },
+
+    // the nights on the road. An ember that has failed three times is out
+    {
+      "number": 391, "title": "The pot of ash", "name": "$Fire01", "savesAs": 12, "picture": 144,
+      "pages": [
+        { "id": "start", "if": "state.hearths == 1", "next": "rain", "otherwise": "count" },
+        { "id": "count", "if": "state.road == 0", "next": "first", "otherwise": "count2" },
+        { "id": "count2", "if": "state.road == 1", "next": "friar", "otherwise": "patrol" },
+
+        { "id": "first",
+          "text": "You make camp early and take the lid off the pot. There is one red eye in the ash, and it is smaller than it was. The wood around here is wet, and most of it is pine.",
+          "do": { "until": 21 },
+          "options": [
+            { "text": "...go and look for dead oak.", "do": { "set": "road", "to": 1 },
+              "test": { "skill": "Woodwise", "who": "best", "chance": "clamp(1, 95, skill(chosen, Woodwise) + 40)" }, "next": "fed", "otherwise": "spits", "if": "state.path == 1" },
+            { "text": "...search the woods for dry oak.", "do": { "set": "road", "to": 1 },
+              "test": { "skill": "Woodwise", "who": "best", "chance": "clamp(1, 95, skill(chosen, Woodwise) + 20)" }, "next": "fed", "otherwise": "spits", "if": "state.path != 1" },
+            { "text": "...feed it with what there is.", "do": { "set": "road", "to": 1 }, "next": "spits" },
+            { "text": "...tip it out on the ground.", "next": "tipped" }
+          ] },
+        { "id": "fed",
+          "text": "$ChosenOneName comes back in the dark with a dead branch, dry as a bone, from the lee side of an old oak. The ember takes a splinter, and then another. For a while all of you sit there and feed it, and nobody says that it is time to sleep.",
+          "do": [ { "later": "ember", "in": { "hours": 18 } } ], "next": "previous" },
+        { "id": "spits",
+          "text": "The pine spits and smokes. The red eye shuts, and opens again, and stays half shut. $LeaderName sits up with it until morning and blows on it from time to time.",
+          "do": [ { "set": "ember", "to": "state.ember - 1" }, { "later": "ember", "in": { "hours": 18 } } ], "next": "alive" },
+        { "id": "alive", "if": "state.ember <= 0", "next": "out", "otherwise": "previous" },
+
+        { "id": "friar",
+          "text": "A friar has been walking with you since noon. He talks about his knees. When it gets dark he sees the glow under the lid, and stops talking. \"I know what that is,\" he says after a time. \"We have a lamp in Kaunas, by the side altar, and no oil for half the year. It could burn there. I would not tell anyone where it came from.\"",
+          "do": { "until": 20 },
+          "options": [
+            { "text": "...give him the pot.", "do": [ { "clear": "ember" }, { "set": "fire", "to": 3 }, { "cancelLater": "ember" }, { "addSkill": "Virtue", "by": 2, "to": "party" }, { "endQuest": "ember", "outcome": "done", "entry": "lamp" } ], "next": "given" },
+            { "text": "...thank him, and keep it.", "next": "river" }
+          ] },
+        { "id": "given",
+          "text": "He takes it in both arms, like a loaf. \"It is quite cool,\" he says in surprise. In the morning he goes off towards Kaunas, very upright, with his eyes on the pot, and steps into every puddle on the way.",
+          "next": "previous" },
+        { "id": "river",
+          "text": "\"Then God go with it,\" says the friar, and he means it. In the morning there is a river between you and the west, brown and fast. A ferryman is sitting on the other bank. He holds up five fingers, and then rubs two of them together.",
+          "options": [
+            { "text": "...pay the ferryman his five groschen.", "if": { "groschen": 5 }, "do": [ { "groschen": -5 }, { "set": "road", "to": 2 }, { "later": "ember", "in": { "hours": 24 } } ], "next": "ferry" },
+            { "text": "...wade, with the pot held high.", "do": { "set": "road", "to": 2 },
+              "test": { "attribute": "Agility", "who": "best", "chance": "clamp(1, 95, attr(chosen, Agility) + 35)" }, "next": "waded", "otherwise": "slipped" }
+          ] },
+        { "id": "ferry",
+          "text": "He looks at the pot. \"Soup?\" says the ferryman. You say nothing at all, which seems best. Half way across he takes off his cap, and puts it on again on the other side.",
+          "next": "previous" },
+        { "id": "waded",
+          "text": "$ChosenOneName goes in up to the chest with the pot on one shoulder, feeling for each stone. The river pulls. On the other bank $ChosenOneName sits down and laughs, and lifts the lid to see, and it is red.",
+          "do": { "later": "ember", "in": { "hours": 24 } }, "next": "previous" },
+        { "id": "slipped",
+          "text": "A stone rolls under $ChosenOneName's foot. The pot goes under, only for a moment, and it hisses like a cat. You scoop out the wet ash with your fingers. Somewhere at the bottom there is still a little red.",
+          "do": [ { "set": "ember", "to": "state.ember - 1" }, { "later": "ember", "in": { "hours": 24 } } ], "next": "alive" },
+
+        { "id": "patrol",
+          "text": "Three riders in white cloaks stop at your camp towards evening. They are cold and bored, and a long way from Memel. One of them points at the pot with his foot. \"They say that the heathens up here carry their god about in a dish,\" he says. \"What have you got in there?\"",
+          "do": [ { "until": 20 }, { "set": "road", "to": 3 } ],
+          "options": [
+            { "text": "...say that it is your supper.",
+              "test": { "skill": "SpeakCommon", "who": "best", "chance": "(attr(chosen, Charisma) + skill(chosen, SpeakCommon)) / 2 + 20" }, "next": "supper", "otherwise": "kicked" },
+            { "text": "...have someone slip away with it into the dark.",
+              "test": { "skill": "Stealth", "who": "best", "chance": "skill(chosen, Stealth) + 30" }, "next": "slipped-away", "otherwise": "kicked" },
+            { "text": "...draw your weapons.", "next": "fight" },
+            { "text": "...sell them the pot for six florins.", "do": [ { "florins": 6 }, { "clear": "ember" }, { "set": "fire", "to": 4 }, { "set": "soldFire", "to": true }, { "addSkill": "Virtue", "by": -1, "to": "party" }, { "set": "standing", "to": "max(0, state.standing - 6)" }, { "endQuest": "ember", "outcome": "failed", "entry": "sold" } ], "next": "sold" }
+          ] },
+        { "id": "supper",
+          "text": "\"Beans,\" says $ChosenOneName. The rider wrinkles his nose. As they ride off the ember goes quite dark, as if somebody had shut a door. It is an hour before it can be coaxed to look at you again.",
+          "next": "previous" },
+        { "id": "slipped-away",
+          "text": "While the others make a great business of finding the wine, $ChosenOneName walks backwards out of the light with the pot under a cloak. The riders drink, and complain about Samogitia, and go. It takes you half the night to find $ChosenOneName again, in a ditch, blowing.",
+          "next": "previous" },
+        { "id": "kicked",
+          "text": "The rider puts his boot to the pot, and it rolls. The embers go everywhere. They laugh, and wait to see whether something will come out of it, and then they ride on. You are on your knees until midnight, picking red crumbs out of the grass.",
+          "do": { "set": "ember", "to": "state.ember - 1" }, "next": "alive" },
+        { "id": "fight",
+          "battle": { "field": "camp", "foes": [ { "enemy": "enemy:21", "count": 3, "quality": "lore / 3 + 1" } ] },
+          "won": "won", "fled": "lost", "beaten": "lost", "surrendered": "lost" },
+        { "id": "won",
+          "text": "Two of them are lying down, and the third is a sound of hoofs. The pot stands where it stood. In the middle of all that nobody has touched it. $LeaderName lifts the lid, and the ember looks at you, very red.",
+          "do": [ { "rejoin": true }, { "reputation": [-5, -10] } ], "next": "previous" },
+        { "id": "lost",
+          "text": "When it is quiet again the pot is broken, and somebody has trodden the ash into the mud with great care.",
+          "do": [ { "rejoin": true }, { "clear": "ember" } ], "next": "out" },
+
+        { "id": "sold",
+          "text": "He counts the money into your hand, quite correctly. Then he takes the lid off and turns the pot over, and the three of them stand there and watch until it is done. \"Well,\" he says. He sounds a little let down. \"It was only a coal.\"",
+          "do": { "cancelLater": "ember" }, "next": "previous" },
+        { "id": "tipped",
+          "text": "It lies on the wet ground and looks smaller than ever. You all stand around it. It takes much longer than you had expected.",
+          "do": { "clear": "ember" }, "next": "out" },
+        { "id": "out",
+          "text": "It is out. $LeaderName stirs the ash with one finger, and it is grey all the way down, and cold. Nobody has seen it but you. There is a flint in the baggage, as there always is.",
+          "do": [ { "clear": "ember" }, { "cancelLater": "ember" } ],
+          "options": [
+            { "text": "...strike a new fire, and say nothing about it.",
+              "test": { "skill": "Artifice", "who": "best", "chance": "clamp(1, 95, skill(chosen, Artifice) + 50)" }, "next": "struck", "otherwise": "seen" },
+            { "text": "...leave the pot by the road.", "next": "left" }
+          ] },
+        { "id": "struck",
+          "text": "$ChosenOneName strikes it at the first try. It is a good ember, round and red, and it lies in the ash just as the other did. The pot gets hot at once. $LeaderName has to wrap a cloth around it to carry it.",
+          "do": [ { "set": "ember", "to": 1 }, { "set": "flint", "to": true }, { "set": "road", "to": 3 } ], "next": "previous" },
+        { "id": "seen",
+          "text": "The tinder is damp. $ChosenOneName strikes and strikes, and when at last there is a flame, there is also a boy with some goats, who has been watching for some time. He looks at the flint, and at the pot. Then he runs. They will know it at the sea before you do.",
+          "next": "left" },
+        { "id": "left", "if": "state.hearths == 1", "next": "go-back", "otherwise": "ended" },
+        { "id": "go-back",
+          "text": "You turn the pot over and shake it out. It is not the only ember in the world. Where you had this one from, there is another.",
+          "next": "previous" },
+        { "id": "ended",
+          "text": "You set the pot under a bush, the right way up, with the lid on. It seems wrong to throw it away. Then you go on, and your hands do not know what to do with themselves.",
+          "do": [ { "set": "fire", "to": 4 }, { "endQuest": "ember", "outcome": "failed", "entry": "cold" } ], "next": "previous" },
+
+        // on the way to Raseiniai, in 1409
+        { "id": "rain",
+          "text": "It rains, not hard, but from every side. The lid of the pot is dripping on the inside. There is no house in sight. One more night, and you could be at Raseiniai.",
+          "do": { "until": 21 },
+          "options": [
+            { "text": "...build a roof of bark over it.",
+              "test": { "skill": "Woodwise", "who": "best", "chance": "clamp(1, 95, skill(chosen, Woodwise) + 35)" }, "next": "roof", "otherwise": "drowned" },
+            { "text": "...sit around it all night, back to back.", "do": { "injure": "party", "endurance": 5, "times": 1 }, "next": "backs" }
+          ] },
+        { "id": "roof",
+          "text": "$ChosenOneName peels a birch and makes a small house, with a door and a smoke hole. The ember has it better than any of you. Towards morning a hedgehog moves in as well.",
+          "next": "previous" },
+        { "id": "backs",
+          "text": "You sit in a ring with the pot in the middle and the rain on your necks. By morning you are stiff and grey and cannot feel your knees. The ember is in excellent health.",
+          "next": "previous" },
+        { "id": "drowned",
+          "text": "$ChosenOneName's roof holds until midnight, and then it comes down all at once, with everything that had been standing on it.",
+          "do": { "clear": "ember" }, "next": "out" }
+      ]
+    },
+
+    {
+      "number": 392, "title": "Birute's Hill", "name": "$Fire02", "savesAs": 254, "picture": 90,
+      "pages": [
+        { "id": "start", "if": "state.ember > 0 and state.hearths == 0", "next": "bring", "otherwise": "king" },
+        { "id": "bring",
+          "text": "The hill stands above the shore, with pines on it, and beyond it there is nothing but water. Women are coming up from the boats with their skirts tied up. When they see how $LeaderName is holding the pot, they put down their baskets where they stand.",
+          "do": [ { "cancelLater": "ember" }, { "clear": "ember" }, { "set": "standing", "to": "state.standing + 6" }, { "endQuest": "ember", "outcome": "done", "entry": "sea" } ], "next": "which" },
+        { "id": "which", "if": "state.flint", "next": "false", "otherwise": "true" },
+        { "id": "true",
+          "text": "The oldest of them reaches into the ash with her bare hand, and takes the ember out, and carries it to the hearth on the hilltop. She does not hurry. When it burns, the others hold out their hands to it. \"There you are,\" says the old woman, as one says it to a child.",
+          "do": [ { "set": "fire", "to": 1 } ], "next": 12 },
+        { "id": "false",
+          "text": "The oldest of them reaches into the ash with her bare hand, and draws it back, and looks at her fingers. Then she takes two sticks. When it burns they all sing. She holds out her hands to it, and turns them over, and holds them out again.",
+          "do": [ { "set": "fire", "to": 2 }, { "clear": "flint" } ], "next": 12 },
+
+        { "id": "king", "if": "year * 10000 + month * 100 + day >= 14131101 and state.dubysa > 0", "next": "dark", "otherwise": "burning" },
+        { "id": "burning", "if": "state.fire == 1 or state.fire == 2", "next": "fire", "otherwise": "dark" },
+        { "id": "dark",
+          "text": "On the hill above the shore there is a ring of stones with rain in it. Women pass with baskets of fish. Each of them looks over at the stones as she goes by, quickly, as one looks at an empty chair.",
+          "options": [
+            { "text": "...go on to the old altar.", "next": 254 },
+            { "text": "...go back to the road.", "next": 12 }
+          ] },
+        { "id": "fire",
+          "text": "The fire on the hill can be seen from the boats. By day it is nearly nothing, a shaking of the air between the pines. One of the women is always there, with a basket of splinters.",
+          "options": [
+            { "text": "...stay the night beside it.", "do": { "until": 21 }, "next": "night" },
+            { "text": "...ask for an ember, for the elders at Raseiniai.", "if": "state.hearths == 1 and state.ember == 0", "do": [ { "set": "ember", "to": 3 }, { "later": "ember", "in": { "hours": 8 } } ], "next": "ember" },
+            { "text": "...talk to the girl who is sitting there.", "if": "state.hearths != 9 and year * 10000 + month * 100 + day >= 14170901 and state.dubysa == 0", "next": 396 },
+            { "text": "...go on to the old altar.", "next": 254 },
+            { "text": "...go back to the road.", "next": 12 }
+          ] },
+        { "id": "ember", "if": "state.fire == 2", "next": "ember-false", "otherwise": "ember-true" },
+        { "id": "ember-true",
+          "text": "\"For all the hearths?\" says the old woman. \"Every one?\" She chooses for a long time. The pot is only warm when she gives it to $LeaderName. \"Tell them that it likes oak,\" she says.",
+          "do": { "clear": "flint" }, "next": 12 },
+        { "id": "ember-false",
+          "text": "\"For all the hearths?\" says the old woman. \"Every one?\" She looks into the fire, and then at you. \"I am always cold beside it,\" she says. \"I am getting old, I suppose.\" The pot is so hot that $LeaderName nearly drops it.",
+          "do": { "set": "flint", "to": true }, "next": 12 },
+        { "id": "night", "if": "state.fire == 2", "next": "cold-night", "otherwise": "warm" },
+        { "id": "cold-night",
+          "text": "You lie around the fire, and it burns well. In front you are too hot, and behind you are too cold. The old woman holds out her hands, turns them over, and holds them out again. In the morning whatever hurt yesterday still hurts.",
+          "do": { "until": 7 }, "next": "fire" },
+        { "id": "warm", "if": "state.warmed", "next": "slept", "otherwise": "h1" },
+        { "id": "h1", "if": "attr(member(1), Endurance) < attrMax(member(1), Endurance) or attr(member(1), Strength) < attrMax(member(1), Strength)", "next": "healed", "otherwise": "h2" },
+        { "id": "h2", "if": "attr(member(2), Endurance) < attrMax(member(2), Endurance) or attr(member(2), Strength) < attrMax(member(2), Strength)", "next": "healed", "otherwise": "h3" },
+        { "id": "h3", "if": "attr(member(3), Endurance) < attrMax(member(3), Endurance) or attr(member(3), Strength) < attrMax(member(3), Strength)", "next": "healed", "otherwise": "h4" },
+        { "id": "h4", "if": "attr(member(4), Endurance) < attrMax(member(4), Endurance) or attr(member(4), Strength) < attrMax(member(4), Strength)", "next": "healed", "otherwise": "h5" },
+        { "id": "h5", "if": "attr(member(5), Endurance) < attrMax(member(5), Endurance) or attr(member(5), Strength) < attrMax(member(5), Strength)", "next": "healed", "otherwise": "slept" },
+        { "id": "slept",
+          "text": "You sleep well, as one does by the sea. In the morning the woman with the basket is another one, and the fire is the same.",
+          "do": { "until": 7 }, "next": "fire" },
+        { "id": "healed",
+          "text": "Nobody remembers falling asleep. The fire is low, and somebody is singing under her breath. In the morning you unwind the bandages, and there is no reason for them any more. The old woman burns them. \"It is hungry,\" she says.",
+          "do": [ { "until": 7 }, { "heal": "party", "attribute": "Endurance", "percent": 100 }, { "heal": "party", "attribute": "Strength", "percent": 50 }, { "set": "warmed", "to": true, "for": { "days": 30 } } ], "next": "fire" }
+      ]
+    },
+
+    // part 2: the hearths, from May 1409
+    {
+      "number": 393, "title": "One fire for every hearth", "name": "$Fire03", "savesAs": 6, "picture": 100,
+      "pages": [
+        { "id": "start", "if": "state.hearths == 0", "next": "asking", "otherwise": "back" },
+        { "id": "asking",
+          "text": "In Raseiniai the elders are sitting on the ground in a ring. The castles are burning again, and for once they are not talking about castles. \"One fire,\" an old man is saying. \"One fire for every hearth in the land, so that they all go out together or not at all.\"",
+          "next": "whose" },
+        { "id": "whose", "if": "state.fire == 0", "next": "others", "otherwise": "whose2" },
+        { "id": "others",
+          "text": "\"There was one on Satrija,\" he says. \"A pedlar carried it to the sea, in the first rising, in a pot, with the riders behind him. He is dead now. But they say that it is still burning, at Birute's Hill.\" They look at you. You have horses.",
+          "do": { "set": "fire", "to": 1 }, "next": "ask-hill" },
+        { "id": "whose2", "if": "state.fire == 1 or state.fire == 2", "next": "yours", "otherwise": "whose3" },
+        { "id": "yours",
+          "text": "Then he sees who is standing there, and gets up, which takes him some time. \"You carried it,\" he says. \"From Satrija to the sea. They told us how you were holding the pot.\" The others are getting up too.",
+          "next": "ask-hill" },
+        { "id": "ask-hill",
+          "text": "\"Bring us an ember from Birute's Hill,\" says the elder. \"It is a day and a night, if you do not stop. We will light one hearth from it, and the next from that one, and so on, as far as there are houses.\"",
+          "options": [
+            { "text": "...say that you will fetch it.", "do": [ { "set": "hearths", "to": 1 }, { "startQuest": "hearths", "entry": "hill" } ], "next": "previous" },
+            { "text": "...tell them that it was struck with flint.", "if": "state.fire == 2", "do": { "startQuest": "hearths", "entry": "hill" }, "next": "own-up" },
+            { "text": "...say that you are needed elsewhere.", "next": "previous" }
+          ] },
+        { "id": "whose3", "if": "state.fire == 3", "next": "lamp", "otherwise": "ended" },
+        { "id": "lamp",
+          "text": "\"There was one on Satrija,\" he says. \"But it went away in a pot, and nobody knows where.\" You know where. It is in a lamp in Kaunas, by the side altar, and a friar with bad knees fills it every evening.",
+          "options": [
+            { "text": "...say that you can fetch a light from it.", "do": [ { "set": "hearths", "to": 1 }, { "startQuest": "hearths", "entry": "lamp" } ], "next": "previous" },
+            { "text": "...say nothing, and go.", "next": "previous" }
+          ] },
+        { "id": "ended", "if": "state.soldFire", "next": "sold", "otherwise": "plain" },
+        { "id": "sold",
+          "text": "Then he sees who is standing there. \"Six florins,\" says the old man. That is all he says. Someone strikes a flint, and they light a torch from it and pass it along the ring. It goes past you, from the one on your left to the one on your right.",
+          "do": { "set": "hearths", "to": 5 }, "next": "previous" },
+        { "id": "plain",
+          "text": "\"There was one on Satrija,\" he says, \"but it is out.\" They think about that for a while. Then somebody strikes a flint, since it has to be lit from something. They pass the torch around the ring and carry it to the houses. Nobody sings.",
+          "do": { "set": "hearths", "to": 5 }, "next": "previous" },
+
+        { "id": "back", "if": "state.ember > 0", "next": "arrive", "otherwise": "waiting" },
+        { "id": "waiting",
+          "text": "Every hearth in Raseiniai is swept and empty. The children have been told not to touch anything. The elder raises his eyebrows, and you shake your head. \"We can eat cold porridge,\" he says. \"We have done it before.\"",
+          "options": [
+            { "text": "...tell them that it was struck with flint.", "if": "state.fire == 2", "next": "own-up" },
+            { "text": "...tell them to light it from anything they like.", "do": [ { "set": "hearths", "to": 5 }, { "endQuest": "hearths", "outcome": "failed", "entry": "plain" } ], "next": "anything" },
+            { "text": "...say that it will not be long.", "next": "previous" }
+          ] },
+        { "id": "anything",
+          "text": "The elder looks at the swept hearth. \"Well,\" he says, \"it will boil water.\" Somebody goes to find a flint. The children are allowed to run about again.",
+          "next": "previous" },
+        { "id": "own-up",
+          "text": "\"It went out,\" you say. \"On the road, all those years ago. We lit another one.\" Nobody shouts. It would be easier if they did. Then an old woman begins to laugh, one who came up from the coast. \"So it was not me!\" she says. \"I thought that I was dying. I could never get warm.\" She takes your hand. Hers is quite cold.",
+          "do": [ { "cancelLater": "ember" }, { "clear": "ember" }, { "clear": "flint" }, { "set": "hearths", "to": 4 }, { "set": "standing", "to": "max(0, state.standing - 4)" }, { "addSkill": "Virtue", "by": 2, "to": "party" }, { "endQuest": "hearths", "outcome": "done", "entry": "owned" } ], "next": "previous" },
+        { "id": "arrive",
+          "text": "They are standing in the road when you come, whole families of them, each with a stick. The elder takes the lid off the pot. By dark you can see the lights go from house to house, and over the hill, and then there are lights where you did not know that there were houses.",
+          "do": [ { "cancelLater": "ember" }, { "clear": "ember" }, { "reputation": [10, 20] }, { "fame": 2 }, { "endQuest": "hearths", "outcome": "done", "entry": "lit" } ], "next": "real" },
+        { "id": "real", "if": "state.flint", "next": "only-fire", "otherwise": "good-fire" },
+        { "id": "only-fire",
+          "text": "You are given the best bed, and lie awake in it. It is a very good fire. It boils water and it bakes bread. An old woman is sitting close beside it with a shawl over her shawl.",
+          "do": [ { "clear": "flint" }, { "set": "hearths", "to": 3 }, { "set": "standing", "to": "state.standing + 3" } ], "next": "previous" },
+        { "id": "good-fire",
+          "text": "You are given the best bed, by the hearth. In the night one of the children comes and sits by the fire and tells it something, at length. In the morning you feel as if you had slept for a week.",
+          "do": [ { "until": 7 }, { "heal": "party", "attribute": "Endurance", "percent": 100 }, { "heal": "party", "attribute": "Strength", "percent": 50 }, { "set": "hearths", "to": 2 }, { "set": "standing", "to": "state.standing + 6" } ], "next": "previous" }
+      ]
+    },
+
+    // what the party hears: the riders at Satrija, the king on his way, the king gone home
+    {
+      "number": 394, "title": "News from Samogitia", "name": "$Fire04", "savesAs": 12, "picture": 193,
+      "pages": [
+        { "id": "start", "if": "year >= 1413", "next": "when", "otherwise": "riders" },
+        { "id": "riders",
+          "text": "A woman with a cart tells you that the Order's riders have been at Satrija. There was an old man up there with a fire. \"They did not hurt him,\" she says. \"They trod it out, the three of them, and wiped their boots. He sits there still. He has a basket full of splinters.\"",
+          "do": { "set": "fire", "to": 5 }, "next": "previous" },
+        { "id": "when", "if": "year * 10000 + month * 100 + day >= 14131101", "next": "gone", "otherwise": "unlit" },
+        { "id": "unlit", "if": "quest.hearths.active", "next": "late", "otherwise": "king" },
+        { "id": "late", "do": [ { "cancelLater": "ember" }, { "clear": "ember" }, { "clear": "flint" }, { "set": "hearths", "to": 5 }, { "endQuest": "hearths", "outcome": "failed", "entry": "late" } ], "next": "king" },
+        { "id": "king",
+          "text": "Everyone on the road is talking about it. King Jogaila and Grand Duke Vytautas are coming up the Dubysa in November, with boats and priests and a thousand white shirts, and whoever goes into the water gets to keep the shirt. They will camp at Betygala. On the last evening the holy fire is to be put out.",
+          "do": [ { "startQuest": "dubysa", "entry": "news" }, { "set": "fire", "to": "max(1, state.fire)" } ], "next": "previous" },
+        { "id": "gone",
+          "text": "The king has gone home. A boatman tells you how it was at Betygala: they put out the fire on the last evening, with one bucket. \"It hissed,\" he says. \"I do not know what I had expected.\" He is wearing a new white shirt.",
+          "do": [ { "set": "dubysa", "to": 4 }, { "endQuest": "dubysa", "outcome": "failed", "entry": "out" } ], "next": "previous" }
+      ]
+    },
+
+    // part 3: November 1413
+    {
+      "number": 395, "title": "The king on the Dubysa", "name": "$Fire05", "savesAs": 133, "picture": 220,
+      "pages": [
+        { "id": "start", "if": "quest.dubysa.started", "next": "camp", "otherwise": "first" },
+        { "id": "first",
+          "text": "There are boats on the Dubysa, more than anyone at Betygala has ever seen. The king has come, a fisherman tells you, and the Grand Duke too, to baptise the lot of them. On the last evening the holy fire is to be put out.",
+          "do": [ { "startQuest": "dubysa", "entry": "news" }, { "set": "fire", "to": "max(1, state.fire)" } ], "next": "camp" },
+        { "id": "camp",
+          "text": "All day people walk down to the river and come out again in white shirts, blue with cold. King Jogaila preaches to them himself, since hardly one of the priests can speak to them. He tells them how the world was made. An old man has a question. \"And who was there,\" he says, \"and saw it?\"",
+          "options": [
+            { "text": "...stay until the last evening.", "do": [ { "days": 3 }, { "until": 18 } ], "next": "evening" },
+            { "text": "...go on your way.", "next": "previous" }
+          ] },
+        { "id": "evening", "if": "state.fire == 4 or state.fire == 5", "next": "plain", "otherwise": "evening2" },
+        { "id": "plain",
+          "text": "On the last evening there is a fire on the bank. Someone lit it this morning with a flint, because there has to be one to put out. The people know it, and the Grand Duke seems to know it too. All the same it has become very quiet. A bucket stands ready.",
+          "next": "stand" },
+        { "id": "evening2", "if": "state.fire == 3", "next": "lamp", "otherwise": "sea" },
+        { "id": "lamp",
+          "text": "On the last evening there is a fire on the bank. They have brought it from the hearths of Raseiniai, which were lit from a lamp, or so somebody says. A friar with bad knees stands at the back and studies his shoes. It has become very quiet. A bucket stands ready.",
+          "next": "stand" },
+        { "id": "sea",
+          "text": "On the last evening there is a fire on the bank. The women from the sea have carried it here themselves, because they were told to. They stand beside it with their empty pot. It has become very quiet. A bucket stands ready.",
+          "next": "stand" },
+        { "id": "stand",
+          "text": "\"Who will do it?\" asks one of the priests. He looks along the row of new white shirts, and they look at the river. Vytautas has his hands behind his back. The king has pulled his cap down, like a man who has done this once before.",
+          "options": [
+            { "text": "...take the bucket.", "do": [ { "set": "dubysa", "to": 1 }, { "clear": "standing" }, { "addSkill": "Virtue", "by": 3, "to": "party" }, { "reputation": [15, 30] }, { "endQuest": "dubysa", "outcome": "done", "entry": "water" } ], "next": "water" },
+            { "text": "...steal an ember before the water comes.",
+              "test": { "skill": "Stealth", "who": "best", "chance": "skill(chosen, Stealth) + 30" }, "next": "hand", "otherwise": "caught" },
+            { "text": "...ask the Grand Duke for a lamp, in the new church.", "if": "state.path != 3",
+              "test": { "skill": "Religion", "who": "best", "chance": "(attr(chosen, Charisma) + skill(chosen, Religion)) / 2 + 15" }, "next": "granted", "otherwise": "poured" },
+            { "text": "...remind the Grand Duke of the oak at Kernave.", "if": "state.path == 3",
+              "test": { "skill": "Religion", "who": "best", "chance": "(attr(chosen, Charisma) + skill(chosen, Religion)) / 2 + 40" }, "next": "granted", "otherwise": "poured" },
+            { "text": "...watch, like the others.", "do": [ { "set": "dubysa", "to": 4 }, { "endQuest": "dubysa", "outcome": "done", "entry": "out" } ], "next": "watched" }
+          ] },
+        { "id": "water",
+          "text": "$LeaderName pours. It makes a great noise, and a great deal of steam, and then it is over. People wait for something to happen. A dog barks on the other side of the river. The priest begins to sing, too high, and one by one they join in.",
+          "next": 12 },
+        { "id": "hand", "if": "state.fire == 1 or state.fire == 3", "next": "stolen", "otherwise": "blister" },
+        { "id": "blister",
+          "text": "$ChosenOneName stumbles against the fire, and begs everyone's pardon, and is pushed away by a sergeant. Then the bucket is emptied. Much later, in a farmhouse without a lamp, $ChosenOneName opens one hand, which is badly burned. The farmer's wife lifts the lid of her stove, and then goes to find some butter.",
+          "do": [ { "injure": "chosen", "endurance": 4, "times": 1 }, { "set": "dubysa", "to": 2 }, { "set": "standing", "to": "state.standing + 8" }, { "endQuest": "dubysa", "outcome": "done", "entry": "stove" } ], "next": 12 },
+        { "id": "stolen",
+          "text": "$ChosenOneName stumbles against the fire, and begs everyone's pardon, and is pushed away by a sergeant. Then the bucket is emptied. Much later, in a farmhouse without a lamp, $ChosenOneName opens one hand. There is no mark on it. The farmer's wife lifts the lid of her stove.",
+          "do": [ { "set": "dubysa", "to": 2 }, { "set": "standing", "to": "state.standing + 8" }, { "endQuest": "dubysa", "outcome": "done", "entry": "stove" } ], "next": 12 },
+        { "id": "caught",
+          "text": "\"What have you got there?\" says the sergeant, and opens $ChosenOneName's fingers one at a time. He is not unfriendly. He drops the ember into the bucket, and then he empties the bucket over the rest. The king is looking at you with some interest.",
+          "do": [ { "set": "dubysa", "to": 4 }, { "set": "standing", "to": "state.standing + 2" }, { "reputation": [-5, -15] }, { "endQuest": "dubysa", "outcome": "failed", "entry": "out" } ], "next": 12 },
+        { "id": "granted",
+          "text": "\"There will be a church here,\" says $ChosenOneName, \"and it will need a light. This one knows the way.\" The priests all begin to speak. Vytautas lifts one finger. \"My mother is supposed to have kept a fire like that,\" he says. \"I never knew whether to believe it.\" He has a lantern brought. Later his clerk brings you five florins, without a word.",
+          "do": [ { "florins": 5 }, { "set": "dubysa", "to": 3 }, { "set": "standing", "to": "state.standing + 2" }, { "reputation": [5, 10] }, { "endQuest": "dubysa", "outcome": "done", "entry": "lamp" } ], "next": 12 },
+        { "id": "poured",
+          "text": "$ChosenOneName speaks well, but too long. While the Grand Duke is still listening, a young priest who wants to get it over with picks up the bucket. It hisses. Vytautas looks at the wet stones. \"It was not a bad thought,\" he says.",
+          "do": [ { "set": "dubysa", "to": 4 }, { "endQuest": "dubysa", "outcome": "failed", "entry": "out" } ], "next": 12 },
+        { "id": "watched",
+          "text": "In the end the young priest does it himself. It hisses. Nobody says anything. On the way home the people walk quickly, in their white shirts, and hold their hands under their arms to keep them warm.",
+          "next": 12 }
+      ]
+    },
+
+    // part 4, and the stove in between
+    {
+      "number": 396, "title": "What is left", "name": "$Fire06", "savesAs": 133, "picture": 100,
+      "pages": [
+        { "id": "start", "if": "year * 10000 + month * 100 + day >= 14170901 and state.hearths != 9", "next": "where", "otherwise": "stove" },
+        { "id": "stove", "if": "state.dubysa == 2", "next": "kitchen", "otherwise": "nothing" },
+        { "id": "nothing",
+          "text": "The children of Betygala are playing at being the king. One of them has the bucket. When they see you they stop, and then they go on.",
+          "next": "previous" },
+        { "id": "kitchen",
+          "text": "The farmer's wife looks past you, up and down the road, before she lets you in. The stove is ticking. \"It is never any trouble,\" she says. \"I bake with it.\" She has laid blankets on the bench as if she had known that you were coming.",
+          "options": [
+            { "text": "...stay the night by the stove.", "do": { "until": 21 }, "next": "warm" },
+            { "text": "...thank her, and go on.", "next": "previous" }
+          ] },
+        { "id": "warm", "if": "state.warmed or state.fire == 2 or state.fire == 4 or state.fire == 5", "next": "slept", "otherwise": "h1" },
+        { "id": "h1", "if": "attr(member(1), Endurance) < attrMax(member(1), Endurance) or attr(member(1), Strength) < attrMax(member(1), Strength)", "next": "healed", "otherwise": "h2" },
+        { "id": "h2", "if": "attr(member(2), Endurance) < attrMax(member(2), Endurance) or attr(member(2), Strength) < attrMax(member(2), Strength)", "next": "healed", "otherwise": "h3" },
+        { "id": "h3", "if": "attr(member(3), Endurance) < attrMax(member(3), Endurance) or attr(member(3), Strength) < attrMax(member(3), Strength)", "next": "healed", "otherwise": "h4" },
+        { "id": "h4", "if": "attr(member(4), Endurance) < attrMax(member(4), Endurance) or attr(member(4), Strength) < attrMax(member(4), Strength)", "next": "healed", "otherwise": "h5" },
+        { "id": "h5", "if": "attr(member(5), Endurance) < attrMax(member(5), Endurance) or attr(member(5), Strength) < attrMax(member(5), Strength)", "next": "healed", "otherwise": "slept" },
+        { "id": "slept",
+          "text": "You sleep on the bench, one behind the other, like herrings. In the morning there is fresh bread, and she will not take anything for it.",
+          "do": { "until": 7 }, "next": "previous" },
+        { "id": "healed",
+          "text": "You sleep on the bench, one behind the other, like herrings. In the morning there is fresh bread, and nothing hurts. It is some time before anybody remembers that something did.",
+          "do": [ { "until": 7 }, { "heal": "party", "attribute": "Endurance", "percent": 100 }, { "heal": "party", "attribute": "Strength", "percent": 50 }, { "set": "warmed", "to": true, "for": { "days": 30 } } ], "next": "previous" },
+
+        { "id": "where", "if": "state.dubysa == 3", "next": "church", "otherwise": "where2" },
+        { "id": "church",
+          "text": "The new church at Betygala smells of cut wood. There are four benches, a crooked Virgin, and a lamp. A girl of about seven is standing under it with her mouth open. \"It never goes out,\" she tells you. \"The priest does not even have to blow. Where did they get it?\"",
+          "next": "child" },
+        { "id": "where2", "if": "state.dubysa == 2", "next": "farm", "otherwise": "where3" },
+        { "id": "farm",
+          "text": "The farmer's wife has gone grey. Her daughter, who is about seven, has been told to feed the stove, and does it with great care, one splinter at a time. \"It is not like the neighbours' fire,\" she tells you. \"I put my hand in once. Where did we get it?\"",
+          "next": "child" },
+        { "id": "where3", "if": "state.dubysa == 0", "next": "hill", "otherwise": "empty" },
+        { "id": "hill",
+          "text": "The king never came as far as the sea. The old woman is dead, and another old woman has her basket. A girl of about seven is sitting by the fire with her chin on her knees. \"It was here before the boats,\" she tells you. \"It was here before anything. But where did it come from?\"",
+          "next": "child" },
+        { "id": "empty",
+          "text": "There is a church at Betygala now, with a bell. Down by the river, where the fire was, nothing grows in a ring as wide as a cart. A girl of about seven is walking round and round on the edge of it. \"Grandmother says that there was something here,\" she tells you. \"What was it?\"",
+          "next": "child" },
+        { "id": "child",
+          "text": "She looks up at you and waits. It is quite clear that she will remember whatever you say, and tell it to somebody in sixty years.",
+          "do": { "set": "hearths", "to": 9 },
+          "options": [
+            { "text": "...tell her everything, just as it was.", "do": { "addSkill": "Virtue", "by": 1, "to": "party" }, "next": "truth" },
+            { "text": "...tell her that the sun lost it, and an old man found it.", "do": { "set": "standing", "to": "state.standing + 2" }, "next": "tale" },
+            { "text": "...tell her that it was only a fire.", "next": "only" }
+          ] },
+        { "id": "truth",
+          "text": "You tell her about Satrija and the riders, the pot and the rain, and who did what, and who did not. It takes until evening. \"And then?\" she says each time. When you have finished she thinks it over. \"I would have held it with a cloth,\" she says.",
+          "do": { "fame": 3 }, "next": "previous" },
+        { "id": "tale",
+          "text": "\"Where did she lose it?\" says the girl. So you have to tell her that as well, and about the hammer, and the hare. She corrects you twice. It seems that she had it from her grandmother already, only better.",
+          "do": { "fame": 3 }, "next": "previous" },
+        { "id": "only",
+          "text": "\"Oh,\" says the girl. She looks a little longer, to be sure. Then somebody calls her, and she runs. You stay there for a time, holding out your hands, though it is not cold.",
+          "do": { "fame": 3 }, "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 397, "title": "The lamp in Kaunas", "name": "$Fire07", "savesAs": 52, "picture": 92,
+      "pages": [
+        { "id": "lamp",
+          "text": "By the side altar a small lamp is burning, very steadily. The friar with the bad knees gets up when he sees you. \"I have never had to light it again,\" he whispers. \"The oil hardly goes down. I have not mentioned it to anybody. They would send a commission.\"",
+          "options": [
+            { "text": "...ask him for a light from it, for Samogitia.", "if": "state.hearths == 1 and state.ember == 0", "do": [ { "set": "ember", "to": 3 }, { "clear": "flint" }, { "later": "ember", "in": { "hours": 8 } } ], "next": "light" },
+            { "text": "...say a prayer, and go.", "next": "previous" }
+          ] },
+        { "id": "light",
+          "text": "He thinks about it with his eyes shut. \"It was a guest here,\" says the friar. \"One does not lock up a guest.\" He has kept the old clay pot, under the altar, behind the candle ends. He fills it with ash himself, and gets it all over the altar cloth.",
+          "next": "previous" }
       ]
     }
   ]

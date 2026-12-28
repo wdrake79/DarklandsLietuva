@@ -89,6 +89,18 @@ the grove, or has sold the sword, is visited on the road three times, a week apa
 That eighteen horses were burned with Algirdas in 1377 is in Hermann of Wartberge's chronicle, and Dlugosz, about a century later, names the grove. The digging, Albrecht and his church, the
 groom, the sword and the rider are invented.
 
+**The Last Fire of Samogitia** has four parts, each with its own entry in the journal. From 13 March 1401 to 21 May 1404 an old man on Satrija asks for an ember to be carried to the
+women at Birute's Hill. On three evenings of the way it can lose strength (wood, a river, a patrol); after the third loss it is out. It can be given to a friar, who burns it in a church
+lamp in Kaunas, sold to the patrol, or struck again with flint, which nobody notices but an old woman who stays cold. If the party refuses, riders put the fire out after ten days. From
+26 May 1409 to the end of 1412 the elders at Raseiniai want every hearth lit from that fire; a party that lied can own up. In November 1413 the king is at Betygala, and the fire is put out there:
+the party can pour the water (the keeper at Kernave then teaches no rite), steal an ember for a farmhouse stove, or win a lamp for the new church from the Grand Duke. From
+autumn 1417 a child asks, where the fire was left, where it came from. A night beside the true fire (on the hill, or by the stove) heals the injured once in 30 days (all Endurance,
+half the Strength lost). `fire`: 1 on the hill, 2 there but flint, 3 the lamp, 4 out, 5 put out on Satrija. `hearths`: 2 lit from the fire, 3 from flint, 4 owned up, 5 an ordinary fire,
+9 the child has been told. `dubysa`: 1 the party poured the water, 2 the stove, 3 the lamp, 4 put out without the party.
+
+That a fire kept by priests in Vilnius was put out before the people in 1387, the baptisms by the Dubysa in November 1413, and the people's quarrel with the king about how the world was made
+are in Dlugosz, who wrote some decades later. Birute's holy fire at Palanga is a legend. The fire on Satrija, its journey, the hearths and what becomes of it are invented.
+
 Medeina is a goddess named in the 13th century (the Hypatian Chronicle, on King Mindaugas), and a wood near Kernave still has the name
 Gojus, "the grove". The keeper, the rite and the numbers are ours.
 

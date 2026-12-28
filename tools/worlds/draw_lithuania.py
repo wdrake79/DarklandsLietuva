@@ -240,7 +240,7 @@ PLACES = {
 }
 
 # the places the stories name (docs/WORLDS.md "Stories"), with their ids: an id never changes once players have it
-IDS = {"Betygala": "betygala", "Kernave": "kernave", "Kukaveitis": "kukaveitis", "Maisiagala": "maisiagala", "Ragnit": "ragnit", "Rambynas": "rambynas", "Raven's Rest": "ravens-rest", "St.Adalbert": "st-adalbert"}
+IDS = {"Betygala": "betygala", "Birute's Hill": "birutes-hill", "Kernave": "kernave", "Kukaveitis": "kukaveitis", "Maisiagala": "maisiagala", "Ragnit": "ragnit", "Rambynas": "rambynas", "Raven's Rest": "ravens-rest", "Satrija": "satrija", "St.Adalbert": "st-adalbert"}
 
 # the towns that a story gives to their ruler for a time. The Order held Samogitia from the treaty of Salynas (1398), but for the years of the uprisings
 CHANGES_HANDS = {"raseiniai", "varniai"}

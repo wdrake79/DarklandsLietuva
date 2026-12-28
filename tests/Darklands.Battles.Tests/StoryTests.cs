@@ -458,7 +458,7 @@ public sealed partial class StoryTests
     // the story's lines on one of the game's menus, by their cards' numbers
     private static List<int> Offered(Journey game, int menu) =>
         [.. (new ModAttachments(game.Mods.Attachments, new CardContext(game.State, game.World, new Choices())).At(menu) ?? [])
-            .Select(l => Enumerable.Range(366, 30).First(n => game.Mods.Cards.NumberOf("old-faith", n) == l.Card))];
+            .Select(l => Enumerable.Range(366, 40).First(n => game.Mods.Cards.NumberOf("old-faith", n) == l.Card))];
 
     // the card the story brings by itself now, or none
     private static bool AxesDue(Journey game) => new ModEvents(game.Mods.Events, new CardContext(game.State, game.World, new Choices())).OnTheRoad() is not null;
