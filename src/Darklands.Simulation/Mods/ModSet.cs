@@ -81,6 +81,24 @@ public sealed class ModSet
 
     private ModSet(CardRegistry cards) => Cards = cards;
 
+    private readonly HashSet<string> _stories = new(StringComparer.Ordinal);
+
+    /// <summary>The ids of the stories that come with the maps of our own (docs/WORLDS.md "Stories"), among the mods.</summary>
+    public IReadOnlySet<string> Stories => _stories;
+
+    /// <summary>
+    /// The same mods without the stories, for a game that is offered no map of ours: their lines, scenes and events are not asked. The cards
+    /// and records stay numbered as they are.
+    /// </summary>
+    public ModSet WithoutStories()
+    {
+        var set = new ModSet(Cards);
+        set._played.AddRange(_played.Where(m => !_stories.Contains(m.Source.Id)));
+        set._mods.AddRange(_mods);
+        set._records.AddRange(_records);
+        return set;
+    }
+
     /// <summary>The game's cards only.</summary>
     public static ModSet None() => new(new CardRegistry());
 
@@ -91,9 +109,12 @@ public sealed class ModSet
     /// receives each line as it is written. <paramref name="game"/> is the game's data layer the mods' record changes are checked
     /// against (its records without mods); without it a mod's records folder is not read. <paramref name="packs"/>: the language and
     /// font packs the settings choose, which win over a mod's (one language and one set of fonts at a time, loader question 6).
+    /// <paramref name="worlds"/>: the maps of our own the mods may name; <paramref name="stories"/>: the stories that come with them
+    /// (docs/WORLDS.md "Stories"), played before the mods. A mod of a story's id takes its place.
     /// </summary>
     public static ModSet Load(IEnumerable<ModManifest> manifests, Action<string>? log = null, Func<string, bool>? isGameMessageFile = null,
-        GameData? game = null, SemanticVersion? program = null, ModPackSettings? packs = null)
+        GameData? game = null, SemanticVersion? program = null, ModPackSettings? packs = null,
+        IReadOnlyList<Content.Worlds.WorldPack>? worlds = null, IEnumerable<ModManifest>? stories = null)
     {
         var set = new ModSet(new CardRegistry());
         void Write(string line)
@@ -105,9 +126,11 @@ public sealed class ModSet
         // each mod's checked record changes and new items (none for a mod without a records folder), and the manifest it was read from
         var changes = new Dictionary<ModFolder, RecordFiles>();
         var manifestOf = new Dictionary<ModFolder, ModManifest>();
-        foreach (var manifest in manifests)
+        var given = manifests.ToList();
+        var ours = (stories ?? []).Where(s => given.All(m => m.Id != s.Id)).ToList();
+        foreach (var manifest in ours.Concat(given))
         {
-            var mod = ModFolder.From(manifest);
+            var mod = ModFolder.From(manifest, worlds: worlds);
             set._mods.Add(mod);
             manifestOf[mod] = manifest;
             var files = game is not null && mod.Problems.Count == 0
@@ -115,6 +138,15 @@ public sealed class ModSet
                 : new RecordFiles([], [], []);
             var (patches, findings) = files;
             var problems = mod.Problems.Concat(findings.Select(f => $"{mod.Source.Id}: {f}")).ToList();
+            if (ours.Contains(manifest))
+            {
+                set._stories.Add(mod.Source.Id);
+                // the game without a story is the game: a story is always there, and only adds
+                if (mod.Cards.Any(c => c.Overrides) || patches.Count > 0 || mod.Places.Count > 0)
+                {
+                    problems.Add($"{mod.Source.Id}: a story only adds: it overrides no card, changes no record and has no \"places\" (docs/WORLDS.md)");
+                }
+            }
             // a place leading to a card of the mod's own, which a save holds as its savesAs (release 1.3 R6); and what its author
             // should know once its places are laid on the game's (a place's card saved as another, a place next to another)
             problems.AddRange(ModPlaces.Problems(mod, patches));
@@ -404,7 +436,7 @@ public sealed class ModSet
             if (candidates[i].NewRecordsNamed.Count > 0)
             {
                 var read = candidates[i];
-                var numberedMod = ModFolder.From(manifestOf[read], Number);
+                var numberedMod = ModFolder.From(manifestOf[read], Number, worlds);
                 changes[numberedMod] = changes[read];
                 set._mods[set._mods.IndexOf(read)] = numberedMod;
                 candidates[i] = numberedMod;
@@ -605,6 +637,9 @@ public sealed class ModSet
     /// the menus ask them (<see cref="ModAttachments"/>). Empty without such a mod: every menu is the original's.
     /// </summary>
     public IReadOnlyList<AttachmentEntry> Attachments => [.. _played.SelectMany(m => m.Attachments)];
+
+    /// <summary>The played mods' scenes on arriving at a town or place of a map of our own (docs/WORLDS.md "Stories"), in play order.</summary>
+    public IReadOnlyList<ArrivalEntry> Arrivals => [.. _played.SelectMany(m => m.Arrivals)];
 
     /// <summary>The played mods' new places (docs/MODS.md "New places") in the order of their numbers; none without such a mod.</summary>
     public IReadOnlyList<Core.World.NewPlace> NewPlaces => [.. _records.SelectMany(r => r.NewPlaces)];

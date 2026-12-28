@@ -359,6 +359,7 @@ stand close together. You write nothing for it.
 | `hours` | hours that pass (up to 168), with everything the game does as time passes |
 | `sound` | a sound of the mod's own, `"mod:<id>/sound/<file>.ogg"` (`.ogg` or `.wav`), played once when the page shows or the option is chosen (below) |
 | `giveItem`, `takeItem`, `loseItems`, `keepItems`, `teachSaint` | an item or saint action ([Items and saints](#items-and-saints)); one in a `do` object |
+| `saintHelps` | a saint's help as if a prayer had been heard, `"saint:81"` or a new saint's id, for the leader or the member `to` names: no Divine Favor is spent and nothing is rolled; one in a `do` object |
 | `addSkill`, `addAttribute`, `practice`, `injure`, `heal`, `days`, `until` | a change to the members or the time ([Skills, wounds and time](#skills-wounds-and-time)); one in a `do` object |
 | `reputation`, `fame` | the party's standing at a place or its fame ([Standing and fame](#standing-and-fame)); one in a `do` object |
 | `set`, `clear` | a value of the mod's own state ([Mod state](#mod-state)); one in a `do` object |
@@ -986,6 +987,7 @@ and the world through the game's own rules, and changes nothing: it draws no ran
 | `reputation`, `reputation(city:3)` | the party's standing here (on the road: the nearest city) or at a place, -99 to 99 |
 | `standingBand`, `standingBand(city:3)` | the game's band of that standing: 0 (51 or more) to 5 (-75 or less) |
 | `at(city:12)`, `at(place:128)` | the party is at that city (`city:0` to `city:91`) or at that village or other place (`place:0` to `place:413`): yes or no. On the road, the nearest city counts, as for `$PlaceName`. On a menu line's `if` it makes the line show in that place only |
+| `world(lithuania)`, `at(lithuania:kernave)` | the party is on that map of ours, or at that place there ([WORLDS.md](WORLDS.md#stories)): yes or no; `world(home)` is the game's own map |
 | `inCity`, `citySize`, `festival`, `hasBuilding(Cathedral)` | the party is in a city (yes or no); its size as the game's city record holds it (the Workshop's Cities, Size), its festival is within 14 days, it has the building (`Fortress`, `Docks`, `Slums`, `Mint`, `TownHall`, `Barracks`, `University`, `Monastery`, `Cathedral`, `Pawnshop`); outside a city 0 or no |
 | `today` | the day, as a whole number that grows by 1 each day (for a date: `today - state.lastVisit >= 7`) |
 | `state.visits`, `state.blessed(city:7)` | a value of the mod's own state ([Mod state](#mod-state)) |

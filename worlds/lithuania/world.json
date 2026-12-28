@@ -248,7 +248,7 @@
     {"name": "Birute's Hill", "kind": "pagan-altar", "x": 45, "y": 161},
     {"name": "Old Altar", "kind": "pagan-altar", "x": 105, "y": 280},
     {"name": "Kukaveitis", "kind": "pagan-altar", "x": 134, "y": 286},
-    {"name": "Kernave", "kind": "pagan-altar", "x": 131, "y": 290},
+    {"name": "Kernave", "kind": "pagan-altar", "x": 131, "y": 290, "id": "kernave"},
     {"name": "Sacred Grove", "kind": "pagan-altar", "x": 99, "y": 176},
     {"name": "Perun's Oak", "kind": "pagan-altar", "x": 125, "y": 595},
     {"name": "Elks' Hill", "kind": "pagan-altar", "x": 87, "y": 45},

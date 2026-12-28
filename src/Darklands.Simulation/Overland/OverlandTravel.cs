@@ -243,8 +243,8 @@ public sealed class OverlandTravel(GameState state, WorldMap map, Func<int, bool
     private int ArriveAt(int place)
     {
         state.CurrentLocation = place;
-        // Not in the original: a city state's own arrival card (null without a mod that declares one)
-        return place >= 0 ? state.CityStates?.ArrivalCard(place) ?? state.Locations[place].ArrivalCard : 0;
+        // Not in the original: a city state's own arrival card, then a story's scene (null without a mod that has one)
+        return place >= 0 ? state.CityStates?.ArrivalCard(place) ?? state.ArrivalScene?.Invoke(place) ?? state.Locations[place].ArrivalCard : 0;
     }
 
     /// <summary>The first place (in table order) whose position is within reach of the cell.</summary>

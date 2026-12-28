@@ -112,6 +112,10 @@ public sealed class GameState
 
     private CityStates? _cityStates;
 
+    /// <summary>The card a story shows on arriving at a place (its number) in place of the place's own, or null: the place's own (docs/WORLDS.md "Stories"). Not saved.</summary>
+    // Not in the original: Darklands Lituvia's stories.
+    public Func<int, int?>? ArrivalScene { get; set; }
+
     /// <summary>The items left at places (CACHE.TMP), referred to by <see cref="Location.CacheHandle"/>.</summary>
     public ItemStores ItemStores { get; } = new();
 

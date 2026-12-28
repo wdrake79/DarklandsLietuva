@@ -69,6 +69,7 @@ using Darklands.Rendering;
 //                                the first .sf2 of SOUNDFONT next to the program); the .mid files are rendered before the run
 //   mod:<folder or name>         plays with that mod (docs/MODS.md; one step per mod, in load order; the settings file's mods
 //                                are not read here): its cards are registered and its saves get a companion file
+//   worlds:<folder>, stories:<folder>   the maps of our own and the stories told there (docs/WORLDS.md)
 //   wav:<file>                   saves what the drivers play; trace:<file> writes the ticks, tunes, MIDI bytes, sample
 //                                transfers and cels shown (tools/intro/opening_timer.py compares the opening with the original's)
 //
@@ -281,6 +282,8 @@ var wavStep = TakeStep("wav:");
 var rulesStep = TakeStep("rules:");
 // worlds:<folder> - the maps of our own the party can sail to (docs/WORLDS.md); without the step the game's own map only
 var worldsStep = TakeStep("worlds:");
+// stories:<folder> - the stories told on them (docs/WORLDS.md "Stories"); with worlds: only
+var storiesStep = TakeStep("stories:");
 var traceStep = TakeStep("trace:");
 var romsStep = TakeStep("mt32roms:") ?? resolved.Mt32Roms;
 var hdPackStep = TakeStep("hdpack:") ?? fileSettings.HdPack;
@@ -650,7 +653,7 @@ game.Options.Apply(resolved);
 game.Log = Console.Error.WriteLine;
 // mod:<folder or name> (one step per mod): the mods' cards (docs/MODS.md); without the step the game's own cards only
 var modSteps = steps.Where(s => s.StartsWith("mod:", StringComparison.Ordinal)).ToList();
-if (modSteps.Count > 0)
+if (modSteps.Count > 0 || storiesStep is not null)
 {
     steps.RemoveAll(modSteps.Contains);
     var modFolders = new List<string>();
@@ -666,7 +669,8 @@ if (modSteps.Count > 0)
         }
     }
     game.Mods = Darklands.Simulation.Mods.ModSet.Load(modFolders.Select(Darklands.Content.ModFolders.Read), Console.Error.WriteLine, game.Ui.Assets.IsGameMessageFile,
-        GameData.For(game.Ui.Assets.Files), packs: new Darklands.Simulation.Mods.ModPackSettings(languagePackStep, fontPackStep));
+        GameData.For(game.Ui.Assets.Files), packs: new Darklands.Simulation.Mods.ModPackSettings(languagePackStep, fontPackStep),
+        worlds: game.Worlds, stories: storiesStep is null ? null : Darklands.Content.ModFolders.ReadStories(storiesStep));
     // the played mods' pictures and sound laid over the packs' (the later wins an asset or a cue), their language or fonts when no pack
     //   is chosen (packs as mods, loader question 6)
     if (game.Mods.PictureLayers.Count > 0)

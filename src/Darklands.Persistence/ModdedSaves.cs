@@ -14,6 +14,17 @@ public sealed class SaveMods
     public IReadOnlyList<ModMark> Active { get; init; } = [];
 
     /// <summary>
+    /// Those of them that come with the maps of our own (docs/WORLDS.md "Stories") and are always there: a game is played with them, and
+    /// marked so, once the party has been on such a map or holds something of theirs (<see cref="PlayedIn"/>).
+    /// </summary>
+    public IReadOnlySet<string> Stories { get; init; } = new HashSet<string>();
+
+    /// <summary>The mods a game being saved is marked with: all of <see cref="Active"/>, but the stories only when it has met them.</summary>
+    internal IReadOnlyList<ModMark> PlayedIn(GameState state, int[] cards, bool holdsNewRecords) =>
+        Stories.Count == 0 || holdsNewRecords || state.Worlds.NeedsSaving || cards.Any(c => c > OriginalSaves.LastOriginalCard) ? Active
+            : [.. Active.Where(m => !Stories.Contains(m.Id) || ModdedSaves.ModsUsed(state).Any(u => u.Id == m.Id) || ModStates.All(state).TryGetValue(m.Id, out var kept) && !kept.IsEmpty)];
+
+    /// <summary>
     /// The game's card (0..365) the original save format names for a mod's new card, null when no mod has that number.
     /// Called only for numbers above <see cref="OriginalSaves.LastOriginalCard"/>.
     /// </summary>

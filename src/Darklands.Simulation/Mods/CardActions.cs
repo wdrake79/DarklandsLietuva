@@ -329,6 +329,22 @@ public abstract partial record CardAction
     }
 
     /// <summary>
+    /// <c>saintHelps</c>: what saint <paramref name="Saint"/> gives when a prayer is heard (<see cref="SaintBook.Help"/>), without a prayer:
+    /// nothing is asked of the member's Virtue or Divine Favor, and the member need not know the saint. For a mod's own rites.
+    /// </summary>
+    public sealed record SaintHelps(int Saint, CardWho To) : CardAction
+    {
+        public override bool Apply(CardContext c)
+        {
+            foreach (var member in To.Members(c))
+            {
+                SaintBook.Help(c.State, member, Saint);
+            }
+            return true;
+        }
+    }
+
+    /// <summary>
     /// <c>teachFormula</c> (release 1.3 step R5c): the member learns formula <paramref name="Formula"/>, a game formula (0 to 65) or a
     /// mod's new potion's formula of one grade (66 and up); one known already: nothing changes.
     /// </summary>

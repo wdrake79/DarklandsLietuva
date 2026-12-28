@@ -125,6 +125,7 @@ internal static class CardPhrases
         ["loseItems"] = [],
         ["keepItems"] = ["percent"],
         ["teachSaint"] = ["to"],
+        ["saintHelps"] = ["to"],
         ["teachFormula"] = ["grade", "to"],
         ["addSkill"] = ["by", "to"],
         ["addAttribute"] = ["by", "to"],
@@ -172,6 +173,7 @@ internal static class CardPhrases
         ("The members", "injure", "Wound a member"),
         ("The members", "heal", "Heal a member"),
         ("Saints and formulas", "teachSaint", "Teach a saint"),
+        ("Saints and formulas", "saintHelps", "Give a saint's help, without a prayer"),
         ("Saints and formulas", "teachFormula", "Teach a formula"),
         ("Standing and fame", "reputation", "Standing at a place rises or falls"),
         ("Standing and fame", "fame", "Fame: a prize or a cost"),
@@ -275,6 +277,8 @@ internal static class CardPhrases
                 return [.. Who(o, "keepItems", OneOrParty), W("keeps each thing with a chance of"), Num("percent", 50, (0, 100)), W("in 100")];
             case "teachSaint":
                 return [W("Teach the saint"), Pick("teachSaint", names.Saints), W("to"), .. Who(o, "to", OneOrParty)];
+            case "saintHelps":
+                return [W("Give the help of the saint"), Pick("saintHelps", names.Saints), W("to"), .. Who(o, "to", OneOrParty)];
             case "teachFormula":
                 return [W("Teach the formula"), Pick("teachFormula", names.Formulas), W("to"), .. Who(o, "to", OneOrParty),
                     .. o.ContainsKey("grade") || IsNewId(Str(o["teachFormula"])) ? [W("grade"), Num("grade", 1, (1, 3))] : Array.Empty<HelpPiece>()];
@@ -748,6 +752,7 @@ internal static class CardPhrases
             "loseItems" => new JsonObject { ["loseItems"] = "leader" },
             "keepItems" => new JsonObject { ["keepItems"] = "leader", ["percent"] = 50 },
             "teachSaint" when names.Saints.Count > 0 => new JsonObject { ["teachSaint"] = names.Saints[0].Value },
+            "saintHelps" when names.Saints.Count > 0 => new JsonObject { ["saintHelps"] = names.Saints[0].Value },
             "teachFormula" when names.Formulas.Count > 0 => IsNewId(names.Formulas[0].Value)
                 ? new JsonObject { ["teachFormula"] = names.Formulas[0].Value, ["grade"] = 1 } : new JsonObject { ["teachFormula"] = names.Formulas[0].Value },
             "addSkill" => new JsonObject { ["addSkill"] = nameof(Skill.Religion), ["by"] = 1 },

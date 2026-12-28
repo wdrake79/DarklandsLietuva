@@ -38,8 +38,31 @@ How far the Grand Duchy reaches follows the map "Lithuania at the Time of Vytaut
 **Beyond this map** the book's Lithuania goes on south to Volhynia, Kiev, Podolia and the Black Sea, and east to Viasma, Briansk and Mtsensk.
 That is another map's worth of land. A passage between two maps of our own is not built yet: today each leads to the game's map.
 
-No new cards are written for it yet: its towns, castles and villages play as those of the game they are like, so a Lithuanian lord may still
-have a German title.
+Its towns, castles and villages play as those of the game they are like, so a Lithuanian lord may still have a German title. Scenes of its
+own come with the stories (below).
+
+## Stories
+
+A story is what there is to do on a map of ours. It is an ordinary mod ([MODS.md](MODS.md)) in the folder `stories/`, beside `worlds/`, and
+it is played without being switched on.
+
+What a story can do that is for our maps:
+
+| In mod.json | Meaning |
+|---|---|
+| `world(lithuania)`, `world(home)` in an [expression](MODS.md#expressions) | the party is on that map; `home` is the game's |
+| `at(lithuania:kernave)` | the party is at that town or place of that map; never on another |
+| `"arrivals": [ { "at": "lithuania:kernave", "card": 366, "if": "..." } ]` | on arriving there, this card of the story is shown and not the place's own; `if` may be left out. The first that holds is taken |
+| `{ "saintHelps": "old-faith:medeina" }` in a `do` | the [saint's help](MODS.md#new-saints) for the leader, without a prayer: no Divine Favor, no chance |
+
+* A town goes by its `id` in `world.json`. A place needs an `id` of its own there (the draw script's `IDS`); most have none yet.
+* **A story only adds.** One that overrides a card of the game, changes a record or has `places` is left out, and the log says why.
+  `reputation()` and `standingBand()` do not take places of our maps.
+* **It is not there in the 1992 game.** With the Original rules, or with a mod that changes cities or places, no map of ours can be reached
+  and no story is played.
+* **Saved games** name a story only once the party has been abroad, or holds something of it. Loaded without the `stories` folder, such a
+  game goes on as one saved with a mod that is missing ([MODS.md](MODS.md#saved-games-of-a-modded-game)).
+* A mod of the player's with the same id takes the story's place.
 
 ## Making a map
 
@@ -54,7 +77,7 @@ from one it is *like*, out of the player's own copy, when the game lays the map 
 | `map` | the terrain's file |
 | `crossings` | the sea passages: `city` (an id of this map) and `homeCity` (the number of a city of the game's map; Danzig is 39) |
 | `cities` | 2 to 92: `id`, `name`, `like` (the number of a city of the game), `x`, `y`, `exit` (the square outside the gate), `size`, `docks` (ids of the ports its ships sail to), `description`, `names` |
-| `places` | at most 322: `name`, `kind`, `x`, `y` |
+| `places` | at most 322: `name`, `kind`, `x`, `y`; `id` for one that a story names |
 
 `names` gives a city's own names: `leader`, `ruler`, `square`, `townHall`, `fortress`, `cathedral`, `church`, `market`, `mint`, `slum`,
 `barracks`, `pawnshop`, `monastery`, `inn`, `university`. The game writes "the" before several of them. One that is left out, but that the
@@ -103,6 +126,7 @@ Only the terrain comes back. Towns and places are moved, added and named in `wor
 | reading a map and laying it out as the four files the engine reads | `Darklands.Content/Worlds/WorldPack.cs`, `GameFiles.SetWorld` |
 | the passage | `Docks.cs`; the top loop (`DarklandsGame.ChangeWorld`) then changes the map and goes on as after a load |
 | saved games | `Darklands.Persistence/WorldSaves.cs` |
+| stories | `ModFolders.ReadStories`, `ModSet.Load`, `ModArrivals.cs`; which games play them: `DarklandsGame.ModsOf` |
 | the party screen's small map | `WorldSmallMap.cs` |
 
 The game counts on 92 cities and 414 places. A smaller map leaves the rest of the table empty (`Location.IsEmptySlot`), and no search finds
@@ -112,4 +136,5 @@ A saved game stays in the original's format and holds the map the party is on. O
 `DKSAVE3.WORLDS.JSON`, names that map and holds the others. **Keep the two together:** a game saved abroad does not load without it, and
 the 1992 program should not be given such a save.
 
-The headless host takes `worlds:<folder>` (`worlds:worlds` from the repository). Tests: `tests/Darklands.Cards.Tests/WorldTests.cs`.
+The headless host takes `worlds:<folder>` and `stories:<folder>` (`worlds:worlds stories:stories` from the repository). Tests:
+`tests/Darklands.Cards.Tests/WorldTests.cs`.

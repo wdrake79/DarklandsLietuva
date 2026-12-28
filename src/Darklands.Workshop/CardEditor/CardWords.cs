@@ -379,6 +379,7 @@ internal static partial class CardWords
                     "giveItem" => $"gives {Count(one["count"])}{Name(value, names)}" + To(one["to"], " to "),
                     "takeItem" => $"takes {Count(one["count"])}{Name(value, names)}" + To(one["from"], " from "),
                     "teachSaint" => $"teaches the saint {Name(value, names)}" + To(one["to"], " to "),
+                    "saintHelps" => $"gives the help of the saint {Name(value, names)}" + To(one["to"], " to "),
                     "teachFormula" => $"teaches the formula {Name(value, names)}" + To(one["to"], " to "),
                     "loseItems" => $"{Who(value, "the leader")} loses things",
                     "keepItems" => $"{Who(value, "the leader")} keeps each thing with a chance of {Plain(one["percent"])} in 100",
