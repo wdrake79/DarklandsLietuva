@@ -1,0 +1,7471 @@
+{
+  "base": "483.07",
+  "boxes": [
+    {
+      "key": "enm:type/0.name",
+      "english": 41,
+      "room": 311,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "BattleScreen"
+      ],
+      "x": 9,
+      "y": 132
+    },
+    {
+      "key": "enm:type/3.name",
+      "english": 29,
+      "room": 305,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "BattleScreen"
+      ],
+      "x": 15,
+      "y": 32
+    },
+    {
+      "key": "enm:type/42.name",
+      "english": 20,
+      "room": 300,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "BattleScreen"
+      ],
+      "x": 20,
+      "y": 82
+    },
+    {
+      "key": "enm:type/43.name",
+      "english": 22,
+      "room": 301,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "BattleScreen"
+      ],
+      "x": 19,
+      "y": 82
+    },
+    {
+      "key": "exe:286B:0023",
+      "english": 46,
+      "room": 316,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "BattleScreen"
+      ],
+      "x": 4,
+      "y": 64
+    },
+    {
+      "key": "exe:286B:002D",
+      "english": 41,
+      "room": 316,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "BattleScreen"
+      ],
+      "x": 4,
+      "y": 56
+    },
+    {
+      "key": "exe:286B:004F",
+      "english": 47,
+      "room": 316,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "BattleScreen"
+      ],
+      "x": 4,
+      "y": 164
+    },
+    {
+      "key": "exe:286B:00BE",
+      "english": 38,
+      "room": 316,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "BattleScreen"
+      ],
+      "x": 4,
+      "y": 164
+    },
+    {
+      "key": "exe:286B:00C6",
+      "english": 50,
+      "room": 316,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "BattleScreen"
+      ],
+      "x": 4,
+      "y": 164
+    },
+    {
+      "key": "exe:286B:0119",
+      "english": 45,
+      "room": 316,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "BattleScreen"
+      ],
+      "x": 4,
+      "y": 179
+    },
+    {
+      "key": "exe:286B:017F",
+      "english": 34,
+      "room": 316,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "BattleScreen"
+      ],
+      "x": 4,
+      "y": 40
+    },
+    {
+      "key": "exe:286B:01A8",
+      "english": 43,
+      "room": 316,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "BattleScreen"
+      ],
+      "x": 4,
+      "y": 48
+    },
+    {
+      "key": "exe:286B:01F1",
+      "english": 50,
+      "room": 316,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "BattleScreen"
+      ],
+      "x": 4,
+      "y": 56
+    },
+    {
+      "key": "exe:286B:01FC",
+      "english": 52,
+      "room": 316,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "BattleScreen"
+      ],
+      "x": 4,
+      "y": 156
+    },
+    {
+      "key": "exe:290E:0021",
+      "english": 20,
+      "room": 170,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 150,
+      "y": 64
+    },
+    {
+      "key": "exe:290E:004D",
+      "english": 43,
+      "room": 181,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 139,
+      "y": 64
+    },
+    {
+      "key": "exe:290E:0112",
+      "english": 61,
+      "room": 240,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "AlchemyScreen"
+      ],
+      "x": 80,
+      "y": 36
+    },
+    {
+      "key": "exe:290E:0122",
+      "english": 67,
+      "room": 240,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "AlchemyScreen"
+      ],
+      "x": 80,
+      "y": 44
+    },
+    {
+      "key": "exe:290E:0133",
+      "english": 86,
+      "room": 240,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "AlchemyScreen"
+      ],
+      "x": 80,
+      "y": 52
+    },
+    {
+      "key": "exe:290E:0148",
+      "english": 90,
+      "room": 240,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "AlchemyScreen"
+      ],
+      "x": 80,
+      "y": 60
+    },
+    {
+      "key": "exe:290E:04D9",
+      "english": 48,
+      "room": 133,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 187,
+      "y": 19
+    },
+    {
+      "key": "exe:290E:04E3",
+      "english": 40,
+      "room": 133,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 187,
+      "y": 27
+    },
+    {
+      "key": "exe:290E:04EC",
+      "english": 32,
+      "room": 133,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 187,
+      "y": 35
+    },
+    {
+      "key": "exe:290E:04F4",
+      "english": 48,
+      "room": 133,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 187,
+      "y": 43
+    },
+    {
+      "key": "exe:290E:04FF",
+      "english": 55,
+      "room": 133,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 187,
+      "y": 51
+    },
+    {
+      "key": "exe:290E:050C",
+      "english": 44,
+      "room": 133,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 187,
+      "y": 59
+    },
+    {
+      "key": "exe:290E:0515",
+      "english": 58,
+      "room": 133,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 187,
+      "y": 67
+    },
+    {
+      "key": "exe:290E:0522",
+      "english": 50,
+      "room": 76,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 244,
+      "y": 19
+    },
+    {
+      "key": "exe:290E:052D",
+      "english": 54,
+      "room": 76,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 244,
+      "y": 27
+    },
+    {
+      "key": "exe:290E:0539",
+      "english": 47,
+      "room": 76,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 244,
+      "y": 35
+    },
+    {
+      "key": "exe:290E:0544",
+      "english": 60,
+      "room": 76,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 244,
+      "y": 43
+    },
+    {
+      "key": "exe:290E:0551",
+      "english": 56,
+      "room": 76,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 244,
+      "y": 51
+    },
+    {
+      "key": "exe:290E:055D",
+      "english": 56,
+      "room": 76,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 244,
+      "y": 59
+    },
+    {
+      "key": "exe:290E:0569",
+      "english": 65,
+      "room": 76,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 244,
+      "y": 67
+    },
+    {
+      "key": "exe:290E:0578",
+      "english": 38,
+      "room": 76,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 244,
+      "y": 85
+    },
+    {
+      "key": "exe:290E:0580",
+      "english": 66,
+      "room": 76,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 244,
+      "y": 93
+    },
+    {
+      "key": "exe:290E:058F",
+      "english": 29,
+      "room": 76,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 244,
+      "y": 101
+    },
+    {
+      "key": "exe:290E:0596",
+      "english": 63,
+      "room": 76,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 244,
+      "y": 109
+    },
+    {
+      "key": "exe:290E:05A3",
+      "english": 54,
+      "room": 76,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 244,
+      "y": 117
+    },
+    {
+      "key": "exe:290E:05AF",
+      "english": 57,
+      "room": 76,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 244,
+      "y": 125
+    },
+    {
+      "key": "exe:290E:05BC",
+      "english": 36,
+      "room": 66,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 254,
+      "y": 144
+    },
+    {
+      "key": "exe:290E:05C4",
+      "english": 38,
+      "room": 66,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 254,
+      "y": 152
+    },
+    {
+      "key": "exe:290E:05CD",
+      "english": 35,
+      "room": 66,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 254,
+      "y": 160
+    },
+    {
+      "key": "exe:290E:05D5",
+      "english": 49,
+      "room": 66,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 254,
+      "y": 168
+    },
+    {
+      "key": "exe:290E:05E0",
+      "english": 29,
+      "room": 66,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 254,
+      "y": 176
+    },
+    {
+      "key": "exe:290E:05E7",
+      "english": 42,
+      "room": 66,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 254,
+      "y": 184
+    },
+    {
+      "key": "exe:290E:07D3",
+      "english": 37,
+      "room": 207,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 113,
+      "y": 27
+    },
+    {
+      "key": "exe:290E:07FA",
+      "english": 82,
+      "room": 230,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 90,
+      "y": 27
+    },
+    {
+      "key": "exe:290E:0862",
+      "english": 82,
+      "room": 230,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 90,
+      "y": 27
+    },
+    {
+      "key": "exe:290E:0B01",
+      "english": 30,
+      "room": 188,
+      "windowed": false,
+      "font": 3,
+      "args": null,
+      "screens": [
+        "CampScreen",
+        "CardScreen"
+      ],
+      "x": 132,
+      "y": 130
+    },
+    {
+      "key": "exe:290E:0B08",
+      "english": 28,
+      "room": 188,
+      "windowed": false,
+      "font": 3,
+      "args": null,
+      "screens": [
+        "CampScreen",
+        "CardScreen",
+        "PartyInfoScreen"
+      ],
+      "x": 132,
+      "y": 130
+    },
+    {
+      "key": "exe:290E:0B0E",
+      "english": 27,
+      "room": 188,
+      "windowed": false,
+      "font": 3,
+      "args": null,
+      "screens": [
+        "CampScreen",
+        "CardScreen",
+        "PartyInfoScreen"
+      ],
+      "x": 132,
+      "y": 130
+    },
+    {
+      "key": "exe:290E:0B14",
+      "english": 26,
+      "room": 188,
+      "windowed": false,
+      "font": 3,
+      "args": null,
+      "screens": [
+        "CampScreen",
+        "CardScreen"
+      ],
+      "x": 132,
+      "y": 130
+    },
+    {
+      "key": "exe:290E:0B1A",
+      "english": 28,
+      "room": 188,
+      "windowed": false,
+      "font": 3,
+      "args": null,
+      "screens": [
+        "CampScreen",
+        "CardScreen",
+        "PartyInfoScreen"
+      ],
+      "x": 132,
+      "y": 130
+    },
+    {
+      "key": "exe:290E:0B20",
+      "english": 36,
+      "room": 188,
+      "windowed": false,
+      "font": 3,
+      "args": null,
+      "screens": [
+        "CampScreen",
+        "CardScreen"
+      ],
+      "x": 132,
+      "y": 130
+    },
+    {
+      "key": "exe:290E:0B28",
+      "english": 41,
+      "room": 188,
+      "windowed": false,
+      "font": 3,
+      "args": null,
+      "screens": [
+        "CampScreen",
+        "CardScreen",
+        "PartyInfoScreen"
+      ],
+      "x": 132,
+      "y": 130
+    },
+    {
+      "key": "exe:290E:0B31",
+      "english": 32,
+      "room": 188,
+      "windowed": false,
+      "font": 3,
+      "args": null,
+      "screens": [
+        "CampScreen",
+        "CardScreen"
+      ],
+      "x": 132,
+      "y": 130
+    },
+    {
+      "key": "exe:290E:0CCB",
+      "english": 37,
+      "room": 188,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 132,
+      "y": 111
+    },
+    {
+      "key": "exe:290E:0CDD",
+      "english": 32,
+      "room": 188,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 132,
+      "y": 111
+    },
+    {
+      "key": "exe:DS:020A",
+      "english": 59,
+      "room": 160,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MessageBox"
+      ],
+      "x": 160,
+      "y": 50
+    },
+    {
+      "key": "exe:DS:0216",
+      "english": 96,
+      "room": 178,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MessageBox"
+      ],
+      "x": 142,
+      "y": 97
+    },
+    {
+      "key": "exe:DS:05C6",
+      "english": 106,
+      "room": 222,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 98,
+      "y": 118
+    },
+    {
+      "key": "exe:DS:060C",
+      "english": 131,
+      "room": 222,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 98,
+      "y": 118
+    },
+    {
+      "key": "exe:DS:06A4",
+      "english": 27,
+      "room": 222,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 98,
+      "y": 54
+    },
+    {
+      "key": "exe:DS:0706",
+      "english": 76,
+      "room": 222,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 98,
+      "y": 126
+    },
+    {
+      "key": "exe:DS:0718",
+      "english": 59,
+      "room": 222,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 98,
+      "y": 134
+    },
+    {
+      "key": "exe:DS:07AA",
+      "english": 79,
+      "room": 222,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 98,
+      "y": 62
+    },
+    {
+      "key": "exe:DS:07BC",
+      "english": 89,
+      "room": 222,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 98,
+      "y": 70
+    },
+    {
+      "key": "exe:DS:0CA1",
+      "english": 24,
+      "room": 253,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 67,
+      "y": 3
+    },
+    {
+      "key": "exe:DS:0CA6",
+      "english": 32,
+      "room": 221,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 99,
+      "y": 3
+    },
+    {
+      "key": "exe:DS:0CAD",
+      "english": 30,
+      "room": 181,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 139,
+      "y": 3
+    },
+    {
+      "key": "exe:DS:0CB4",
+      "english": 25,
+      "room": 143,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 177,
+      "y": 3
+    },
+    {
+      "key": "exe:DS:0CBB",
+      "english": 54,
+      "room": 254,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 66,
+      "y": 14
+    },
+    {
+      "key": "exe:DS:0CC6",
+      "english": 19,
+      "room": 166,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 154,
+      "y": 14
+    },
+    {
+      "key": "exe:DS:0CC9",
+      "english": 85,
+      "room": 254,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 66,
+      "y": 22
+    },
+    {
+      "key": "exe:DS:0CDA",
+      "english": 19,
+      "room": 166,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 154,
+      "y": 22
+    },
+    {
+      "key": "exe:DS:0CDD",
+      "english": 54,
+      "room": 254,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 66,
+      "y": 30
+    },
+    {
+      "key": "exe:DS:0CE9",
+      "english": 19,
+      "room": 166,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 154,
+      "y": 30
+    },
+    {
+      "key": "exe:DS:0CEC",
+      "english": 68,
+      "room": 254,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 66,
+      "y": 38
+    },
+    {
+      "key": "exe:DS:0CFA",
+      "english": 18,
+      "room": 166,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 154,
+      "y": 38
+    },
+    {
+      "key": "exe:DS:0CFD",
+      "english": 32,
+      "room": 254,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 66,
+      "y": 46
+    },
+    {
+      "key": "exe:DS:0D04",
+      "english": 19,
+      "room": 166,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 154,
+      "y": 46
+    },
+    {
+      "key": "exe:DS:0D07",
+      "english": 48,
+      "room": 254,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 66,
+      "y": 54
+    },
+    {
+      "key": "exe:DS:0D11",
+      "english": 19,
+      "room": 166,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 154,
+      "y": 54
+    },
+    {
+      "key": "exe:DS:0D14",
+      "english": 33,
+      "room": 254,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 66,
+      "y": 62
+    },
+    {
+      "key": "exe:DS:0D1B",
+      "english": 18,
+      "room": 166,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 154,
+      "y": 62
+    },
+    {
+      "key": "exe:DS:0D1E",
+      "english": 57,
+      "room": 254,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 66,
+      "y": 70
+    },
+    {
+      "key": "exe:DS:0D2B",
+      "english": 19,
+      "room": 166,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 154,
+      "y": 70
+    },
+    {
+      "key": "exe:DS:0D2F",
+      "english": 32,
+      "room": 141,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 179,
+      "y": 30
+    },
+    {
+      "key": "exe:DS:0D36",
+      "english": 50,
+      "room": 141,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 179,
+      "y": 38
+    },
+    {
+      "key": "exe:DS:0D40",
+      "english": 35,
+      "room": 141,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 179,
+      "y": 46
+    },
+    {
+      "key": "exe:DS:0D49",
+      "english": 39,
+      "room": 222,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 98,
+      "y": 14
+    },
+    {
+      "key": "exe:DS:0D51",
+      "english": 13,
+      "room": 88,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 232,
+      "y": 14
+    },
+    {
+      "key": "exe:DS:0D56",
+      "english": 12,
+      "room": 88,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 232,
+      "y": 22
+    },
+    {
+      "key": "exe:DS:0D58",
+      "english": 54,
+      "room": 222,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 98,
+      "y": 30
+    },
+    {
+      "key": "exe:DS:0D64",
+      "english": 7,
+      "room": 88,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 232,
+      "y": 30
+    },
+    {
+      "key": "exe:DS:0D67",
+      "english": 8,
+      "room": 88,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 232,
+      "y": 38
+    },
+    {
+      "key": "exe:DS:0D6A",
+      "english": 8,
+      "room": 88,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 232,
+      "y": 46
+    },
+    {
+      "key": "exe:DS:0D6D",
+      "english": 9,
+      "room": 88,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 232,
+      "y": 54
+    },
+    {
+      "key": "exe:DS:0D70",
+      "english": 8,
+      "room": 88,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 232,
+      "y": 62
+    },
+    {
+      "key": "exe:DS:0D73",
+      "english": 8,
+      "room": 88,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 232,
+      "y": 70
+    },
+    {
+      "key": "exe:DS:0D79",
+      "english": 8,
+      "room": 88,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 232,
+      "y": 78
+    },
+    {
+      "key": "exe:DS:0D7C",
+      "english": 8,
+      "room": 88,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 232,
+      "y": 94
+    },
+    {
+      "key": "exe:DS:0D7F",
+      "english": 7,
+      "room": 88,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 232,
+      "y": 102
+    },
+    {
+      "key": "exe:DS:0D85",
+      "english": 8,
+      "room": 88,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 232,
+      "y": 110
+    },
+    {
+      "key": "exe:DS:0D88",
+      "english": 8,
+      "room": 88,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 232,
+      "y": 126
+    },
+    {
+      "key": "exe:DS:0D8B",
+      "english": 8,
+      "room": 88,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 232,
+      "y": 134
+    },
+    {
+      "key": "exe:DS:0D8E",
+      "english": 8,
+      "room": 88,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 232,
+      "y": 142
+    },
+    {
+      "key": "exe:DS:0D91",
+      "english": 96,
+      "room": 222,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 98,
+      "y": 150
+    },
+    {
+      "key": "exe:DS:0DA6",
+      "english": 13,
+      "room": 88,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 232,
+      "y": 150
+    },
+    {
+      "key": "exe:DS:0DA9",
+      "english": 28,
+      "room": 182,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 138,
+      "y": 14
+    },
+    {
+      "key": "exe:DS:0DAF",
+      "english": 10,
+      "room": 128,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 192,
+      "y": 14
+    },
+    {
+      "key": "exe:DS:0DB2",
+      "english": 50,
+      "room": 182,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 138,
+      "y": 22
+    },
+    {
+      "key": "exe:DS:0DBE",
+      "english": 6,
+      "room": 128,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "BattleScreen",
+        "MenuBar"
+      ],
+      "x": 192,
+      "y": 22
+    },
+    {
+      "key": "exe:DS:0DC0",
+      "english": 50,
+      "room": 182,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 138,
+      "y": 30
+    },
+    {
+      "key": "exe:DS:0DCB",
+      "english": 5,
+      "room": 128,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "BattleScreen",
+        "CharacterSheetScreen",
+        "MenuBar"
+      ],
+      "x": 192,
+      "y": 30
+    },
+    {
+      "key": "exe:DS:0DCD",
+      "english": 36,
+      "room": 182,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 138,
+      "y": 38
+    },
+    {
+      "key": "exe:DS:0DD5",
+      "english": 6,
+      "room": 128,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "BattleScreen",
+        "CharacterSheetScreen",
+        "MenuBar"
+      ],
+      "x": 192,
+      "y": 38
+    },
+    {
+      "key": "exe:DS:0DD7",
+      "english": 26,
+      "room": 182,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 138,
+      "y": 46
+    },
+    {
+      "key": "exe:DS:0DDD",
+      "english": 5,
+      "room": 128,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "BattleScreen",
+        "CharacterSheetScreen",
+        "MenuBar"
+      ],
+      "x": 192,
+      "y": 46
+    },
+    {
+      "key": "exe:DS:0DDF",
+      "english": 51,
+      "room": 182,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 138,
+      "y": 54
+    },
+    {
+      "key": "exe:DS:0DEB",
+      "english": 6,
+      "room": 128,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "BattleScreen",
+        "MenuBar"
+      ],
+      "x": 192,
+      "y": 54
+    },
+    {
+      "key": "exe:DS:0DEE",
+      "english": 46,
+      "room": 144,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 176,
+      "y": 14
+    },
+    {
+      "key": "exe:DS:0DF9",
+      "english": 105,
+      "room": 144,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 176,
+      "y": 22
+    },
+    {
+      "key": "exe:DS:0E0F",
+      "english": 19,
+      "room": 36,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MenuBar"
+      ],
+      "x": 284,
+      "y": 22
+    },
+    {
+      "key": "exe:DS:2334",
+      "english": 50,
+      "room": 316,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "BattleScreen"
+      ],
+      "x": 4,
+      "y": 90
+    },
+    {
+      "key": "exe:DS:2345",
+      "english": 54,
+      "room": 316,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "BattleScreen"
+      ],
+      "x": 4,
+      "y": 105
+    },
+    {
+      "key": "exe:DS:23DC",
+      "english": 63,
+      "room": 157,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "nnnnnn"
+      },
+      "screens": [
+        "BattleScreen",
+        "MessageBox"
+      ],
+      "x": 163,
+      "y": 96
+    },
+    {
+      "key": "exe:DS:2707",
+      "english": 71,
+      "room": 166,
+      "windowed": false,
+      "font": 3,
+      "args": null,
+      "screens": [
+        "MessageBox"
+      ],
+      "x": 154,
+      "y": 96
+    },
+    {
+      "key": "exe:DS:2715",
+      "english": 77,
+      "room": 169,
+      "windowed": false,
+      "font": 3,
+      "args": null,
+      "screens": [
+        "MessageBox"
+      ],
+      "x": 151,
+      "y": 96
+    },
+    {
+      "key": "exe:DS:2725",
+      "english": 79,
+      "room": 170,
+      "windowed": false,
+      "font": 3,
+      "args": null,
+      "screens": [
+        "MessageBox"
+      ],
+      "x": 150,
+      "y": 96
+    },
+    {
+      "key": "exe:DS:2D5A",
+      "english": 30,
+      "room": 168,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "00",
+        "arg1": "00"
+      },
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 152,
+      "y": 19
+    },
+    {
+      "key": "exe:DS:2D64",
+      "english": 12,
+      "room": 90,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "00"
+      },
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 230,
+      "y": 19
+    },
+    {
+      "key": "exe:DS:2D69",
+      "english": 12,
+      "room": 90,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "00"
+      },
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 230,
+      "y": 85
+    },
+    {
+      "key": "exe:DS:2D6E",
+      "english": 45,
+      "room": 171,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 149,
+      "y": 88
+    },
+    {
+      "key": "exe:DS:2D78",
+      "english": 71,
+      "room": 171,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 149,
+      "y": 98
+    },
+    {
+      "key": "exe:DS:2D88",
+      "english": 65,
+      "room": 171,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 149,
+      "y": 108
+    },
+    {
+      "key": "exe:DS:2D96",
+      "english": 44,
+      "room": 171,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 149,
+      "y": 118
+    },
+    {
+      "key": "exe:DS:2DA0",
+      "english": 80,
+      "room": 171,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 149,
+      "y": 128
+    },
+    {
+      "key": "exe:DS:2DBD",
+      "english": 12,
+      "room": 90,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "00"
+      },
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 230,
+      "y": 144
+    },
+    {
+      "key": "exe:DS:2DC2",
+      "english": 114,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "nnnnnnnn nnnnn",
+        "arg1": "00",
+        "arg2": "000"
+      },
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 39
+    },
+    {
+      "key": "exe:DS:2DD1",
+      "english": 33,
+      "room": 126,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 194,
+      "y": 4
+    },
+    {
+      "key": "exe:DS:2DD8",
+      "english": 50,
+      "room": 126,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 194,
+      "y": 4
+    },
+    {
+      "key": "exe:DS:2DE3",
+      "english": 16,
+      "room": 53,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 267,
+      "y": 4
+    },
+    {
+      "key": "exe:DS:2DE7",
+      "english": 12,
+      "room": 33,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "00"
+      },
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 287,
+      "y": 4
+    },
+    {
+      "key": "exe:DS:2DEC",
+      "english": 12,
+      "room": 18,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 302,
+      "y": 4
+    },
+    {
+      "key": "exe:DS:2DF0",
+      "english": 12,
+      "room": 18,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 302,
+      "y": 4
+    },
+    {
+      "key": "exe:DS:2DF4",
+      "english": 50,
+      "room": 235,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 85,
+      "y": 187
+    },
+    {
+      "key": "exe:DS:2DFF",
+      "english": 58,
+      "room": 235,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 85,
+      "y": 187
+    },
+    {
+      "key": "exe:DS:2E0B",
+      "english": 53,
+      "room": 235,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 85,
+      "y": 187
+    },
+    {
+      "key": "exe:DS:2E16",
+      "english": 53,
+      "room": 235,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 85,
+      "y": 187
+    },
+    {
+      "key": "exe:DS:2E21",
+      "english": 30,
+      "room": 175,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "00",
+        "arg1": "00"
+      },
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 145,
+      "y": 187
+    },
+    {
+      "key": "exe:DS:2E2B",
+      "english": 16,
+      "room": 83,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 237,
+      "y": 18
+    },
+    {
+      "key": "exe:DS:2E2F",
+      "english": 15,
+      "room": 83,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 237,
+      "y": 26
+    },
+    {
+      "key": "exe:DS:2E33",
+      "english": 15,
+      "room": 83,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 237,
+      "y": 34
+    },
+    {
+      "key": "exe:DS:2E37",
+      "english": 15,
+      "room": 83,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 237,
+      "y": 42
+    },
+    {
+      "key": "exe:DS:2E3B",
+      "english": 13,
+      "room": 83,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 237,
+      "y": 50
+    },
+    {
+      "key": "exe:DS:2E3F",
+      "english": 16,
+      "room": 83,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 237,
+      "y": 58
+    },
+    {
+      "key": "exe:DS:2E43",
+      "english": 12,
+      "room": 83,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 237,
+      "y": 66
+    },
+    {
+      "key": "exe:DS:2E46",
+      "english": 30,
+      "room": 118,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "00",
+        "arg1": "00"
+      },
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 202,
+      "y": 18
+    },
+    {
+      "key": "exe:DS:2E50",
+      "english": 22,
+      "room": 35,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 285,
+      "y": 18
+    },
+    {
+      "key": "exe:DS:2E55",
+      "english": 22,
+      "room": 35,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 285,
+      "y": 26
+    },
+    {
+      "key": "exe:DS:2E5A",
+      "english": 20,
+      "room": 35,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 285,
+      "y": 34
+    },
+    {
+      "key": "exe:DS:2E5F",
+      "english": 20,
+      "room": 35,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 285,
+      "y": 42
+    },
+    {
+      "key": "exe:DS:2E64",
+      "english": 23,
+      "room": 35,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 285,
+      "y": 50
+    },
+    {
+      "key": "exe:DS:2E69",
+      "english": 23,
+      "room": 35,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 285,
+      "y": 58
+    },
+    {
+      "key": "exe:DS:2E6E",
+      "english": 23,
+      "room": 35,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 285,
+      "y": 66
+    },
+    {
+      "key": "exe:DS:2E73",
+      "english": 12,
+      "room": 52,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "00"
+      },
+      "screens": [
+        "CampScreen",
+        "CharacterSheetScreen"
+      ],
+      "x": 268,
+      "y": 18
+    },
+    {
+      "key": "exe:DS:2E78",
+      "english": 21,
+      "room": 35,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 285,
+      "y": 85
+    },
+    {
+      "key": "exe:DS:2E7D",
+      "english": 19,
+      "room": 35,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 285,
+      "y": 93
+    },
+    {
+      "key": "exe:DS:2E82",
+      "english": 18,
+      "room": 35,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 285,
+      "y": 101
+    },
+    {
+      "key": "exe:DS:2E87",
+      "english": 21,
+      "room": 35,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 285,
+      "y": 109
+    },
+    {
+      "key": "exe:DS:2E8C",
+      "english": 22,
+      "room": 35,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 285,
+      "y": 117
+    },
+    {
+      "key": "exe:DS:2E91",
+      "english": 18,
+      "room": 35,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 285,
+      "y": 125
+    },
+    {
+      "key": "exe:DS:2E95",
+      "english": 12,
+      "room": 52,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "00"
+      },
+      "screens": [
+        "CampScreen",
+        "CharacterSheetScreen"
+      ],
+      "x": 268,
+      "y": 85
+    },
+    {
+      "key": "exe:DS:2E9A",
+      "english": 45,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 88
+    },
+    {
+      "key": "exe:DS:2EA4",
+      "english": 49,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 98
+    },
+    {
+      "key": "exe:DS:2EAF",
+      "english": 50,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 108
+    },
+    {
+      "key": "exe:DS:2EBA",
+      "english": 44,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 118
+    },
+    {
+      "key": "exe:DS:2EC4",
+      "english": 46,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 128
+    },
+    {
+      "key": "exe:DS:2ECF",
+      "english": 22,
+      "room": 35,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 285,
+      "y": 145
+    },
+    {
+      "key": "exe:DS:2ED4",
+      "english": 20,
+      "room": 35,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 285,
+      "y": 153
+    },
+    {
+      "key": "exe:DS:2ED9",
+      "english": 20,
+      "room": 35,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 285,
+      "y": 161
+    },
+    {
+      "key": "exe:DS:2EDE",
+      "english": 21,
+      "room": 35,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 285,
+      "y": 169
+    },
+    {
+      "key": "exe:DS:2EE3",
+      "english": 20,
+      "room": 35,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 285,
+      "y": 177
+    },
+    {
+      "key": "exe:DS:2EE8",
+      "english": 23,
+      "room": 35,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 285,
+      "y": 185
+    },
+    {
+      "key": "exe:DS:2EED",
+      "english": 12,
+      "room": 55,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "00"
+      },
+      "screens": [
+        "CampScreen",
+        "CharacterSheetScreen"
+      ],
+      "x": 265,
+      "y": 145
+    },
+    {
+      "key": "exe:DS:2F3A",
+      "english": 56,
+      "room": 240,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "BarterScreen"
+      ],
+      "x": 80,
+      "y": 35
+    },
+    {
+      "key": "exe:DS:2F4A",
+      "english": 80,
+      "room": 240,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "BarterScreen"
+      ],
+      "x": 80,
+      "y": 27
+    },
+    {
+      "key": "exe:DS:2F71",
+      "english": 238,
+      "room": 247,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "nnnnnnnnn",
+        "arg1": "00",
+        "arg2": "00",
+        "arg3": "0",
+        "arg4": "0000"
+      },
+      "screens": [
+        "BarterScreen"
+      ],
+      "x": 73,
+      "y": 9
+    },
+    {
+      "key": "exe:DS:2FD5",
+      "english": 233,
+      "room": 247,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "nnnnnnnn",
+        "arg1": "nnnnnnn",
+        "arg2": "nnnnn nnnnnnnn"
+      },
+      "screens": [
+        "BarterScreen"
+      ],
+      "x": 73,
+      "y": 18
+    },
+    {
+      "key": "exe:DS:2FF2",
+      "english": 120,
+      "room": 240,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "BarterScreen"
+      ],
+      "x": 80,
+      "y": 51
+    },
+    {
+      "key": "exe:DS:300F",
+      "english": 29,
+      "room": 240,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "BarterScreen"
+      ],
+      "x": 80,
+      "y": 59
+    },
+    {
+      "key": "exe:DS:3018",
+      "english": 131,
+      "room": 198,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "nnnnn nnnnnnnn"
+      },
+      "screens": [
+        "BarterScreen"
+      ],
+      "x": 122,
+      "y": 69
+    },
+    {
+      "key": "exe:DS:302A",
+      "english": 122,
+      "room": 191,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "nnnnnnnnn"
+      },
+      "screens": [
+        "BarterScreen"
+      ],
+      "x": 129,
+      "y": 131
+    },
+    {
+      "key": "exe:DS:303E",
+      "english": 130,
+      "room": 203,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "  000",
+        "arg1": "nnnnnnn nnnnn",
+        "arg2": "  0",
+        "arg3": "00"
+      },
+      "screens": [
+        "BarterScreen"
+      ],
+      "x": 117,
+      "y": 147
+    },
+    {
+      "key": "exe:DS:3055",
+      "english": 159,
+      "room": 235,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "  000",
+        "arg1": "nnnnnnnn nnnnn",
+        "arg2": " 00",
+        "arg3": " 00"
+      },
+      "screens": [
+        "BarterScreen"
+      ],
+      "x": 85,
+      "y": 85
+    },
+    {
+      "key": "exe:DS:307F",
+      "english": 222,
+      "room": 247,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "nnnnnnnn",
+        "arg1": "0",
+        "arg2": "00",
+        "arg3": "0",
+        "arg4": "000"
+      },
+      "screens": [
+        "BarterScreen"
+      ],
+      "x": 73,
+      "y": 9
+    },
+    {
+      "key": "exe:DS:30C6",
+      "english": 209,
+      "room": 242,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "nn",
+        "arg1": "nnnnnnnn",
+        "arg2": "nnnnn nnnnnnnn"
+      },
+      "screens": [
+        "BarterScreen"
+      ],
+      "x": 78,
+      "y": 18
+    },
+    {
+      "key": "exe:DS:30E3",
+      "english": 233,
+      "room": 242,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "nnnnnnnn",
+        "arg1": "nnnnnnn",
+        "arg2": "nnnnn nnnnnnnn"
+      },
+      "screens": [
+        "BarterScreen"
+      ],
+      "x": 78,
+      "y": 18
+    },
+    {
+      "key": "exe:DS:3100",
+      "english": 120,
+      "room": 240,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "BarterScreen"
+      ],
+      "x": 80,
+      "y": 51
+    },
+    {
+      "key": "exe:DS:311D",
+      "english": 29,
+      "room": 240,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "BarterScreen"
+      ],
+      "x": 80,
+      "y": 59
+    },
+    {
+      "key": "exe:DS:3126",
+      "english": 131,
+      "room": 198,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "nnnnn nnnnnnnn"
+      },
+      "screens": [
+        "BarterScreen"
+      ],
+      "x": 122,
+      "y": 69
+    },
+    {
+      "key": "exe:DS:3138",
+      "english": 68,
+      "room": 191,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "nnnnnnnn"
+      },
+      "screens": [
+        "BarterScreen"
+      ],
+      "x": 129,
+      "y": 131
+    },
+    {
+      "key": "exe:DS:3142",
+      "english": 137,
+      "room": 203,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "  000",
+        "arg1": "nnnnnnn nnnnnnn",
+        "arg2": "  0",
+        "arg3": "00"
+      },
+      "screens": [
+        "BarterScreen"
+      ],
+      "x": 117,
+      "y": 147
+    },
+    {
+      "key": "exe:DS:3159",
+      "english": 158,
+      "room": 235,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "  000",
+        "arg1": "nnnnnnnn nnnnn",
+        "arg2": " 00",
+        "arg3": " 00"
+      },
+      "screens": [
+        "BarterScreen"
+      ],
+      "x": 85,
+      "y": 85
+    },
+    {
+      "key": "exe:DS:3172",
+      "english": 236,
+      "room": 247,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "nnnnnnnnn",
+        "arg1": "00",
+        "arg2": "0",
+        "arg3": "0",
+        "arg4": "0000"
+      },
+      "screens": [
+        "BarterScreen"
+      ],
+      "x": 73,
+      "y": 9
+    },
+    {
+      "key": "exe:DS:31A2",
+      "english": 222,
+      "room": 247,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "nnnnnnnn",
+        "arg1": "0",
+        "arg2": "00",
+        "arg3": "0",
+        "arg4": "000"
+      },
+      "screens": [
+        "BarterScreen"
+      ],
+      "x": 73,
+      "y": 9
+    },
+    {
+      "key": "exe:DS:31D2",
+      "english": 137,
+      "room": 203,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "  000",
+        "arg1": "nnnnnnn nnnnnnn",
+        "arg2": "  0",
+        "arg3": "00"
+      },
+      "screens": [
+        "BarterScreen"
+      ],
+      "x": 117,
+      "y": 147
+    },
+    {
+      "key": "exe:DS:31E9",
+      "english": 132,
+      "room": 235,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "000",
+        "arg1": "nnnnn nnnnnn",
+        "arg2": " 00",
+        "arg3": " 00"
+      },
+      "screens": [
+        "BarterScreen"
+      ],
+      "x": 85,
+      "y": 85
+    },
+    {
+      "key": "exe:DS:3268",
+      "english": 79,
+      "room": 240,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "AlchemyScreen"
+      ],
+      "x": 80,
+      "y": 36
+    },
+    {
+      "key": "exe:DS:327C",
+      "english": 82,
+      "room": 240,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "AlchemyScreen"
+      ],
+      "x": 80,
+      "y": 44
+    },
+    {
+      "key": "exe:DS:32A3",
+      "english": 12,
+      "room": 113,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": " 0"
+      },
+      "screens": [
+        "AlchemyScreen"
+      ],
+      "x": 207,
+      "y": 45
+    },
+    {
+      "key": "exe:DS:3322",
+      "english": 56,
+      "room": 122,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "AlchemyScreen"
+      ],
+      "x": 198,
+      "y": 86
+    },
+    {
+      "key": "exe:DS:332F",
+      "english": 96,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "0",
+        "arg1": "nnnnn nnnnnnnn",
+        "arg2": "000"
+      },
+      "screens": [
+        "AlchemyScreen"
+      ],
+      "x": 200,
+      "y": 94
+    },
+    {
+      "key": "exe:DS:3355",
+      "english": 12,
+      "room": 113,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": " 0"
+      },
+      "screens": [
+        "AlchemyScreen"
+      ],
+      "x": 207,
+      "y": 45
+    },
+    {
+      "key": "exe:DS:33B8",
+      "english": 98,
+      "room": 220,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "000"
+      },
+      "screens": [
+        "AlchemyScreen"
+      ],
+      "x": 100,
+      "y": 18
+    },
+    {
+      "key": "exe:DS:33D5",
+      "english": 56,
+      "room": 117,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "AlchemyScreen"
+      ],
+      "x": 203,
+      "y": 57
+    },
+    {
+      "key": "exe:DS:33E2",
+      "english": 99,
+      "room": 115,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "0",
+        "arg1": "nnnnnnnnnn nnnn",
+        "arg2": "00"
+      },
+      "screens": [
+        "AlchemyScreen"
+      ],
+      "x": 205,
+      "y": 65
+    },
+    {
+      "key": "exe:DS:33EE",
+      "english": 100,
+      "room": 180,
+      "windowed": false,
+      "font": 3,
+      "args": null,
+      "screens": [
+        "MessageBox"
+      ],
+      "x": 140,
+      "y": 96
+    },
+    {
+      "key": "exe:DS:3415",
+      "english": 73,
+      "room": 167,
+      "windowed": false,
+      "font": 3,
+      "args": null,
+      "screens": [
+        "MessageBox"
+      ],
+      "x": 153,
+      "y": 96
+    },
+    {
+      "key": "exe:DS:3566",
+      "english": 75,
+      "room": 101,
+      "windowed": false,
+      "font": 2,
+      "args": {
+        "arg0": "00"
+      },
+      "screens": [
+        "SaintPrayerScreen"
+      ],
+      "x": 219,
+      "y": 147
+    },
+    {
+      "key": "exe:DS:3579",
+      "english": 56,
+      "room": 161,
+      "windowed": false,
+      "font": 2,
+      "args": {
+        "arg0": "00"
+      },
+      "screens": [
+        "SaintPrayerScreen"
+      ],
+      "x": 159,
+      "y": 147
+    },
+    {
+      "key": "exe:DS:3587",
+      "english": 124,
+      "room": 172,
+      "windowed": false,
+      "font": 2,
+      "args": null,
+      "screens": [
+        "SaintPrayerScreen"
+      ],
+      "x": 148,
+      "y": 158
+    },
+    {
+      "key": "exe:DS:35A5",
+      "english": 124,
+      "room": 172,
+      "windowed": false,
+      "font": 2,
+      "args": null,
+      "screens": [
+        "SaintPrayerScreen"
+      ],
+      "x": 148,
+      "y": 166
+    },
+    {
+      "key": "exe:DS:35C3",
+      "english": 140,
+      "room": 172,
+      "windowed": false,
+      "font": 2,
+      "args": null,
+      "screens": [
+        "SaintPrayerScreen"
+      ],
+      "x": 148,
+      "y": 174
+    },
+    {
+      "key": "exe:DS:35E4",
+      "english": 74,
+      "room": 172,
+      "windowed": false,
+      "font": 2,
+      "args": null,
+      "screens": [
+        "SaintPrayerScreen"
+      ],
+      "x": 148,
+      "y": 174
+    },
+    {
+      "key": "exe:DS:35F8",
+      "english": 97,
+      "room": 172,
+      "windowed": false,
+      "font": 2,
+      "args": null,
+      "screens": [
+        "SaintPrayerScreen"
+      ],
+      "x": 148,
+      "y": 182
+    },
+    {
+      "key": "exe:DS:3614",
+      "english": 43,
+      "room": 244,
+      "windowed": false,
+      "font": 2,
+      "args": null,
+      "screens": [
+        "SaintPrayerScreen"
+      ],
+      "x": 76,
+      "y": 173
+    },
+    {
+      "key": "exe:DS:361E",
+      "english": 9,
+      "room": 222,
+      "windowed": false,
+      "font": 2,
+      "args": null,
+      "screens": [
+        "SaintPrayerScreen"
+      ],
+      "x": 98,
+      "y": 181
+    },
+    {
+      "key": "exe:DS:3659",
+      "english": 11,
+      "room": 67,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "0"
+      },
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 253,
+      "y": 64
+    },
+    {
+      "key": "exe:DS:3671",
+      "english": 91,
+      "room": 186,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 134,
+      "y": 6
+    },
+    {
+      "key": "exe:DS:3683",
+      "english": 80,
+      "room": 105,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 215,
+      "y": 19
+    },
+    {
+      "key": "exe:DS:3693",
+      "english": 53,
+      "room": 213,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 107,
+      "y": 19
+    },
+    {
+      "key": "exe:DS:369E",
+      "english": 21,
+      "room": 236,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 84,
+      "y": 49
+    },
+    {
+      "key": "exe:DS:36A3",
+      "english": 23,
+      "room": 171,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 149,
+      "y": 49
+    },
+    {
+      "key": "exe:DS:36A8",
+      "english": 45,
+      "room": 245,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 75,
+      "y": 96
+    },
+    {
+      "key": "exe:DS:36B1",
+      "english": 36,
+      "room": 244,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 76,
+      "y": 142
+    },
+    {
+      "key": "exe:DS:36B8",
+      "english": 29,
+      "room": 183,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 137,
+      "y": 142
+    },
+    {
+      "key": "exe:DS:36BE",
+      "english": 46,
+      "room": 183,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 137,
+      "y": 96
+    },
+    {
+      "key": "exe:DS:36C8",
+      "english": 91,
+      "room": 187,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 133,
+      "y": 5
+    },
+    {
+      "key": "exe:DS:36DA",
+      "english": 80,
+      "room": 106,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 214,
+      "y": 18
+    },
+    {
+      "key": "exe:DS:36EA",
+      "english": 53,
+      "room": 214,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 106,
+      "y": 18
+    },
+    {
+      "key": "exe:DS:36F5",
+      "english": 21,
+      "room": 237,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 83,
+      "y": 48
+    },
+    {
+      "key": "exe:DS:36FA",
+      "english": 23,
+      "room": 172,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 148,
+      "y": 48
+    },
+    {
+      "key": "exe:DS:36FF",
+      "english": 45,
+      "room": 246,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 74,
+      "y": 95
+    },
+    {
+      "key": "exe:DS:3708",
+      "english": 36,
+      "room": 245,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 75,
+      "y": 141
+    },
+    {
+      "key": "exe:DS:370F",
+      "english": 29,
+      "room": 184,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 136,
+      "y": 141
+    },
+    {
+      "key": "exe:DS:3715",
+      "english": 46,
+      "room": 184,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 136,
+      "y": 95
+    },
+    {
+      "key": "exe:DS:374C",
+      "english": 12,
+      "room": 67,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "0"
+      },
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 252,
+      "y": 64
+    },
+    {
+      "key": "exe:DS:3752",
+      "english": 34,
+      "room": 250,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "nnnn"
+      },
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 70,
+      "y": 111
+    },
+    {
+      "key": "exe:DS:375A",
+      "english": 43,
+      "room": 253,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "00"
+      },
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 67,
+      "y": 157
+    },
+    {
+      "key": "exe:DS:3765",
+      "english": 51,
+      "room": 253,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "00"
+      },
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 67,
+      "y": 165
+    },
+    {
+      "key": "exe:DS:3771",
+      "english": 52,
+      "room": 253,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "00"
+      },
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 67,
+      "y": 173
+    },
+    {
+      "key": "exe:DS:377E",
+      "english": 54,
+      "room": 253,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "0000"
+      },
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 67,
+      "y": 181
+    },
+    {
+      "key": "exe:DS:378A",
+      "english": 53,
+      "room": 188,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "000"
+      },
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 132,
+      "y": 157
+    },
+    {
+      "key": "exe:DS:3795",
+      "english": 49,
+      "room": 188,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "00"
+      },
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 132,
+      "y": 173
+    },
+    {
+      "key": "exe:DS:37A0",
+      "english": 21,
+      "room": 178,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "n00"
+      },
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 142,
+      "y": 119
+    },
+    {
+      "key": "exe:DS:37F6",
+      "english": 105,
+      "room": 240,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "ItemStoreScreen"
+      ],
+      "x": 80,
+      "y": 27
+    },
+    {
+      "key": "exe:DS:3810",
+      "english": 101,
+      "room": 240,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "ItemStoreScreen"
+      ],
+      "x": 80,
+      "y": 35
+    },
+    {
+      "key": "exe:DS:383B",
+      "english": 182,
+      "room": 247,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "nnnnnnn",
+        "arg1": "0",
+        "arg2": "0",
+        "arg3": "0"
+      },
+      "screens": [
+        "ItemStoreScreen"
+      ],
+      "x": 73,
+      "y": 9
+    },
+    {
+      "key": "exe:DS:3863",
+      "english": 133,
+      "room": 240,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "ItemStoreScreen"
+      ],
+      "x": 80,
+      "y": 43
+    },
+    {
+      "key": "exe:DS:3883",
+      "english": 29,
+      "room": 240,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "ItemStoreScreen"
+      ],
+      "x": 80,
+      "y": 51
+    },
+    {
+      "key": "exe:DS:388C",
+      "english": 96,
+      "room": 213,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "ItemStoreScreen"
+      ],
+      "x": 107,
+      "y": 69
+    },
+    {
+      "key": "exe:DS:38A2",
+      "english": 110,
+      "room": 201,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "nnnnnnn"
+      },
+      "screens": [
+        "ItemStoreScreen"
+      ],
+      "x": 119,
+      "y": 131
+    },
+    {
+      "key": "exe:DS:38B6",
+      "english": 98,
+      "room": 203,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "nnnnnnn",
+        "arg1": " 00",
+        "arg2": "00"
+      },
+      "screens": [
+        "ItemStoreScreen"
+      ],
+      "x": 117,
+      "y": 147
+    },
+    {
+      "key": "exe:DS:38CA",
+      "english": 89,
+      "room": 235,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "nnnnnnn",
+        "arg1": "  0",
+        "arg2": "00"
+      },
+      "screens": [
+        "ItemStoreScreen"
+      ],
+      "x": 85,
+      "y": 85
+    },
+    {
+      "key": "exe:DS:38EF",
+      "english": 183,
+      "room": 247,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "nnnnnnn",
+        "arg1": "0",
+        "arg2": "0",
+        "arg3": "0"
+      },
+      "screens": [
+        "ItemStoreScreen"
+      ],
+      "x": 73,
+      "y": 9
+    },
+    {
+      "key": "exe:DS:3917",
+      "english": 133,
+      "room": 240,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "ItemStoreScreen"
+      ],
+      "x": 80,
+      "y": 43
+    },
+    {
+      "key": "exe:DS:3937",
+      "english": 29,
+      "room": 240,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "ItemStoreScreen"
+      ],
+      "x": 80,
+      "y": 51
+    },
+    {
+      "key": "exe:DS:3940",
+      "english": 96,
+      "room": 233,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "ItemStoreScreen"
+      ],
+      "x": 87,
+      "y": 69
+    },
+    {
+      "key": "exe:DS:3956",
+      "english": 65,
+      "room": 201,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "nnnnnnn"
+      },
+      "screens": [
+        "ItemStoreScreen"
+      ],
+      "x": 119,
+      "y": 131
+    },
+    {
+      "key": "exe:DS:3960",
+      "english": 131,
+      "room": 203,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "nnnnnnnn nnnnn",
+        "arg1": "  0",
+        "arg2": "00"
+      },
+      "screens": [
+        "ItemStoreScreen"
+      ],
+      "x": 117,
+      "y": 147
+    },
+    {
+      "key": "exe:DS:3974",
+      "english": 131,
+      "room": 235,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "nnnnnnnn nnnnn",
+        "arg1": "  0",
+        "arg2": "00"
+      },
+      "screens": [
+        "ItemStoreScreen"
+      ],
+      "x": 85,
+      "y": 85
+    },
+    {
+      "key": "exe:DS:3988",
+      "english": 110,
+      "room": 203,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "nnnnnn nnnnnnnnn",
+        "arg1": "  0",
+        "arg2": "00"
+      },
+      "screens": [
+        "ItemStoreScreen"
+      ],
+      "x": 117,
+      "y": 147
+    },
+    {
+      "key": "exe:DS:3998",
+      "english": 131,
+      "room": 235,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "nnnnnnnn nnnnn",
+        "arg1": "  0",
+        "arg2": "00"
+      },
+      "screens": [
+        "ItemStoreScreen"
+      ],
+      "x": 85,
+      "y": 85
+    },
+    {
+      "key": "exe:DS:3D69",
+      "english": 48,
+      "room": 112,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CampScreen"
+      ],
+      "x": 208,
+      "y": 48
+    },
+    {
+      "key": "exe:DS:3D77",
+      "english": 74,
+      "room": 112,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CampScreen"
+      ],
+      "x": 208,
+      "y": 57
+    },
+    {
+      "key": "exe:DS:3D8A",
+      "english": 99,
+      "room": 112,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CampScreen"
+      ],
+      "x": 208,
+      "y": 66
+    },
+    {
+      "key": "exe:DS:3DA3",
+      "english": 63,
+      "room": 112,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CampScreen"
+      ],
+      "x": 208,
+      "y": 75
+    },
+    {
+      "key": "exe:DS:3DB3",
+      "english": 87,
+      "room": 112,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CampScreen"
+      ],
+      "x": 208,
+      "y": 84
+    },
+    {
+      "key": "exe:DS:3DCA",
+      "english": 73,
+      "room": 112,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CampScreen"
+      ],
+      "x": 208,
+      "y": 93
+    },
+    {
+      "key": "exe:DS:3DDC",
+      "english": 68,
+      "room": 112,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CampScreen"
+      ],
+      "x": 208,
+      "y": 102
+    },
+    {
+      "key": "exe:DS:3FAD",
+      "english": 70,
+      "room": 245,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CampScreen"
+      ],
+      "x": 75,
+      "y": 164
+    },
+    {
+      "key": "exe:DS:3FBE",
+      "english": 131,
+      "room": 225,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CampScreen"
+      ],
+      "x": 95,
+      "y": 172
+    },
+    {
+      "key": "exe:DS:3FDE",
+      "english": 29,
+      "room": 225,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CampScreen"
+      ],
+      "x": 95,
+      "y": 181
+    },
+    {
+      "key": "exe:DS:3FE7",
+      "english": 57,
+      "room": 247,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "nnnnnnnnn"
+      },
+      "screens": [
+        "CampScreen"
+      ],
+      "x": 73,
+      "y": 48
+    },
+    {
+      "key": "exe:DS:3FED",
+      "english": 83,
+      "room": 172,
+      "windowed": false,
+      "font": 3,
+      "args": null,
+      "screens": [
+        "MessageBox"
+      ],
+      "x": 148,
+      "y": 96
+    },
+    {
+      "key": "exe:DS:4056",
+      "english": 57,
+      "room": 159,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "MessageBox"
+      ],
+      "x": 161,
+      "y": 97
+    },
+    {
+      "key": "exe:DS:4204",
+      "english": 91,
+      "room": 195,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "TextInputBox"
+      ],
+      "x": 125,
+      "y": 90
+    },
+    {
+      "key": "exe:DS:44BC",
+      "english": 76,
+      "room": 195,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "TextInputBox"
+      ],
+      "x": 125,
+      "y": 90
+    },
+    {
+      "key": "exe:DS:44CC",
+      "english": 95,
+      "room": 195,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "TextInputBox"
+      ],
+      "x": 125,
+      "y": 90
+    },
+    {
+      "key": "exe:DS:44E8",
+      "english": 103,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 71,
+      "y": 19
+    },
+    {
+      "key": "exe:DS:44FE",
+      "english": 101,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 71,
+      "y": 27
+    },
+    {
+      "key": "exe:DS:4515",
+      "english": 50,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 71,
+      "y": 35
+    },
+    {
+      "key": "exe:DS:4520",
+      "english": 103,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 71,
+      "y": 18
+    },
+    {
+      "key": "exe:DS:4536",
+      "english": 101,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 71,
+      "y": 26
+    },
+    {
+      "key": "exe:DS:454D",
+      "english": 50,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 71,
+      "y": 34
+    },
+    {
+      "key": "exe:DS:4558",
+      "english": 103,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 71,
+      "y": 19
+    },
+    {
+      "key": "exe:DS:4570",
+      "english": 93,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 71,
+      "y": 27
+    },
+    {
+      "key": "exe:DS:4585",
+      "english": 86,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 71,
+      "y": 35
+    },
+    {
+      "key": "exe:DS:459A",
+      "english": 103,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 71,
+      "y": 18
+    },
+    {
+      "key": "exe:DS:45B2",
+      "english": 93,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 71,
+      "y": 26
+    },
+    {
+      "key": "exe:DS:45C7",
+      "english": 86,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 71,
+      "y": 34
+    },
+    {
+      "key": "exe:DS:45DC",
+      "english": 111,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 71,
+      "y": 19
+    },
+    {
+      "key": "exe:DS:45F6",
+      "english": 108,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 71,
+      "y": 27
+    },
+    {
+      "key": "exe:DS:4610",
+      "english": 50,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 71,
+      "y": 35
+    },
+    {
+      "key": "exe:DS:461C",
+      "english": 111,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 71,
+      "y": 18
+    },
+    {
+      "key": "exe:DS:4636",
+      "english": 108,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 71,
+      "y": 26
+    },
+    {
+      "key": "exe:DS:4650",
+      "english": 50,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 71,
+      "y": 34
+    },
+    {
+      "key": "exe:DS:465C",
+      "english": 10,
+      "room": 104,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 216,
+      "y": 87
+    },
+    {
+      "key": "exe:DS:467D",
+      "english": 16,
+      "room": 34,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 286,
+      "y": 5
+    },
+    {
+      "key": "exe:DS:4681",
+      "english": 16,
+      "room": 34,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 286,
+      "y": 4
+    },
+    {
+      "key": "exe:DS:4685",
+      "english": 16,
+      "room": 104,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 216,
+      "y": 20
+    },
+    {
+      "key": "exe:DS:4689",
+      "english": 15,
+      "room": 104,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 216,
+      "y": 28
+    },
+    {
+      "key": "exe:DS:468D",
+      "english": 15,
+      "room": 104,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 216,
+      "y": 36
+    },
+    {
+      "key": "exe:DS:4691",
+      "english": 15,
+      "room": 104,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 216,
+      "y": 44
+    },
+    {
+      "key": "exe:DS:4695",
+      "english": 13,
+      "room": 104,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 216,
+      "y": 52
+    },
+    {
+      "key": "exe:DS:4699",
+      "english": 16,
+      "room": 104,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 216,
+      "y": 60
+    },
+    {
+      "key": "exe:DS:469D",
+      "english": 14,
+      "room": 104,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 216,
+      "y": 68
+    },
+    {
+      "key": "exe:DS:46AB",
+      "english": 22,
+      "room": 30,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 290,
+      "y": 20
+    },
+    {
+      "key": "exe:DS:46B0",
+      "english": 22,
+      "room": 30,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 290,
+      "y": 28
+    },
+    {
+      "key": "exe:DS:46B5",
+      "english": 20,
+      "room": 30,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 290,
+      "y": 36
+    },
+    {
+      "key": "exe:DS:46BA",
+      "english": 20,
+      "room": 30,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 290,
+      "y": 44
+    },
+    {
+      "key": "exe:DS:46BF",
+      "english": 23,
+      "room": 30,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 290,
+      "y": 52
+    },
+    {
+      "key": "exe:DS:46C4",
+      "english": 23,
+      "room": 30,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 290,
+      "y": 60
+    },
+    {
+      "key": "exe:DS:46C9",
+      "english": 23,
+      "room": 30,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 290,
+      "y": 68
+    },
+    {
+      "key": "exe:DS:46F1",
+      "english": 21,
+      "room": 30,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 290,
+      "y": 84
+    },
+    {
+      "key": "exe:DS:46F6",
+      "english": 19,
+      "room": 30,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 290,
+      "y": 92
+    },
+    {
+      "key": "exe:DS:46FB",
+      "english": 18,
+      "room": 30,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 290,
+      "y": 100
+    },
+    {
+      "key": "exe:DS:4700",
+      "english": 21,
+      "room": 30,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 290,
+      "y": 108
+    },
+    {
+      "key": "exe:DS:4705",
+      "english": 22,
+      "room": 30,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 290,
+      "y": 116
+    },
+    {
+      "key": "exe:DS:470A",
+      "english": 18,
+      "room": 30,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 290,
+      "y": 124
+    },
+    {
+      "key": "exe:DS:4731",
+      "english": 22,
+      "room": 30,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 290,
+      "y": 142
+    },
+    {
+      "key": "exe:DS:4736",
+      "english": 20,
+      "room": 30,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 290,
+      "y": 150
+    },
+    {
+      "key": "exe:DS:473B",
+      "english": 20,
+      "room": 30,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 290,
+      "y": 158
+    },
+    {
+      "key": "exe:DS:4740",
+      "english": 21,
+      "room": 30,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 290,
+      "y": 166
+    },
+    {
+      "key": "exe:DS:4745",
+      "english": 20,
+      "room": 30,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 290,
+      "y": 174
+    },
+    {
+      "key": "exe:DS:474A",
+      "english": 23,
+      "room": 30,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterGeneratorScreen"
+      ],
+      "x": 290,
+      "y": 182
+    },
+    {
+      "key": "exe:DS:479E",
+      "english": 63,
+      "room": 162,
+      "windowed": false,
+      "font": 3,
+      "args": null,
+      "screens": [
+        "MessageBox"
+      ],
+      "x": 158,
+      "y": 96
+    },
+    {
+      "key": "exe:DS:4815",
+      "english": 118,
+      "room": 122,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "nnnnnnnnnnn",
+        "arg1": "0000",
+        "arg2": "0",
+        "arg3": "00",
+        "arg4": "00"
+      },
+      "screens": [
+        "LoadGameScreen"
+      ],
+      "x": 198,
+      "y": 23
+    },
+    {
+      "key": "exe:DS:4C42",
+      "english": 128,
+      "room": 240,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "LootScreen"
+      ],
+      "x": 80,
+      "y": 27
+    },
+    {
+      "key": "exe:DS:4C64",
+      "english": 141,
+      "room": 240,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "LootScreen"
+      ],
+      "x": 80,
+      "y": 35
+    },
+    {
+      "key": "exe:DS:4C8A",
+      "english": 147,
+      "room": 240,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "LootScreen"
+      ],
+      "x": 80,
+      "y": 43
+    },
+    {
+      "key": "exe:DS:4CAE",
+      "english": 29,
+      "room": 240,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "LootScreen"
+      ],
+      "x": 80,
+      "y": 51
+    },
+    {
+      "key": "exe:DS:4CC8",
+      "english": 169,
+      "room": 247,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "0",
+        "arg1": "00",
+        "arg2": "0"
+      },
+      "screens": [
+        "LootScreen"
+      ],
+      "x": 73,
+      "y": 9
+    },
+    {
+      "key": "exe:DS:4CF2",
+      "english": 87,
+      "room": 213,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "LootScreen"
+      ],
+      "x": 107,
+      "y": 69
+    },
+    {
+      "key": "exe:DS:4D07",
+      "english": 122,
+      "room": 201,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "nnnnnnnnn"
+      },
+      "screens": [
+        "LootScreen"
+      ],
+      "x": 119,
+      "y": 131
+    },
+    {
+      "key": "exe:DS:4D1B",
+      "english": 124,
+      "room": 203,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "nnnnnn nnnnnn",
+        "arg1": "  0",
+        "arg2": "00"
+      },
+      "screens": [
+        "LootScreen"
+      ],
+      "x": 117,
+      "y": 147
+    },
+    {
+      "key": "exe:DS:4D2F",
+      "english": 117,
+      "room": 235,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "nnnnn nnnnnn",
+        "arg1": "  0",
+        "arg2": "00"
+      },
+      "screens": [
+        "LootScreen"
+      ],
+      "x": 85,
+      "y": 85
+    },
+    {
+      "key": "exe:DS:4D54",
+      "english": 166,
+      "room": 247,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "0",
+        "arg1": "0",
+        "arg2": "00"
+      },
+      "screens": [
+        "LootScreen"
+      ],
+      "x": 73,
+      "y": 9
+    },
+    {
+      "key": "exe:DS:4D7E",
+      "english": 87,
+      "room": 233,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "LootScreen"
+      ],
+      "x": 87,
+      "y": 69
+    },
+    {
+      "key": "exe:DS:4D93",
+      "english": 65,
+      "room": 201,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "nnnnnnn"
+      },
+      "screens": [
+        "LootScreen"
+      ],
+      "x": 119,
+      "y": 131
+    },
+    {
+      "key": "exe:DS:4D9D",
+      "english": 126,
+      "room": 203,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "nnnnnnn nnnnnnn",
+        "arg1": "  0",
+        "arg2": "00"
+      },
+      "screens": [
+        "LootScreen"
+      ],
+      "x": 117,
+      "y": 147
+    },
+    {
+      "key": "exe:DS:4DB1",
+      "english": 121,
+      "room": 235,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "nnnnnn nnnnnn",
+        "arg1": "  0",
+        "arg2": "00"
+      },
+      "screens": [
+        "LootScreen"
+      ],
+      "x": 85,
+      "y": 85
+    },
+    {
+      "key": "exe:DS:4DC5",
+      "english": 126,
+      "room": 203,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "nnnnnnn nnnnnnn",
+        "arg1": "  0",
+        "arg2": "00"
+      },
+      "screens": [
+        "LootScreen"
+      ],
+      "x": 117,
+      "y": 147
+    },
+    {
+      "key": "exe:DS:4DD9",
+      "english": 126,
+      "room": 235,
+      "windowed": false,
+      "font": 1,
+      "args": {
+        "arg0": "nnnnnnn nnnnnnn",
+        "arg1": "  0",
+        "arg2": "00"
+      },
+      "screens": [
+        "LootScreen"
+      ],
+      "x": 85,
+      "y": 85
+    },
+    {
+      "key": "loc:0.name",
+      "english": 45,
+      "room": 84,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 236,
+      "y": 34
+    },
+    {
+      "key": "loc:1.name",
+      "english": 46,
+      "room": 85,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 235,
+      "y": 34
+    },
+    {
+      "key": "loc:10.name",
+      "english": 41,
+      "room": 248,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 72,
+      "y": 111
+    },
+    {
+      "key": "loc:11.name",
+      "english": 42,
+      "room": 83,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 237,
+      "y": 34
+    },
+    {
+      "key": "loc:12.name",
+      "english": 33,
+      "room": 78,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 242,
+      "y": 34
+    },
+    {
+      "key": "loc:14.name",
+      "english": 48,
+      "room": 86,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 234,
+      "y": 34
+    },
+    {
+      "key": "loc:16.name",
+      "english": 55,
+      "room": 89,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 231,
+      "y": 34
+    },
+    {
+      "key": "loc:19.name",
+      "english": 40,
+      "room": 82,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 238,
+      "y": 34
+    },
+    {
+      "key": "loc:2.name",
+      "english": 51,
+      "room": 87,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 233,
+      "y": 34
+    },
+    {
+      "key": "loc:21.name",
+      "english": 44,
+      "room": 84,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 236,
+      "y": 34
+    },
+    {
+      "key": "loc:28.name",
+      "english": 25,
+      "room": 74,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 246,
+      "y": 34
+    },
+    {
+      "key": "loc:29.name",
+      "english": 31,
+      "room": 77,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 243,
+      "y": 34
+    },
+    {
+      "key": "loc:3.name",
+      "english": 42,
+      "room": 83,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 237,
+      "y": 34
+    },
+    {
+      "key": "loc:30.name",
+      "english": 47,
+      "room": 85,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 235,
+      "y": 34
+    },
+    {
+      "key": "loc:32.name",
+      "english": 48,
+      "room": 86,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 234,
+      "y": 34
+    },
+    {
+      "key": "loc:36.name",
+      "english": 31,
+      "room": 77,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 243,
+      "y": 34
+    },
+    {
+      "key": "loc:38.name",
+      "english": 37,
+      "room": 80,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 72,
+      "y": 120
+    },
+    {
+      "key": "loc:39.name",
+      "english": 31,
+      "room": 77,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 243,
+      "y": 34
+    },
+    {
+      "key": "loc:4.name",
+      "english": 46,
+      "room": 85,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 235,
+      "y": 34
+    },
+    {
+      "key": "loc:41.name",
+      "english": 27,
+      "room": 75,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 245,
+      "y": 34
+    },
+    {
+      "key": "loc:42.name",
+      "english": 25,
+      "room": 74,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 246,
+      "y": 34
+    },
+    {
+      "key": "loc:43.name",
+      "english": 53,
+      "room": 88,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 232,
+      "y": 34
+    },
+    {
+      "key": "loc:45.name",
+      "english": 41,
+      "room": 82,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 238,
+      "y": 34
+    },
+    {
+      "key": "loc:47.name",
+      "english": 50,
+      "room": 87,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 233,
+      "y": 34
+    },
+    {
+      "key": "loc:5.name",
+      "english": 32,
+      "room": 78,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 242,
+      "y": 34
+    },
+    {
+      "key": "loc:52.name",
+      "english": 28,
+      "room": 76,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 244,
+      "y": 34
+    },
+    {
+      "key": "loc:53.name",
+      "english": 31,
+      "room": 77,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 243,
+      "y": 34
+    },
+    {
+      "key": "loc:54.name",
+      "english": 52,
+      "room": 88,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 232,
+      "y": 34
+    },
+    {
+      "key": "loc:58.name",
+      "english": 39,
+      "room": 81,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 239,
+      "y": 34
+    },
+    {
+      "key": "loc:6.name",
+      "english": 33,
+      "room": 78,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 242,
+      "y": 34
+    },
+    {
+      "key": "loc:63.name",
+      "english": 21,
+      "room": 72,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 248,
+      "y": 34
+    },
+    {
+      "key": "loc:64.name",
+      "english": 17,
+      "room": 248,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 72,
+      "y": 111
+    },
+    {
+      "key": "loc:66.name",
+      "english": 38,
+      "room": 81,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 239,
+      "y": 34
+    },
+    {
+      "key": "loc:67.name",
+      "english": 33,
+      "room": 78,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 242,
+      "y": 34
+    },
+    {
+      "key": "loc:72.name",
+      "english": 37,
+      "room": 80,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 240,
+      "y": 34
+    },
+    {
+      "key": "loc:73.name",
+      "english": 32,
+      "room": 78,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 242,
+      "y": 34
+    },
+    {
+      "key": "loc:74.name",
+      "english": 27,
+      "room": 75,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 245,
+      "y": 34
+    },
+    {
+      "key": "loc:77.name",
+      "english": 33,
+      "room": 78,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 242,
+      "y": 34
+    },
+    {
+      "key": "loc:79.name",
+      "english": 28,
+      "room": 76,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 244,
+      "y": 34
+    },
+    {
+      "key": "loc:8.name",
+      "english": 47,
+      "room": 85,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 235,
+      "y": 34
+    },
+    {
+      "key": "loc:85.name",
+      "english": 46,
+      "room": 85,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 72,
+      "y": 111
+    },
+    {
+      "key": "loc:86.name",
+      "english": 22,
+      "room": 73,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 247,
+      "y": 34
+    },
+    {
+      "key": "loc:87.name",
+      "english": 43,
+      "room": 83,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 237,
+      "y": 34
+    },
+    {
+      "key": "loc:88.name",
+      "english": 51,
+      "room": 87,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 233,
+      "y": 34
+    },
+    {
+      "key": "loc:89.name",
+      "english": 27,
+      "room": 75,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 245,
+      "y": 34
+    },
+    {
+      "key": "loc:90.name",
+      "english": 33,
+      "room": 78,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 242,
+      "y": 34
+    },
+    {
+      "key": "loc:91.name",
+      "english": 29,
+      "room": 76,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "PartyInfoScreen"
+      ],
+      "x": 244,
+      "y": 34
+    },
+    {
+      "key": "lst:formula/0.name",
+      "english": 111,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 55
+    },
+    {
+      "key": "lst:formula/1.name",
+      "english": 116,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 63
+    },
+    {
+      "key": "lst:formula/10.name",
+      "english": 94,
+      "room": 220,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "AlchemyScreen",
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 135
+    },
+    {
+      "key": "lst:formula/11.name",
+      "english": 96,
+      "room": 220,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "AlchemyScreen",
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 143
+    },
+    {
+      "key": "lst:formula/12.name",
+      "english": 99,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 151
+    },
+    {
+      "key": "lst:formula/13.name",
+      "english": 113,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 159
+    },
+    {
+      "key": "lst:formula/14.name",
+      "english": 114,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 71
+    },
+    {
+      "key": "lst:formula/15.name",
+      "english": 118,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 87
+    },
+    {
+      "key": "lst:formula/16.name",
+      "english": 115,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 55
+    },
+    {
+      "key": "lst:formula/17.name",
+      "english": 116,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 95
+    },
+    {
+      "key": "lst:formula/18.name",
+      "english": 80,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 103
+    },
+    {
+      "key": "lst:formula/19.name",
+      "english": 109,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 111
+    },
+    {
+      "key": "lst:formula/2.name",
+      "english": 114,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 71
+    },
+    {
+      "key": "lst:formula/20.name",
+      "english": 108,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 63
+    },
+    {
+      "key": "lst:formula/21.name",
+      "english": 115,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 63
+    },
+    {
+      "key": "lst:formula/24.name",
+      "english": 94,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 135
+    },
+    {
+      "key": "lst:formula/25.name",
+      "english": 101,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 71
+    },
+    {
+      "key": "lst:formula/27.name",
+      "english": 75,
+      "room": 220,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "AlchemyScreen",
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 143
+    },
+    {
+      "key": "lst:formula/3.name",
+      "english": 82,
+      "room": 220,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "AlchemyScreen",
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 79
+    },
+    {
+      "key": "lst:formula/30.name",
+      "english": 104,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 151
+    },
+    {
+      "key": "lst:formula/4.name",
+      "english": 71,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 87
+    },
+    {
+      "key": "lst:formula/42.name",
+      "english": 104,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 55
+    },
+    {
+      "key": "lst:formula/48.name",
+      "english": 90,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 95
+    },
+    {
+      "key": "lst:formula/49.name",
+      "english": 111,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 79
+    },
+    {
+      "key": "lst:formula/5.name",
+      "english": 121,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 95
+    },
+    {
+      "key": "lst:formula/52.name",
+      "english": 110,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 87
+    },
+    {
+      "key": "lst:formula/54.name",
+      "english": 70,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 63
+    },
+    {
+      "key": "lst:formula/6.name",
+      "english": 95,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 103
+    },
+    {
+      "key": "lst:formula/63.name",
+      "english": 73,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 159
+    },
+    {
+      "key": "lst:formula/7.name",
+      "english": 119,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 111
+    },
+    {
+      "key": "lst:formula/8.name",
+      "english": 121,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 119
+    },
+    {
+      "key": "lst:formula/9.name",
+      "english": 86,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 127
+    },
+    {
+      "key": "lst:item/10.name",
+      "english": 65,
+      "room": 172,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 148,
+      "y": 88
+    },
+    {
+      "key": "lst:item/10.short",
+      "english": 42,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 88
+    },
+    {
+      "key": "lst:item/13.name",
+      "english": 77,
+      "room": 172,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 148,
+      "y": 88
+    },
+    {
+      "key": "lst:item/13.short",
+      "english": 41,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 88
+    },
+    {
+      "key": "lst:item/14.name",
+      "english": 22,
+      "room": 172,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 148,
+      "y": 88
+    },
+    {
+      "key": "lst:item/14.short",
+      "english": 22,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 88
+    },
+    {
+      "key": "lst:item/15.name",
+      "english": 20,
+      "room": 172,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 148,
+      "y": 88
+    },
+    {
+      "key": "lst:item/15.short",
+      "english": 20,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 88
+    },
+    {
+      "key": "lst:item/154.name",
+      "english": 77,
+      "room": 172,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 148,
+      "y": 88
+    },
+    {
+      "key": "lst:item/154.short",
+      "english": 45,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 88
+    },
+    {
+      "key": "lst:item/17.short",
+      "english": 38,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 88
+    },
+    {
+      "key": "lst:item/18.name",
+      "english": 19,
+      "room": 172,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 148,
+      "y": 88
+    },
+    {
+      "key": "lst:item/18.short",
+      "english": 19,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 88
+    },
+    {
+      "key": "lst:item/20.name",
+      "english": 50,
+      "room": 172,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 148,
+      "y": 88
+    },
+    {
+      "key": "lst:item/20.short",
+      "english": 34,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 88
+    },
+    {
+      "key": "lst:item/21.name",
+      "english": 55,
+      "room": 172,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 148,
+      "y": 88
+    },
+    {
+      "key": "lst:item/21.short",
+      "english": 34,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 88
+    },
+    {
+      "key": "lst:item/24.name",
+      "english": 33,
+      "room": 172,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 148,
+      "y": 128
+    },
+    {
+      "key": "lst:item/24.short",
+      "english": 33,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 128
+    },
+    {
+      "key": "lst:item/26.name",
+      "english": 64,
+      "room": 172,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 148,
+      "y": 128
+    },
+    {
+      "key": "lst:item/26.short",
+      "english": 36,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 128
+    },
+    {
+      "key": "lst:item/27.name",
+      "english": 40,
+      "room": 172,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 148,
+      "y": 128
+    },
+    {
+      "key": "lst:item/27.short",
+      "english": 35,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 128
+    },
+    {
+      "key": "lst:item/29.short",
+      "english": 29,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 128
+    },
+    {
+      "key": "lst:item/3.name",
+      "english": 51,
+      "room": 172,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 148,
+      "y": 88
+    },
+    {
+      "key": "lst:item/3.short",
+      "english": 44,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 88
+    },
+    {
+      "key": "lst:item/30.name",
+      "english": 41,
+      "room": 172,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 148,
+      "y": 128
+    },
+    {
+      "key": "lst:item/30.short",
+      "english": 31,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 128
+    },
+    {
+      "key": "lst:item/32.name",
+      "english": 69,
+      "room": 172,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 148,
+      "y": 128
+    },
+    {
+      "key": "lst:item/32.short",
+      "english": 42,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 128
+    },
+    {
+      "key": "lst:item/38.short",
+      "english": 29,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 98
+    },
+    {
+      "key": "lst:item/40.name",
+      "english": 56,
+      "room": 172,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 148,
+      "y": 98
+    },
+    {
+      "key": "lst:item/40.short",
+      "english": 37,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 98
+    },
+    {
+      "key": "lst:item/42.name",
+      "english": 55,
+      "room": 172,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 148,
+      "y": 98
+    },
+    {
+      "key": "lst:item/42.short",
+      "english": 34,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 98
+    },
+    {
+      "key": "lst:item/43.name",
+      "english": 59,
+      "room": 172,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 148,
+      "y": 98
+    },
+    {
+      "key": "lst:item/43.short",
+      "english": 35,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 98
+    },
+    {
+      "key": "lst:item/44.name",
+      "english": 62,
+      "room": 172,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 148,
+      "y": 98
+    },
+    {
+      "key": "lst:item/44.short",
+      "english": 32,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 98
+    },
+    {
+      "key": "lst:item/45.short",
+      "english": 33,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 108
+    },
+    {
+      "key": "lst:item/47.name",
+      "english": 46,
+      "room": 172,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 148,
+      "y": 108
+    },
+    {
+      "key": "lst:item/47.short",
+      "english": 30,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 108
+    },
+    {
+      "key": "lst:item/48.short",
+      "english": 40,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 108
+    },
+    {
+      "key": "lst:item/49.name",
+      "english": 61,
+      "room": 172,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 148,
+      "y": 108
+    },
+    {
+      "key": "lst:item/49.short",
+      "english": 38,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 108
+    },
+    {
+      "key": "lst:item/5.name",
+      "english": 56,
+      "room": 172,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 148,
+      "y": 88
+    },
+    {
+      "key": "lst:item/5.short",
+      "english": 45,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 88
+    },
+    {
+      "key": "lst:item/51.name",
+      "english": 56,
+      "room": 172,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 148,
+      "y": 108
+    },
+    {
+      "key": "lst:item/51.short",
+      "english": 35,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 108
+    },
+    {
+      "key": "lst:item/52.short",
+      "english": 36,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 108
+    },
+    {
+      "key": "lst:item/53.name",
+      "english": 63,
+      "room": 172,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 148,
+      "y": 108
+    },
+    {
+      "key": "lst:item/53.short",
+      "english": 33,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 108
+    },
+    {
+      "key": "lst:item/55.name",
+      "english": 67,
+      "room": 172,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 148,
+      "y": 118
+    },
+    {
+      "key": "lst:item/55.short",
+      "english": 50,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 118
+    },
+    {
+      "key": "lst:item/56.short",
+      "english": 47,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 118
+    },
+    {
+      "key": "lst:item/8.name",
+      "english": 47,
+      "room": 172,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 148,
+      "y": 88
+    },
+    {
+      "key": "lst:item/8.short",
+      "english": 38,
+      "room": 120,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 200,
+      "y": 88
+    },
+    {
+      "key": "lst:saint/0.name",
+      "english": 45,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 71
+    },
+    {
+      "key": "lst:saint/1.name",
+      "english": 46,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 71
+    },
+    {
+      "key": "lst:saint/10.name",
+      "english": 92,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 95
+    },
+    {
+      "key": "lst:saint/100.name",
+      "english": 43,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 111
+    },
+    {
+      "key": "lst:saint/103.name",
+      "english": 58,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 119
+    },
+    {
+      "key": "lst:saint/11.name",
+      "english": 44,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 95
+    },
+    {
+      "key": "lst:saint/111.name",
+      "english": 50,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 71
+    },
+    {
+      "key": "lst:saint/112.name",
+      "english": 94,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 79
+    },
+    {
+      "key": "lst:saint/113.name",
+      "english": 74,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 103
+    },
+    {
+      "key": "lst:saint/114.name",
+      "english": 47,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 79
+    },
+    {
+      "key": "lst:saint/117.name",
+      "english": 59,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 95
+    },
+    {
+      "key": "lst:saint/119.name",
+      "english": 49,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 103
+    },
+    {
+      "key": "lst:saint/121.name",
+      "english": 58,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 111
+    },
+    {
+      "key": "lst:saint/122.name",
+      "english": 109,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 119
+    },
+    {
+      "key": "lst:saint/124.name",
+      "english": 101,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 127
+    },
+    {
+      "key": "lst:saint/125.name",
+      "english": 87,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 135
+    },
+    {
+      "key": "lst:saint/127.name",
+      "english": 99,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 143
+    },
+    {
+      "key": "lst:saint/128.name",
+      "english": 37,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 151
+    },
+    {
+      "key": "lst:saint/13.name",
+      "english": 52,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 103
+    },
+    {
+      "key": "lst:saint/131.name",
+      "english": 54,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 111
+    },
+    {
+      "key": "lst:saint/132.name",
+      "english": 57,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 159
+    },
+    {
+      "key": "lst:saint/133.name",
+      "english": 66,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 167
+    },
+    {
+      "key": "lst:saint/134.name",
+      "english": 54,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 175
+    },
+    {
+      "key": "lst:saint/15.name",
+      "english": 54,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 119
+    },
+    {
+      "key": "lst:saint/16.name",
+      "english": 58,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 103
+    },
+    {
+      "key": "lst:saint/17.name",
+      "english": 98,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 111
+    },
+    {
+      "key": "lst:saint/18.name",
+      "english": 46,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 119
+    },
+    {
+      "key": "lst:saint/19.name",
+      "english": 53,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 111
+    },
+    {
+      "key": "lst:saint/2.name",
+      "english": 39,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 79
+    },
+    {
+      "key": "lst:saint/20.name",
+      "english": 48,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 87
+    },
+    {
+      "key": "lst:saint/21.name",
+      "english": 105,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 127
+    },
+    {
+      "key": "lst:saint/22.name",
+      "english": 68,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 119
+    },
+    {
+      "key": "lst:saint/23.name",
+      "english": 38,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 135
+    },
+    {
+      "key": "lst:saint/24.name",
+      "english": 51,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 71
+    },
+    {
+      "key": "lst:saint/26.name",
+      "english": 51,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 135
+    },
+    {
+      "key": "lst:saint/27.name",
+      "english": 46,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 111
+    },
+    {
+      "key": "lst:saint/28.name",
+      "english": 46,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 135
+    },
+    {
+      "key": "lst:saint/29.name",
+      "english": 48,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 143
+    },
+    {
+      "key": "lst:saint/3.name",
+      "english": 40,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 79
+    },
+    {
+      "key": "lst:saint/31.name",
+      "english": 40,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 79
+    },
+    {
+      "key": "lst:saint/32.name",
+      "english": 38,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 127
+    },
+    {
+      "key": "lst:saint/34.name",
+      "english": 44,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 151
+    },
+    {
+      "key": "lst:saint/35.name",
+      "english": 46,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 159
+    },
+    {
+      "key": "lst:saint/36.name",
+      "english": 49,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 167
+    },
+    {
+      "key": "lst:saint/38.name",
+      "english": 39,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 159
+    },
+    {
+      "key": "lst:saint/40.name",
+      "english": 53,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 151
+    },
+    {
+      "key": "lst:saint/41.name",
+      "english": 97,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 151
+    },
+    {
+      "key": "lst:saint/42.name",
+      "english": 46,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 167
+    },
+    {
+      "key": "lst:saint/43.name",
+      "english": 51,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 159
+    },
+    {
+      "key": "lst:saint/44.name",
+      "english": 56,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 175
+    },
+    {
+      "key": "lst:saint/46.name",
+      "english": 32,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 87
+    },
+    {
+      "key": "lst:saint/5.name",
+      "english": 43,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 87
+    },
+    {
+      "key": "lst:saint/50.name",
+      "english": 48,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 95
+    },
+    {
+      "key": "lst:saint/55.name",
+      "english": 44,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 167
+    },
+    {
+      "key": "lst:saint/57.name",
+      "english": 102,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 175
+    },
+    {
+      "key": "lst:saint/6.name",
+      "english": 42,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 95
+    },
+    {
+      "key": "lst:saint/66.name",
+      "english": 53,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 71
+    },
+    {
+      "key": "lst:saint/69.name",
+      "english": 45,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 95
+    },
+    {
+      "key": "lst:saint/7.name",
+      "english": 46,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 71
+    },
+    {
+      "key": "lst:saint/77.name",
+      "english": 77,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 103
+    },
+    {
+      "key": "lst:saint/82.name",
+      "english": 44,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 103
+    },
+    {
+      "key": "lst:saint/9.name",
+      "english": 49,
+      "room": 249,
+      "windowed": false,
+      "font": 1,
+      "args": null,
+      "screens": [
+        "CharacterSheetScreen"
+      ],
+      "x": 71,
+      "y": 87
+    }
+  ]
+}

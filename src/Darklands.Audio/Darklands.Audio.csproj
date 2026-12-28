@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Darklands.Platform\Darklands.Platform.csproj" />
+    <ProjectReference Include="..\Darklands.Content\Darklands.Content.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Darklands.Audio.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NVorbis" Version="0.10.5" />
+    <PackageReference Include="MeltySynth" Version="2.4.1" />
+  </ItemGroup>
+
+</Project>

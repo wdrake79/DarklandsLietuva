@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.json text eol=lf
+docs/source-map/map.csv merge=union
+*.dll binary
+*.so binary
+*.so.* binary
+*.ttf binary
+*.ttc binary
+*.png binary
+*.gz binary
+*.ogg binary
+*.wav binary
