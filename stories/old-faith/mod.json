@@ -1,13 +1,15 @@
 // The Old Faith (docs/WORLDS.md "Stories"): the keeper of the grove at Kernave, the rite of Medeina and the offerings; and the quest of the
 // women of the grove, whose end sets the party on one of three paths. Jerome of Prague, the oak, the man's leg, the women's complaint and
 // Vytautas's answer are from Jerome's own account, told years later; its date is disputed. The rest of the quest is invented.
+// The smith and the stolen sun: the people who honoured a great iron hammer, and why, are from the same account. The robbery, the smiths and
+// Mantas are invented.
 // Medeina's name is recorded, and a wood near Kernave still has the name Gojus, "the grove". The keeper, the rite and the words are invented.
 {
   "spec": 1,
   "id": "old-faith",
   "name": "The Old Faith",
-  "version": "0.2.0",
-  "description": "The keeper of the grove at Kernave, the rite of Medeina, and the women who came to save the trees.",
+  "version": "0.3.0",
+  "description": "The keeper of the grove at Kernave, the rite of Medeina, the women who came to save the trees, and the hammer that freed the sun.",
   "authors": ["Darklands Lituvia"],
   "licence": "GPL-3.0-or-later",
   "engine": ">=1.3.0 <2.0.0",
@@ -42,10 +44,32 @@
     "caught": { "kind": "flag" },
     "delayed": { "kind": "flag" },
     "paid": { "kind": "flag" },
-    "thanked": { "kind": "flag" }
+    "thanked": { "kind": "flag" },
+
+    // the smith and the stolen sun. The hammer the party has: 1 the old one, 2 the one forged in Kaunas; 0 none
+    "hammer": { "kind": "counter" },
+    // how it ended: 1 the old hammer came home, 2 the new one did, 3 the party said it was only iron, 0 none of these
+    "sunEnd": { "kind": "counter" },
+    // Mantas has joined once; he does not a second time
+    "mantas": { "kind": "flag" },
+    "haggled": { "kind": "flag" },
+    // Raven's Rest has no lord for a while
+    "fallen": { "kind": "flag" }
   },
 
   "quests": {
+    "sun": {
+      "title": "The smith and the stolen sun",
+      "journal": {
+        "asked": "A robber knight at Raven's Rest, north of Betygala, has taken the hammer that the people of Betygala honour. They say that it once freed the sun, and they are afraid of the dark.",
+        "have": "You have the hammer from Raven's Rest. Betygala is waiting for it.",
+        "forged": "You have a new hammer from the forge in Kaunas. Only you and the smith there know it. Betygala is waiting.",
+        "home": "The old hammer is back in Betygala.",
+        "false": "Betygala has a hammer again. It is not the old one.",
+        "iron": "You told the people of Betygala that the hammer was only iron.",
+        "late": "The days grew longer without the hammer."
+      }
+    },
     "women": {
       "title": "The women of the grove",
       "journal": {
@@ -66,11 +90,14 @@
 
   "events": [
     // the axes reach Kernave
-    { "id": "axes", "card": 372, "if": "state.stage == 2" }
+    { "id": "axes", "card": 372, "if": "state.stage == 2" },
+    // the days grow longer, whatever the party did
+    { "id": "sun", "card": 376, "if": "quest.sun.started" }
   ],
 
   "arrivals": [
-    { "at": "lithuania:kernave", "card": 366, "if": "not state.castDown or state.hired or state.fate == 2" }
+    { "at": "lithuania:kernave", "card": 366, "if": "not state.castDown or state.hired or state.fate == 2" },
+    { "at": "lithuania:ravens-rest", "card": 375, "if": "quest.sun.active and state.hammer == 0 or state.fallen" }
   ],
 
   "attachments": [
@@ -78,7 +105,9 @@
     { "at": "marketplace", "when": "day", "card": 368, "if": "at(lithuania:vilnius) and state.stage == 0", "text": "...some women talking low by the well." },
     { "at": "villageSquare", "card": 369, "if": "at(lithuania:maisiagala) and state.stage == 1", "text": "...the crowd around the old oak." },
     { "at": "churchDistrict", "card": 370, "if": "at(lithuania:vilnius) and (state.stage == 2 or state.path == 2 and not state.paid)", "text": "...the lodging of Jerome of Prague." },
-    { "at": "fortress", "when": "day", "card": 371, "if": "at(lithuania:vilnius) and state.stage == 2 and not state.hired and not state.castDown", "text": "...the Grand Duke, who is hearing petitions." }
+    { "at": "fortress", "when": "day", "card": 371, "if": "at(lithuania:vilnius) and state.stage == 2 and not state.hired and not state.castDown", "text": "...the Grand Duke, who is hearing petitions." },
+    { "at": "craftsQuarter", "card": 373, "if": "at(lithuania:kaunas) and (not quest.sun.started and (month == 11 or month == 0) or quest.sun.active and state.hammer == 0)", "text": "...a forge where nobody is working." },
+    { "at": "villageSquare", "card": 374, "if": "at(lithuania:betygala) and (not quest.sun.started and (month == 11 or month == 0) or quest.sun.active)", "text": "...the people around the cold forge." }
   ],
 
   "cards": [
@@ -425,6 +454,180 @@
         { "id": "remembered",
           "text": "\"They say someone tried to stop him,\" the carter adds, and looks at you a moment longer than he needs to. \"The women remember a thing like that.\"",
           "do": { "set": "path", "to": 1 }, "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 373, "title": "The forge in Kaunas", "name": "$Sun00", "savesAs": 26, "picture": 1,
+      "pages": [
+        { "id": "start", "if": "quest.sun.started", "next": "back", "otherwise": "cold" },
+        { "id": "cold",
+          "text": "The fire is lit, but the smith sits beside it with his hands on his knees. \"My people are from Betygala,\" he says. \"There is a hammer there, so big that no man could work with it. A knight took it for the iron. And now look at the sky.\" It is noon, and it is nearly dark.",
+          "options": [
+            { "text": "...ask what the hammer has to do with the sky.", "next": "tale" },
+            { "text": "...leave him to his fire.", "next": "previous" }
+          ] },
+        { "id": "tale",
+          "text": "\"A king once locked the sun in a tower. For months nobody saw her. Then the signs of heaven broke the wall with that hammer and gave her back to us.\" He shrugs. \"The priest laughs. I shoe his horse. But every winter I think about that wall.\"",
+          "options": [
+            { "text": "...say that you will see about the hammer.", "do": [ { "startQuest": "sun", "entry": "asked" }, { "later": "sun", "in": { "days": 45 } } ], "next": "road" },
+            { "text": "...wish him a shorter winter.", "next": "previous" }
+          ] },
+        { "id": "road",
+          "text": "\"Raven's Rest,\" he says. \"North of Betygala, on the rock. Talk to my people first, they know the place.\" He looks into the fire. \"And if it cannot be had, come back to me. Iron is iron. I know how the old one looked.\"",
+          "next": "previous" },
+        { "id": "back",
+          "text": "The smith gets up when he sees you. There is a bar of iron leaning by the anvil, as thick as a man's leg. \"I have not touched it,\" he says. \"I would need someone who can see the shape before it is there. And a florin for the charcoal. And nobody must ever know.\"",
+          "options": [
+            { "text": "...help him forge a false hammer.", "if": { "florins": 1 }, "do": [ { "florins": -1 }, { "days": 2 } ],
+              "test": { "skill": "Artifice", "who": "best", "chance": "skill(chosen, Artifice) + 20" }, "next": "forged", "otherwise": "cracked" },
+            { "text": "...tell him to leave the iron where it is.", "next": "previous" }
+          ] },
+        { "id": "forged",
+          "text": "$ChosenOneName draws it on the floor with a nail, and for two days nobody sleeps much. When it is done the smith rubs it with soot and lard and beats the edges until it looks a hundred years old. Then he sits down and will not look at it.",
+          "do": [ { "set": "hammer", "to": 2 }, { "journal": "sun", "entry": "forged" } ], "next": "previous" },
+        { "id": "cracked",
+          "text": "On the second night it cracks in the water, with a sound like a bell. The smith stands there with the tongs. \"Well,\" he says. \"It did not want to.\" He will try again if you will.",
+          "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 374, "title": "The cold forge at Betygala", "name": "$Sun01", "savesAs": 133, "picture": 345,
+      "pages": [
+        { "id": "start", "if": "quest.sun.started", "next": "forge", "otherwise": "strangers" },
+        { "id": "strangers",
+          "text": "People stand around a forge with no fire in it. On the wall are two iron hooks, set far apart, with nothing on them. \"A knight has our hammer,\" a woman tells you. \"The one that broke the tower and let the sun out. He came from Raven's Rest, to the north, and he laughed. It has been dark ever since.\"",
+          "do": [ { "startQuest": "sun", "entry": "asked" }, { "later": "sun", "in": { "days": 45 } } ], "next": "forge" },
+        { "id": "forge",
+          "text": "Nobody at Betygala has lit the forge. The two hooks on the wall are empty. An old smith sits under them, and the others wait for him to speak, and he does not.",
+          "options": [
+            { "text": "...ask who knows the way into Raven's Rest.", "if": "state.hammer == 0 and not state.mantas", "next": "mantas" },
+            { "text": "...give them back the hammer.", "if": "state.hammer == 1", "next": "true" },
+            { "text": "...give them the hammer you made.", "if": "state.hammer == 2", "next": "false" },
+            { "text": "...tell them that it was only iron.", "next": "iron" },
+            { "text": "...go on your way.", "next": "previous" }
+          ] },
+        { "id": "mantas",
+          "text": "A young man steps forward before you have finished. \"I carried wood up there for two winters,\" says Mantas. \"I know the stairs, and I know which of them drink.\" He has a sword that he must have been hiding for years. \"I will go up with you. When it is done, I go home.\"",
+          "options": [
+            { "text": "...take Mantas with you.", "do": [ { "joinParty": "Mantas of Betygala", "shortName": "Mantas", "for": { "days": 60 } }, { "set": "mantas", "to": "companion" } ], "next": "joined", "ifNoRoom": "five" },
+            { "text": "...tell him to stay with his people.", "next": "forge" }
+          ] },
+        { "id": "joined",
+          "text": "The old smith gets to his feet for the first time. He puts his hand on Mantas's head, as you would with a child, and says something that you do not catch. Mantas does not tell you what it was.",
+          "next": "forge" },
+        { "id": "five",
+          "text": "Mantas counts you. \"Five,\" he says. \"There is room for five on that stair, and no more. Go, then. The third step from the top is loose.\"",
+          "next": "forge" },
+
+        { "id": "true", "if": "state.mantas and not companion", "next": "alone", "otherwise": "home" },
+        { "id": "alone",
+          "text": "Mantas is not with you. A woman at the back looks past you at the road, and goes on looking for a while. Then she comes forward with the others.",
+          "next": "home" },
+        { "id": "home",
+          "text": "It takes three of them to lift it on to the hooks. Nobody cheers. The old smith lays his palm on the iron and leaves it there. Then he lights the forge. \"It will be a hard month yet,\" he says. \"But now we know that she is coming.\"",
+          "do": [ { "clear": "hammer" }, { "set": "sunEnd", "to": 1 }, { "set": "standing", "to": "state.standing + 6" }, { "later": "sun", "in": { "days": 14 } }, { "endQuest": "sun", "outcome": "done", "entry": "home" } ], "next": "gift" },
+        { "id": "gift",
+          "text": "Before you go he puts another hammer into your hands, one that a man can swing. \"I made it the year my son was born,\" says the old smith. \"It has never been used on anyone. You will know best about that.\"",
+          "do": { "giveItem": "item:10", "quality": 45 }, "next": "farewell", "ifNoRoom": "farewell" },
+
+        { "id": "false", "if": "state.mantas and not companion", "next": "alone-too", "otherwise": "new" },
+        { "id": "alone-too",
+          "text": "Mantas is not with you. A woman at the back looks past you at the road, and goes on looking for a while. Then she comes forward with the others.",
+          "next": "new" },
+        { "id": "new",
+          "text": "They carry it in like a child from its baptism, and some of them weep. The old smith weighs it with his eyes. He turns it to the light and finds the place where the soot is too even. He looks at you for a long time. \"Yes,\" he says aloud. \"This is the one.\" And he lights the forge.",
+          "do": [ { "clear": "hammer" }, { "set": "sunEnd", "to": 2 }, { "set": "standing", "to": "state.standing + 3" }, { "later": "sun", "in": { "days": 14 } }, { "endQuest": "sun", "outcome": "done", "entry": "false" } ], "next": "farewell" },
+
+        { "id": "iron",
+          "text": "\"The sun goes low in winter and comes back in spring,\" you say. \"She did it before there was a hammer.\" The old smith nods slowly. \"Perhaps,\" he says. \"But we used to have something to do about it.\"",
+          "options": [
+            { "text": "...leave it at that.", "do": [ { "clear": "hammer" }, { "set": "sunEnd", "to": 3 }, { "set": "standing", "to": "max(0, state.standing - 3)" }, { "addSkill": "Virtue", "by": 1, "to": "leader" }, { "later": "sun", "in": { "days": 14 } }, { "endQuest": "sun", "outcome": "done", "entry": "iron" } ], "next": "farewell" },
+            { "text": "...say that you may be wrong.", "next": "forge" }
+          ] },
+
+        { "id": "farewell", "if": "companion", "next": "stays", "otherwise": "previous" },
+        { "id": "stays",
+          "text": "Mantas unbuckles his sword and hangs it on a nail inside his mother's door. \"I thought that I would want to go on with you,\" he says. \"I do not.\" He seems surprised, and glad.",
+          "do": { "leaveParty": true }, "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 375, "title": "Raven's Rest", "name": "$Sun02", "savesAs": 147, "picture": 21,
+      "pages": [
+        { "id": "start", "if": "state.fallen", "next": "empty", "otherwise": "rock" },
+        { "id": "empty",
+          "text": "The gate of Raven's Rest stands open, and snow has blown into the hall. A few chairs are gone already. The ravens have not noticed any difference.",
+          "next": 12 },
+        { "id": "rock",
+          "text": "Raven's Rest is a tower and a wall on a bare rock, with one stair up to the gate. Smoke is rising, and somebody is singing badly. Through the open gate you can see the hammer. They are using it to prop up a table.",
+          "options": [
+            { "text": "...storm the castle.", "next": "keep" },
+            { "text": "...offer to buy the old iron.", "next": "price" },
+            { "text": "...come to the gate on other business.", "next": 147 },
+            { "text": "...go back down to the road.", "next": 12 }
+          ] },
+        { "id": "price",
+          "text": "The knight comes out with a chicken leg in his hand. \"That thing? It took six men to steal.\" He looks at your boots, your horses and your purses, in that order. \"Four florins. It is a very good table leg.\"",
+          "options": [
+            { "text": "...pay him four florins.", "if": { "florins": 4 }, "do": { "florins": -4 }, "next": "bought" },
+            { "text": "...say that you will give him two.", "if": "not state.haggled and money >= 480", "do": { "set": "haggled", "to": true },
+              "test": { "skill": "Streetwise", "who": "best", "chance": "skill(chosen, Streetwise) + 20" }, "next": "cheaper", "otherwise": "firm" },
+            { "text": "...leave it with him.", "next": "rock" }
+          ] },
+        { "id": "cheaper",
+          "text": "$ChosenOneName remarks that the village will have made a new one by Easter, and what will his be worth then? The knight chews for a while. \"Two,\" he says, \"and you carry it yourselves.\"",
+          "do": { "florins": -2 }, "next": "bought" },
+        { "id": "firm",
+          "text": "\"Then you want it badly,\" says the knight, \"or you would not have asked twice.\" He goes in and shuts the door. The price is still four florins, he calls through it.",
+          "next": "rock" },
+        { "id": "bought",
+          "text": "Four of his men bring it down the stair and drop it on your pack horse, which nearly sits down. Behind them, in the hall, there is the sound of a table falling over.",
+          "do": [ { "set": "hammer", "to": 1 }, { "journal": "sun", "entry": "have" } ], "next": 12 },
+
+        { "id": "keep",
+          "dungeon": {
+            "kind": "castle", "size": "small", "guard": "some",
+            "foes": [ { "enemy": "enemy:14", "count": { "from": 1, "to": 3 }, "quality": "lore / 3 + 1" } ],
+            "leader": { "enemy": "enemy:31", "quality": 5 }
+          },
+          "won": "won", "fled": "fled", "beaten": "beaten", "surrendered": "beaten" },
+        { "id": "won",
+          "text": "The knight is down, and those of his men who can still walk are going over the wall. The hammer lies in the hall where the table fell on it. It is only when you try to lift it that you begin to believe in the tower and the king.",
+          "do": [ { "rejoin": true }, { "set": "hammer", "to": 1 }, { "set": "fallen", "to": true, "for": { "days": 30 } }, { "fame": 2 }, { "journal": "sun", "entry": "have" } ], "next": 12 },
+        { "id": "fled",
+          "text": "You come down the stair faster than you went up. Nobody follows you out on to the rock. From the wall someone throws a chicken bone.",
+          "do": { "rejoin": true }, "next": 12 },
+        { "id": "beaten",
+          "text": "When you wake up you are lying at the foot of the rock with your purses empty. It is very cold. They have left you your boots, and somebody up there probably thinks of that as Christian charity.",
+          "do": [ { "rejoin": true }, { "florins": -90 }, { "hours": 6 } ], "next": 12 }
+      ]
+    },
+
+    {
+      "number": 376, "title": "The days grow longer", "name": "$Sun03", "savesAs": 12, "picture": 193,
+      "pages": [
+        { "id": "start", "if": "state.sunEnd == 0", "next": "late", "otherwise": "given" },
+        { "id": "late",
+          "text": "This morning the clouds have gone, and there is a stripe of real sunlight on the road. It is warm on the back of the hand. In Betygala the hooks are still empty. She has come back all the same.",
+          "do": [ { "clear": "hammer" }, { "endQuest": "sun", "outcome": "failed", "entry": "late" } ], "next": "with-you" },
+        { "id": "with-you", "if": "companion", "next": "parting", "otherwise": "previous" },
+        { "id": "parting",
+          "text": "Mantas stands in the light with his eyes shut. \"So she did not need us,\" he says at last. He is quiet for a mile. Then he shakes your hands, one after another, and takes the road to Betygala.",
+          "do": { "leaveParty": true }, "next": "previous" },
+        { "id": "given", "if": "state.sunEnd == 3", "next": "told", "otherwise": "hung" },
+        { "id": "told",
+          "text": "This morning there is a stripe of real sunlight on the road. A pedlar who has come from Betygala says that they are very quiet there. \"They go out and look at her,\" he says, \"as if she might want something from them.\"",
+          "next": "previous" },
+        { "id": "hung", "if": "state.sunEnd == 1", "next": "singing", "otherwise": "secret" },
+        { "id": "singing",
+          "text": "This morning there is a stripe of real sunlight on the road. A pedlar who has come from Betygala says that they sang there all night. \"They have a hammer,\" he says. \"They told me what it does. I said that the sun comes back every year. They said yes, exactly.\"",
+          "next": "previous" },
+        { "id": "secret",
+          "text": "This morning there is a stripe of real sunlight on the road. A pedlar who has come from Betygala says that they sang there all night, all but the old smith. \"He sat under his hammer and laughed until he had to wipe his eyes,\" says the pedlar. \"I did not ask.\"",
+          "next": "previous" }
       ]
     }
   ]

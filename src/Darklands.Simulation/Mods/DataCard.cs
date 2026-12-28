@@ -46,8 +46,11 @@ public sealed record CardEffects(int Pfennigs = 0, int Hours = 0)
     /// <summary>What is done after the money and the hours, in order (items, saints; and a do list's money and hours).</summary>
     public IReadOnlyList<CardAction> Actions { get; init; } = [];
 
-    /// <summary>Whether it gives an item (an <c>ifNoRoom</c> needs one).</summary>
-    public bool GivesItem => Actions.Any(a => a is CardAction.GiveItem or CardAction.PayReward { Quest.Reward.Item: not null });
+    /// <summary>Whether someone may join or leave the party (its rows on the screen are then drawn anew).</summary>
+    public bool ChangesTheParty => Actions.Any(a => a is CardAction.JoinParty or CardAction.LeaveParty);
+
+    /// <summary>Whether it gives an item or brings a companion (an <c>ifNoRoom</c> needs one).</summary>
+    public bool GivesItem => Actions.Any(a => a is CardAction.GiveItem or CardAction.JoinParty or CardAction.PayReward { Quest.Reward.Item: not null });
 }
 
 /// <summary>
@@ -286,6 +289,7 @@ public sealed class DataCard(int number, string name, string picture, IReadOnlyL
                     PlaySound(c, chosen.Effects);
                     var given = Apply(c, page.Effects);
                     given &= Apply(c, chosen.Effects);
+                    ShowTheParty(page.Effects.ChangesTheParty || chosen.Effects.ChangesTheParty);
                     next = !given && (chosen.IfNoRoom ?? page.IfNoRoom) is { } noRoom ? noRoom
                         : chosen.Test is { } optionTest && !optionTest.Run(c) ? chosen.Otherwise! : chosen.Next;
                 }
@@ -296,6 +300,7 @@ public sealed class DataCard(int number, string name, string picture, IReadOnlyL
                         c.Screen.Text(page.Block);
                     }
                     next = !Apply(c, page.Effects) && page.IfNoRoom is { } noRoom ? noRoom : page.Next!;
+                    ShowTheParty(page.Effects.ChangesTheParty);
                 }
             }
             if (next is not CardTarget.Page && fought)
@@ -320,6 +325,15 @@ public sealed class DataCard(int number, string name, string picture, IReadOnlyL
         // DIVERGENCE: no original: a mod card whose pages lead round in a circle (chance pages only) is ended here.
         c.Screen.Tell(GameText.Of(GameTextIds.ModCardGoesRound, ("name", name)));
         return c.State.PreviousCard;
+
+        // the party's rows are drawn with the card's picture
+        void ShowTheParty(bool changed)
+        {
+            if (changed && shown)
+            {
+                c.Screen.ShowPicture(picture.Length == 0 ? ModFileNames.NoPicture : picture);
+            }
+        }
     }
 
     /// <summary>

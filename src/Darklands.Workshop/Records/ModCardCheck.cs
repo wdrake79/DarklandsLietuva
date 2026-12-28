@@ -72,6 +72,8 @@ internal static class ModCardCheck
             CardAction.ClearState clear => $"clears state.{clear.Value.Name}{StateAt(clear.Value, clear.At)}",
             CardAction.StartCityState start => $"begins the city state \"{start.State}\" at {string.Join(" and ", start.At.Select(Place))}{(start.ForHours is null ? " until a card ends it" : For(start.ForHours))}",
             CardAction.EndCityState end => $"ends the city state \"{end.State}\" {(end.At is { } at ? "at " + string.Join(" and ", at.Select(Place)) : "everywhere")}",
+            CardAction.JoinParty join => $"{join.Name} joins the party{For(join.Stay)}",
+            CardAction.LeaveParty => "whoever joined by a mod's card leaves the party",
             CardAction.Rejoin => "brings back the members who left the battle's field",
             CardAction.DropAway => "lets the members who left the battle's field go for good",
             CardAction.StartQuest start => $"starts the quest \"{start.Quest.Id}\" at its journal entry \"{start.Entry}\""

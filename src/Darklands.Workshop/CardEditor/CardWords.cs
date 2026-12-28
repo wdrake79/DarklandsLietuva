@@ -397,6 +397,8 @@ internal static partial class CardWords
                     "fame" => $"fame changes by {Plain(value)}",
                     "rejoin" => "the members who left the field come back",
                     "dropAway" => "the members who left the field are lost",
+                    "joinParty" => $"{Plain(value)} joins the party" + (one["for"] is JsonObject stay && stay["days"] is { } stays ? $" for {Plain(stays)} days" : ""),
+                    "leaveParty" => "the companion leaves the party",
                     "addSkill" or "addAttribute" or "practice" or "injure" or "heal" or "days" or "until" => $"{key} {Plain(value)}",
                     // the keys that only go with another (count, to, from …) are said with it
                     _ => "",
