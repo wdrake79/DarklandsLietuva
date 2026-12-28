@@ -368,8 +368,10 @@ public sealed class WorldPack
         for (var i = 0; i < _file.Places.Count; i++)
         {
             var place = _file.Places[i];
+            // the first ordinary one of its kind: the game's first village is South Nürn, the only one that opens at the Devil's Bridge
             var like = Enumerable.Range(Location.CityCount, Location.GameCount - Location.CityCount)
-                .First(k => BinaryPrimitives.ReadUInt16LittleEndian(game.AsSpan(2 + PlaceSize * k)) == PlaceKinds[place.Kind]);
+                .Where(k => BinaryPrimitives.ReadUInt16LittleEndian(game.AsSpan(2 + PlaceSize * k)) == PlaceKinds[place.Kind])
+                .GroupBy(k => BinaryPrimitives.ReadUInt16LittleEndian(game.AsSpan(2 + PlaceSize * k + 0x0C))).MaxBy(g => g.Count())!.First();
             Lay(Record(Location.CityCount + i), like, place.Name, place.X, place.Y, place.Size);
         }
         return file;

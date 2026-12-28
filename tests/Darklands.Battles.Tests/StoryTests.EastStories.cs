@@ -63,6 +63,19 @@ public sealed partial class StoryTests
     }
 
     [Fact]
+    public void A_village_of_the_eastern_map_opens_its_square()
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        const int Village = 8, Square = 0x85;
+        var villages = new Journey().State.Locations.Where(p => p.Icon == Village).ToList();
+        Assert.NotEmpty(villages);
+        Assert.All(villages, v => Assert.Equal(Square, v.ArrivalCard));
+    }
+
+    [Fact]
     public void A_party_that_has_been_abroad_keeps_its_passage()
     {
         if (Files is null)
