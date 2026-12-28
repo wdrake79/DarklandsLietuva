@@ -18,10 +18,25 @@ Königsberg sell the passage back.
 
 ## The eastern map
 
-`worlds/lithuania` runs from Elbing and Königsberg to Vilnius, and from Navahrudak to the north of Samogitia: 21 towns and 142 other
-places. It is a **first draft**. Coast, lakes and great rivers are real (Natural Earth, public domain), and towns and castles stand at
-their real longitude and latitude. Woods, marshes and fields are a guess at the land around 1400, with the Great Wilderness between Prussia
-and Lithuania. The robber castles, tombs, lairs and inns are invented, and some of the crossings over the Nemunas stand for ferries.
+`worlds/lithuania` runs from Elbing, Warsaw and Riga to Smolensk, and south to Brest, Pinsk and Gomel: 50 towns and 284 other places on
+307 by 676 squares (the original's map has 327 by 931). It is a **first draft**. Coast, lakes and great rivers are real (Natural Earth,
+public domain, without today's reservoirs), and towns and castles stand at their real longitude and latitude. Woods, marshes and fields
+are a guess at the land around 1400, with the Great Wilderness between Prussia and Lithuania and the marshes along the Pripet. The robber
+castles, tombs, lairs and inns are invented, and some of the crossings over the great rivers stand for ferries.
+
+How far the Grand Duchy reaches follows the map "Lithuania at the Time of Vytautas the Great" in A. Šapoka, *Lithuania Through the Ages*
+(Munich, 1948). Its towns within our map are all on it. The game shows no border: whose land it is, a town's lord says.
+
+| Lord | Towns |
+|---|---|
+| Teutonic Order, Ermland | Prussia with Memel, down to Neidenburg and Strasburg |
+| Livonian Order, Archbishop of Riga | Riga, Libau, Mitau, Goldingen, Kokenhusen |
+| Grand Duke Vytautas | Lithuania; Samogitia under its elder; Grodno, Brest, Minsk, Polotsk, Vitebsk, Smolensk and the Dnieper towns |
+| princes under the Grand Duke | Mstislavl, Slutsk, Kobrin, Pinsk |
+| Duke of Mazovia, Bishop of Plock | Warsaw, Plock, Lomza, Pultusk |
+
+**Beyond this map** the book's Lithuania goes on south to Volhynia, Kiev, Podolia and the Black Sea, and east to Viasma, Briansk and Mtsensk.
+That is another map's worth of land. A passage between two maps of our own is not built yet: today each leads to the game's map.
 
 No new cards are written for it yet: its towns, castles and villages play as those of the game they are like, so a Lithuanian lord may still
 have a German title.

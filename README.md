@@ -8,7 +8,7 @@ with this version here, not to Walpurgis. Licence: GPL-3.0-or-later, as Walpurgi
 **You need your own copy of Darklands.** This repository holds none of its files, and none may be added.
 
 What is new so far: the game can hold more than one map, and a party can sail between them. From Danzig a boat goes to Königsberg,
-on a first draft of a map that reaches Vilnius, and back ([docs/WORLDS.md](docs/WORLDS.md)).
+on a first draft of a map of Prussia, Livonia and the Grand Duchy of Lithuania as far as Smolensk, and back ([docs/WORLDS.md](docs/WORLDS.md)).
 
 Everything below is Walpurgis's own description; its links and downloads are Walpurgis's, not this version's.
 
