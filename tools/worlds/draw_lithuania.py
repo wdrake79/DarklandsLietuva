@@ -240,7 +240,7 @@ PLACES = {
 }
 
 # the places the stories name (docs/WORLDS.md "Stories"), with their ids: an id never changes once players have it
-IDS = {"Kernave": "kernave"}
+IDS = {"Kernave": "kernave", "Maisiagala": "maisiagala", "Raven's Rest": "ravens-rest"}
 
 # from town to town and place to place: each road seeks its own way over the land between
 ROADS = [["elbing", "Tolkemit", "Frauenburg", "braunsberg", "Heiligenbeil", "Brandenburg", "koenigsberg"], ["koenigsberg", "Tapiau", "wehlau", "Norkitten", "Insterburg"],

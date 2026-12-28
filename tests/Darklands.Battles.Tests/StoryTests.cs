@@ -406,11 +406,176 @@ public sealed class StoryTests
         Assert.Equal((1, 1, 0L), (game.Carried(Wax), game.Carried(Amber), s.Party.Purse.TotalPfennigs));
 
         var lines = new ModAttachments(game.Mods.Attachments, new CardContext(s, game.World, new Choices()));
-        Assert.Single(lines.At(0x15)!);
+        Assert.Equal(2, lines.At(0x15)!.Count);
         s.CurrentLocation = Vilnius + 1;
         Assert.Null(lines.At(0x15));
         (s.CurrentLocation, s.Worlds.Current) = (Vilnius, WorldTravel.Home);
         Assert.Null(lines.At(0x15));
+    }
+
+    // the women of the grove, up to the evening the oak came down; the leg is looked at by a healer, or not
+    private static Journey OakDown(bool castDown = false, params int[] leg)
+    {
+        var game = new Journey();
+        var s = game.State;
+        game.Told.Write("castDown", null, castDown ? 1 : 0, null);
+        foreach (var member in s.Party.Slots)
+        {
+            member[Skill.Healing] = leg.Length > 0 ? 30 : 29;
+        }
+        s.CurrentLocation = Vilnius;
+        Assert.Equal([367, 368], Offered(game, 0x15));
+        Assert.Empty(Offered(game, 0x1B));
+        game.Play(368, 0, castDown ? [0] : [0, 0]);
+        Assert.Equal(1, Value(game, "stage"));
+        Assert.Equal([367], Offered(game, 0x15));
+
+        s.CurrentLocation = Lithuania.NumberOf("maisiagala")!.Value;
+        Assert.Equal([369], Offered(game, 0x85));
+        var oak = new Choices(leg.Length > 0 ? leg : [1]);
+        game.Play(369, 0, oak);
+        Assert.Equal((leg.Length > 0 ? leg.Length : 1, 2), (oak.Taken, Value(game, "stage")));
+        Assert.Empty(Offered(game, 0x85));
+        s.CurrentLocation = Vilnius;
+        return game;
+    }
+
+    private static int Value(Journey game, string name) => game.Told.Read(name, null, ModStates.HourNumber(game.State.Date));
+
+    // the story's lines on one of the game's menus, by their cards' numbers
+    private static List<int> Offered(Journey game, int menu) =>
+        [.. (new ModAttachments(game.Mods.Attachments, new CardContext(game.State, game.World, new Choices())).At(menu) ?? [])
+            .Select(l => Enumerable.Range(366, 20).First(n => game.Mods.Cards.NumberOf("old-faith", n) == l.Card))];
+
+    // the card the story brings by itself now, or none
+    private static bool AxesDue(Journey game) => new ModEvents(game.Mods.Events, new CardContext(game.State, game.World, new Choices())).OnTheRoad() is not null;
+
+    [Theory]
+    [InlineData(new[] { 0, 0 }, 10, -5)]
+    [InlineData(new[] { 0, 1 }, 0, 15)]
+    [InlineData(new[] { 0, 2 }, 0, 0)]
+    [InlineData(new int[0], 0, 0)]
+    public void What_is_said_of_the_leg_weighs_at_the_hearing(int[] leg, int plea, int bargain)
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        foreach (var (option, won, path, fate) in new[] { (0, true, 1, 1), (0, false, 1, 2), (1, true, 3, 3), (1, false, 1, 2) })
+        {
+            var game = OakDown(leg: leg);
+            var s = game.State;
+            foreach (var member in s.Party.Slots)
+            {
+                (member[Attribute.Charisma], member[Skill.SpeakCommon], member[Skill.Religion]) = (30, 50, 40);
+            }
+            Assert.Equal([371], Offered(game, 0x1B));
+            var chance = option == 0 ? 40 + plea : 25 + bargain;
+            game.Play(371, won ? chance : chance + 1, option);
+            Assert.Equal((path, fate, 3), (Value(game, "path"), Value(game, "fate"), Value(game, "stage")));
+            // it is settled: no hearing, no lodging, and no axes later
+            Assert.Empty(Offered(game, 0x1B));
+            Assert.Empty(Offered(game, 0x13));
+            Core.Rules.TimePassage.AdvanceDays(s, 20);
+            Assert.False(AxesDue(game));
+
+            s.CurrentLocation = Kernave;
+            game.Told.Write("met", null, 1, null);
+            var before = game.Standing;
+            if (fate == 2)
+            {
+                Assert.Equal(12, game.Play(366, 0));
+            }
+            else
+            {
+                Assert.Equal(12, game.Play(366, 0, Leave));
+                Assert.Equal(12, game.Play(366, 0, Leave));
+                Assert.Equal(before + (fate == 1 ? 10 : 3), game.Standing);
+            }
+        }
+    }
+
+    [Fact]
+    public void The_axemen_are_guarded_or_sent_home()
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        foreach (var castDown in new[] { false, true })
+        {
+            var game = OakDown(castDown);
+            var s = game.State;
+            // after the altar was overturned only Jerome asks
+            Assert.Equal(castDown ? [] : [371], Offered(game, 0x1B));
+            Assert.Equal([370], Offered(game, 0x13));
+            game.Play(370, 0, 0);
+            Assert.Empty(Offered(game, 0x1B));
+            s.CurrentLocation = Kernave;
+            Assert.NotNull(new ModArrivals(game.Mods.Arrivals, new CardContext(s, game.World, new Choices())).At(Kernave));
+            var purse = s.Party.Purse.TotalPfennigs;
+            Assert.Equal(12, game.Play(366, 0, 0));
+            Assert.Equal((2, 2, 0), (Value(game, "path"), Value(game, "fate"), game.Standing));
+            Assert.Equal(12, game.Play(366, 0));
+            s.CurrentLocation = Vilnius;
+            Assert.Equal([370], Offered(game, 0x13));
+            var virtue = game.Leader[Skill.Virtue];
+            game.Play(370, 0);
+            Assert.Equal(5 * 240, s.Party.Purse.TotalPfennigs - purse);
+            Assert.True(game.Leader[Skill.Virtue] > virtue);
+            Assert.Empty(Offered(game, 0x13));
+        }
+
+        var turned = OakDown();
+        turned.Play(370, 0, 0);
+        turned.State.CurrentLocation = Kernave;
+        // a first try fails, and the party goes back to the road; the second one is heard
+        Assert.Equal(12, turned.Play(366, 99, 1, 2));
+        Assert.Equal(12, turned.Play(366, 0, 1));
+        Assert.Equal((1, 1), (Value(turned, "path"), Value(turned, "fate")));
+    }
+
+    [Fact]
+    public void The_axes_reach_Kernave_in_fourteen_days_or_in_twice_that()
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        // nothing is done
+        var game = OakDown();
+        Core.Rules.TimePassage.AdvanceDays(game.State, 13);
+        Assert.False(AxesDue(game));
+        Core.Rules.TimePassage.AdvanceDays(game.State, 1);
+        Assert.True(AxesDue(game));
+        game.Play(372, 0);
+        Assert.Equal((2, 0), (Value(game, "fate"), Value(game, "path")));
+        Assert.False(AxesDue(game));
+
+        // the axes are hidden, and nobody knows by whom
+        game = OakDown();
+        game.Play(370, 0, 3);
+        Assert.Equal((1, 0, 23), (Value(game, "hid"), Value(game, "plea"), game.State.Date.Hour));
+        Core.Rules.TimePassage.AdvanceDays(game.State, 14);
+        Assert.True(AxesDue(game));
+        game.Play(372, 0);
+        Assert.Equal(0, Value(game, "fate"));
+        Assert.Equal([371], Offered(game, 0x1B));
+        Core.Rules.TimePassage.AdvanceDays(game.State, 13);
+        Assert.False(AxesDue(game));
+        Core.Rules.TimePassage.AdvanceDays(game.State, 1);
+        Assert.True(AxesDue(game));
+        game.Play(372, 0);
+        Assert.Equal((2, 1), (Value(game, "fate"), Value(game, "path")));
+
+        // the party is found out: no more time, and less trust
+        game = OakDown();
+        game.Play(370, 99, 3);
+        Assert.Equal((-20, -20), (Value(game, "plea"), Value(game, "bargain")));
+        game.Play(370, 0);
+        Core.Rules.TimePassage.AdvanceDays(game.State, 14);
+        game.Play(372, 0);
+        Assert.Equal(2, Value(game, "fate"));
     }
 
     // a story marks a game only once the party has met it: before that the files are those of a game without stories
