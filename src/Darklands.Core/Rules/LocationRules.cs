@@ -120,8 +120,8 @@ public static class LocationRules
             37 => s.Locations[loc].Recorded[0],
             38 => s.Locations[loc].Mark,
             39 => Here().CacheHandle != -1 ? 1 : 0,
-            40 => (Here().Flags & Location.UprisingFlag) != 0 ? city.OtherCityType : city.CityType,
-            41 => (Here().Flags & Location.UprisingFlag) != 0 ? city.CityType : city.OtherCityType,
+            40 => s.Here is not null && (FlagsSeen(s, s.CurrentLocation) & Location.UprisingFlag) != 0 ? city.OtherCityType : city.CityType,
+            41 => s.Here is not null && (FlagsSeen(s, s.CurrentLocation) & Location.UprisingFlag) != 0 ? city.CityType : city.OtherCityType,
             >= 0 and <= 41 => 0,
             _ => what,
         };

@@ -348,8 +348,7 @@ public static class TextVariables
     private static string LordTitle(CardContext c, string name)
     {
         var city = c.State.City;
-        var here = c.State.Here;
-        var risen = here is not null && (here.Flags & Location.UprisingFlag) != 0;   // DIVERGENCE: no location counts as not risen (the original reads locations[-1])
+        var risen = c.State.Here is not null && (LocationRules.FlagsSeen(c.State, c.State.CurrentLocation) & Location.UprisingFlag) != 0;   // DIVERGENCE: no location counts as not risen (the original reads locations[-1])
         var kind = risen ? city.OtherCityType : city.CityType;
         return kind switch
         {

@@ -83,7 +83,11 @@ internal static class NewPlaceSaves
 
     /// <summary>The place of a key <see cref="KeyOf"/> wrote, or null.</summary>
     public static int? FromKey(GameState state, string key) =>
-        int.TryParse(key, NumberStyles.None, CultureInfo.InvariantCulture, out var n) ? n < state.GamePlaceCount ? n : null : NewPlaces.Find(state.Locations, key);
+        int.TryParse(key, NumberStyles.None, CultureInfo.InvariantCulture, out var n) ? n < state.GamePlaceCount || IsOfOurMaps(n) ? n : null : NewPlaces.Find(state.Locations, key);
+
+    // Not in the original: a place of a map of our own (docs/WORLDS.md), whose values are kept under that map's numbers
+    private static bool IsOfOurMaps(int key) =>
+        key / Core.Worlds.WorldTravel.PlaceKeys is >= 1 and <= Core.Worlds.WorldRules.MostWorlds && key % Core.Worlds.WorldTravel.PlaceKeys < Location.GameCount;
 
     /// <summary>The <c>newPlaces</c> object of a game being saved, empty when there is nothing to remember.</summary>
     /// <param name="newItems">The played mods' new items (<see cref="SaveMods.NewItems"/>), of which a place's things may be.</param>

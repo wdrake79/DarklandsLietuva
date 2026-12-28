@@ -320,7 +320,7 @@ internal sealed class WorldJoin
                 {
                     case InvocationExpressionSyntax inv when model.GetSymbolInfo(inv).Symbol is IMethodSymbol m:
                         Invocation(inv, m, model, project);
-                        if (project is "Darklands.Core" or "Darklands.Simulation" && StateCatalog.ReadsPlaceFlags(m))
+                        if (StateCatalog.ReadsPlaceFlags(m) && (project is "Darklands.Core" or "Darklands.Simulation" || SharedCardHelper(inv, model, project)))
                         {
                             // the same read as s.Locations[i].Flags below
                             RuleReaders.Add((StateCatalog.PlaceFlags, RuleRead(inv, model)));

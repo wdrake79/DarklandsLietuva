@@ -25,6 +25,9 @@ public enum CityConditions
 
     /// <summary>The city's fair is on, whatever the day (<c>place-query</c> 35).</summary>
     Fair = 16,
+
+    /// <summary>The city is held by its other lord: location flag 0x80, as after an uprising (the lord's title, the city's kind, the gossip).</summary>
+    OtherLord = 32,
 }
 
 /// <summary>
@@ -122,7 +125,11 @@ public sealed class CityStates(GameState game, IReadOnlyList<CityState> states, 
     }
 
     /// <summary>The place flags the game sees: the place's own <paramref name="flags"/> with those of the states on there.</summary>
-    public int FlagsSeen(int place, int flags) => flags | (int)(ConditionsAt(place) & (CityConditions.Precautions | CityConditions.Siege));
+    public int FlagsSeen(int place, int flags)
+    {
+        var on = ConditionsAt(place);
+        return flags | (int)(on & (CityConditions.Precautions | CityConditions.Siege)) | (on.HasFlag(CityConditions.OtherLord) ? Location.UprisingFlag : 0);
+    }
 
     /// <summary>Whether the game sees an event of <paramref name="kind"/> at a place because of a state: the guards' alert, or the ban.</summary>
     public bool EventSeen(int kind, int place) => kind switch

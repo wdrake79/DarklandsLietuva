@@ -20,7 +20,7 @@ namespace Darklands.Battles.Tests;
 /// The stories told on the maps of our own (docs/WORLDS.md "Stories"): scenes that know the map, a scene on arriving at a place, what a
 /// story may not do, the mark in a saved game; and the first one, the keeper of the grove at Kernavė (stories/old-faith).
 /// </summary>
-public sealed class StoryTests
+public sealed partial class StoryTests
 {
     private static readonly GameFiles? Files =
         Darklands.Platform.LocalPaths.Get("game", "DARKLANDS_DIR") is { } folder && GameFiles.IsGameFolder(folder) ? new GameFiles(folder) : null;
@@ -123,8 +123,8 @@ public sealed class StoryTests
             return;
         }
         var game = new Journey();
-        Assert.Equal(Stories.Count, game.Mods.Played.Count);
-        Assert.All(game.Mods.Played, m => Assert.Empty(m.Warnings));
+        Assert.True(Stories.Count == game.Mods.Played.Count, string.Join("\n", game.Mods.Log));
+        Assert.True(game.Mods.Played.All(m => m.Warnings.Count == 0), string.Join("\n", game.Mods.Played.SelectMany(m => m.Warnings)));
     }
 
     // a card screen that takes the options it is told, by their number on the page
@@ -608,7 +608,8 @@ public sealed class StoryTests
 
             // without the stories' folder: the game's own altar, and the player is told
             var without = new SaveFolder(folder.FullName).Load(name, game.World);
-            Assert.Equal((Altar, "old-faith"), (without.State.CurrentCard, Assert.Single(without.Mods.MissingMods).Id));
+            Assert.Equal(Altar, without.State.CurrentCard);
+            Assert.Contains("old-faith", without.Mods.MissingMods.Select(m => m.Id));
         }
         finally
         {

@@ -14,6 +14,9 @@ namespace Darklands.Simulation.Mods;
 /// <param name="Pictures">The mod's own pictures its menus show.</param>
 public sealed record CityStateEntry(CityState Look, string Title, IReadOnlyList<ModPicture> Pictures)
 {
+    /// <summary>When and where it is on by the calendar, or null: only where a card begins it.</summary>
+    public CityStateDates? Dates { get; init; }
+
     /// <summary>The mod's id.</summary>
     public string Mod => Look.Owner;
 
@@ -34,7 +37,20 @@ public sealed record CityStateEntry(CityState Look, string Title, IReadOnlyList<
         ("alert", CityConditions.Alert, "on its guard"),
         ("ban", CityConditions.Ban, "looking for the party"),
         ("fair", CityConditions.Fair, "holding a fair"),
+        ("otherLord", CityConditions.OtherLord, "held by its other lord"),
     ];
+}
+
+/// <summary>
+/// When and where a city state is on by the calendar (<c>"dates"</c> and <c>"in"</c>, docs/MODS.md "City states"): from hour to hour, at the
+/// places given, wherever the party is and whether or not a card ran. Nothing of it is saved.
+/// </summary>
+/// <param name="Times">The hours (<see cref="ModStates.HourNumber"/>) it is on from and until.</param>
+/// <param name="Places">The places, by their key (<see cref="Core.Worlds.WorldTravel.PlaceKey"/>).</param>
+public sealed record CityStateDates(IReadOnlyList<(int From, int Until)> Times, IReadOnlySet<int> Places)
+{
+    /// <summary>Whether it is on at a place at an hour.</summary>
+    public bool On(int? place, int hour) => place is { } p && Places.Contains(p) && Times.Any(t => hour >= t.From && hour < t.Until);
 }
 
 /// <summary>Builds the game's layer of city states (<see cref="CityStates"/>) from the played mods' declarations.</summary>
@@ -61,13 +77,15 @@ public static class ModCityStates
         }
         bool Began(Location place, IReadOnlyList<Location> places) =>
             place.Index < places.Count && places[place.Index].ArrivalCard == place.ArrivalCard;
-        return new CityStates(game, [.. entries.Select(e => e.Look)], (state, place) => IsOn(game, state, place),
+        var dates = entries.Where(e => e.Dates is not null).ToDictionary(e => (e.Mod, e.Id), e => e.Dates!);
+        return new CityStates(game, [.. entries.Select(e => e.Look)], (state, place) => IsOn(game, state, place)
+                || dates.TryGetValue((state.Owner, state.Id), out var on) && on.On(Core.Worlds.WorldTravel.PlaceKey(game.Worlds.Number, place), ModStates.HourNumber(game.Date)),
             place => Began(place, world) || Began(place, original));
     }
 
     /// <summary>Whether a card of the mod started the state at a place and it has not ended.</summary>
     public static bool IsOn(GameState game, CityState state, int place) =>
-        ModStates.All(game).TryGetValue(state.Owner, out var mod) && mod.Read(state.Id, place, ModStates.HourNumber(game.Date)) != 0;
+        ModStates.All(game).TryGetValue(state.Owner, out var mod) && mod.Read(state.Id, Core.Worlds.WorldTravel.PlaceKey(game.Worlds.Number, place), ModStates.HourNumber(game.Date)) != 0;
 
     /// <summary>The way in's cards a menu entry changes, with the hours: both cards of a place that has one for the night, its one card at the hours asked for.</summary>
     internal static IEnumerable<(int Card, bool? ByDay)> Cards(WayIn way, AttachmentTime when) =>
@@ -90,7 +108,7 @@ public abstract partial record CardAction
             var now = ModStates.HourNumber(c.State.Date);
             foreach (var place in At)
             {
-                ModStates.Of(c.State, Mod).Write(State, place.Location(c), 1, ForHours is { } hours ? now + hours : null);
+                ModStates.Of(c.State, Mod).Write(State, place.Key(c), 1, ForHours is { } hours ? now + hours : null);
             }
             return true;
         }
@@ -102,7 +120,7 @@ public abstract partial record CardAction
         public override bool Apply(CardContext c)
         {
             var mod = ModStates.Of(c.State, Mod);
-            foreach (var place in At?.Select(p => p.Location(c)).ToList() ?? [.. mod.Places.Keys])
+            foreach (var place in At?.Select(p => p.Key(c)).ToList() ?? [.. mod.Places.Keys])
             {
                 mod.Write(State, place, 0, null);
             }

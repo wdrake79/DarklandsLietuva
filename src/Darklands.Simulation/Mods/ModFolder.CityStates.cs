@@ -1,5 +1,6 @@
 using System.Text.Json;
 using Darklands.Cards;
+using Darklands.Core;
 using Darklands.Core.Rules;
 using Darklands.Core.World;
 
@@ -16,7 +17,7 @@ public sealed partial class ModFolder
 
     private const string CityStateExample = "{ \"besieged\": { \"title\": \"Under siege\", \"conditions\": [\"siege\"] } }";
 
-    private static readonly string[] CityStateKeys = ["title", "arrival", "conditions", "prices", "closedShops", "menus", "//"];
+    private static readonly string[] CityStateKeys = ["title", "arrival", "conditions", "prices", "closedShops", "menus", "dates", "in", "//"];
 
     private static readonly string[] CityMenuKeys = ["at", "when", "hide", "text", "picture", "pictureFallback", "smallPicture", "lightText", "//"];
 
@@ -25,7 +26,7 @@ public sealed partial class ModFolder
     /// companion file keeps it. Done before the cards are read; what is wrong with a state is said by <see cref="ReadCityStates"/>.
     /// </summary>
     /// <returns>The states a card may start.</returns>
-    private static HashSet<string> DeclareCityStates(JsonElement root, string id, Dictionary<string, StateValue> state, List<string> problems)
+    private static HashSet<string> DeclareCityStates(JsonElement root, string id, Dictionary<string, StateValue> state, CardReader values, List<string> problems)
     {
         var names = new HashSet<string>(StringComparer.Ordinal);
         if (!root.TryGetProperty("cityStates", out var declared))
@@ -55,9 +56,10 @@ public sealed partial class ModFolder
             else
             {
                 names.Add(one.Name);
-                state[one.Name] = new StateValue(id, one.Name, StateKind.Flag, PerPlace: true);
+                state[one.Name] = new StateValue(id, one.Name, StateKind.Flag, PerPlace: true) { Dates = values.CityStateDates(one.Value, $"{id}: city state \"{one.Name}\"") };
             }
         }
+        problems.AddRange(values.Problems);
         return names;
     }
 
@@ -80,9 +82,9 @@ public sealed partial class ModFolder
                     continue;
                 }
                 states.Add(read);
-                if (!values.CityStatesStarted.Contains(name))
+                if (!values.CityStatesStarted.Contains(name) && read.Dates is null)
                 {
-                    warnings.Add($"{where} never begins: no card starts it with \"cityState\"");
+                    warnings.Add($"{where} never begins: no card starts it with \"cityState\", and it has no \"dates\"");
                 }
                 if (read.Look.Conditions.HasFlag(CityConditions.Siege | CityConditions.Precautions))
                 {
@@ -125,7 +127,7 @@ public sealed partial class ModFolder
             }
             if (e.EnumerateObject().Select(p => p.Name).FirstOrDefault(n => !CityStateKeys.Contains(n)) is { } unknown)
             {
-                return Fail<CityStateEntry>($"{where} knows title, arrival, conditions, prices, closedShops and menus, not \"{unknown}\"");
+                return Fail<CityStateEntry>($"{where} knows title, arrival, conditions, prices, closedShops, menus, dates and in, not \"{unknown}\"");
             }
             var title = Text(e, "title") ?? name;
             int? arrival = null;
@@ -161,7 +163,50 @@ public sealed partial class ModFolder
             {
                 Conditions = conditions, ArrivalCard = arrival, Prices = prices, ClosedShops = closed.ToHashSet(StringComparer.Ordinal), Menus = menus,
             };
-            return new CityStateEntry(look, title, pictures);
+            return new CityStateEntry(look, title, pictures) { Dates = state[name].Dates };
+        }
+
+        /// <summary>
+        /// The <c>dates</c> and <c>in</c> of a city state: <c>[{ "from": { "day": 13, "month": 3, "year": 1401 }, "until": { ... } }]</c> and a
+        /// list of places. Null without them, or with the problem in <see cref="Problems"/>.
+        /// </summary>
+        public CityStateDates? CityStateDates(JsonElement state, string where)
+        {
+            const string Example = "\"dates\": [{ \"from\": { \"day\": 13, \"month\": 3, \"year\": 1401 }, \"until\": { \"day\": 22, \"month\": 5, \"year\": 1404 } }]";
+            if (state.ValueKind != JsonValueKind.Object || (!state.TryGetProperty("dates", out var dates) & !state.TryGetProperty("in", out var at)))
+            {
+                return null;
+            }
+            if (dates.ValueKind != JsonValueKind.Array || dates.GetArrayLength() == 0 || at.ValueKind != JsonValueKind.Array)
+            {
+                return Fail<CityStateDates>($"{where}: \"dates\" and \"in\" go together: {Example}, \"in\": [\"lithuania:raseiniai\"]");
+            }
+            var times = new List<(int, int)>();
+            foreach (var one in dates.EnumerateArray())
+            {
+                if (one.ValueKind != JsonValueKind.Object || one.EnumerateObject().Any(p => p.Name is not ("from" or "until"))
+                    || Hour(one, "from") is not { } from || Hour(one, "until") is not { } until || until <= from)
+                {
+                    return Fail<CityStateDates>($"{where}: {Example}: each day with its month (1 to 12) and year (1400 to 1600), the later one last");
+                }
+                times.Add((from, until));
+            }
+            if (ReadPlaces(at, $"{where}: \"in\"") is not { } places)
+            {
+                return null;
+            }
+            if (places.Any(p => p.Index < 0))
+            {
+                return Fail<CityStateDates>($"{where}: \"in\" names its places: \"city:12\", \"lithuania:raseiniai\"");
+            }
+            return new CityStateDates(times, places.Select(p => Core.Worlds.WorldTravel.PlaceKey(p.World?.Number ?? 0, p.Index)).ToHashSet());
+
+            static int? Hour(JsonElement holder, string key) =>
+                holder.TryGetProperty(key, out var on) && on.ValueKind == JsonValueKind.Object && on.EnumerateObject().Count() == 3
+                    && on.TryGetProperty("day", out var d) && WholeNumber(d, out var day) && on.TryGetProperty("month", out var m) && WholeNumber(m, out var month)
+                    && on.TryGetProperty("year", out var y) && WholeNumber(y, out var year)
+                    && year is >= 1400 and <= 1600 && month is >= 1 and <= 12 && day >= 1 && day <= Core.Time.GameDate.DaysInMonth(month - 1)
+                    ? ModStates.HourNumber(new Core.Time.GameDate(0, (short)day, (short)(month - 1), (short)year)) : null;
         }
 
         // a list of words, each one of those known and named once; empty when left out
@@ -342,7 +387,7 @@ public sealed partial class ModFolder
                 return new CardAction.EndCityState(mod, name, places);
             }
             CityStatesStarted.Add(name);
-            if (places.Any(p => p.NewPlaceId is null))
+            if (places.Any(p => p.NewPlaceId is null && p.World is null))
             {
                 CityStatesInTheGamesPlaces.Add(name);
             }
@@ -358,7 +403,7 @@ public sealed partial class ModFolder
         {
             if (at.ValueKind != JsonValueKind.Array)
             {
-                return ReadPlace(at, where) is { } one ? [one] : null;
+                return ReadPlace(at, where, onOurMaps: true) is { } one ? [one] : null;
             }
             if (at.GetArrayLength() == 0)
             {
@@ -367,7 +412,7 @@ public sealed partial class ModFolder
             var places = new List<CardPlace>();
             foreach (var one in at.EnumerateArray())
             {
-                if (ReadPlace(one, where) is not { } place)
+                if (ReadPlace(one, where, onOurMaps: true) is not { } place)
                 {
                     return null;
                 }

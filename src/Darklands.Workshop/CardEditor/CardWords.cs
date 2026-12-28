@@ -388,6 +388,7 @@ internal static partial class CardWords
                     "startQuest" => $"starts the quest “{Plain(value)}”" + (one["expires"] is JsonObject e && e["days"] is { } days ? $", {Plain(days)} days to do it" : ""),
                     "journal" => $"the quest “{Plain(value)}”'s journal moves on" + (one["entry"] is { } entry ? $" (“{Plain(entry)}”)" : ""),
                     "endQuest" => $"ends the quest “{Plain(value)}”" + (one["outcome"] is { } outcome ? $" ({Plain(outcome)})" : ""),
+                    "sail" => $"takes the party by ship to the map {Plain(value)}",
                     "payReward" => $"pays the reward of the quest “{Plain(value)}”",
                     "later" => $"another card (“{Plain(value)}”) comes {EventWords.Time(one["in"])} later",
                     "cityState" => $"the state “{Plain(value)}” begins{StatePlaces(one["at"], names)}{StateTime(one["for"])}",

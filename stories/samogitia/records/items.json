@@ -1,0 +1,4 @@
+{
+  // from the commander of Memel to the Livonian Order, through the country that lies between them
+  "samogitia:letter": { "kind": "trinket", "name": "Sealed letter", "shortName": "Letter", "value": 1, "notTraded": true }
+}

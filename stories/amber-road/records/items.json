@@ -1,0 +1,9 @@
+// What passes from hand to hand in The Amber Road. The amber itself is the Old Faith's, so that ten pieces from the smugglers can be laid down in a grove too.
+{
+  // a finger bone of St. Adalbert, bishop of Prague, killed in Prussia in 997
+  "amber-road:bone": { "kind": "trinket", "name": "St.Adalbert's bone", "shortName": "Relic", "value": 1, "notTraded": true },
+  // given by the old man to whoever promises to take the bone home; the old believers of the east know it
+  "amber-road:oak-token": { "kind": "trinket", "name": "Oak token", "shortName": "Oak token", "value": 1, "notTraded": true },
+  // given by the knight of Marienburg to those who helped him; the Order's men in the east honour it
+  "amber-road:safe-conduct": { "kind": "trinket", "name": "Order's safe-conduct", "shortName": "Safecond.", "value": 1, "notTraded": true }
+}

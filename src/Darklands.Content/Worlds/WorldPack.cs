@@ -298,6 +298,9 @@ public sealed class WorldPack
         return city >= 0 ? city : place >= 0 ? Location.CityCount + place : null;
     }
 
+    /// <summary>The id of the town or place of that number, empty when it has none.</summary>
+    public string IdOf(int number) => (number < Location.CityCount ? _file.Cities.ElementAtOrDefault(number)?.Id : _file.Places.ElementAtOrDefault(number - Location.CityCount)?.Id) ?? "";
+
     private int CityNumber(string id) => _file.Cities.IndexOf(CityOf(id));
 
     /// <summary>
@@ -414,6 +417,12 @@ public sealed class WorldPack
                 Word(record, 0x4A + 2 * k, k < city.Docks.Count ? CityNumber(city.Docks[k]) : -1);
             }
             Word(record, 0x56, number + 1);
+            if (city.ChangesHands)
+            {
+                // both kinds 0: whoever holds it, its leader or its ruler, is a lord called by name
+                Word(record, 0x58, 0);
+                Word(record, 0x5A, 0);
+            }
             for (var k = 0; k < CityNames.Length; k++)
             {
                 var at = record.Slice(0x6E + 32 * k, 32);
@@ -465,6 +474,10 @@ public sealed class WorldPack
     {
         public string? FullName { get; init; }
         public int? Size { get; init; }
+
+        /// <summary>A story may give the city to its <c>ruler</c> for a time (docs/MODS.md "City states", <c>otherLord</c>).</summary>
+        public bool ChangesHands { get; init; }
+
         public List<string> Docks { get; init; } = [];
         public Dictionary<string, string> Names { get; init; } = [];
     }

@@ -94,10 +94,10 @@ CITIES = [
      dict(square="Market Square", townHall="Elders' House", fortress="Castle Mound", church="St.Peter and St.Paul", market="Market", inn="Linden")),
     ("kedainiai", "Kedainiai", 23.97, 55.29, 17, 3, [], DUKE, ORDER, "a market village grown into a town on the Nevezis",
      dict(square="Market Square", townHall="Elders' House", church="St.George", market="Market", inn="Honey Pot")),
-    ("raseiniai", "Raseiniai", 23.12, 55.38, 75, 3, [], "Elder of Samogitia", ORDER, "the meeting place of the free men of Samogitia",
-     dict(square="Meeting Ground", townHall="Elders' House", fortress="Elder's Stockade", church="Holy Grove", market="Market", inn="Horse and Saddle")),
-    ("varniai", "Varniai", 22.37, 55.74, 75, 3, [], "Elder of Samogitia", ORDER, "a lakeside town where the old gods are not yet forgotten",
-     dict(square="Market Square", townHall="Elders' House", fortress="Elder's Stockade", church="Holy Grove", market="Market",
+    ("raseiniai", "Raseiniai", 23.12, 55.38, 75, 3, [], ORDER, "Elder of Samogitia", "the meeting place of the free men of Samogitia",
+     dict(square="Meeting Ground", townHall="Elders' House", fortress="Stockade", church="Holy Grove", market="Market", inn="Horse and Saddle")),
+    ("varniai", "Varniai", 22.37, 55.74, 75, 3, [], ORDER, "Elder of Samogitia", "a lakeside town where the old gods are not yet forgotten",
+     dict(square="Market Square", townHall="Elders' House", fortress="Stockade", church="Holy Grove", market="Market",
           inn="Grass Snake")),
     # Livonia
     ("riga", "Riga", 24.106, 56.949, 46, 7, ["memel", "libau", "polotsk"], RIGA, LIVONIA, "the great Hanse port of Livonia, where Archbishop and Order quarrel",
@@ -240,7 +240,10 @@ PLACES = {
 }
 
 # the places the stories name (docs/WORLDS.md "Stories"), with their ids: an id never changes once players have it
-IDS = {"Kernave": "kernave", "Maisiagala": "maisiagala", "Raven's Rest": "ravens-rest"}
+IDS = {"Kernave": "kernave", "Maisiagala": "maisiagala", "Raven's Rest": "ravens-rest", "St.Adalbert": "st-adalbert"}
+
+# the towns that a story gives to their ruler for a time. The Order held Samogitia from the treaty of Salynas (1398), but for the years of the uprisings
+CHANGES_HANDS = {"raseiniai", "varniai"}
 
 # from town to town and place to place: each road seeks its own way over the land between
 ROADS = [["elbing", "Tolkemit", "Frauenburg", "braunsberg", "Heiligenbeil", "Brandenburg", "koenigsberg"], ["koenigsberg", "Tapiau", "wehlau", "Norkitten", "Insterburg"],
@@ -430,7 +433,7 @@ def main():
     for id_, name, lon, lat, like, size, docks, leader, ruler, description, names in CITIES:
         x, y = cell(lon, lat)
         cities.append(dict(id=id_, name=name, like=like, x=x, y=y, exit=None, size=size, docks=docks, description=description,
-                           names=dict(leader=leader, ruler=ruler, **names)))
+                           names=dict(leader=leader, ruler=ruler, **names)) | ({"changesHands": True} if id_ in CHANGES_HANDS else {}))
     places, spots, taken = [], {}, {(c["x"], c["y"]): c["name"] for c in cities}
     for kind, group in PLACES.items():
         for name, lon, lat in group:
