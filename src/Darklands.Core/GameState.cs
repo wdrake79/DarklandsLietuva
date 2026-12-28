@@ -39,6 +39,10 @@ public sealed class GameState
 
     public List<Location> Locations { get; } = [];
 
+    /// <summary>The maps of the game: the one being played, what is kept of the others, and the passages between them.</summary>
+    // Not in the original: Darklands Lituvia's maps (docs/WORLDS.md).
+    public Worlds.WorldTravel Worlds { get; init; } = new();
+
     /// <summary>Index of the location the party is at, or <see cref="Wilderness"/>.</summary>
     public int CurrentLocation { get; set; } = Wilderness;
 

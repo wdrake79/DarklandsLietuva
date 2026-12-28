@@ -327,7 +327,8 @@ public static class LocationRules
         for (var i = 0; i < Location.CityCount && i < s.Locations.Count; i++)
         {
             var p = s.Locations[i];
-            if (p.X == x && p.Y == y && p.Icon == 0)
+            // (an empty slot is only on a map of our own: docs/WORLDS.md)
+            if ((p.X == x && p.Y == y && p.Icon == 0) || p.IsEmptySlot)
             {
                 continue;
             }

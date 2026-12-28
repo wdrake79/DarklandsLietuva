@@ -81,7 +81,7 @@ public sealed record SpotLook(SpotGround Ground, int City, SpotWay Way, SpotWalk
         var ground = GroundOf(map.TerrainAt(column, row));
         var (x, y) = WorldMap.PixelOf(column, row);
         var (nearest, best, dx, dy) = (-1, double.MaxValue, 0, 0);
-        foreach (var city in places.Take(Location.CityCount))
+        foreach (var city in places.Take(Location.CityCount).Where(p => !p.IsEmptySlot))
         {
             var (cx, cy) = WorldMap.PixelOf(city.X, city.Y);
             var distance = Math.Sqrt((double)(cx - x) * (cx - x) + (double)(cy - y) * (cy - y));

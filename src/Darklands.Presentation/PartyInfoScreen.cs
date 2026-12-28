@@ -53,8 +53,16 @@ public sealed class PartyInfoScreen(GameUi ui, PartyPanel panel)
         var canvas = ui.Canvas;
         _nextTabCity = state.InCity ? state.CurrentLocation : LocationRules.NearestCity(state, state.MapPosition.X, state.MapPosition.Y);
         _back = ScreenDrawing.DrawBackground(ui, panel, state.Party, "ptystats");
+        // Not in the original: a map of our own is drawn over the picture's (docs/WORLDS.md)
+        var world = Content.GameData.For(ui.Assets.Files).World;
+        _ownMap = world.World.Length > 0 && world.WorldMapFile() is { } file ? Content.Formats.Maps.WorldMapData.Decode(file) : null;
+        if (_ownMap is { } map)
+        {
+            WorldSmallMap.Draw(canvas, map, state.Locations);
+        }
         // the towns' dots as the picture draws them (before the party marker covers one): the pointer's towns in the player's game
-        _townDots = state.Behaviour.FixPartyInfoTownHover ? TownDots(state) : null;
+        _townDots = _ownMap is { } own ? [.. SmallMapDots.Towns(state).Select(t => WorldSmallMap.Spot(t.X, t.Y, own.Width, own.Height))]
+            : state.Behaviour.FixPartyInfoTownHover ? TownDots(state) : null;
         _newTowns = SmallMapDots.NewTowns(state);
         foreach (var (_, x, y) in _newTowns)
         {
@@ -128,6 +136,11 @@ public sealed class PartyInfoScreen(GameUi ui, PartyPanel panel)
         {
             _nextTabCity = Location.CityCount - 1;
         }
+        // a map of our own has fewer towns, the first of the table (docs/WORLDS.md)
+        while (state.Locations[_nextTabCity].IsEmptySlot)
+        {
+            _nextTabCity = back ? _nextTabCity - 1 : 0;
+        }
         DescribeTown(state, _nextTabCity, 0x7A, 0x32, OriginalWords.TownSizesTab, "exe:DS:3746", "exe:DS:374C");
         if (++_nextTabCity >= Location.CityCount)
         {
@@ -157,6 +170,9 @@ public sealed class PartyInfoScreen(GameUi ui, PartyPanel panel)
     private static int TownUnder(GameState state, int x, int y) =>
         PartyStanding.NearestTown(state, (int)((long)x * 327 / 118), (int)((long)y * 931 / 106));
 
+    /// <summary>The map being played when it is one of our own (docs/WORLDS.md), else null.</summary>
+    private Content.Formats.Maps.WorldMapData? _ownMap;
+
     /// <summary>Each town's dot on the small map as the screen's picture draws it (OriginalBehaviour.FixPartyInfoTownHover).</summary>
     private (int X, int Y)[] TownDots(GameState state) =>
         SmallMapDots.Match(SmallMapDots.Towns(state), SmallMapDots.FindDots(ui.Canvas, MapLeft, MapTop, MapRight, MapBottom),
@@ -166,6 +182,12 @@ public sealed class PartyInfoScreen(GameUi ui, PartyPanel panel)
     private void DrawPartyMarker(GameState state)
     {
         var (x, y) = state.Here is { } place ? (place.X, place.Y) : (state.MapPosition.X, state.MapPosition.Y);
+        if (_ownMap is { } map)
+        {
+            var (left, top) = WorldSmallMap.Spot(x, y, map.Width, map.Height);
+            ScreenDrawing.Overlay(ui, "maploctr", left - WorldSmallMap.MarkerCenter, top - WorldSmallMap.MarkerCenter);
+            return;
+        }
         ScreenDrawing.Overlay(ui, "maploctr", (int)(116L * x / 327) + 0xC8, (int)(106L * y / 931) + 0x46);
     }
 

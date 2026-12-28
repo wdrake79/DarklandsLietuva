@@ -106,6 +106,8 @@
          where the player's own packs and mods go (the makers' examples are the Workshop's, Workshop/examples) -->
     <None Include="$(MSBuildThisFileDirectory)..\..\docs\packs-audio-README.txt" Link="packs\audio\README.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Include="$(MSBuildThisFileDirectory)..\..\docs\mods-README.txt" Link="mods\README.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!-- the maps of our own (docs/WORLDS.md) -->
+    <None Include="$(MSBuildThisFileDirectory)..\..\worlds\**\*" Link="worlds\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
   <!-- the mods guide (docs/MODS.md), beside the program in the build and in every release; a mod is played only when named (on the

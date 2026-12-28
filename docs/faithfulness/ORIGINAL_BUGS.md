@@ -27,7 +27,7 @@ reproduced only. Quirks that are documented only in the remarks of `OriginalBeha
 - **B-126118** `bug`, no fix flag - `src/Darklands.Core/Characters/Creation/CharacterCreation.cs:295` `CharacterCreation.Back`  
   original: `R037+0x4664` (18C8:0004, draft)  
   why: Esc from the childhood attributes goes back to the background list at age 15; a background row then serves the adult occupation of that number (Recruit..Knight), as in the original.
-- **B-047d71** `bug`, flag `FixBankStandingsSaved` - `src/Darklands.Core/GameState.cs:197` `GameState.HanseStanding`  
+- **B-047d71** `bug`, flag `FixBankStandingsSaved` - `src/Darklands.Core/GameState.cs:201` `GameState.HanseStanding`  
   original: `R037+0x2ACE` (1462:2ACE, draft), `R037+0x8ED4` (1C7D:0D24, matched), `R039+0x715A` (165C:51BA, matched)  
   why: so the party's standing with the Fugger, the Medici and the Hanse is lost by saving: a load keeps the last game's (or the start's 0). Fixed (FixBankStandingsSaved): the three are kept in the save's spare header words behind a marker (+0xA7..+0xAE; DKED keeps them, the original's own save clears them). Decision: fix, in Fixed (the user's choice, 2026-11-25, F-1 set 1b).
   decision: fix: in Fixed (the user's choice, 2026-11-25, F-1 set 1b)
@@ -109,7 +109,7 @@ reproduced only. Quirks that are documented only in the remarks of `OriginalBeha
 - **B-55afd6** `bug`, flag `FixHostileUnrestTest` - `src/Darklands.Core/Rules/LocationRules.cs:232` `LocationRules.Hostile`  
   original: `R039+0x00BA` (1462:00BA, matched)  
   why: event-at-place(location-now, 0x13) has its arguments swapped (FixHostileUnrestTest); the three tests short-circuit in this order.
-- **B-e63363** `bug`, no fix flag - `src/Darklands.Core/Rules/LocationRules.cs:385` `LocationRules.FarOfType`  
+- **B-e63363** `bug`, no fix flag - `src/Darklands.Core/Rules/LocationRules.cs:386` `LocationRules.FarOfType`  
   original: `R030+0x28F2` (1462:28F2, draft)  
   why: only the icon is tested: a pagan altar the party has purged (its cards closed, 0x62: PaganAltarOnTheHill) is still chosen as an errand's site, which can then never be done; NearestOfType's flag-4 test does not catch it either.
 - **B-dc949d** `bug`, no fix flag - `src/Darklands.Core/Rules/LootSharing.cs:34` `LootSharing.ReplaceFallenLeader`  
@@ -413,7 +413,7 @@ reproduced only. Quirks that are documented only in the remarks of `OriginalBeha
 - **B-86c8e5** `bug`, flag `FixWelcomeAppointment` - `src/Darklands.Cards/Scripts/S050/FortressByDay.cs:237` `FortressByDay.SeekService`  
   original: `R050+0x2298` (1A06:05B8, matched)  
   why: OriginalBehaviour.FixWelcomeAppointment - the "come back" appointment is never kept: the event names expiry handler 4 (a one-day welcome, event 0x3B) but its flags are 0, so the handler never runs (R029+0x3F30, R050+0x2298).
-- **B-a73a8e** `bug`, no fix flag - `src/Darklands.Cards/Scripts/S051/Docks.cs:154` `Docks.PassageHint`  
+- **B-a73a8e** `bug`, no fix flag - `src/Darklands.Cards/Scripts/S051/Docks.cs:164` `Docks.PassageHint`  
   original: `R051+0x2332` (19F2:0792, matched), `R051+0x2546` (19F2:09A6, matched), `R051+0x275A` (19F2:0BBA, matched) +2 more  
   why: the hint shows R136+0x8690+0x1E5F ("You need a missile weapon") where "Not enough money" was surely meant.
 - **B-e95c32** `bug`, no fix flag - `src/Darklands.Cards/Scripts/S051/InnByDay.cs:178` `InnByDay.VisitTheStables`  
@@ -1001,19 +1001,19 @@ reproduced only. Quirks that are documented only in the remarks of `OriginalBeha
 - **B-c26daf** `bug`, flag `FixSheetSkillValueColumn` - `src/Darklands.Presentation/CharacterSheetScreen.cs:1434` `CharacterSheetScreen.DrawBoxText`  
   original: `R031+0x39C6` (1462:39C6, draft), `R031+0x39A0` (1462:39A0, draft)  
   why: OriginalBehaviour.FixSheetSkillValueColumn - the third group's values (Healing to Woodwise) are printed at the box's x + 3 (0x109), three pixels left of the two groups above (0x10C, DS:2E73 / DS:2E95's columns), so their column stands out of line. Reproduced (the original's frame of vis10 comm-inn is byte-identical to the Faithful C#'s); CharacterSheetSkillColumnTests. Fixed (an evident display fix, every player game, GitHub issue 4): at 0x10C.
-- **B-e60d2a** `bug`, flag `FixDamagedSavedGame`, `FixImpossibleSavedGame` - `src/Darklands.Presentation/DarklandsGame.cs:615` `DarklandsGame.LoadSavedGame`  
+- **B-e60d2a** `bug`, flag `FixDamagedSavedGame`, `FixImpossibleSavedGame` - `src/Darklands.Presentation/DarklandsGame.cs:665` `DarklandsGame.LoadSavedGame`  
   original: `R037+0x8ED4` (1C7D:0D24, matched)  
   why: OriginalBehaviour.FixDamagedSavedGame - R037+0x8ED4 reads a file cut short as far as it goes and plays on from what is left in its buffers (or ends in DOS); the battle file's restore (R003+0x0CE8) ends in DOS on an empty, short or corrupt .BSV.
-- **B-f523d4** `bug`, flag `FixImpossibleSavedGame` - `src/Darklands.Presentation/DarklandsGame.cs:627` `DarklandsGame.LoadSavedGame`  
+- **B-f523d4** `bug`, flag `FixImpossibleSavedGame` - `src/Darklands.Presentation/DarklandsGame.cs:677` `DarklandsGame.LoadSavedGame`  
   original: `R037+0x8ED4` (1C7D:0D24, matched)  
   why: OriginalBehaviour.FixImpossibleSavedGame - R037+0x8ED4 reads the date, location-now and the location table with no check: a hand-edited month above 11 or location-now past the places reads past the original's tables, and the rewrite then throws where it indexes them.
-- **B-14d327** `bug`, flag `FixLoadScreenEscape` - `src/Darklands.Presentation/DarklandsGame.cs:859` `DarklandsGame.LoadInGame`  
+- **B-14d327** `bug`, flag `FixLoadScreenEscape` - `src/Darklands.Presentation/DarklandsGame.cs:923` `DarklandsGame.LoadInGame`  
   original: `R037+0x8B76` (1C7D:09C6, matched)  
   why: OriginalBehaviour.FixLoadScreenEscape - Esc on the load screen goes on with the emptied slots and no events.
-- **B-f7799c** `bug`, no fix flag - `src/Darklands.Presentation/DarklandsGame.cs:1059` `DarklandsGame.FightTheBattle`  
+- **B-f7799c** `bug`, no fix flag - `src/Darklands.Presentation/DarklandsGame.cs:1123` `DarklandsGame.FightTheBattle`  
   original: `root 03A1:000A` (03A1:000A, matched)  
   why: party-member-erase-overlay-entry runs while the events are in events.tmp, so a member who died in the battle keeps the term and "has left" events (kinds 0x43/0x47) it would cancel: they come back with the table.
-- **B-7c20ca** `bug`, flag `FixLoadTwoSlotsOneRecord` - `src/Darklands.Presentation/DarklandsGame.cs:1316` `DarklandsGame.LoadShieldPictures`  
+- **B-7c20ca** `bug`, flag `FixLoadTwoSlotsOneRecord` - `src/Darklands.Presentation/DarklandsGame.cs:1386` `DarklandsGame.LoadShieldPictures`  
   original: `root 03A1:000A` (03A1:000A, matched)  
   why: OriginalBehaviour.FixLoadTwoSlotsOneRecord - after the read the load screen loads the party's shield pictures (R037+0x86DA..0x8754, every slot whose id is not -1): a slot the reader left without its record has the letter 0, "pics\shield.pic" does not open and the program ends (exit 99; lockstep session carry-dup-resave, R037+0x84BA+0x29F). Fixed (DataSafe): the game goes on with the slot empty.
 - **B-587744** `bug`, flag `FixPartyInfoBattleCycles` - `src/Darklands.Presentation/GameScreens2.cs:83` `GameScreens2.WithoutBattleCycles`  
@@ -1035,7 +1035,7 @@ reproduced only. Quirks that are documented only in the remarks of `OriginalBeha
 - **B-adc5a4** `bug`, no fix flag - `src/Darklands.Presentation/OverlandScreen.cs:731` `OverlandScreen.Scroll`  
   original: `R030+0x0C44` (1462:0C44, draft)  
   why: R030+0x1133..0x1154 sets DS:286E to the last 0x83 rows without reading them (no call of R030+0x1DD4 on this path): when the buffer's top was not already there (a top of 0x318 from world-map-start, the party walking south), the row buffer keeps the rows from the old top and the map drawn (and the cells read) from it are (height - 0x83 - old top) rows north of the view's registers until a scroll reads the rows again. Reproduced (map.Rows is left as it is).
-- **B-63df1f** `bug`, flag `FixPartyInfoTownHover` - `src/Darklands.Presentation/PartyInfoScreen.cs:75` `PartyInfoScreen.Show`  
+- **B-63df1f** `bug`, flag `FixPartyInfoTownHover` - `src/Darklands.Presentation/PartyInfoScreen.cs:83` `PartyInfoScreen.Show`  
   original: `R034+0x0EE6` (1550:0006, matched), `R034+0x1A86` (1550:0BA6, matched)  
   why: OriginalBehaviour.FixPartyInfoTownHover - the town under the pointer is sought with another scale than the party marker's (118 against 116 across) and 3 pixels off the pointer, within 10 of the map's distance, while the dots are part of the picture, drawn by hand: the small place that reveals a town drifts off its dot, and with the tip of the hand on its dot 19 of the 92 towns show nothing or a neighbour (Erfurt, Wien, Muenchen, Strassburg...: GitHub issue 8). PartyInfoTownHoverTests. Fixed (an evident display fix, every player game): the dots are found in the picture (SmallMapDots), and the town whose dot is nearest the tip of the hand, within 4 pixels, is shown.
 - **B-0fd1d5** `bug`, flag `FixRosterMissingFigure` - `src/Darklands.Presentation/PartyRosterScreen.cs:248` `PartyRosterScreen.Arrow`  

@@ -265,6 +265,10 @@ public sealed class GoldenTraceTests
                     // what a mod says of a place it adds (release 1.3, new places), added after the traces: left out while the mods add none
                     || value is Core.World.Location && property.Name == nameof(Core.World.Location.ModPlace) && got is null
                     || value is GameState && property.Name == nameof(GameState.GamePlaceCount) && got is Core.World.Location.GameCount
+                    // the maps of our own (Darklands Lituvia, docs/WORLDS.md), added after the traces: left out while the party is on the
+                    // game's map and has never left it
+                    || value is Core.World.Location && property.Name == nameof(Core.World.Location.IsEmptySlot) && got is false
+                    || got is Core.Worlds.WorldTravel { NeedsSaving: false, Crossings.Count: 0 }
                     // the items of a stack that are a mod's not played now (release 1.3), added after the traces: left out while there are none
                     || value is Core.Characters.ItemStack && property.Name == nameof(Core.Characters.ItemStack.Absent) && got is null
                     || value is Core.Items.StoredItem && property.Name == nameof(Core.Items.StoredItem.Absent) && got is null

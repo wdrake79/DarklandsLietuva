@@ -67,6 +67,34 @@ public sealed class GameFiles
         ForgetRecords();
     }
 
+    /// <summary>
+    /// The map of our own this view's places, cities and terrain are of (docs/WORLDS.md), or "" for the game's own (the files as they are).
+    /// </summary>
+    // Not in the original: Darklands Lituvia's maps.
+    public string World { get; private set; } = "";
+
+    /// <summary>
+    /// Makes this view show a map of our own: <paramref name="files"/> stand in for the game's until another map is set. The game's own
+    /// map is <see cref="Core.Worlds.WorldTravel.Home"/> with no files.
+    /// </summary>
+    public void SetWorld(string world, IReadOnlyDictionary<string, byte[]> files)
+    {
+        ArgumentNullException.ThrowIfNull(files);
+        foreach (var name in _worldFiles)
+        {
+            _replaced.Remove(name);
+        }
+        _worldFiles = [.. files.Keys];
+        foreach (var (name, contents) in files)
+        {
+            _replaced[name] = contents;
+        }
+        World = world;
+        ForgetRecords();
+    }
+
+    private string[] _worldFiles = [];
+
     // the records already read from this folder, or from a view of it, may hold the file's old bytes: the data layer reads them again
     private void ForgetRecords()
     {

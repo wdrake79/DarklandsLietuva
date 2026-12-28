@@ -29,6 +29,7 @@ months, every card of the game, a long walk and the bytes of the `.SAV` are the 
 | `Core/Rules/Quests.cs` | villages round a lair, the start of a dragon, mines, sites and castles for errands | no: `GamePlaceCount` |
 | `Core/Rules/PartyStanding.cs` | the standing words of the towns | no: stops at 414 |
 | `Core/Rules/MonthlyUpdate.cs` | the month's change of the castles | no: found through `LocationRules` |
+| `Core/Worlds/WorldRules.cs` | a party sails to another map ([WORLDS.md](WORLDS.md)): sets the whole list aside and lays the other map's in its place | no passage is offered while a mod adds places |
 | `Cards/CardContext.Memory.cs` | the city on a square; the name of a place by number | the walk no (92), the name yes |
 | `Cards/Scripts/S133/BaphometsPlagues.cs` | the cities' plagues | no: 92 |
 | `Simulation/Overland/OverlandTravel.cs` | arrival, the encounter near a place, the music cue, the dangers' weights | arrival yes, **after** the game's places (`NewPlaceAt`); all the rest no |
@@ -77,6 +78,7 @@ A mod's place reaches one of them only when the mod's own card leads to that gam
 | `Persistence/NewPlaceSaves.cs` | the companion file's `newPlaces`; where the party and a character stand in the `.SAV` | only those |
 | `Persistence/NewPlaceStores.cs` | the companion file's `store` of a place: the things left at a mod's place; a store number is taken back only when no place has it | only those (the 414 are asked for their store numbers) |
 | `Persistence/NewItemSaves.cs` | a mod's new items lying in a store: the place whose store it is, by its store number | yes: whichever place has the store |
+| `Persistence/WorldSaves.cs` | the companion file of a game with several maps: the places of the maps the party is not on | no: each map has 414 |
 | `Persistence/SaveFolder.cs` | lays the mods' places on a loaded game, then restores their values | yes |
 | `Persistence/ModdedSaves.cs` | the mods' cards on the game's places, values per place | cards: no (a mod's place has its card from mod.json); values: yes, by id |
 | `Presentation/DarklandsGame.cs` | the check of an impossible saved game (414), the travel map of a game | the map yes |

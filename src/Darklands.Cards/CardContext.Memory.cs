@@ -300,7 +300,7 @@ public sealed partial class CardContext
         for (var i = 0; i < Core.World.Location.CityCount && i < State.Locations.Count; i++)
         {
             var p = State.Locations[i];
-            if (p.X == x && p.Y == y && p.LocalValues[2] != 0 && p.Icon == 0)
+            if ((p.X == x && p.Y == y && p.LocalValues[2] != 0 && p.Icon == 0) || p.IsEmptySlot)
             {
                 continue;
             }

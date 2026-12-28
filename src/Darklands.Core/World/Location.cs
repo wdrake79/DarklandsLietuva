@@ -78,5 +78,15 @@ public sealed class Location
 
     public bool IsCity => Index < CityCount;
 
+    /// <summary>
+    /// The icon of a slot no place stands in. The game counts on 92 cities and 414 places (its searches, its saved games); a map of our
+    /// own with fewer (docs/WORLDS.md) leaves the rest of the table empty.
+    /// </summary>
+    // Not in the original: Darklands Lituvia's maps.
+    public const int EmptySlotIcon = 0x7F;
+
+    /// <summary>No place stands in this slot of the table: no search may find it.</summary>
+    public bool IsEmptySlot => Icon == EmptySlotIcon;
+
     public MapPosition Position => new(X, Y);
 }

@@ -271,6 +271,8 @@ string? TakeStep(string prefix)
 var soundStep = TakeStep("sound:") ?? (fileSettings.SoundCard is { } card and not "none" ? card : null);
 var wavStep = TakeStep("wav:");
 var rulesStep = TakeStep("rules:");
+// worlds:<folder> - the maps of our own the party can sail to (docs/WORLDS.md); without the step the game's own map only
+var worldsStep = TakeStep("worlds:");
 var traceStep = TakeStep("trace:");
 var romsStep = TakeStep("mt32roms:") ?? resolved.Mt32Roms;
 var hdPackStep = TakeStep("hdpack:") ?? fileSettings.HdPack;
@@ -581,6 +583,7 @@ var game = new DarklandsGame(recording?.Host ?? (Darklands.Platform.IHost)host, 
     CommandLine = commandLine,
     Behaviour = rulesStep is not null ? Darklands.Core.OriginalBehaviour.Of(Enum.Parse<Darklands.Core.RulePreset>(rulesStep, ignoreCase: true))
         : steps.Remove("datasafe") ? Darklands.Core.OriginalBehaviour.DataSafe : Darklands.Core.OriginalBehaviour.Faithful,
+    Worlds = worldsStep is null ? [] : Darklands.Content.Worlds.WorldPack.ReadAll(worldsStep, Console.Error.WriteLine),
     QuickstartCard = cardStep is null ? null : Convert.ToInt32(cardStep[5..], 16),
     StartWithSave = loadStep?[5..],
 };
