@@ -233,7 +233,7 @@ internal static class SaintHelpForm
     }
 
     // a raise or a fall whose word changed: a raise of anything but a skill lasts a day (no hours); its points brought within the new
-    //   limits (a skill and the skills of the weapons held may take one exact number, the others a range)
+    //   limits (the skills of the weapons held may take one exact number, the others a range)
     private static void FitTarget(JsonObject block, string key)
     {
         var what = (string?)block[key];
@@ -244,7 +244,7 @@ internal static class SaintHelpForm
         var (lowest, highest) = SaintHelpText.Limit(key, "by", what) ?? (1, 60);
         if (block["by"] is JsonValue one && one.TryGetValue<int>(out var n))
         {
-            if (key == "raise" && (what == SaintHelpText.WeaponSkills || what is not null && SaintHelpText.SkillNamed(what) is not null))
+            if (key == "raise" && what == SaintHelpText.WeaponSkills)
             {
                 block["by"] = Math.Clamp(n, lowest, highest);
                 return;

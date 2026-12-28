@@ -7,6 +7,6 @@
     "name": "Rite of Medeina", "shortName": "Rite:Medeina",
     "description": "No saint, but the mistress of the forest, whose beast is the hare. The Church calls this idolatry. She does not hear prayers from afar: lay wax or amber on the stone in her own grove at Kernave. It costs Divine Favor, and Virtue if the Church learns of it.",
     "feastDay": 364, "background": 3, "minFavor": 99, "maxFavor": 99, "minVirtue": 99, "baseChance": 0,
-    "help": [ { "raise": "Woodwise", "by": 10 }, { "sparedFromAmbush": 168 } ]
+    "help": [ { "raise": "Woodwise", "by": [5, 10] }, { "sparedFromAmbush": 168 } ]
   }
 }

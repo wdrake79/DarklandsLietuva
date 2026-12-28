@@ -18,7 +18,7 @@ public abstract record SaintHelpBlock
     /// <summary>An attribute raised by <see cref="Least"/>..<see cref="Most"/> points for a day (most saints).</summary>
     public sealed record RaiseAttribute(Attribute Attribute, int Least, int Most) : SaintHelpBlock;
 
-    /// <summary>A skill raised by <see cref="Least"/>..<see cref="Most"/> points for <see cref="Hours"/> (a day; St.Barbara 5 and 10); by the same points with no draw when the two are equal.</summary>
+    /// <summary>A skill raised by <see cref="Least"/>..<see cref="Most"/> points for <see cref="Hours"/> (a day; St.Barbara 5 and 10).</summary>
     public sealed record RaiseSkill(Skill Skill, int Least, int Most, int Hours = 24) : SaintHelpBlock;
 
     /// <summary>The skills of the weapons the member holds raised by <see cref="Least"/>..<see cref="Most"/> for a day (St.Columba).</summary>

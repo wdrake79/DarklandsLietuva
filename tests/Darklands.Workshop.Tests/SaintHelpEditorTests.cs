@@ -120,10 +120,6 @@ public sealed class SaintHelpEditorTests
         var attribute = SaintHelpForm.Change(skill, "raise", JsonValue.Create("Charisma"));
         Assert.Equal(new Block.RaiseAttribute(Attribute.Charisma, 59, 60), SaintHelpForm.Read(attribute, "m", out _));
         Assert.True(skill.ContainsKey("hours"), "the block given is left as it is");
-        // a skill takes one exact number, an attribute a range
-        var same = SaintHelpForm.Json(new Block.RaiseSkill(Skill.Woodwise, 10, 10));
-        Assert.Equal(new Block.RaiseSkill(Skill.Religion, 10, 10), SaintHelpForm.Read(SaintHelpForm.Change(same, "raise", JsonValue.Create("Religion")), "m", out _));
-        Assert.Equal(new Block.RaiseAttribute(Attribute.Charisma, 10, 11), SaintHelpForm.Read(SaintHelpForm.Change(same, "raise", JsonValue.Create("Charisma")), "m", out _));
         // the weapon skills take one exact number
         var exact = SaintHelpForm.Change(SaintHelpForm.Json(new Block.RaiseWeaponSkillsBy(20)), "by", JsonValue.Create(25));
         Assert.Equal(new Block.RaiseWeaponSkillsBy(25), SaintHelpForm.Read(exact, "m", out _));

@@ -113,7 +113,7 @@ public static partial class SaintBook
     /// <summary>A skill raised by <paramref name="least"/>..<paramref name="most"/> points for <paramref name="hours"/> (24; St.Barbara 5 and 10).</summary>
     // orig: skill-temporary-drop(who, k, roll-below(n) + m, h) R029+0x4B08 (a misnomer; it raises)
     private static Boon Boost(Skill k, int least, int most, int hours = 24) => (s, who, _) =>
-        MemberRules.RaiseSkillTemporarily(s, who, (int)k, least == most ? least : s.Random.Below(most - least + 1) + least, hours);
+        MemberRules.RaiseSkillTemporarily(s, who, (int)k, s.Random.Below(most - least + 1) + least, hours);
 
     /// <summary>The seven weapon skills in order 0..6, each raised by <paramref name="least"/>..<paramref name="most"/>.</summary>
     private static Boon[] AllWeapons(int least, int most) =>
