@@ -317,20 +317,40 @@ public sealed class StoryTests
             var game = Ready(gift);
             var (s, leader) = (game.State, game.Leader);
             var heard = roll == chance;
-            var wood = MemberRules.Skill(s, s.Party.LeaderIndex, (int)Skill.Woodwise);
             var screen = new Choices(Offer, option, Leave);
             Assert.Equal(12, game.Play(366, roll, screen));
             Assert.Equal((0, 50, heard ? 17 : 16), (game.Carried(gift), leader[Attribute.DivineFavor], game.Standing));
             Assert.Equal(22, leader[Skill.Virtue]);
-            // Medeina's help is what her record says: Woodwise 5 to 10 better, and no ambush for a week
-            Assert.Equal(heard, MemberRules.Skill(s, s.Party.LeaderIndex, (int)Skill.Woodwise) - wood is >= 5 and <= 10);
-            Assert.Equal(heard, s.Events.Started(0x4F));
+            // nobody is hurt: a roll over 25 to 50 gives the safe road, a higher one the quick one
+            Assert.Equal(heard && roll <= 50, s.Events.Started(0x4F));
+            Assert.Equal(heard && roll > 50, DayProtections.RunsOnTheParty(s, DayProtections.EustaceTravel));
             // not again this month
             game.Give(gift);
             Assert.Equal(12, game.Play(366, 0, Offer, Leave));
             Assert.Equal((1, 50), (game.Carried(gift), leader[Attribute.DivineFavor]));
             Core.Rules.TimePassage.AdvanceDays(s, 31);
             Assert.False(s.Events.Started(0x4F));
+            Assert.False(DayProtections.RunsOnTheParty(s, DayProtections.EustaceTravel));
+        }
+    }
+
+    [Fact]
+    public void An_offering_heals_the_hurt_before_anything_else()
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        foreach (var (slot, hurt) in Enumerable.Range(0, 4).SelectMany(i => new[] { (i, Attribute.Endurance), (i, Attribute.Strength) }))
+        {
+            var game = Ready(Wax);
+            var member = game.State.Party.Slot(slot);
+            member.AttributeMaximums[(int)hurt] = 30;
+            member[hurt] = 10;
+            Assert.Equal(12, game.Play(366, 48, Offer, 0, Leave));
+            Assert.Equal(hurt == Attribute.Endurance ? 30 : 20, member[hurt]);
+            Assert.False(game.State.Events.Started(0x4F));
+            Assert.False(DayProtections.RunsOnTheParty(game.State, DayProtections.EustaceTravel));
         }
     }
 
