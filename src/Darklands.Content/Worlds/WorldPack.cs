@@ -1,4 +1,5 @@
 using System.Buffers.Binary;
+using System.Text;
 using System.Text.Json;
 using Darklands.Content.Formats.World;
 using Darklands.Core;
@@ -27,8 +28,10 @@ public sealed class WorldPack
     /// <summary>The letters of the terrain file.</summary>
     private static readonly Dictionary<char, byte> Letters = new()
     {
-        ['~'] = Terrain.Ocean, ['='] = Terrain.MajorRiver, ['-'] = Terrain.MinorRiver, ['%'] = Terrain.Marsh, ['.'] = 8, [','] = 10,
-        [':'] = 11, ['t'] = 14, ['T'] = 15, ['+'] = Terrain.Road, ['f'] = Terrain.Ford, ['H'] = Terrain.Bridge, ['*'] = Terrain.City,
+        ['~'] = Terrain.Ocean, ['='] = Terrain.MajorRiver, ['-'] = Terrain.MinorRiver, ['%'] = Terrain.Marsh, ['m'] = Terrain.TidalMarsh,
+        ['_'] = Terrain.Plains, ['g'] = Terrain.Geest, ['l'] = Terrain.LightGeest, ['.'] = 8, [';'] = 9, [','] = 10, [':'] = 11,
+        ['s'] = 12, ['S'] = 13, ['t'] = 14, ['T'] = 15, ['w'] = 16, ['W'] = 17, ['r'] = 18, ['R'] = 19, ['c'] = 20, ['C'] = 21,
+        ['a'] = 22, ['A'] = 23, ['+'] = Terrain.Road, ['f'] = Terrain.Ford, ['H'] = Terrain.Bridge, ['*'] = Terrain.City,
     };
 
     /// <summary>The kinds of place that are not cities, by their word, with their icon (the original's numbers).</summary>
@@ -111,6 +114,32 @@ public sealed class WorldPack
     /// <summary>A pack from the text of its two files.</summary>
     public static WorldPack Parse(string json, string map) =>
         Create(JsonSerializer.Deserialize<WorldFile>(json, Json) ?? throw new InvalidDataException("world.json is empty"), map);
+
+    /// <summary>
+    /// This pack's terrain as <paramref name="map"/>, a DARKLAND.MAP saved by a map editor, draws it: the text of its terrain file. The
+    /// result is checked as a pack is, so no town or place of the pack can have been painted over.
+    /// </summary>
+    public string Repainted(byte[] map)
+    {
+        var drawn = Formats.Maps.WorldMapData.Decode(map);
+        if ((drawn.Width, drawn.Height) != (Width, Height))
+        {
+            throw new InvalidDataException($"the map is {drawn.Width} by {drawn.Height}, not {Width} by {Height} as the pack's");
+        }
+        var letters = Letters.ToDictionary(l => (int)l.Value, l => l.Key);
+        var text = new StringBuilder();
+        for (var y = 0; y < Height; y++)
+        {
+            for (var x = 0; x < Width; x++)
+            {
+                text.Append(letters.TryGetValue(drawn.ReadTile(x, y), out var letter) ? letter
+                    : throw new InvalidDataException($"column {x}, row {y} has terrain {drawn.ReadTile(x, y)}, which no map of ours has"));
+            }
+            text.Append('\n');
+        }
+        _ = Create(_file, text.ToString());
+        return text.ToString();
+    }
 
     private static WorldPack Create(WorldFile file, string map)
     {

@@ -16,11 +16,30 @@ Königsberg sell the passage back.
 - **Mods** that add or change cities and places do so on the game's own map by number, so with one of them played no passage is offered,
   and a game saved on another map does not load until the mod is off.
 
-## The map around Königsberg
+## The eastern map
 
-`worlds/prussia` is a small **test map**: four towns, 44 other places, the coast from the Vistula Lagoon to Memel. It is there to try the
-engine with, and the full eastern map will take its place. Its places are real or named after real ones, except the robber castles and
-`Hexenmoor`. No new cards are written for it: its towns, castles and villages play as those of the game they are like.
+`worlds/lithuania` runs from Elbing, Warsaw and Riga to Smolensk, and south to Brest, Pinsk and Gomel: 50 towns and 284 other places on
+307 by 676 squares (the original's map has 327 by 931). It is a **first draft**. Coast, lakes and great rivers are real (Natural Earth,
+public domain, without today's reservoirs), and towns and castles stand at their real longitude and latitude. Woods, marshes and fields
+are a guess at the land around 1400, with the Great Wilderness between Prussia and Lithuania and the marshes along the Pripet. The robber
+castles, tombs, lairs and inns are invented, and some of the crossings over the great rivers stand for ferries.
+
+How far the Grand Duchy reaches follows the map "Lithuania at the Time of Vytautas the Great" in A. Šapoka, *Lithuania Through the Ages*
+(Munich, 1948). Its towns within our map are all on it. The game shows no border: whose land it is, a town's lord says.
+
+| Lord | Towns |
+|---|---|
+| Teutonic Order, Ermland | Prussia with Memel, down to Neidenburg and Strasburg |
+| Livonian Order, Archbishop of Riga | Riga, Libau, Mitau, Goldingen, Kokenhusen |
+| Grand Duke Vytautas | Lithuania; Samogitia under its elder; Grodno, Brest, Minsk, Polotsk, Vitebsk, Smolensk and the Dnieper towns |
+| princes under the Grand Duke | Mstislavl, Slutsk, Kobrin, Pinsk |
+| Duke of Mazovia, Bishop of Plock | Warsaw, Plock, Lomza, Pultusk |
+
+**Beyond this map** the book's Lithuania goes on south to Volhynia, Kiev, Podolia and the Black Sea, and east to Viasma, Briansk and Mtsensk.
+That is another map's worth of land. A passage between two maps of our own is not built yet: today each leads to the game's map.
+
+No new cards are written for it yet: its towns, castles and villages play as those of the game they are like, so a Lithuanian lord may still
+have a German title.
 
 ## Making a map
 
@@ -50,15 +69,31 @@ touches those above and below it at its corners: roads and rivers run from corne
 
 | Letter | Terrain | Letter | Terrain |
 |---|---|---|---|
-| `~` | sea | `t` `T` | woods, deep woods |
-| `=` | major river (cannot be crossed) | `+` | road |
-| `-` | minor river | `f` | ford |
-| `%` | marsh | `H` | bridge |
-| `.` `,` `:` | open country | `*` | city |
+| `~` | sea, lake | `s` `S` | light woods |
+| `=` | major river (cannot be crossed) | `t` `T` | woods, deep woods |
+| `-` | minor river | `w` `W` | the game's two other woods |
+| `%` `m` | marsh, tidal marsh | `r` `R` `c` `C` | four kinds of rock |
+| `_` | plain | `a` `A` | two kinds of high mountain |
+| `g` `l` | heath, light heath | `+` | road |
+| `.` `;` | fields | `f` | ford |
+| `,` `:` | fields and woods | `H` `*` | bridge, city |
 
 A map that cannot be played is left out, and the program says why on its error output.
 
-`tools/worlds/draw_prussia.py` draws both files of the test map from longitudes and latitudes, at the scale of the game's map.
+`tools/worlds/draw_lithuania.py` draws both files of the eastern map from longitudes and latitudes, at the scale of the game's map. Once the
+terrain has been painted by hand, run it with `--places` only: without it, it draws the terrain anew.
+
+### Painting a map by hand
+
+[DARK](https://arkana-mechanika-labs.github.io/tools/dark/), a Windows editor of the original's files, can paint the terrain (tried with 0.91b3):
+
+1. `Darklands.Host.Headless worlds-export worlds/lithuania <game folder> <new folder>` writes the map as the original's files. They hold records
+   and pictures of your own copy, so keep the folder to yourself and out of this repository.
+2. In DARK, set the DL Data Path to that folder, open the world map, switch to Edit Mode, paint, and save as `DARKLAND.MAP`.
+3. `Darklands.Host.Headless worlds-import worlds/lithuania <new folder>/DARKLAND.MAP` writes the terrain back into `map.txt` and says how many squares
+   changed. A map on which a town was painted over, or a place put under water, is refused.
+
+Only the terrain comes back. Towns and places are moved, added and named in `world.json` (here, in the script).
 
 ## How it is built
 

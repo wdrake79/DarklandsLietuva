@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Draws the test map around Königsberg: worlds/prussia/map.txt and world.json (docs/WORLDS.md).
+"""Draws the small map the tests sail to, around Königsberg: tests/worlds/prussia/map.txt and world.json (docs/WORLDS.md).
 
-    python3 tools/worlds/draw_prussia.py
+    python3 tests/worlds/draw_prussia.py
 
 Everything here is our own: coasts, rivers and places are set down by hand from their real longitude and latitude, at the
 scale of the game's map (23 columns to a degree east, 125 rows to a degree north). Nothing is read from the original game.
@@ -10,7 +10,7 @@ import json
 import pathlib
 
 WEST, NORTH, WIDTH, HEIGHT = 19.0, 56.0, 92, 250
-OUT = pathlib.Path(__file__).resolve().parents[2] / "worlds" / "prussia"
+OUT = pathlib.Path(__file__).resolve().parent / "prussia"
 
 
 def cell(lon, lat):
@@ -176,7 +176,7 @@ def main():
         taken.add((x, y))
         places.append(dict(name=name, kind=kind, x=x, y=y))
 
-    world = dict(about="A small test map: Prussia around Königsberg. Made by tools/worlds/draw_prussia.py; change that, not this file.",
+    world = dict(about="A small test map: Prussia around Königsberg. Made by tests/worlds/draw_prussia.py; change that, not this file.",
                  id="prussia", number=1, name="Prussia (test map)", map="map.txt", crossings=CROSSINGS)
     head = json.dumps(world, ensure_ascii=False, indent=2)[:-2]
     def rows(items):

@@ -15,7 +15,7 @@ using Darklands.Simulation.Overland;
 namespace Darklands.Cards.Tests;
 
 /// <summary>
-/// The maps of our own (docs/WORLDS.md): what a pack may say, the map around Königsberg as it stands in worlds/prussia, the voyage there
+/// The maps of our own (docs/WORLDS.md): what a pack may say, the map around Königsberg as it stands in tests/worlds/prussia, the voyage there
 /// and back with what stays and what comes along, the saved game, and that the game's own rules find no empty slot of the smaller map.
 /// </summary>
 public sealed class WorldTests
@@ -32,11 +32,11 @@ public sealed class WorldTests
     private static string FindFolder()
     {
         var at = new DirectoryInfo(AppContext.BaseDirectory);
-        while (!Directory.Exists(Path.Combine(at!.FullName, "worlds", "prussia")))
+        while (!Directory.Exists(Path.Combine(at!.FullName, "tests", "worlds", "prussia")))
         {
             at = at.Parent;
         }
-        return Path.Combine(at.FullName, "worlds", "prussia");
+        return Path.Combine(at.FullName, "tests", "worlds", "prussia");
     }
 
     // files with the shape of the game's and nothing of theirs: each kind of place once, every town and place alike
@@ -56,6 +56,9 @@ public sealed class WorldTests
         return file;
     }
 
+    // the maps players sail to
+    private static string Shipped(string id) => Path.Combine(Folder, "..", "..", "..", "worlds", id);
+
     private static WorldMapData Map(Func<string, byte[]> game) => WorldMapData.Decode(Prussia.Compile(game)["DARKLAND.MAP"]);
 
     [Fact]
@@ -72,10 +75,13 @@ public sealed class WorldTests
     }
 
     // the party walks from square to square across a corner, and neither the sea nor a major river lets it pass
-    [Fact]
-    public void Every_place_can_be_walked_to_from_Koenigsberg()
+    [Theory]
+    [InlineData("prussia")]
+    [InlineData("lithuania")]
+    public void Every_place_can_be_walked_to_from_Koenigsberg(string id)
     {
-        var files = Prussia.Compile(MadeUp);
+        var pack = id == "prussia" ? Prussia : WorldPack.Read(Shipped(id));
+        var files = pack.Compile(MadeUp);
         var map = WorldMapData.Decode(files["DARKLAND.MAP"]);
         (int X, int Y) Exit(int city)
         {
@@ -95,7 +101,7 @@ public sealed class WorldTests
                 }
             }
         }
-        for (var city = 0; city < 4; city++)
+        for (var city = 0; city < Location.CityCount; city++)
         {
             Assert.Contains(Exit(city), seen);
         }
@@ -104,6 +110,29 @@ public sealed class WorldTests
             var place = LocationRecords.Read(i, files["DARKLAND.LOC"].AsSpan(2 + i * 0x3A, 0x3A));
             Assert.True(place.IsEmptySlot || seen.Contains((place.X, place.Y)), $"{place.Name} at {place.X},{place.Y}");
         }
+    }
+
+    // a map goes out to an editor of the original's files and comes back
+    [Fact]
+    public void A_map_painted_by_hand_comes_back_as_its_terrain_file()
+    {
+        var before = File.ReadAllText(Path.Combine(Folder, "map.txt"));
+        var saved = Prussia.Compile(MadeUp)["DARKLAND.MAP"];
+        Assert.Equal(before, Prussia.Repainted(saved));
+
+        // every kind of terrain has a letter: a row of each in the sea corner
+        var rows = before.TrimEnd('\n').Split('\n');
+        rows[0] = "~=-%m_gl.;,:sStTwWrRcCaA+fH".PadRight(Prussia.Width, '~');
+        var json = File.ReadAllText(Path.Combine(Folder, "world.json"));
+        var painted = string.Join('\n', rows) + "\n";
+        Assert.Equal(painted, Prussia.Repainted(WorldPack.Parse(json, painted).Compile(MadeUp)["DARKLAND.MAP"]));
+
+        // a town painted over is refused, and so is a map of another size
+        var town = rows.Select(r => r.Replace('*', '.'));
+        var flooded = saved.ToArray();
+        flooded[3]--;
+        Assert.Throws<InvalidDataException>(() => Prussia.Repainted(flooded));
+        Assert.Contains("city", Assert.Throws<InvalidDataException>(() => WorldPack.Parse(json, string.Join('\n', town))).Message, StringComparison.Ordinal);
     }
 
     [Theory]
