@@ -1,3 +1,19 @@
+# Darklands Lituvia
+
+An unofficial expansion of *Darklands* (MicroProse, 1992) to the east, towards Prussia and Lithuania. It is a **modified version of
+[Walpurgis](https://arkana-mechanika-labs.github.io/)**, the native engine for Darklands by Arkana Mechanika Labs, changed from 28 December
+2026 on (the first commit is Walpurgis as released). It is not made or endorsed by them or by the owners of Darklands. Please report problems
+with this version here, not to Walpurgis. Licence: GPL-3.0-or-later, as Walpurgis (`LICENSE`, `THIRD_PARTY_NOTICES.md`).
+
+**You need your own copy of Darklands.** This repository holds none of its files, and none may be added.
+
+What is new so far: the game can hold more than one map, and a party can sail between them. From Danzig a boat goes to a small test map
+around Königsberg, and back ([docs/WORLDS.md](docs/WORLDS.md)).
+
+Everything below is Walpurgis's own description; its links and downloads are Walpurgis's, not this version's.
+
+---
+
 # Walpurgis
 
 **Walpurgis, a native engine for Darklands.** *Darklands* — MicroProse's 1992 role-playing game of 15th-century Germany, its saints, alchemy,

@@ -110,6 +110,10 @@ public sealed class WorldData : IGameData
     /// <summary>The world of a game folder: the data layer's (<see cref="GameData.World"/>), the same object for every caller.</summary>
     public static WorldData Load(GameFiles files) => GameData.For(files).World;
 
+    /// <summary>The map of our own these places are of, or "" for the game's own (docs/WORLDS.md).</summary>
+    // Not in the original: Darklands Lituvia's maps.
+    public string World { get; internal init; } = "";
+
     /// <summary>The text keys of the names of this world's records (the played mods' new ones by their own).</summary>
     // Not in the original: the 1.1 translations.
     public RecordNames Names { get; internal init; } = RecordNames.Game;
@@ -133,8 +137,9 @@ public sealed class WorldData : IGameData
 
     /// <summary>The name place <paramref name="index"/> has in DARKLAND.LOC ("" for none): a saved place still named so may be shown translated.</summary>
     // Not in the original: the 1.1 translations (the data files' names).
+    // (a map of our own has none: the translations are of the game's own places)
     public string FileLocationName(int index) =>
-        LocationRecords.Find(index) is { } r ? ReadName(r.RawBytes, 0x26, 20) : "";
+        World.Length == 0 && LocationRecords.Find(index) is { } r ? ReadName(r.RawBytes, 0x26, 20) : "";
 
     public string ItemName(int code) => code >= 0 && code < Items.Items.Count ? Items.Items[code].Name : $"item {code}";
 

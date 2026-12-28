@@ -329,7 +329,9 @@ public sealed class GameData
         PotionBases = potions.ToDictionary(p => p.Code, p => p.Potion.Base),
         FormulaPotions = [.. potions.Select(p => p.Code)],
         MapFile = files.Exists("DARKLAND.MAP") ? () => read("DARKLAND.MAP") : null,
-        NewPlaces = newPlaces,
+        World = files.World,
+        // (the mods' places are of the game's own map)
+        NewPlaces = files.World.Length == 0 ? newPlaces : [],
         Names = names,
     };
 }

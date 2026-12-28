@@ -1,6 +1,7 @@
 using Darklands.Cards;
 using Darklands.Content;
 using Darklands.Core;
+using Darklands.Core.Worlds;
 using Darklands.Persistence;
 using Darklands.Platform;
 using Darklands.Simulation;
@@ -132,6 +133,54 @@ public sealed partial class DarklandsGame
             // the world is taken from the layer again: the mods' items and cities
             _worldData = null;
         }
+    }
+
+    /// <summary>The maps of our own the party can sail to (docs/WORLDS.md); default none: the game's own map only.</summary>
+    // Not in the original: Darklands Lituvia's maps.
+    public IReadOnlyList<Content.Worlds.WorldPack> Worlds { get; set; } = [];
+
+    // the names of the game's own ports that passages lead to, read before the first change of map
+    private Dictionary<int, string> _homePorts = [];
+
+    // A mod that adds or changes cities and places does so to the game's own, by number: with one played the party stays on that map.
+    private bool WorldsOpen => Worlds.Count > 0 && _mods.NewPlaces.Count == 0
+        && GameData.For(_files).Patches.All(p => p.Kind is not ("city" or "place"));
+
+    private Content.Worlds.WorldPack? Pack(string world) => Worlds.FirstOrDefault(w => w.Id == world);
+
+    /// <summary>Makes everything that reads the map, its cities and its places read those of <paramref name="world"/>.</summary>
+    private void SetWorld(string world)
+    {
+        if (_files.World == world)
+        {
+            return;
+        }
+        // by way of the game's own files: a map of our own is made from them
+        _files.SetWorld(WorldTravel.Home, new Dictionary<string, byte[]>());
+        if (world != WorldTravel.Home)
+        {
+            var home = GameData.For(_files).World;
+            _homePorts = Worlds.SelectMany(w => w.FromHome).Select(c => c.FromCity).Distinct().ToDictionary(c => c, home.FileLocationName);
+            _files.SetWorld(world, Pack(world)!.Compile(_files.Read));
+        }
+        _worldData = null;
+        _map = null;
+    }
+
+    // A game with the Original rules is the 1992 game: no passage leaves its map. A party on another map can always sail home.
+    private IReadOnlyList<Crossing> CrossingsFrom(GameState state) =>
+        !WorldsOpen ? []
+            : state.Worlds.Current is not WorldTravel.Home and var world ? Pack(world)!.ToHome(c => _homePorts[c])
+            : RulesRecord.Records(state.Behaviour) ? [.. Worlds.SelectMany(w => w.FromHome)] : [];
+
+    /// <summary>The party has sailed to another map: that map is laid out, and the game goes on there as a loaded game does.</summary>
+    private void ChangeWorld(GameState state, Crossing taken)
+    {
+        int Number(string world) => Pack(world)?.Number ?? 0;
+        var from = state.Worlds.Current;
+        SetWorld(taken.ToWorld);
+        WorldRules.Cross(state, Number(from), taken.ToWorld, Number(taken.ToWorld), taken.ToCity, World, World.CreateLocations);
+        throw new LoadGameRequestedException(state);
     }
 
     /// <summary>Where the game's own notes go (the mods' lines, a companion file it could not use); a host passes its console.</summary>
@@ -271,6 +320,7 @@ public sealed partial class DarklandsGame
             }
             while (true)
             {
+                SetWorld(WorldTravel.Home);
                 if (_played && !RestartProgram())
                 {
                     return;
@@ -633,6 +683,17 @@ public sealed partial class DarklandsGame
             new MessageBox(_ui).Notice([.. ImpossibleSavedGame.Select(_ui.Words)]);
             return null;
         }
+        // Not in the original: a game saved on another map goes on there (docs/WORLDS.md), when that map is here
+        var world = Saves.WorldOf(name);
+        if (world is null || (world != WorldTravel.Home && (Pack(world) is null || !WorldsOpen)))
+        {
+            Log?.Invoke($"{name}: " + (world is null ? "saved on another map, but the file beside it that says which is missing or not its own"
+                : Pack(world) is null ? $"saved on the map \"{world}\", which is not here" : $"saved on the map \"{world}\", which cannot be played with a mod that changes places") + "; not loaded");
+            beforeNotice?.Invoke();
+            new MessageBox(_ui).Notice([.. MapMissing.Select(_ui.Words)]);
+            return null;
+        }
+        SetWorld(world);
         var loaded = Saves.Load(name, World, running);
         // DIVERGENCE: no original: in a game played with mods that change an item's type or weight, the party's packs take the changed
         //   type and weight of those items when it loads (ModdedSaves.RefreshItemCopies); without such a mod nothing changes.
@@ -850,6 +911,9 @@ public sealed partial class DarklandsGame
 
     /// <summary>The notice of a saved game holding what no game has (OriginalBehaviour.FixImpossibleSavedGame): its ids, one box a line.</summary>
     public static readonly IReadOnlyList<string> ImpossibleSavedGame = ["id:rw.save.impossible.1", "id:rw.save.impossible.2", "id:rw.notice.press-a-key"];
+
+    /// <summary>The notice of a game saved on a map that is not here (docs/WORLDS.md): its ids, one box a line.</summary>
+    public static readonly IReadOnlyList<string> MapMissing = ["id:rw.save.map-missing.1", "id:rw.save.map-missing.2", "id:rw.notice.press-a-key"];
 
     /// <summary>Alt-L while playing: "Loading is irreversable. Proceed?" (the original's own spelling), then the load screen; the game goes on with what it gives.</summary>
     // orig: game-load-entry R037+0x8B76 (1C7D:09C6) matched: card-text-window->f10 = 3; the question;
@@ -1116,6 +1180,8 @@ public sealed partial class DarklandsGame
     private void Play(GameState state)
     {
         CardContext? context = null;
+        // Not in the original: the sea passages to other maps, offered at the docks (docs/WORLDS.md); none without a world pack
+        state.Worlds.Crossings = CrossingsFrom(state);
         var panel = new PartyPanel(_ui);
         var screen = new CardScreen(_ui, () => context!, panel);
         // the developer's inspector asks the card screen what is under the pointer (it only reads)
@@ -1300,6 +1366,10 @@ public sealed partial class DarklandsGame
                 }
                 _ui.CardShown(card);
                 var next = _cards.RunCard(context);
+                if (state.Worlds.Taken is { } taken)
+                {
+                    ChangeWorld(state, taken);
+                }
                 if (CardDispatcher.IsBattle(next))
                 {
                     CardDispatcher.FinishPass(state, FightTheBattle(state, context, battles, next));

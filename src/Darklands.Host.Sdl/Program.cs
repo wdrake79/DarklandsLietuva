@@ -488,6 +488,8 @@ static int Play(SdlHost host, ResolvedSettings settings, string folder, string v
         //   recorded (RecordedRules).
         Behaviour = Darklands.Core.OriginalBehaviour.Of(NewGamesPreset(settings.RulesPreset)),
         RecordedRules = true,
+        // the maps of our own the party can sail to (docs/WORLDS.md), beside the program; a game with the Original rules never offers them
+        Worlds = Darklands.Content.Worlds.WorldPack.ReadAll(Path.Combine(AppContext.BaseDirectory, "worlds"), Console.Error.WriteLine),
     };
     // the language and the fonts: the settings' packs, else a played mod's (one of each at a time, loader question 6)
     var languageFolder = settings.LanguagePack ?? mods.LanguageMod?.Folder;

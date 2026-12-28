@@ -53,6 +53,9 @@ public sealed class OriginalMessageText(DarklandsExecutable exe)
         ["id:rw.store.no-room"] = _ => Darklands.Core.Rules.Storing.NoRoomMessage,
         ["id:rw.save.impossible.1"] = _ => "This saved game holds values no game can have",
         ["id:rw.save.impossible.2"] = _ => "and cannot be loaded.",
+        // a game saved on a map that is not here (docs/WORLDS.md)
+        ["id:rw.save.map-missing.1"] = _ => "The party of this saved game is on a map",
+        ["id:rw.save.map-missing.2"] = _ => "that cannot be found or used now.",
         ["id:rw.notice.press-a-key"] = _ => "Press a key.",
         ["id:rw.card.more"] = _ => "(more ...)",
         // the last line of a page of choices, when the mods' lines are more than one page holds (CardScreen, MenuPages)

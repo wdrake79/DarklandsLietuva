@@ -131,6 +131,33 @@ public sealed class SaveFolder(string path)
     public string? ImpossibleValue(string fileName, int places) =>
         FindIgnoringCase(fileName) is { } file ? SaveFile.ImpossibleValue(File.ReadAllBytes(file), places) : null;
 
+    /// <summary>
+    /// The map the party of a saved game is on: a world pack's id, "" for the game's own (docs/WORLDS.md). Null when the .SAV is of another
+    /// map but the file that says which (<see cref="WorldSaves"/>) is missing or not its own: such a game cannot be played.
+    /// </summary>
+    // Not in the original: Darklands Lituvia's maps.
+    public string? WorldOf(string fileName)
+    {
+        if (FindIgnoringCase(fileName) is not { } file)
+        {
+            return Core.Worlds.WorldTravel.Home;
+        }
+        var sav = File.ReadAllBytes(file);
+        return WorldsOf(fileName, sav) is { } worlds ? worlds.Current : WorldSaves.IsOfAnotherMap(sav) ? null : Core.Worlds.WorldTravel.Home;
+    }
+
+    private Core.Worlds.WorldTravel? WorldsOf(string fileName, byte[] sav)
+    {
+        try
+        {
+            return FindIgnoringCase(WorldSaves.CompanionOf(fileName)) is { } companion ? WorldSaves.Read(File.ReadAllText(companion), sav) : null;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
+    }
+
     /// <summary>Reads a saved game and its battle file.</summary>
     public LoadedGame Load(string fileName, IGameData data, GameState? running = null)
     {
@@ -166,6 +193,15 @@ public sealed class SaveFolder(string path)
     private LoadedGame ReadPlain(byte[] sav, byte[] bsv, string fileName, IGameData data, GameState? running)
     {
         var loaded = OriginalSaves.Read(sav, bsv, fileName, data, running);
+        // Not in the original: the other maps the party has been to (docs/WORLDS.md); none without that file
+        if (WorldsOf(fileName, sav) is { } worlds)
+        {
+            loaded.State.Worlds.Current = worlds.Current;
+            foreach (var (id, world) in worlds.Away)
+            {
+                loaded.State.Worlds.Away[id] = world;
+            }
+        }
         // DIVERGENCE: no original: the loaded mods' new places stand after the game's 414, in a game started without them too
         //   (docs/MODS.md "New places"); the companion file then gives back what the game remembers of them. None without such a mod.
         Core.World.NewPlaces.LayOn(loaded.State.Locations, Mods?.NewPlaces ?? []);
@@ -283,6 +319,16 @@ public sealed class SaveFolder(string path)
         {
             File.Delete(companion);
         }
+        // Not in the original: the other maps of the game (docs/WORLDS.md); a file left from an earlier save of this name is removed
+        var worlds = FindIgnoringCase(folder, WorldSaves.CompanionOf(name));
+        if (state.Worlds.NeedsSaving)
+        {
+            File.WriteAllText(worlds ?? System.IO.Path.Combine(folder, WorldSaves.CompanionOf(name)), WorldSaves.Write(state, sav));
+        }
+        else if (worlds is not null)
+        {
+            File.Delete(worlds);
+        }
         return sav;
     }
 
@@ -311,6 +357,11 @@ public sealed class SaveFolder(string path)
         if (FindIgnoringCase(ModdedSaves.CompanionOf(fileName)) is { } companion)
         {
             File.Delete(companion);
+        }
+        // Not in the original: and the file of its other maps
+        if (FindIgnoringCase(WorldSaves.CompanionOf(fileName)) is { } worlds)
+        {
+            File.Delete(worlds);
         }
         return true;
     }

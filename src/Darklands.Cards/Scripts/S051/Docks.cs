@@ -53,6 +53,10 @@ public sealed class Docks : Card
                 // the destination in the pack's words when it has them (GitHub issue 5; no pack: the location's name, as the original)
                 c.Variables.Named[k] = c.LocationName(port);
             }
+            else if (CrossingAt(c, k) is { } crossing)
+            {
+                c.Variables.Named[k] = crossing.PortName;
+            }
         }
         // C: 16-bit int arithmetic; the size is asked twice (no side effect).
         var fare = (short)((c.HereQuery(2) + 4) * c.PartySize + (c.HereQuery(2) + 5) * c.CountItemsWithFlags(Who.Everybody, Mounts));
@@ -84,7 +88,7 @@ public sealed class Docks : Card
         }
         for (var k = 0; k < 4; k++)
         {
-            states[k] = city.Word(PortWords[k]) == -1 ? OptionState.Hidden : sails[k] ? OptionState.Enabled : OptionState.Shown;
+            states[k] = city.Word(PortWords[k]) == -1 && CrossingAt(c, k) is null ? OptionState.Hidden : sails[k] ? OptionState.Enabled : OptionState.Shown;
         }
 
         while (true)
@@ -142,6 +146,12 @@ public sealed class Docks : Card
         }
     }
 
+    /// <summary>The passage to another map this port offers on line <paramref name="line"/> (null: none; always none without a world pack).</summary>
+    // Not in the original: Darklands Lituvia's maps (docs/WORLDS.md).
+    private static Core.Worlds.Crossing? CrossingAt(CardContext c, int line) =>
+        c.State.Worlds.Crossings.Count == 0 ? null
+            : c.State.Worlds.AtDocks(c.Here, [.. PortWords.Take(4).Select(w => c.City.Word(w))], line);
+
     /// <summary>The chance of not being caught at the quay of a hostile city: 100 − a local danger (50 at most, at least 10).</summary>
     // C: thunk 09C0:20E9(0x32, 5, 0x0A): LocalPrice's middle argument is unused; it draws.
     private static int QuaySafety(CardContext c) => -(c.LocalPrice(0x32, 0x0A) - 100);
@@ -179,6 +189,15 @@ public sealed class Docks : Card
                     c.Variables.Numbers[0] = wait;
                     c.Screen.Text(9);
                     c.PassHours(wait);
+                    // Not in the original: a passage to a port of another map (docs/WORLDS.md); the game's top loop changes the map,
+                    //   so the voyage's hours pass here and the city record is read there
+                    if (CrossingAt(c, port) is { } crossing)
+                    {
+                        c.PassHours(c.Random(0x30) + 0x30);
+                        c.State.Worlds.Taken = crossing;
+                        c.Next = Arrival;
+                        return;
+                    }
                     var destination = c.City.Word(PortWords[port]);
                     c.State.CurrentLocation = destination;
                     // C: the original reads darkland.cty and darkland.dsc by hand for the port (its record and description).

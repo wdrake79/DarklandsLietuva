@@ -103,6 +103,10 @@ public sealed class BaphometsPlagues : Card
         //   indexes the 92 cities and locations[location-now ± k] without a check.
         for (var city = 0; city < Math.Min(Cities, c.State.Locations.Count); city++)
         {
+            if (c.State.Locations[city].IsEmptySlot)
+            {
+                continue;
+            }
             c.AdjustReputation(city, 20, 20);
         }
         c.Screen.Text(11);
@@ -140,6 +144,10 @@ public sealed class BaphometsPlagues : Card
         // C: 40/40 and 20/20 are positive, so place-standing-adjust draws its "will it change" roll and the amount.
         for (var city = 0; city < Math.Min(Cities, c.State.Locations.Count); city++)
         {
+            if (c.State.Locations[city].IsEmptySlot)
+            {
+                continue;
+            }
             c.AdjustReputation(city, 40, 40);
         }
         c.GiveReward(99);
