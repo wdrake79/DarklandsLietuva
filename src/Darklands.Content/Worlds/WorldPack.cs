@@ -13,7 +13,7 @@ namespace Darklands.Content.Worlds;
 /// terrain. It holds nothing of the original game: what a city or a place does is taken from one of the player's own copy that it is
 /// <c>like</c>, when the map is compiled into the four files the engine reads (<see cref="Compile"/>).
 /// </summary>
-// Not in the original: Darklands Lituvia's maps.
+// Not in the original: Darklands Lietuva's maps.
 public sealed class WorldPack
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web)

@@ -1,4 +1,4 @@
-# Darklands Lituvia
+# Darklands Lietuva
 
 An unofficial expansion of *Darklands* (MicroProse, 1992) to the east, towards Prussia and Lithuania. It is a **modified version of
 [Walpurgis](https://arkana-mechanika-labs.github.io/)**, the native engine for Darklands by Arkana Mechanika Labs, changed from 28 December

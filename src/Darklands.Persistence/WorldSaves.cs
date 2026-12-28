@@ -13,7 +13,7 @@ namespace Darklands.Persistence;
 /// <c>DKSAVE3.SAV</c>. The .SAV stays in the original format and holds the map the party is on; this file names that map and holds the
 /// places, events and stores of the others, in the .SAV's own records. A game that never left the game's own map has no such file.
 /// </summary>
-// Not in the original: Darklands Lituvia's maps.
+// Not in the original: Darklands Lietuva's maps.
 public static class WorldSaves
 {
     private const int Format = 1;

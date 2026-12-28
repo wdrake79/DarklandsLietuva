@@ -70,7 +70,7 @@ public sealed class GameFiles
     /// <summary>
     /// The map of our own this view's places, cities and terrain are of (docs/WORLDS.md), or "" for the game's own (the files as they are).
     /// </summary>
-    // Not in the original: Darklands Lituvia's maps.
+    // Not in the original: Darklands Lietuva's maps.
     public string World { get; private set; } = "";
 
     /// <summary>

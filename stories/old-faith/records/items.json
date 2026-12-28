@@ -1,7 +1,9 @@
-// What is laid down in a grove. A saved game holds an iron spike in their place, so the game loads without the story too.
+// What is laid down in a grove, and what comes away with the party. A saved game holds an iron spike in their place, so the game loads without the story too.
 {
   // wax for the friars' candles and for older altars
   "old-faith:wax": { "kind": "trinket", "name": "Cake of wax", "shortName": "Wax", "value": 12 },
   // from the shore of Samogitia; a piece is worth ten groschen
-  "old-faith:amber": { "kind": "trinket", "name": "Piece of amber", "shortName": "Amber", "value": 120 }
+  "old-faith:amber": { "kind": "trinket", "name": "Piece of amber", "shortName": "Amber", "value": 120 },
+  // out of the stone at Rambynas; whoever carries it is the one the wound opens for
+  "old-faith:splinter": { "kind": "trinket", "name": "Splinter of stone", "shortName": "Splinter", "value": 1 }
 }

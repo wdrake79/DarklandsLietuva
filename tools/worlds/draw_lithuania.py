@@ -212,7 +212,7 @@ PLACES = {
                ("Shrine", 30.6, 52.75)],
     "hermit-cave": [("Hermitage", 20.13, 54.91), ("Hermitage", 24.90, 55.05), ("Hermitage", 21.95, 53.98),
                     ("Hermitage", 27.3, 55.3), ("Hermitage", 28.6, 52.15), ("Hermitage", 31.3, 54.35), ("Hermitage", 22.5, 57.0)],
-    "pagan-altar": [("Rombinus", 21.98, 55.105), ("Romowe", 21.68, 54.45), ("Birute's Hill", 21.10, 55.92), ("Old Altar", 23.72, 54.97), ("Kukaveitis", 24.98, 54.92), ("Kernave", 24.85, 54.89),
+    "pagan-altar": [("Rambynas", 21.98, 55.105), ("Romowe", 21.68, 54.45), ("Birute's Hill", 21.10, 55.92), ("Old Altar", 23.72, 54.97), ("Kukaveitis", 24.98, 54.92), ("Kernave", 24.85, 54.89),
                     ("Sacred Grove", 23.45, 55.80),
                     ("Perun's Oak", 24.6, 52.45), ("Elks' Hill", 22.95, 56.85), ("Veles' Stone", 29.4, 55.0), ("Thunder Hill", 25.9, 56.75)],
     "sabbat-site": [("Galtgarben", 20.24, 54.82), ("Satrija", 22.57, 55.86), ("Hexenmoor", 21.55, 54.22), ("Bald Hill", 25.80, 54.75),
@@ -240,7 +240,7 @@ PLACES = {
 }
 
 # the places the stories name (docs/WORLDS.md "Stories"), with their ids: an id never changes once players have it
-IDS = {"Betygala": "betygala", "Kernave": "kernave", "Maisiagala": "maisiagala", "Raven's Rest": "ravens-rest", "St.Adalbert": "st-adalbert"}
+IDS = {"Betygala": "betygala", "Kernave": "kernave", "Maisiagala": "maisiagala", "Ragnit": "ragnit", "Rambynas": "rambynas", "Raven's Rest": "ravens-rest", "St.Adalbert": "st-adalbert"}
 
 # the towns that a story gives to their ruler for a time. The Order held Samogitia from the treaty of Salynas (1398), but for the years of the uprisings
 CHANGES_HANDS = {"raseiniai", "varniai"}

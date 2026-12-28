@@ -277,6 +277,7 @@ public sealed partial class StoryTests
     [Theory]
     [InlineData(Road, 366, 376)]
     [InlineData(War, 366, 384)]
+    [InlineData("old-faith", 366, 380)]
     public void No_choice_in_the_stories_leads_nowhere(string story, int first, int last)
     {
         if (Files is null)
@@ -286,7 +287,7 @@ public sealed partial class StoryTests
         var random = new Random(1);
         for (var journey = 0; journey < 25; journey++)
         {
-            var game = new Journey(abroad: story == War);
+            var game = new Journey(abroad: story != Road);
             var s = game.State;
             if (story == Road)
             {
@@ -298,15 +299,22 @@ public sealed partial class StoryTests
                 TimePassage.AdvanceDays(s, random.Next(story == War ? 90 : 5));
                 TimePassage.Advance(s, random.Next(24), _ => { });
                 s.CurrentLocation = story == Road ? random.Next(Danzig, Marienburg + 1)
-                    : Town(new[] { "raseiniai", "koenigsberg", "memel", "goldingen", "vilnius" }[random.Next(5)]);
+                    : Town((story == War ? new[] { "raseiniai", "koenigsberg", "memel", "goldingen", "vilnius" }
+                        : ["kernave", "rambynas", "ragnit", "betygala", "vilnius"])[random.Next(5)]);
                 s.Party.Purse = Money.From(random.Next(2) * 30, 0, 0);
-                foreach (var item in new[] { Bone, Token, "amber-road:safe-conduct", Amber }.Where(_ => random.Next(4) == 0))
+                foreach (var item in new[] { Bone, Token, "amber-road:safe-conduct", Amber, "old-faith:splinter" }.Where(_ => random.Next(4) == 0))
                 {
                     new CardAction.GiveItem(game.Code("item", item), 1, null, CardWho.Leader).Apply(new CardContext(s, game.World, new Choices()));
                 }
                 var context = Context(game, new AnyChoice(random), 0, () => random.Next(4));
                 context.Rolls = (_, _) => random.Next(100);
-                var card = game.Mods.Cards.NumberOf(story, random.Next(first, last + 1))!.Value;
+                var number = random.Next(first, last + 1);
+                // Raven's Rest leads into a castle, which only the main loop can play (Ravens_Rest_is_built_and_entered)
+                if (story == "old-faith" && number == 375)
+                {
+                    continue;
+                }
+                var card = game.Mods.Cards.NumberOf(story, number)!.Value;
                 var next = game.Mods.Cards.Find(card)!.Run(context);
                 Assert.InRange(next, -1, 365);
                 // the dead and the lost make room for the next journey

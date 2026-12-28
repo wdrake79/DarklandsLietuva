@@ -40,7 +40,7 @@ public sealed class GameState
     public List<Location> Locations { get; } = [];
 
     /// <summary>The maps of the game: the one being played, what is kept of the others, and the passages between them.</summary>
-    // Not in the original: Darklands Lituvia's maps (docs/WORLDS.md).
+    // Not in the original: Darklands Lietuva's maps (docs/WORLDS.md).
     public Worlds.WorldTravel Worlds { get; init; } = new();
 
     /// <summary>Index of the location the party is at, or <see cref="Wilderness"/>.</summary>
@@ -113,7 +113,7 @@ public sealed class GameState
     private CityStates? _cityStates;
 
     /// <summary>The card a story shows on arriving at a place (its number) in place of the place's own, or null: the place's own (docs/WORLDS.md "Stories"). Not saved.</summary>
-    // Not in the original: Darklands Lituvia's stories.
+    // Not in the original: Darklands Lietuva's stories.
     public Func<int, int?>? ArrivalScene { get; set; }
 
     /// <summary>The items left at places (CACHE.TMP), referred to by <see cref="Location.CacheHandle"/>.</summary>

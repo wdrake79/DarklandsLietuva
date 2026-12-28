@@ -147,7 +147,7 @@ public sealed class Docks : Card
     }
 
     /// <summary>The passage to another map this port offers on line <paramref name="line"/> (null: none; always none without a world pack).</summary>
-    // Not in the original: Darklands Lituvia's maps (docs/WORLDS.md).
+    // Not in the original: Darklands Lietuva's maps (docs/WORLDS.md).
     private static Core.Worlds.Crossing? CrossingAt(CardContext c, int line) =>
         c.State.Worlds.Crossings.Count == 0 ? null
             : c.State.Worlds.AtDocks(c.Here, [.. PortWords.Take(4).Select(w => c.City.Word(w))], line);
