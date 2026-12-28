@@ -12,6 +12,10 @@ using Darklands.Rendering;
 //   a file found by chance): game folder (write - for <game folder>), saves folder, sound card, configDrk, mt32Roms, text font and
 //   the startup keys; the steps win over it.
 //
+// Two commands of their own, for a map of ours in a map editor of the original's files (docs/WORLDS.md, "Painting a map by hand"):
+//   Darklands.Host.Headless worlds-export <pack folder> <game folder> <output folder>
+//   Darklands.Host.Headless worlds-import <pack folder> <DARKLAND.MAP the editor saved>
+//
 // Input and output steps:
 //   key:<c>                      a character; key:enter|space|esc|tab|backspace|up|down|left|right|home|end|pgup|pgdn|f1..f6|f10|alto (Alt-O, the marching order)
 //   click:<x>,<y>                a left click; rclick:<x>,<y> a right click; move:<x>,<y> moves the pointer (and drags a held button)
@@ -99,6 +103,10 @@ using Darklands.Rendering;
 
 // the tester's traces and the oracle's feeds (tools/oracle/lockstep.py sets them in the environment)
 TesterHooks.Apply(Environment.GetEnvironmentVariable);
+if (WorldEditing.Run(args) is { } done)
+{
+    return done;
+}
 var argList = args.ToList();
 GameSettings fileSettings = new();
 var settingsIndex = argList.IndexOf("--settings");
