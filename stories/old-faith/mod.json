@@ -6,13 +6,15 @@
 // The stone at Rambynas: the holy wood of Rambynas is in the Order's route reports, and the Order was building at Ragnit from 1397 to 1409. That
 // visitors had to come clean, that gold lay under the stone, that its water healed and that breaking it brought harm are later records and tales
 // (a miller broke the real stone in 1811). The commander's plan, the weaver, the scenes and the numbers are invented.
+// The ashes of Algirdas: that eighteen horses were burned with him in 1377 is in Hermann of Wartberge's chronicle, and Dlugosz names the grove of
+// Kukaveitis, near Maisiagala. The digging, Master Albrecht and his church, the groom and the rider at the fire are invented.
 // Medeina's name is recorded, and a wood near Kernave still has the name Gojus, "the grove". The keeper, the rite and the words are invented.
 {
   "spec": 1,
   "id": "old-faith",
   "name": "The Old Faith",
-  "version": "0.4.0",
-  "description": "The keeper of the grove at Kernave, the rite of Medeina, the women who came to save the trees, the hammer that freed the sun, and the stone at Rambynas.",
+  "version": "0.5.0",
+  "description": "The keeper of the grove at Kernave, the rite of Medeina, the women who came to save the trees, the hammer that freed the sun, the stone at Rambynas, and the ashes of Algirdas.",
   "authors": ["Darklands Lietuva"],
   "licence": "GPL-3.0-or-later",
   "engine": ">=1.3.0 <2.0.0",
@@ -82,10 +84,47 @@
     // the water on the stone has helped this month
     "water": { "kind": "flag" },
     // how often the wound has opened again
-    "wounds": { "kind": "counter" }
+    "wounds": { "kind": "counter" },
+
+    // the ashes of Algirdas. How it ended: 0 not decided, 1 Albrecht was exposed, 2 the party took a share, 3 the goods are in the ground again,
+    // 4 Vytautas has them, 5 nothing was done
+    "ashes": { "kind": "counter" },
+    // the party has had the sword from the market; the groom trusts it; it knows Albrecht's door, and has a digger's word
+    "sword": { "kind": "flag" },
+    "groom": { "kind": "flag" },
+    "led": { "kind": "flag" },
+    "witness": { "kind": "flag" },
+    // what lay in Albrecht's cellar is on the party's horses
+    "goods": { "kind": "flag" },
+    // Vytautas pays for the roof
+    "roof": { "kind": "flag" },
+    // some days' peace: the groom, the diggers, Albrecht, the Grand Duke
+    "groomTired": { "kind": "flag" },
+    "scared": { "kind": "flag" },
+    "guarded": { "kind": "flag" },
+    "dukeTired": { "kind": "flag" },
+    // the party keeps something out of the grove, and how often the dead have come for it
+    "keeps": { "kind": "flag" },
+    "nights": { "kind": "counter" }
   },
 
   "quests": {
+    "ashes": {
+      "title": "The ashes of Algirdas",
+      "journal": {
+        "market": "A blackened sword was for sale in the market of Vilnius. It came from a man near Maisiagala, north of the city, where Grand Duke Algirdas was burned in the grove of Kukaveitis.",
+        "priest": "A priest in Vilnius has been given a blackened sword for the roof of a new church. He wants to know where it came from. It smells of smoke, and somebody at Maisiagala, north of the city, may know why.",
+        "clerk": "Vytautas's clerk has a blackened sword that he believes was burned with Grand Duke Algirdas, in the grove of Kukaveitis by Maisiagala. He wants to know who is digging there.",
+        "door": "The arms from the grove go to Master Albrecht, who is building a church in the poor quarter of Vilnius. Grand Duke Vytautas hears people by day in the castle.",
+        "goods": "You have what lay in Albrecht's cellar. It can go back into the ground, with the old groom at Maisiagala, or to Vytautas in the castle of Vilnius.",
+        "exposed": "Vytautas has sent Master Albrecht away. The church in the poor quarter has no roof.",
+        "share": "You took a share of what was dug out of the grove. The church will have its roof.",
+        "buried": "What was dug out of the grove is in the ground again, and the horses have been called by their names.",
+        "given": "Vytautas has what was burned with his uncle.",
+        "taken": "The dead have fetched what was theirs.",
+        "late": "The digging in the grove is over. There is nothing left to dig for."
+      }
+    },
     "stone": {
       "title": "The stone at Rambynas",
       "journal": {
@@ -138,13 +177,18 @@
     // the men from Königsberg reach the stone
     { "id": "men", "card": 379, "if": "quest.stone.active and state.stone == 0" },
     // the wound of the one who struck first opens again
-    { "id": "wound", "card": 380, "if": "state.stone == 1" }
+    { "id": "wound", "card": 380, "if": "state.stone == 1" },
+    // Albrecht has what he needs
+    { "id": "roof", "card": 389, "if": "quest.ashes.active and not state.goods" },
+    // the dead come to the fire of whoever keeps what is theirs
+    { "id": "dead", "card": 388, "where": "road", "if": "state.keeps" }
   ],
 
   "arrivals": [
     { "at": "lithuania:kernave", "card": 366, "if": "not state.castDown or state.hired or state.fate == 2" },
     { "at": "lithuania:ravens-rest", "card": 375, "if": "quest.sun.active and state.hammer == 0 or state.fallen" },
-    { "at": "lithuania:rambynas", "card": 377 }
+    { "at": "lithuania:rambynas", "card": 377 },
+    { "at": "lithuania:kukaveitis", "card": 385, "if": "quest.ashes.started" }
   ],
 
   "attachments": [
@@ -155,7 +199,13 @@
     { "at": "fortress", "when": "day", "card": 371, "if": "at(lithuania:vilnius) and state.stage == 2 and not state.hired and not state.castDown", "text": "...the Grand Duke, who is hearing petitions." },
     { "at": "craftsQuarter", "card": 373, "if": "at(lithuania:kaunas) and (not quest.sun.started and (month == 11 or month == 0) or quest.sun.active and state.hammer == 0)", "text": "...a forge where nobody is working." },
     { "at": "villageSquare", "card": 374, "if": "at(lithuania:betygala) and (not quest.sun.started and (month == 11 or month == 0) or quest.sun.active)", "text": "...the people around the cold forge." },
-    { "at": "castle", "when": "day", "card": 378, "if": "at(lithuania:ragnit) and (year < 1410 or quest.stone.started)", "text": "...ask for the commander at the building yard." }
+    { "at": "castle", "when": "day", "card": 378, "if": "at(lithuania:ragnit) and (year < 1410 or quest.stone.started)", "text": "...ask for the commander at the building yard." },
+    { "at": "marketplace", "when": "day", "card": 381, "if": "at(lithuania:vilnius) and not state.sword and state.ashes == 0 and year < 1430", "text": "...a man selling a blackened sword." },
+    { "at": "churchDistrict", "card": 382, "if": "at(lithuania:vilnius) and state.path == 2 and state.paid and not quest.ashes.started and year < 1430", "text": "...a priest who has asked for you." },
+    { "at": "fortress", "when": "day", "card": 383, "if": "at(lithuania:vilnius) and state.path == 3 and state.thanked and not quest.ashes.started and year < 1430", "text": "...Vytautas's clerk, who is waving at you." },
+    { "at": "fortress", "when": "day", "card": 387, "if": "at(lithuania:vilnius) and quest.ashes.active and state.led and (state.sword or state.goods)", "text": "...the Grand Duke, about the grove of Kukaveitis." },
+    { "at": "slums", "card": 386, "if": "at(lithuania:vilnius) and (state.led or state.ashes > 0)", "text": "...go and see the new church." },
+    { "at": "villageSquare", "card": 384, "if": "at(lithuania:maisiagala) and quest.ashes.started", "text": "...an old man brushing a horse." }
   ],
 
   "cards": [
@@ -1036,6 +1086,352 @@
         { "id": "healed",
           "text": "In the evening the wound closes by itself, and leaves a thin white line. A friar on the road says that he has seen a hundred such splinters. He asks whose hand it was that struck first, and then he says that he was only curious.",
           "next": "previous" }
+      ]
+    },
+
+    // the ashes of Algirdas
+    {
+      "number": 381, "title": "The blackened sword", "name": "$Ashes00", "savesAs": 21, "picture": 78,
+      "pages": [
+        { "id": "stall",
+          "text": "Between the kettles and the horseshoes lies a sword. The blade is black, as if it had stood in a fire, and there is silver on the hilt that nobody has been able to get off. \"Very old,\" says the man. \"Very good. Do not smell it.\"",
+          "options": [
+            { "text": "...ask where it came from.", "if": "not quest.ashes.started", "do": [ { "startQuest": "ashes", "entry": "market" }, { "later": "roof", "in": { "days": 40 } } ], "next": "from" },
+            { "text": "...buy it for two florins.", "if": { "florins": 2 }, "do": [ { "florins": -2 }, { "set": "sword", "to": true }, { "giveItem": "old-faith:sword", "quality": 20 } ], "next": "bought", "ifNoRoom": "bought" },
+            { "text": "...walk on.", "next": "previous" }
+          ] },
+        { "id": "from",
+          "text": "\"From a man,\" he says. You wait. \"From a man at Maisiagala, then. He had earth on his knees.\" He looks over your shoulder. \"They burned the old Grand Duke up there, in the grove of Kukaveitis. My mother saw the smoke. But this is surely from somewhere else.\"",
+          "next": "stall" },
+        { "id": "bought",
+          "text": "He wraps it in sacking, quickly, and seems pleased to see it go. It is lighter than it looks. Wherever you carry it that day, people turn their heads and ask who is burning leaves.",
+          "next": "known" },
+        { "id": "known", "if": "quest.ashes.started", "next": "previous", "otherwise": "told" },
+        { "id": "told",
+          "text": "\"It is from Maisiagala,\" he calls after you, now that he has your money. \"From the grove at Kukaveitis, where they burned the old Grand Duke. If anybody asks, I never said so.\"",
+          "do": [ { "startQuest": "ashes", "entry": "market" }, { "later": "roof", "in": { "days": 40 } } ], "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 382, "title": "The money that smells", "name": "$Ashes01", "savesAs": 19, "picture": 92,
+      "pages": [
+        { "id": "priest",
+          "text": "\"You stood by Jerome,\" says the priest, \"so I will ask you, and nobody else.\" He opens a chest. The coins in it are for the roof of the new church in the poor quarter. He holds one under your nose. It smells of smoke. Under the coins lies a black sword.",
+          "options": [
+            { "text": "...say that you will find out where it came from.", "do": [ { "startQuest": "ashes", "entry": "priest" }, { "later": "roof", "in": { "days": 40 } }, { "set": "sword", "to": true }, { "giveItem": "old-faith:sword", "quality": 20 } ], "next": "taken", "ifNoRoom": "taken" },
+            { "text": "...say that money is money.", "next": "previous" }
+          ] },
+        { "id": "taken",
+          "text": "\"Someone left it on the step, with a note,\" he says. \"For the roof. No name.\" He gives you the sword and wipes his hands. \"They burned a Grand Duke at Maisiagala, in the grove of Kukaveitis. I was hoping that you would tell me it is only a sword.\"",
+          "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 383, "title": "The clerk's errand", "name": "$Ashes02", "savesAs": 27, "picture": 236,
+      "pages": [
+        { "id": "clerk",
+          "text": "The clerk who wrote down your bargain leads you behind a pillar. \"He does not know that I am asking,\" he says, meaning the Grand Duke. He unrolls a cloth. In it lies a black sword with silver on the hilt. \"This was his uncle's, I think. It was burned with him. So why was it in the market?\"",
+          "options": [
+            { "text": "...say that you will find out.", "do": [ { "startQuest": "ashes", "entry": "clerk" }, { "later": "roof", "in": { "days": 40 } }, { "set": "sword", "to": true }, { "giveItem": "old-faith:sword", "quality": 20 } ], "next": "taken", "ifNoRoom": "taken" },
+            { "text": "...tell him to ask someone else.", "next": "previous" }
+          ] },
+        { "id": "taken",
+          "text": "\"The grove of Kukaveitis, by Maisiagala,\" says the clerk. \"Look there first. And when you know, come to him with it, and not to me.\" He straightens his cap. \"He never speaks of his uncle. He walks faster, that is all.\"",
+          "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 384, "title": "The groom at Maisiagala", "name": "$Ashes03", "savesAs": 133, "picture": 100,
+      "pages": [
+        { "id": "start", "if": "state.ashes == 0", "next": "still", "otherwise": "after" },
+        { "id": "after", "if": "state.ashes == 3", "next": "after3", "otherwise": "after-b" },
+        { "id": "after3",
+          "text": "The old groom is brushing his horse and talking to it under his breath. You hear Perla, and Juodis, and Vejas. \"Eighteen,\" he says when he sees you. \"I had one of them wrong all these years. It came to me that night.\" He gives you an apple. It is probably the horse's.",
+          "next": "previous" },
+        { "id": "after-b", "if": "state.ashes == 5", "next": "after5", "otherwise": "after-c" },
+        { "id": "after5",
+          "text": "The old groom is brushing his horse. You ask him about the eighteen. \"What eighteen?\" he says. He goes on brushing. After a time you see that he has been at the same place on its neck since you came.",
+          "next": "previous" },
+        { "id": "after-c", "if": "state.ashes == 2", "next": "after2", "otherwise": "after14" },
+        { "id": "after2",
+          "text": "The old groom looks at you, and at your saddlebags. His horse has laid back its ears. \"She does not like the smell,\" he says, and leads it indoors.",
+          "next": "previous" },
+        { "id": "after14",
+          "text": "\"It is quiet up there now,\" says the old groom. \"I went and filled the holes in. It took me a week, and nobody asked what I was doing.\" He slaps the horse on the neck. \"She pulled the cart. She understood it very well.\"",
+          "next": "previous" },
+
+        { "id": "still", "if": "state.groom", "next": "friend", "otherwise": "path" },
+        { "id": "path", "if": "state.path == 1", "next": "trusts", "otherwise": "stranger" },
+        { "id": "trusts",
+          "text": "An old man is brushing a horse that is nearly as old as he is. \"You are the ones who spoke for the trees,\" he says. \"Then hold this.\" He gives you the brush, sits down on a stump and begins to talk, as though you had come for that.",
+          "do": { "set": "groom", "to": true }, "next": "horses" },
+        { "id": "stranger",
+          "text": "An old man is brushing a horse that is nearly as old as he is. \"There is nothing to see here,\" he says before you have asked. \"There was an oak. There was a castle too. It burned.\" The horse looks at you with more interest than he does.",
+          "options": [
+            { "text": "...praise the horse, and take your time about it.", "if": "not state.groomTired", "do": { "hours": 2 },
+              "test": { "skill": "Riding", "who": "best", "chance": "skill(chosen, Riding) + 25" }, "next": "won", "otherwise": "lost" },
+            { "text": "...ask him about the old Grand Duke.", "if": "not state.groomTired and state.path != 2", "do": { "hours": 2 },
+              "test": { "skill": "SpeakCommon", "who": "best", "chance": "(attr(chosen, Charisma) + skill(chosen, SpeakCommon)) / 2 + 20" }, "next": "won", "otherwise": "lost" },
+            { "text": "...leave him to his work.", "next": "previous" }
+          ] },
+        { "id": "lost",
+          "text": "\"Yes, yes,\" says the old man. He goes round to the other side of the horse. From there he can be heard brushing, for as long as you care to stay.",
+          "do": { "set": "groomTired", "to": true, "for": { "days": 1 } }, "next": "previous" },
+        { "id": "won",
+          "text": "$ChosenOneName says something about the off hind leg, and it turns out to be the right thing. The old man puts the brush down. \"I had one like her once,\" he says. \"I only had her for a morning.\"",
+          "do": { "set": "groom", "to": true }, "next": "horses" },
+        { "id": "horses",
+          "text": "\"There were eighteen,\" he says. \"Eighteen boys, and each of us led one. I had Perla. She was afraid of the smoke, so I sang to her, and she came.\" He says all their names, one after another. \"I was eleven. When Algirdas was burning I did not look at him at all.\"",
+          "next": "nights" },
+        { "id": "nights",
+          "text": "\"Now somebody is digging up there,\" says the old groom. \"They come when there is no moon and when there is rain, so that nobody hears. Two men, with a lantern. I am too old to run at them. Go tonight, if you are going.\"",
+          "next": "previous" },
+        { "id": "friend",
+          "text": "The old groom is brushing his horse. He moves over on the stump to make room for you. \"Well?\" he says.",
+          "options": [
+            { "text": "...bring everything back to the grove with him.", "if": "state.goods", "do": { "until": 23 }, "next": "burial" },
+            { "text": "...ask him to tell it again.", "next": "horses" },
+            { "text": "...wish him a good day.", "next": "previous" }
+          ] },
+        { "id": "burial",
+          "text": "The old mare draws the cart. You dig by one lantern, and lay in the swords and the spurs, and the bits, small ones and large ones. Then the groom takes off his cap and calls the horses. He leaves a little time after each name, as one does for a horse to come.",
+          "do": [ { "takeItem": "old-faith:sword", "from": "anyone" }, { "clear": "goods" }, { "clear": "keeps" }, { "clear": "nights" }, { "cancelLater": "dead" }, { "cancelLater": "roof" }, { "set": "ashes", "to": 3 }, { "set": "standing", "to": "state.standing + 6" }, { "saintHelps": "old-faith:medeina", "to": "leader" }, { "endQuest": "ashes", "outcome": "done", "entry": "buried" } ], "next": "eighteen" },
+        { "id": "eighteen",
+          "text": "On the way down nobody speaks. For three days, wherever you go, people on the road draw in to the side before they see you. \"We thought there were more of you,\" they say. \"We heard so many horses.\"",
+          "next": "previous" }
+      ]
+    },
+
+    // by day the grove has the game's own altar; by night, the diggers
+    {
+      "number": 385, "title": "The grove of Kukaveitis", "name": "$Ashes04", "savesAs": 254, "picture": 48,
+      "pages": [
+        { "id": "start", "if": "state.keeps", "next": "return", "otherwise": "active" },
+        { "id": "return",
+          "text": "The grove of Kukaveitis is dark even now. The holes are still open. Your horses have stopped at the first trees, all together, and are looking at your baggage.",
+          "options": [
+            { "text": "...lay the sword back into the ground.", "if": { "has": "old-faith:sword", "who": "anyone" }, "do": { "takeItem": "old-faith:sword", "from": "anyone" }, "next": "laid-sword" },
+            { "text": "...go on to the old altar.", "next": 254 },
+            { "text": "...go back to the road.", "next": 12 }
+          ] },
+        { "id": "laid-sword", "if": "state.goods", "next": "more", "otherwise": "laid" },
+        { "id": "more",
+          "text": "You lay it in and cover it. The horses do not move. They are still looking at your baggage, where the rest is. It would take a cart and a night to do this properly, and someone who knows how. There was an old groom at Maisiagala.",
+          "next": 12 },
+        { "id": "laid",
+          "text": "You lay it in where the ground is blackest, and cover it, and tread down the earth. Nothing happens. A jackdaw says something. But the horses have begun to eat grass, and they come when you call them.",
+          "do": [ { "clear": "keeps" }, { "clear": "nights" }, { "cancelLater": "dead" }, { "cancelLater": "roof" } ], "next": 12 },
+
+        { "id": "active", "if": "quest.ashes.active and not state.led", "next": "holes", "otherwise": "quiet" },
+        { "id": "quiet", "if": "state.ashes == 0 or state.ashes == 5", "next": "open", "otherwise": "filled" },
+        { "id": "open",
+          "text": "The grove of Kukaveitis looks as if pigs had been in it. There are holes everywhere, some old, some new, with water in them. In one floats a leather strap with a small bronze bell.",
+          "options": [
+            { "text": "...go on to the old altar.", "next": 254 },
+            { "text": "...go back to the road.", "next": 12 }
+          ] },
+        { "id": "filled",
+          "text": "The grove of Kukaveitis is still. Grass is coming up in eighteen places, greener than the rest. You count them twice.",
+          "options": [
+            { "text": "...go on to the old altar.", "next": 254 },
+            { "text": "...go back to the road.", "next": 12 }
+          ] },
+        { "id": "holes",
+          "text": "Under the trees of Kukaveitis the earth is black a hand's breadth down, and greasy. Someone has been digging here, and not for long: the spade marks are sharp. A horse's bit lies on the heap, small and light, as for a mare.",
+          "options": [
+            { "text": "...hide, and wait for the night.", "if": "not state.scared", "do": { "until": 23 }, "next": "wait" },
+            { "text": "...go on to the old altar.", "next": 254 },
+            { "text": "...go back to the road.", "next": 12 }
+          ] },
+        { "id": "wait", "if": "state.groom", "next": "two", "otherwise": "luck" },
+        { "id": "luck", "chance": 50, "next": "two", "otherwise": "nobody" },
+        { "id": "nobody",
+          "text": "You lie in the wet leaves until it is light. An owl comes, and a hedgehog. Whoever digs here had something better to do tonight. Somebody at Maisiagala may know their habits.",
+          "do": { "until": 5 }, "next": 12 },
+        { "id": "two",
+          "text": "Towards midnight there is a lantern between the trees. Two men come with spades and a sack. They do not talk. One of them crosses himself before he begins to dig, and then the other does it too.",
+          "options": [
+            { "text": "...let them finish, and follow them.",
+              "test": { "skill": "Stealth", "who": "worst", "chance": "skill(chosen, Stealth) + 35" }, "next": "followed", "otherwise": "ran" },
+            { "text": "...step into the light and talk to them.",
+              "test": { "skill": "Streetwise", "who": "best", "chance": "skill(chosen, Streetwise) + 25" }, "next": "talked", "otherwise": "spades" },
+            { "text": "...fall upon them.", "next": "fight" },
+            { "text": "...stay where you are until they have gone.", "next": 12 }
+          ] },
+        { "id": "ran",
+          "text": "$ChosenOneName steps into one of the holes. The lantern goes out at once. You hear two men running, in two directions, and one of them praying. They will not be back for a few nights.",
+          "do": { "set": "scared", "to": true, "for": { "days": 3 } }, "next": 12 },
+        { "id": "followed",
+          "text": "They walk until morning, and you walk behind them, all the way to Vilnius. In the poor quarter they knock at the door of a house beside a new church. A man with ink on his cuffs lets them in. A woman with a bucket tells you his name. \"That is Master Albrecht,\" she says. \"He is building it for us.\"",
+          "do": [ { "set": "led", "to": true }, { "journal": "ashes", "entry": "door" } ], "next": 12 },
+        { "id": "talked",
+          "text": "\"We are not thieves,\" says the older one. \"We are masons.\" $ChosenOneName offers him something to drink, and he sits down on the edge of the hole. \"There is no money for the roof. Master Albrecht says that the dead will not miss it. He says it very kindly.\" He would say so to anyone who asked him, he thinks. He would sleep better.",
+          "do": [ { "set": "led", "to": true }, { "set": "witness", "to": true }, { "journal": "ashes", "entry": "door" } ], "next": 12 },
+        { "id": "spades",
+          "text": "$ChosenOneName says good evening. The younger one screams and throws the lantern, and the older one swings his spade. It seems that they had been expecting somebody quite different.",
+          "next": "fight" },
+        { "id": "fight",
+          "battle": { "field": "camp", "foes": [ { "enemy": "enemy:12", "count": 2, "quality": 1 } ] },
+          "won": "won", "fled": "fled", "beaten": "beaten", "surrendered": "beaten" },
+        { "id": "won",
+          "text": "The older one sits against a tree and holds his arm. \"Albrecht,\" he says. \"Master Albrecht, in the poor quarter of Vilnius, by the new church. It is for the roof.\" He looks at the holes. \"I will tell anyone you like. Only do not leave us here in the dark.\"",
+          "do": [ { "rejoin": true }, { "set": "led", "to": true }, { "set": "witness", "to": true }, { "journal": "ashes", "entry": "door" } ], "next": 12 },
+        { "id": "fled",
+          "text": "You find each other again on the road. Behind you the lantern is going round in circles between the trees, and then it goes out.",
+          "do": [ { "rejoin": true }, { "set": "scared", "to": true, "for": { "days": 3 } } ], "next": 12 },
+        { "id": "beaten",
+          "text": "You wake in one of the holes. Someone has laid you out quite tidily and put a cloak over you, and has taken nothing. You climb out faster than you would have thought possible.",
+          "do": [ { "rejoin": true }, { "until": 7 }, { "set": "scared", "to": true, "for": { "days": 3 } } ], "next": 12 }
+      ]
+    },
+
+    {
+      "number": 386, "title": "The church without a roof", "name": "$Ashes05", "savesAs": 35, "picture": 34,
+      "pages": [
+        { "id": "start", "if": "state.ashes == 0", "next": "building", "otherwise": "after" },
+        { "id": "after", "if": "state.ashes == 2 or state.ashes == 5 or state.roof", "next": "roofed", "otherwise": "after-b" },
+        { "id": "roofed",
+          "text": "The new church has a roof of oak shingles, still yellow. It is raining, and the whole quarter seems to be inside, with its children and a goat. Nobody is praying just now. They are looking up.",
+          "next": "previous" },
+        { "id": "after-b", "if": "state.ashes == 1", "next": "roofless", "otherwise": "sailcloth" },
+        { "id": "roofless",
+          "text": "The new church has four walls, and grass on top of them. A few people are standing in it in the rain with their hoods up, hearing Mass. When you look in at the door they turn their heads. Then they turn back.",
+          "next": "previous" },
+        { "id": "sailcloth",
+          "text": "They have stretched sailcloth over the walls of the new church. It hangs down in the middle, and a boy with a pole pushes the water out over the side. Master Albrecht is holding the ladder. He nods to you, not warmly.",
+          "next": "previous" },
+
+        { "id": "building",
+          "text": "In the poor quarter stand the walls of a church, and above them the sky. Master Albrecht comes out with a plan under his arm. He is a merchant, he has ink on his cuffs, and he has been counting shingles. When you say Kukaveitis he stops counting.",
+          "next": "choice" },
+        { "id": "choice", "if": "state.goods", "next": "empty", "otherwise": "albrecht" },
+        { "id": "empty",
+          "text": "\"It is gone,\" says Master Albrecht. \"The cellar is empty.\" He looks at your horses, and at how low the saddlebags hang. He opens his mouth and shuts it again. Whom could he tell?",
+          "next": "previous" },
+        { "id": "albrecht",
+          "text": "\"The dead have a grove,\" says Master Albrecht. \"The living are standing in the rain.\" He takes you down to the cellar himself. There are black swords, spurs and horse bits, and a crucible with silver in it. \"I have given this church everything I had. This was the only thing left that belonged to nobody.\"",
+          "options": [
+            { "text": "...shake his hand, and take a share.", "do": [ { "florins": 8 }, { "set": "sword", "to": true }, { "giveItem": "old-faith:sword", "quality": 45 }, { "addSkill": "Virtue", "by": -2, "to": "party" }, { "set": "ashes", "to": 2 }, { "set": "keeps", "to": true }, { "cancelLater": "roof" }, { "later": "dead", "in": { "days": 7 } }, { "endQuest": "ashes", "outcome": "done", "entry": "share" } ], "next": "shared", "ifNoRoom": "shared" },
+            { "text": "...say that it did belong to somebody.", "if": "not state.guarded", "do": { "hours": 1 },
+              "test": { "skill": "Religion", "who": "best", "chance": "skill(chosen, Religion) + 15" }, "next": "yields", "otherwise": "firm" },
+            { "text": "...come back for it at night.", "if": "not state.guarded", "do": { "until": 23 },
+              "test": { "skill": "Stealth", "who": "worst", "chance": "skill(chosen, Stealth) + 35" }, "next": "stolen", "otherwise": "dog" },
+            { "text": "...go away and think about it.", "next": "previous" }
+          ] },
+        { "id": "shared",
+          "text": "He counts out eight florins, and then he chooses a sword for you, the best one, and is glad about it, like a man who has found company. \"By Easter they will be dry,\" says Master Albrecht. The hilt is warm. You suppose that it lay near the crucible.",
+          "next": "previous" },
+        { "id": "firm",
+          "text": "\"They were heathens,\" says Master Albrecht. $ChosenOneName says that they were buried all the same. \"They were burned,\" he says. \"It is not the same.\" He locks the cellar again, and his hand is not quite steady. He asks you to come back another day.",
+          "do": { "set": "guarded", "to": true, "for": { "days": 3 } }, "next": "previous" },
+        { "id": "yields",
+          "text": "\"Tobit buried the dead, and was poor for it,\" says $ChosenOneName. \"And nobody asked him whose dead they were.\" Master Albrecht looks up, to where the roof would be. He is silent for a long time. Then he helps you to load. \"Go by the back street,\" he says. \"The masons will want to be paid.\"",
+          "do": [ { "set": "goods", "to": true }, { "set": "keeps", "to": true }, { "cancelLater": "roof" }, { "later": "dead", "in": { "days": 14 } }, { "journal": "ashes", "entry": "goods" } ], "next": "previous" },
+        { "id": "stolen",
+          "text": "The lock is a merchant's lock, made to be looked at. You carry the sacks up through the church, because there is no other way out, under a great many stars. By morning the horses are loaded, and none of them will stand still.",
+          "do": [ { "set": "goods", "to": true }, { "set": "keeps", "to": true }, { "cancelLater": "roof" }, { "later": "dead", "in": { "days": 14 } }, { "journal": "ashes", "entry": "goods" } ], "next": 10 },
+        { "id": "dog",
+          "text": "There is a dog. $ChosenOneName finds it first, with one foot. Windows open all down the street, and someone empties a bucket. Master Albrecht will sleep in his cellar for a night or two.",
+          "do": [ { "set": "guarded", "to": true, "for": { "days": 3 } }, { "reputation": [-2, -5] } ], "next": 10 }
+      ]
+    },
+
+    {
+      "number": 387, "title": "Vytautas and the spur", "name": "$Ashes06", "savesAs": 27, "picture": 236,
+      "pages": [
+        { "id": "start", "if": "state.dukeTired", "next": "later", "otherwise": "hall" },
+        { "id": "later",
+          "text": "\"Not today,\" says the clerk. \"You have given him one story without an end, and he does not care for those. Bring him the rest in a few days.\"",
+          "next": "previous" },
+        { "id": "hall",
+          "text": "Grand Duke Vytautas is walking up and down between two windows. You say the name of the grove, and he stops. \"My uncle,\" he says. \"He broke his spear on the gate of Moscow, and they say that he never touched wine or beer. What about him?\"",
+          "options": [
+            { "text": "...show him the sword, and name Master Albrecht.", "if": { "has": "old-faith:sword", "who": "anyone" }, "next": "case" },
+            { "text": "...lay everything from the cellar before him.", "if": "state.goods", "next": "laid-out" },
+            { "text": "...say that it is nothing, and withdraw.", "next": "previous" }
+          ] },
+        { "id": "case", "if": "state.goods", "next": "laid-out", "otherwise": "charge" },
+        { "id": "charge",
+          "text": "He takes the sword by the blade and turns it to the window. The clerks have stopped writing. \"A man who builds a church,\" says the Grand Duke. \"You had better be sure. The bishop dines here on Thursday.\"",
+          "options": [
+            { "text": "...tell him all that you have seen.", "do": { "hours": 1 },
+              "test": { "skill": "SpeakCommon", "who": "best", "chance": "clamp(1, 95, (attr(chosen, Charisma) + skill(chosen, SpeakCommon)) / 2 + 5)" }, "next": "exposed", "otherwise": "unproved", "if": "not state.witness and state.path != 2" },
+            { "text": "...tell him, with the digger's word or the priest's.", "do": { "hours": 1 },
+              "test": { "skill": "SpeakCommon", "who": "best", "chance": "clamp(1, 95, (attr(chosen, Charisma) + skill(chosen, SpeakCommon)) / 2 + 30)" }, "next": "exposed", "otherwise": "unproved", "if": "state.witness or state.path == 2" },
+            { "text": "...ask for the sword back, and withdraw.", "next": "previous" }
+          ] },
+        { "id": "unproved",
+          "text": "$ChosenOneName tells it badly, or begins at the wrong end. \"A sword, a grove, a name,\" says Vytautas. \"I have hanged men for less, and I was sorry for it afterwards.\" He gives the sword back. \"Come again when there is an end to it.\"",
+          "do": { "set": "dukeTired", "to": true, "for": { "days": 3 } }, "next": "previous" },
+        { "id": "exposed",
+          "text": "He hears it to the end without walking. Master Albrecht is fetched, and denies nothing. \"It was raining on them,\" he says. Vytautas has him pay what he still has, and leave the city. Nobody in the hall looks pleased. The sword stays on the table, and in the evening it is gone, and so is the Grand Duke's horse, until morning.",
+          "do": [ { "takeItem": "old-faith:sword", "from": "anyone" }, { "clear": "keeps" }, { "clear": "nights" }, { "cancelLater": "dead" }, { "cancelLater": "roof" }, { "set": "ashes", "to": 1 }, { "fame": 2 }, { "reputation": [15, 30] }, { "endQuest": "ashes", "outcome": "done", "entry": "exposed" } ], "next": "previous" },
+        { "id": "laid-out",
+          "text": "It covers the whole table. Vytautas walks along it and touches nothing, until he comes to a spur, small and plain. \"He let me wear these,\" he says. \"I fell off.\" He puts it in his sleeve. For a while nobody says anything at all. Then he tells the clerk to give you five florins.",
+          "do": [ { "takeItem": "old-faith:sword", "from": "anyone" }, { "clear": "goods" }, { "clear": "keeps" }, { "clear": "nights" }, { "cancelLater": "dead" }, { "cancelLater": "roof" }, { "florins": 5 }, { "set": "ashes", "to": 4 }, { "set": "standing", "to": "max(0, state.standing - 2)" }, { "reputation": [10, 20] }, { "endQuest": "ashes", "outcome": "done", "entry": "given" } ], "next": "ask" },
+        { "id": "ask",
+          "text": "\"And the church?\" he says, as if he had only now remembered it. \"I am told that there is one.\"",
+          "options": [
+            { "text": "...say that it needs a roof, and remind him of the oak.", "if": "state.path == 3",
+              "test": { "attribute": "Charisma", "who": "leader", "chance": "attr(leader, Charisma) + 50" }, "next": "roof", "otherwise": "no-roof" },
+            { "text": "...say that it needs a roof.", "if": "state.path != 3",
+              "test": { "attribute": "Charisma", "who": "leader", "chance": "attr(leader, Charisma) + 25" }, "next": "roof", "otherwise": "no-roof" },
+            { "text": "...say nothing.", "next": "previous" }
+          ] },
+        { "id": "roof",
+          "text": "\"Shingles,\" says Vytautas. \"Oak. He would have hated that.\" He seems to find it funny, and then he does not. \"Write it down,\" he tells the clerk. \"And put no name on it.\"",
+          "do": { "set": "roof", "to": true }, "next": "previous" },
+        { "id": "no-roof",
+          "text": "\"I have eleven castles without roofs,\" says Vytautas. But he has the clerk write something down, and it may even be about that. He has gone back to walking. One of his sleeves hangs lower than the other.",
+          "next": "previous" }
+      ]
+    },
+
+    // three nights, about a week apart; whoever has sold the sword is visited too
+    {
+      "number": 388, "title": "Someone at the fire", "name": "$Ashes07", "savesAs": 12, "picture": 144,
+      "pages": [
+        { "id": "start", "if": "state.nights == 0", "next": "hooves", "otherwise": "second" },
+        { "id": "hooves",
+          "text": "In the night you hear horses, a good many of them, going round your camp at a walk. Your own do not answer. In the morning $LeaderName goes round with a stick, looking for the tracks. There is dew on the grass, and nobody has stepped in it.",
+          "do": [ { "set": "nights", "to": 1 }, { "later": "dead", "in": { "days": 7 } } ], "next": "previous" },
+        { "id": "second", "if": "state.nights == 1", "next": "rider", "otherwise": "hand" },
+        { "id": "rider",
+          "text": "Tonight there is a rider at the edge of the light. He does not come nearer, and he does not go. There is a smell of smoke that is not from your fire. Nobody lies down. When it gets grey there is no one there, and you are all so tired that you could weep.",
+          "do": [ { "set": "nights", "to": 2 }, { "injure": "party", "endurance": 6, "times": 1 }, { "later": "dead", "in": { "days": 7 } } ], "next": "previous" },
+        { "id": "hand",
+          "text": "The rider has got down from his horse. He walks up to the fire, and it burns lower, as it would for a door. His sleeves are charred. He holds out one hand, open, and waits. He does not look angry. He looks like someone who has come a long way for a thing he lent.",
+          "options": [
+            { "text": "...give him all that came out of the grove.", "if": "state.goods", "next": "gives" },
+            { "text": "...give him the sword.", "if": { "has": "old-faith:sword", "who": "anyone" }, "next": "gives" },
+            { "text": "...shake your head.", "next": "refused" }
+          ] },
+        { "id": "gives",
+          "text": "He takes it, and weighs it in his hand, and nods, as a man nods to a servant who has kept something clean. Then there are only the horses, going away at a trot. You count them, without meaning to. A priest in Vilnius says later that it was bad beer.",
+          "do": [ { "takeItem": "old-faith:sword", "from": "anyone" }, { "clear": "keeps" }, { "clear": "nights" }, { "cancelLater": "dead" }, { "cancelLater": "roof" } ], "next": "still-owed" },
+        { "id": "refused",
+          "text": "He waits a little longer. Then he closes his hand. In the morning there is a long streak of ash where your baggage lay, and it keeps the shape of a hilt until the wind comes. All of you are as weak as after a fever. A priest in Vilnius says later that it was bad beer.",
+          "do": [ { "takeItem": "old-faith:sword", "from": "anyone" }, { "clear": "keeps" }, { "clear": "nights" }, { "cancelLater": "dead" }, { "cancelLater": "roof" }, { "injure": "party", "strength": 4, "endurance": 6, "times": 1 } ], "next": "still-owed" },
+        { "id": "still-owed", "if": "state.goods", "next": "gone", "otherwise": "previous" },
+        { "id": "gone",
+          "text": "The sacks from Albrecht's cellar are empty. There is not even dust in them.",
+          "do": [ { "clear": "goods" }, { "set": "ashes", "to": 5 }, { "endQuest": "ashes", "outcome": "failed", "entry": "taken" } ], "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 389, "title": "The roof in the poor quarter", "name": "$Ashes08", "savesAs": 12, "picture": 193,
+      "pages": [
+        { "id": "news",
+          "text": "A carter tells you that they are putting the roof on the new church in the poor quarter of Vilnius. A merchant paid for it, a good man, nobody knows how he did it. \"Up at Maisiagala they had thieves in the grove,\" he says. \"But that has stopped now. There was nothing left, I suppose.\"",
+          "do": [ { "set": "ashes", "to": 5 }, { "endQuest": "ashes", "outcome": "failed", "entry": "late" } ], "next": "sword" },
+        { "id": "sword", "if": { "has": "old-faith:sword", "who": "anyone" }, "next": "kept", "otherwise": "previous" },
+        { "id": "kept",
+          "text": "You still have the black sword. That night the horses will not go near the baggage.",
+          "do": [ { "set": "keeps", "to": true }, { "later": "dead", "in": { "days": 7 } } ], "next": "previous" }
       ]
     }
   ]

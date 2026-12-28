@@ -277,7 +277,7 @@ public sealed partial class StoryTests
     [Theory]
     [InlineData(Road, 366, 376)]
     [InlineData(War, 366, 384)]
-    [InlineData("old-faith", 366, 380)]
+    [InlineData("old-faith", 366, 389)]
     public void No_choice_in_the_stories_leads_nowhere(string story, int first, int last)
     {
         if (Files is null)
@@ -300,9 +300,9 @@ public sealed partial class StoryTests
                 TimePassage.Advance(s, random.Next(24), _ => { });
                 s.CurrentLocation = story == Road ? random.Next(Danzig, Marienburg + 1)
                     : Town((story == War ? new[] { "raseiniai", "koenigsberg", "memel", "goldingen", "vilnius" }
-                        : ["kernave", "rambynas", "ragnit", "betygala", "vilnius"])[random.Next(5)]);
+                        : ["kernave", "rambynas", "ragnit", "betygala", "vilnius", "maisiagala", "kukaveitis"])[random.Next(story == War ? 5 : 7)]);
                 s.Party.Purse = Money.From(random.Next(2) * 30, 0, 0);
-                foreach (var item in new[] { Bone, Token, "amber-road:safe-conduct", Amber, "old-faith:splinter" }.Where(_ => random.Next(4) == 0))
+                foreach (var item in new[] { Bone, Token, "amber-road:safe-conduct", Amber, "old-faith:splinter", "old-faith:sword" }.Where(_ => random.Next(4) == 0))
                 {
                     new CardAction.GiveItem(game.Code("item", item), 1, null, CardWho.Leader).Apply(new CardContext(s, game.World, new Choices()));
                 }
