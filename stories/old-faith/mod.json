@@ -3,13 +3,16 @@
 // Vytautas's answer are from Jerome's own account, told years later; its date is disputed. The rest of the quest is invented.
 // The smith and the stolen sun: the people who honoured a great iron hammer, and why, are from the same account. The robbery, the smiths and
 // Mantas are invented.
+// The stone at Rambynas: the holy wood of Rambynas is in the Order's route reports, and the Order was building at Ragnit from 1397 to 1409. That
+// visitors had to come clean, that gold lay under the stone, that its water healed and that breaking it brought harm are later records and tales
+// (a miller broke the real stone in 1811). The commander's plan, the weaver, the scenes and the numbers are invented.
 // Medeina's name is recorded, and a wood near Kernave still has the name Gojus, "the grove". The keeper, the rite and the words are invented.
 {
   "spec": 1,
   "id": "old-faith",
   "name": "The Old Faith",
-  "version": "0.3.0",
-  "description": "The keeper of the grove at Kernave, the rite of Medeina, the women who came to save the trees, and the hammer that freed the sun.",
+  "version": "0.4.0",
+  "description": "The keeper of the grove at Kernave, the rite of Medeina, the women who came to save the trees, the hammer that freed the sun, and the stone at Rambynas.",
   "authors": ["Darklands Lietuva"],
   "licence": "GPL-3.0-or-later",
   "engine": ">=1.3.0 <2.0.0",
@@ -54,10 +57,49 @@
     "mantas": { "kind": "flag" },
     "haggled": { "kind": "flag" },
     // Raven's Rest has no lord for a while
-    "fallen": { "kind": "flag" }
+    "fallen": { "kind": "flag" },
+
+    // the stone at Rambynas. What became of it: 0 not decided, 1 the party broke it, 2 the commander lost interest, 3 it marks his border,
+    // 4 people sat on it, 5 others broke it
+    "stone": { "kind": "counter" },
+    "brokeOn": { "kind": "date" },
+    // the party has the commander's offer in hand; he has paid; he will not see the party again
+    "deal": { "kind": "flag" },
+    "stonePaid": { "kind": "flag" },
+    "foe": { "kind": "flag" },
+    // the weaver knows the party; she has thanked it
+    "weaver": { "kind": "flag" },
+    "weaverGlad": { "kind": "flag" },
+    // the party dug under the stone, kept the coins, was heard on the hill two nights ago or less, told the commander what lay there
+    "dug": { "kind": "flag" },
+    "coins": { "kind": "flag" },
+    "heardUs": { "kind": "flag" },
+    "toldEmpty": { "kind": "flag" },
+    // the holy wood in the Order's route book; the clerk or the commander wants a few days' peace
+    "routes": { "kind": "flag" },
+    "clerk": { "kind": "flag" },
+    "tired": { "kind": "flag" },
+    // the water on the stone has helped this month
+    "water": { "kind": "flag" },
+    // how often the wound has opened again
+    "wounds": { "kind": "counter" }
   },
 
   "quests": {
+    "stone": {
+      "title": "The stone at Rambynas",
+      "journal": {
+        "keeper": "The keeper at Kernave asks you to go to Rambynas, the hill across the river from Ragnit castle, in the west on the Nemunas. The Order's commander at Ragnit wants to break the sacred stone there.",
+        "deal": "The commander at Ragnit wants the sacred stone on the hill of Rambynas, just north of the river, for his foundations, and the gold that is said to lie under it. In twenty-one days he sends to Königsberg for other men.",
+        "broken": "The stone at Rambynas is broken. There was no gold. The commander at Ragnit owes you your wages.",
+        "wages": "The stone at Rambynas is broken, and the commander at Ragnit has paid you for it.",
+        "dug": "You have dug under the stone at Rambynas by night. There is no gold there. The commander at Ragnit does not know it yet.",
+        "empty": "The commander at Ragnit has lost interest in a stone with nothing under it. It stands.",
+        "border": "The stone at Rambynas marks the Order's border, and the commander himself will see that nobody touches it.",
+        "sat": "People came to Rambynas and sat on the stone until the commander gave up. It stands.",
+        "late": "The commander's men from Königsberg have broken the stone at Rambynas."
+      }
+    },
     "sun": {
       "title": "The smith and the stolen sun",
       "journal": {
@@ -92,12 +134,17 @@
     // the axes reach Kernave
     { "id": "axes", "card": 372, "if": "state.stage == 2" },
     // the days grow longer, whatever the party did
-    { "id": "sun", "card": 376, "if": "quest.sun.started" }
+    { "id": "sun", "card": 376, "if": "quest.sun.started" },
+    // the men from Königsberg reach the stone
+    { "id": "men", "card": 379, "if": "quest.stone.active and state.stone == 0" },
+    // the wound of the one who struck first opens again
+    { "id": "wound", "card": 380, "if": "state.stone == 1" }
   ],
 
   "arrivals": [
     { "at": "lithuania:kernave", "card": 366, "if": "not state.castDown or state.hired or state.fate == 2" },
-    { "at": "lithuania:ravens-rest", "card": 375, "if": "quest.sun.active and state.hammer == 0 or state.fallen" }
+    { "at": "lithuania:ravens-rest", "card": 375, "if": "quest.sun.active and state.hammer == 0 or state.fallen" },
+    { "at": "lithuania:rambynas", "card": 377 }
   ],
 
   "attachments": [
@@ -107,7 +154,8 @@
     { "at": "churchDistrict", "card": 370, "if": "at(lithuania:vilnius) and (state.stage == 2 or state.path == 2 and not state.paid)", "text": "...the lodging of Jerome of Prague." },
     { "at": "fortress", "when": "day", "card": 371, "if": "at(lithuania:vilnius) and state.stage == 2 and not state.hired and not state.castDown", "text": "...the Grand Duke, who is hearing petitions." },
     { "at": "craftsQuarter", "card": 373, "if": "at(lithuania:kaunas) and (not quest.sun.started and (month == 11 or month == 0) or quest.sun.active and state.hammer == 0)", "text": "...a forge where nobody is working." },
-    { "at": "villageSquare", "card": 374, "if": "at(lithuania:betygala) and (not quest.sun.started and (month == 11 or month == 0) or quest.sun.active)", "text": "...the people around the cold forge." }
+    { "at": "villageSquare", "card": 374, "if": "at(lithuania:betygala) and (not quest.sun.started and (month == 11 or month == 0) or quest.sun.active)", "text": "...the people around the cold forge." },
+    { "at": "castle", "when": "day", "card": 378, "if": "at(lithuania:ragnit) and (year < 1410 or quest.stone.started)", "text": "...ask for the commander at the building yard." }
   ],
 
   "cards": [
@@ -151,7 +199,10 @@
           "next": 12 },
         { "id": "sweeping",
           "text": "Where the wood was there are stumps, and among them the old woman with her broom. \"I still sweep,\" she says. \"I do not know where she has gone. The rite is no use without her.\" She leans on the broom. \"But the women told me who tried. There are other places, and the ones who keep them will hear of it.\"",
-          "next": 12 },
+          "options": [
+            { "text": "...ask how the other places fare.", "if": "not quest.stone.started and year < 1410", "next": "rambynas" },
+            { "text": "...go back to the road.", "next": 12 }
+          ] },
 
         { "id": "chapel",
           "text": "The lamp under the painted Virgin is burning. At the foot of the same oak there is wax on the flat stone, and a few ears of rye. The keeper of the grove looks up at you.",
@@ -183,8 +234,14 @@
             { "text": "...ask her to teach you the rite.", "if": { "not": { "knows": "old-faith:medeina" } }, "next": "rite" },
             { "text": "...bring Medeina an offering.", "if": { "knows": "old-faith:medeina" }, "next": "offering" },
             { "text": "...put your hands to the altar stone.", "next": "stone" },
+            { "text": "...ask how the other holy places fare.", "if": "state.path == 1 and not quest.stone.started and year < 1410", "next": "rambynas" },
             { "text": "...go back to the road.", "next": 12 }
           ] },
+
+        { "id": "rambynas",
+          "text": "\"Badly,\" says the keeper. \"There is a stone at Rambynas, in the west, where the Nemunas goes by Ragnit. The Order is building there, and its commander looks at that stone and sees a wall. You have a way of standing in front of things. An old weaver keeps it. Go up clean.\"",
+          "do": [ { "startQuest": "stone", "entry": "keeper" }, { "later": "men", "in": { "days": 21 } } ], "next": "asked-on" },
+        { "id": "asked-on", "if": "state.fate == 2", "next": 12, "otherwise": "grove" },
 
         { "id": "whose",
           "text": "\"Hers. Medeina's. She keeps the wood, not the hunter in it. The hare is her beast: if one crosses before you, go no further that day.\" The keeper picks a leaf from the stone. \"Some hold that God lived in these trees before anyone built him a house. I only sweep.\"",
@@ -627,6 +684,357 @@
           "next": "previous" },
         { "id": "secret",
           "text": "This morning there is a stripe of real sunlight on the road. A pedlar who has come from Betygala says that they sang there all night, all but the old smith. \"He sat under his hammer and laughed until he had to wipe his eyes,\" says the pedlar. \"I did not ask.\"",
+          "next": "previous" }
+      ]
+    },
+
+    // the stone stands here, whatever year it is; the quest only decides for how long
+    {
+      "number": 377, "title": "The hill at Rambynas", "name": "$Stone00", "savesAs": 254, "picture": 90,
+      "pages": [
+        { "id": "start", "if": "state.stone == 1 or state.stone == 5", "next": "ruin", "otherwise": "coins-kept" },
+        { "id": "ruin", "if": "today - state.brokeOn >= 60", "next": "slid", "otherwise": "rubble" },
+        { "id": "rubble",
+          "text": "Where the stone was there is a pit with rainwater in it, and white chips in the grass. On the bushes the ribbons are still hanging. The old weaver's door is open and her loom is gone.",
+          "next": 12 },
+        { "id": "slid",
+          "text": "Half the hill is gone. It slid into the Nemunas one night, they say, with the bushes and the ribbons and the pit where the stone was. Down in the brown water a birch is standing upright, as if it had only walked in to cool its feet.",
+          "next": 12 },
+
+        { "id": "coins-kept", "if": "state.coins", "next": "she-knows", "otherwise": "saved" },
+        { "id": "she-knows",
+          "text": "The old weaver is sitting on the path with her hands in her lap. \"People left those for her,\" she says. \"A bride left one. A man with a sick boy left one. I do not ask who has them.\" She does not move aside.",
+          "options": [
+            { "text": "...give the old coins back.", "if": { "groschen": 8 }, "do": [ { "groschen": -8 }, { "clear": "coins" } ], "next": "given-back" },
+            { "text": "...walk past her.", "next": "hill" },
+            { "text": "...go back down to the road.", "next": 12 }
+          ] },
+        { "id": "given-back",
+          "text": "She counts them with her thumb, and knows each one. \"The shoe is still there?\" she asks. You say that it is. \"Good,\" says the weaver. She gets up, holding on to your arm, and that seems to be the end of the matter.",
+          "next": "saved" },
+        { "id": "saved", "if": "state.stone >= 2 and not state.weaverGlad", "next": "how", "otherwise": "known" },
+        { "id": "how", "if": "state.stone == 3", "next": "laughs", "otherwise": "glad" },
+        { "id": "laughs",
+          "text": "\"His border,\" says the old weaver, and has to sit down. \"Four hundred years they have come up here with their brides, and it was his border.\" She wipes her eyes on somebody's wedding cloth. \"He sent a man to sweep around it. With a broom! I showed him how.\"",
+          "do": [ { "set": "weaverGlad", "to": true }, { "set": "weaver", "to": true }, { "set": "standing", "to": "state.standing + 6" } ], "next": "hill" },
+        { "id": "glad",
+          "text": "The old weaver has hung a new cloth on the bushes, a long one, red and white. \"That is for you,\" she says. \"It stays here, of course.\" Then she goes back to her loom. You can hear it all the way up the hill.",
+          "do": [ { "set": "weaverGlad", "to": true }, { "set": "weaver", "to": true }, { "set": "standing", "to": "state.standing + 6" } ], "next": "hill" },
+
+        { "id": "known", "if": "state.weaver", "next": "hill", "otherwise": "friend" },
+        { "id": "friend", "if": "state.path == 1", "next": "trusted", "otherwise": "path" },
+        { "id": "trusted",
+          "text": "An old woman is hanging up wedding cloths along the path. She looks at your hands before she looks at your faces. \"Kernave sent word of you,\" she says. \"You may leave the iron with my loom. Nobody steals from a loom.\"",
+          "do": { "set": "weaver", "to": true }, "next": "hill" },
+        { "id": "path",
+          "text": "The path climbs from the river between bushes hung with ribbons and wedding cloths. An old woman with a basket of wool stands in the middle of it. \"Not like that,\" says the weaver. \"You smell of the road, and you are wearing half a smithy.\"",
+          "options": [
+            { "text": "...wash in the river and leave your weapons below.", "do": { "hours": 1 }, "next": "washing" },
+            { "text": "...push past her.", "next": "pushed" },
+            { "text": "...go back down to the road.", "next": 12 }
+          ] },
+        { "id": "washing", "if": "state.path == 2", "next": "waiting", "otherwise": "clean" },
+        { "id": "waiting",
+          "text": "You come back with wet hair and clean shirts. She goes on winding wool. \"I know who stood by the axes at Kernave,\" she says. \"Wash again tomorrow. Then we will see what comes off.\"",
+          "options": [
+            { "text": "...wait until tomorrow, and wash again.", "do": { "days": 1 }, "next": "clean" },
+            { "text": "...push past her.", "next": "pushed" },
+            { "text": "...go back down to the road.", "next": 12 }
+          ] },
+        { "id": "clean",
+          "text": "She walks around you once, as if she were buying a horse. She picks a burr from $LeaderName's sleeve and drops it into her basket. \"Now you look like guests,\" says the weaver. \"Come up. Do not shout. It is a stone, but it is not deaf.\"",
+          "do": { "set": "weaver", "to": true }, "next": "hill" },
+        { "id": "pushed",
+          "text": "She steps aside at once. She is old, and there are $NumberInParty of you. But all the way up you can hear the ribbons moving on the bushes, and there is no wind.",
+          "next": "hill" },
+
+        { "id": "hill",
+          "text": "The stone is as broad as a house, and grey, and warm on the side where the sun was. Rainwater stands in a hollow on top. Far below are the Nemunas and, on the other bank, the scaffolds of Ragnit.",
+          "options": [
+            { "text": "...ask the weaver about the stone.", "if": "state.weaver", "next": "tale" },
+            { "text": "...wash your wounds with the water on the stone.", "if": "state.weaver and not state.coins", "next": "water" },
+            { "text": "...talk to the weaver about calling the villages.", "if": "state.weaver and quest.stone.active and state.stone == 0", "next": "villages" },
+            { "text": "...break the stone.", "if": "quest.stone.active and state.stone == 0", "next": "strike" },
+            { "text": "...come back at night and dig beneath it.", "if": "quest.stone.active and state.stone == 0 and not state.dug", "next": "night" },
+            { "text": "...go back down to the road.", "next": 12 }
+          ] },
+        { "id": "tale",
+          "text": "\"Laima lives here,\" says the weaver, \"and the laumes wash their linen by the bank, and as long as the stone stands we shall have luck. My mother told me that. There is gold under it too. My mother told me that so that I would laugh.\" She looks across the river. \"He heard it from someone who did not.\"",
+          "next": "hill" },
+
+        { "id": "water", "if": "state.water", "next": "used", "otherwise": "hurt" },
+        { "id": "used",
+          "text": "The hollow is nearly dry. \"You have had yours,\" says the weaver. \"There is a woman coming from Tilsit with bad eyes. Let the moon go round.\"",
+          "next": "hill" },
+        { "id": "hurt", "if": "attr(member(1), Endurance) < attrMax(member(1), Endurance) or attr(member(1), Strength) < attrMax(member(1), Strength)", "next": "washed", "otherwise": "hurt2" },
+        { "id": "hurt2", "if": "attr(member(2), Endurance) < attrMax(member(2), Endurance) or attr(member(2), Strength) < attrMax(member(2), Strength)", "next": "washed", "otherwise": "hurt3" },
+        { "id": "hurt3", "if": "attr(member(3), Endurance) < attrMax(member(3), Endurance) or attr(member(3), Strength) < attrMax(member(3), Strength)", "next": "washed", "otherwise": "hurt4" },
+        { "id": "hurt4", "if": "attr(member(4), Endurance) < attrMax(member(4), Endurance) or attr(member(4), Strength) < attrMax(member(4), Strength)", "next": "washed", "otherwise": "hurt5" },
+        { "id": "hurt5", "if": "attr(member(5), Endurance) < attrMax(member(5), Endurance) or attr(member(5), Strength) < attrMax(member(5), Strength)", "next": "washed", "otherwise": "well" },
+        { "id": "well",
+          "text": "The weaver holds up her hand. \"What for?\" she says. \"There is nothing wrong with any of you that a stone could help.\" It seems to be a joke. She lets the water be.",
+          "next": "hill" },
+        { "id": "washed",
+          "text": "The water is colder than it ought to be. You lay a coin on the stone, because everyone has, and nobody says anything for a time. Going down the hill you notice that the one who limped is walking in front.",
+          "do": [ { "heal": "party", "attribute": "Endurance", "percent": 100 }, { "heal": "party", "attribute": "Strength", "percent": 50 }, { "set": "water", "to": true, "for": { "days": 30 } } ], "next": "hill" },
+
+        { "id": "villages",
+          "text": "\"They would come,\" says the weaver. \"They come anyway, in spring, two by two. A man cannot very well break a stone with somebody's grandmother sitting on it.\" She thinks about that. \"But if they all come at once, across the river they will say that it is something else.\"",
+          "options": [
+            { "text": "...ask them to come a few at a time, in their best clothes.", "do": { "days": 3 },
+              "test": { "skill": "SpeakCommon", "who": "best", "chance": "(attr(chosen, Charisma) + skill(chosen, SpeakCommon)) / 2 + 30" }, "next": "few", "otherwise": "afraid" },
+            { "text": "...call them all together, tonight.", "do": { "days": 1 }, "next": "crowd" },
+            { "text": "...think it over.", "next": "hill" }
+          ] },
+        { "id": "afraid",
+          "text": "$ChosenOneName goes from farm to farm for three days. They are friendly, and they give you soup. They have hay to bring in, they say, or a cow that is not well. Nobody says the word Ragnit. Perhaps they need to be asked twice.",
+          "next": "hill" },
+        { "id": "few",
+          "text": "They come in clean shirts, a few in the morning and a few after noon, and they sit on the stone and eat. On the third day the commander rides up. An old man moves over to make room for him. The commander looks at him, and at the bread, and at his own workmen, who have taken off their caps. Then he rides down again.",
+          "do": [ { "set": "stone", "to": 4 }, { "cancelLater": "men" }, { "endQuest": "stone", "outcome": "done", "entry": "sat" } ], "next": 12 },
+        { "id": "crowd",
+          "text": "By dark there are three hundred people on the hill, with torches, and somebody has begun to sing. It is very beautiful. It can be seen from Ragnit. \"Witchcraft!\" shouts a voice below, and there are horses on the path, and the singing stops from the bottom upwards.",
+          "options": [
+            { "text": "...go down to them and say that it is a wedding.",
+              "test": { "skill": "SpeakCommon", "who": "best", "chance": "(attr(chosen, Charisma) + skill(chosen, SpeakCommon)) / 2" }, "next": "wedding", "otherwise": "no-wedding" },
+            { "text": "...draw your weapons and hold the path.", "next": "fight" },
+            { "text": "...send the people home and stand aside.", "next": "scattered" }
+          ] },
+        { "id": "wedding",
+          "text": "\"Whose?\" says the commander. $ChosenOneName looks around, and a boy and a girl step out of the dark, holding hands. They seem more surprised than anyone. The commander looks at the torches for a long time. \"At night,\" he says. But he has drunk at weddings himself, and his men are already being given beer.",
+          "do": [ { "set": "stone", "to": 4 }, { "cancelLater": "men" }, { "endQuest": "stone", "outcome": "done", "entry": "sat" } ], "next": 12 },
+        { "id": "no-wedding",
+          "text": "\"Whose?\" says the commander. $ChosenOneName looks around, and nobody moves. You can hear the torches burning. \"I thought so,\" says the commander, and lowers his visor.",
+          "next": "fight" },
+        { "id": "fight",
+          "battle": { "field": "roadside", "foes": [ { "enemy": "enemy:21", "count": { "from": 4, "to": 6 }, "quality": "lore / 3 + 1" }, { "enemy": "enemy:0", "count": 1, "quality": "lore / 3 + 2" } ] },
+          "won": "won", "fled": "fled", "beaten": "beaten", "surrendered": "beaten" },
+        { "id": "won",
+          "text": "They take their wounded and go down to the boats. The hill is empty behind you. The people have gone home without a word, and left their torches burning in the grass. The weaver is putting them out, one after another. \"He will not come again,\" she says. \"I do not know if they will.\"",
+          "do": [ { "rejoin": true }, { "set": "stone", "to": 4 }, { "set": "foe", "to": true }, { "cancelLater": "men" }, { "fame": 2 }, { "reputation": [-20, -40] }, { "endQuest": "stone", "outcome": "done", "entry": "sat" } ], "next": 12 },
+        { "id": "fled",
+          "text": "You get away through the bushes, and the ribbons catch at your sleeves. Behind you the hammers begin before it is light.",
+          "do": [ { "rejoin": true }, { "set": "stone", "to": 5 }, { "set": "brokeOn", "to": "today" }, { "set": "foe", "to": true }, { "cancelLater": "men" }, { "endQuest": "stone", "outcome": "failed", "entry": "late" } ], "next": 12 },
+        { "id": "beaten",
+          "text": "You wake at the foot of the hill. Someone has put a wedding cloth over you. Up above there is the sound of hammers, slow and regular, like people who are paid by the day. They have taken what was in your purses, for the costs.",
+          "do": [ { "rejoin": true }, { "florins": -90 }, { "hours": 6 }, { "set": "stone", "to": 5 }, { "set": "brokeOn", "to": "today" }, { "set": "foe", "to": true }, { "cancelLater": "men" }, { "endQuest": "stone", "outcome": "failed", "entry": "late" } ], "next": 12 },
+        { "id": "scattered",
+          "text": "The torches go out one by one. When the riders reach the top there is only the weaver, winding wool in the dark. In the morning the commander sends his own sergeants up with hammers, since nobody else will do it. By evening it is done.",
+          "do": [ { "set": "stone", "to": 5 }, { "set": "brokeOn", "to": "today" }, { "cancelLater": "men" }, { "endQuest": "stone", "outcome": "failed", "entry": "late" } ], "next": 12 },
+
+        { "id": "strike",
+          "text": "The weaver has seen what you are carrying. She does not scream, and she does not stand in your way. \"Whoever strikes it first,\" she says, \"I should like to know the name. So that I can ask for them.\"",
+          "options": [
+            { "text": "...set two flasks of Thunderbolt under the stone.", "if": { "has": "item:102", "count": 2, "who": "anyone" }, "do": [ { "takeItem": "item:102", "count": 2, "from": "anyone" }, { "hours": 1 } ],
+              "test": { "skill": "Artifice", "who": "best", "chance": 99, "practice": false }, "next": "thunder", "otherwise": "thunder" },
+            { "text": "...break it with hammers.", "do": { "days": 3 },
+              "test": { "attribute": "Strength", "who": "best", "chance": "attr(chosen, Strength) + 30" }, "next": "hammers", "otherwise": "whole" },
+            { "text": "...put the hammers away.", "next": "hill" }
+          ] },
+        { "id": "whole",
+          "text": "For three days $ChosenOneName and the others strike it in turns. The hammers ring and jump back. By the third evening there is a white mark on the stone, about as large as a hand, and nobody can close their fingers.",
+          "do": { "injure": "party", "endurance": 4 }, "next": "hill" },
+        { "id": "thunder",
+          "text": "$ChosenOneName sets the flasks and walks back, not running. The hill jumps. When you can hear again there is a great deal of grey dust, and pieces of the stone are still coming down in the river, one by one, a long way off.",
+          "next": "broken" },
+        { "id": "hammers",
+          "text": "$ChosenOneName strikes first, and for three days nothing happens. Then there is a sound like ice on a lake in March, and the stone lies open. It is quite ordinary inside.",
+          "next": "broken" },
+        { "id": "broken",
+          "text": "Under it there is sand. You dig until your spades find water, and there is no gold. $ChosenOneName is looking at one hand, where a splinter of the stone has gone in, as long as a needle. It hardly bleeds. By the river a woman in wet clothes is standing, and then she is not.",
+          "do": [ { "injure": "chosen", "strength": 4, "endurance": 6 }, { "giveItem": "old-faith:splinter", "to": "chosen" }, { "set": "stone", "to": 1 }, { "set": "brokeOn", "to": "today" }, { "set": "standing", "to": "max(0, state.standing - 8)" }, { "cancelLater": "men" }, { "later": "wound", "in": { "days": 12 } }, { "journal": "stone", "entry": "broken" } ],
+          "next": 12, "ifNoRoom": 12 },
+
+        { "id": "night", "if": "state.heardUs", "next": "lamp", "otherwise": "dark" },
+        { "id": "lamp",
+          "text": "\"I sleep badly just now,\" says the weaver, without being asked. There is a lamp by her door, filled and trimmed. It would be wise to let a night or two go by.",
+          "next": "hill" },
+        { "id": "dark",
+          "text": "By day you look at the ground and at the bushes, and you go down again, talking loudly about supper. The weaver's hut stands just beside the path.",
+          "options": [
+            { "text": "...go up past her door at midnight.", "do": { "until": 23 },
+              "test": { "skill": "Stealth", "who": "worst", "chance": "skill(chosen, Stealth) + 35" }, "next": "watched", "otherwise": "heard" },
+            { "text": "...leave the ground alone.", "next": "hill" }
+          ] },
+        { "id": "heard",
+          "text": "$ChosenOneName treads on a dry branch. The door opens. \"It is only a stone,\" says the weaver into the dark. \"It will be there in the morning too.\" She sets a lamp on the step and sits down beside it, and there is nothing to be done tonight.",
+          "do": { "set": "heardUs", "to": true, "for": { "days": 2 } }, "next": 12 },
+        { "id": "watched",
+          "text": "You have been digging for an hour when $LeaderName looks up. A woman is standing at the edge of the pit. Her hair is loose, and her clothes are wet through, and the ground around her feet is dry. She is watching your hands.",
+          "options": [
+            { "text": "...stand up, and wish her a good evening.", "next": "greeted" },
+            { "text": "...take no notice of her and dig.", "next": "flooded" },
+            { "text": "...climb out, and leave.", "next": 12 }
+          ] },
+        { "id": "flooded",
+          "text": "The next spade brings up water, and the one after that is under it. It comes from every side at once, as cold as a well, and you climb out on each other's shoulders. When you look round nobody is there. In the morning the pit is dry, and smooth, as if nobody had dug.",
+          "do": { "injure": "party", "endurance": 5 }, "next": 12 },
+        { "id": "greeted",
+          "text": "She seems to think about it. Then she sets her bare foot on the ground on the other side of the stone, and presses, as one tries a bed. When you look up to thank her there is only a wet footprint. That is where you dig.",
+          "options": [
+            { "text": "...prop the stone, and dig where she showed you.", "do": { "hours": 3 },
+              "test": { "skill": "Artifice", "who": "best", "chance": "skill(chosen, Artifice) + 40" }, "next": "under", "otherwise": "slips" },
+            { "text": "...leave it as it is, and go.", "next": 12 }
+          ] },
+        { "id": "slips",
+          "text": "The prop that $ChosenOneName cut was too green. The stone moves by the width of a finger, and sighs, and everyone gets out but one of $ChosenOneName's boots, and some skin. The hole has closed. You will have to begin again another night.",
+          "do": { "injure": "chosen", "strength": 1, "endurance": 4 }, "next": 12 },
+        { "id": "under",
+          "text": "There is no gold. There are some old coins, black and thin, and a knot of rotted ribbon, and a child's shoe with the lace still tied. You hold the lamp over them for a while. Nobody has much to say.",
+          "do": [ { "set": "dug", "to": true }, { "journal": "stone", "entry": "dug" } ],
+          "options": [
+            { "text": "...put everything back and fill in the hole.", "do": { "until": 5 }, "next": "filled" },
+            { "text": "...take the coins, and leave the rest.", "do": [ { "groschen": 8 }, { "set": "coins", "to": true }, { "until": 5 } ], "next": "filled" }
+          ] },
+        { "id": "filled",
+          "text": "Before it is light the ground is as it was, or nearly. Mist lies on the river. Across the water somebody in Ragnit is already hammering, and you think of the commander, who will want to know.",
+          "next": 12 }
+      ]
+    },
+
+    {
+      "number": 378, "title": "The commander at Ragnit", "name": "$Stone01", "savesAs": 242, "picture": 96,
+      "pages": [
+        { "id": "start", "if": "state.foe", "next": "barred", "otherwise": "owed" },
+        { "id": "barred",
+          "text": "The guard at the yard knows your faces. He does not call anyone. He only takes his crossbow down from its nail and lays it across his knees, and looks at the weather.",
+          "next": "previous" },
+        { "id": "owed", "if": "state.stone == 1 and not state.stonePaid", "next": "who-asked", "otherwise": "over" },
+        { "id": "who-asked", "if": "state.path == 2", "next": "wages15", "otherwise": "wages10" },
+        { "id": "wages15",
+          "text": "\"No gold,\" says the commander. He says it several times. But the carts are already bringing the pieces across, and he counts out fifteen florins. The friar looks at the wounded hand. \"A splinter,\" he says. \"It will work its way out.\" He makes the sign of the cross over it all the same.",
+          "do": [ { "florins": 15 }, { "set": "stonePaid", "to": true }, { "reputation": [10, 20] }, { "endQuest": "stone", "outcome": "done", "entry": "wages" } ], "next": "previous" },
+        { "id": "wages10",
+          "text": "\"No gold,\" says the commander. He says it several times. But the carts are already bringing the pieces across, and he counts out ten florins. The friar looks at the wounded hand. \"A splinter,\" he says. \"It will work its way out.\" He makes the sign of the cross over it all the same.",
+          "do": [ { "florins": 10 }, { "set": "stonePaid", "to": true }, { "reputation": [10, 20] }, { "endQuest": "stone", "outcome": "done", "entry": "wages" } ], "next": "previous" },
+
+        { "id": "over", "if": "state.stone == 0", "next": "agreed", "otherwise": "yard" },
+        { "id": "yard", "if": "state.stone == 1 or state.stone == 5", "next": "pieces", "otherwise": "yard2" },
+        { "id": "pieces",
+          "text": "The new wall has a row of grey stones at the bottom, rounder than the others. The masons have given up whistling. One of them has a hand in bandages, and one has gone home. \"The wall is straight,\" says the commander, to nobody. \"I have measured it. It is perfectly straight.\"",
+          "next": "previous" },
+        { "id": "yard2", "if": "state.stone == 3", "next": "map", "otherwise": "bricks" },
+        { "id": "map",
+          "text": "There is a new map on the commander's wall, with a small grey stone painted on it and a line running through the stone. \"Any man who touches it,\" he tells you, \"touches the border of Prussia.\" He has clearly said this before, and likes it more each time.",
+          "next": "previous" },
+        { "id": "bricks",
+          "text": "The commander is building in brick now. It costs more, and it comes from Tilsit, and it is late. He looks once at the hill across the river, and then for some time at you. \"Good day,\" he says.",
+          "next": "previous" },
+
+        { "id": "agreed", "if": "state.deal", "next": "yard-talk", "otherwise": "offer" },
+        { "id": "offer",
+          "text": "The yard at Ragnit is all scaffolds and mud. The commander has a wooden model of his castle on the table, and across the river, in the window, there is a hill. \"There is a stone up there as broad as a house,\" he says. \"I have walls and no foundations. My workmen will carry anything, but they will not strike that.\"",
+          "next": "how-much" },
+        { "id": "how-much", "if": "state.path == 2", "next": "fifteen", "otherwise": "ten" },
+        { "id": "fifteen",
+          "text": "\"You are the people who stood by the axes at Kernave,\" says the commander, and pours you wine. \"Fifteen florins for it, broken. They say that there is gold underneath. Half of that is yours too. In twenty-one days I send to K{nigsberg for other men, and they will want twenty.\"",
+          "options": [
+            { "text": "...take the work.", "if": "not quest.stone.started", "do": [ { "startQuest": "stone", "entry": "deal" }, { "set": "deal", "to": true }, { "later": "men", "in": { "days": 21 } } ], "next": "taken" },
+            { "text": "...take the work.", "if": "quest.stone.active", "do": [ { "journal": "stone", "entry": "deal" }, { "set": "deal", "to": true }, { "later": "men", "in": { "days": 21 } } ], "next": "taken" },
+            { "text": "...say that you want to look about first.", "if": "quest.stone.active", "next": "yard-talk" },
+            { "text": "...wish him a dry summer.", "next": "previous" }
+          ] },
+        { "id": "ten",
+          "text": "\"Ten florins,\" says the commander, \"for the stone, broken. And they say that there is gold underneath. Half of that is yours, and half is mine, and none of it goes into a letter. In twenty-one days I send to K{nigsberg for other men, and I should be sorry to.\"",
+          "options": [
+            { "text": "...take the work.", "if": "not quest.stone.started", "do": [ { "startQuest": "stone", "entry": "deal" }, { "set": "deal", "to": true }, { "later": "men", "in": { "days": 21 } } ], "next": "taken" },
+            { "text": "...take the work.", "if": "quest.stone.active", "do": [ { "journal": "stone", "entry": "deal" }, { "set": "deal", "to": true }, { "later": "men", "in": { "days": 21 } } ], "next": "taken" },
+            { "text": "...say that you want to look about first.", "if": "quest.stone.active", "next": "yard-talk" },
+            { "text": "...wish him a dry summer.", "next": "previous" }
+          ] },
+        { "id": "taken",
+          "text": "\"It is the hill of Rambynas, just across the river,\" he says. \"There is an old woman. She will talk to you. Do not let her.\" He moves the little wooden tower a finger's breadth to the left and is happy.",
+          "next": "yard-talk" },
+
+        { "id": "yard-talk",
+          "text": "The commander is standing over his wooden castle. Behind him a clerk is writing at a desk piled with books, and through the window you can see the hill.",
+          "options": [
+            { "text": "...ask the clerk for the Order's route book.", "if": "not state.routes", "next": "clerk" },
+            { "text": "...show that the stone marks his border.", "if": "state.routes", "next": "patience" },
+            { "text": "...tell him that there is nothing under the stone.", "if": "state.dug and not state.toldEmpty", "do": { "set": "toldEmpty", "to": true },
+              "test": { "attribute": "Charisma", "who": "leader", "chance": "attr(leader, Charisma) + 30" }, "next": "nothing-there", "otherwise": "foundations" },
+            { "text": "...leave him to his castle.", "next": "previous" }
+          ] },
+        { "id": "clerk", "if": "state.clerk", "next": "busy", "otherwise": "books" },
+        { "id": "busy",
+          "text": "The clerk puts his arm over the books when he sees you coming, like a boy at school. \"In a few days,\" he says. \"I am in the middle of the herring.\"",
+          "next": "yard-talk" },
+        { "id": "books",
+          "text": "\"The routes into Lithuania,\" says the clerk. \"Every ford and every bad inn, for a hundred marches.\" There are eleven bundles, in as many hands. \"You may look. Do not wet your finger.\"",
+          "options": [
+            { "text": "...read them until evening.", "do": [ { "hours": 5 }, { "set": "clerk", "to": true, "for": { "days": 2 } } ],
+              "test": { "skill": "ReadWrite", "who": "best", "chance": "skill(chosen, ReadWrite) + 25" }, "next": "found", "otherwise": "herring" },
+            { "text": "...thank him, and leave them tied up.", "next": "yard-talk" }
+          ] },
+        { "id": "herring",
+          "text": "$ChosenOneName reads until the candle is a stump. There is a very bad inn. There is a ford where nine men drowned, and a tenth on the way back. The clerk ties the bundles up again. \"In a few days,\" he says.",
+          "next": "yard-talk" },
+        { "id": "found",
+          "text": "$ChosenOneName stops turning pages. \"From Ragnit to the holy wood that is called Rambynas,\" says the line, \"and there the wilderness begins.\" It is in the Order's own hand. The clerk reads it upside down, and slowly begins to smile.",
+          "do": { "set": "routes", "to": true }, "next": "yard-talk" },
+        { "id": "patience", "if": "state.tired", "next": "enough", "otherwise": "argue" },
+        { "id": "enough",
+          "text": "\"Not today,\" says the commander. \"I have heard about my border until my ears ring. Come back when I have slept.\"",
+          "next": "yard-talk" },
+        { "id": "argue",
+          "text": "You lay the book on the table, on top of the wooden castle. \"Your own marshals wrote this,\" you say. \"This is where Prussia stops. And you want to break it up and put it under your kitchen.\"",
+          "options": [
+            { "text": "...ask how he will explain that to K{nigsberg.", "do": { "hours": 1 },
+              "test": { "skill": "SpeakCommon", "who": "best", "chance": "(attr(chosen, Charisma) + skill(chosen, SpeakCommon)) / 2 + 15" }, "next": "border", "otherwise": "unsure" },
+            { "text": "...speak of the oak that Vytautas left at Kernave.", "if": "state.path == 3", "do": { "hours": 1 },
+              "test": { "skill": "SpeakCommon", "who": "best", "chance": "(attr(chosen, Charisma) + skill(chosen, SpeakCommon)) / 2 + 35" }, "next": "border", "otherwise": "unsure" },
+            { "text": "...take the book off the table again.", "next": "yard-talk" }
+          ] },
+        { "id": "unsure",
+          "text": "\"A border is a river,\" says the commander. \"A border is a wall. I have never heard of one with ribbons on it.\" But he has not closed the book, and when you leave he is still looking at the line.",
+          "do": { "set": "tired", "to": true, "for": { "days": 3 } }, "next": "previous" },
+        { "id": "border",
+          "text": "He reads the line three times. You can see him thinking of the Grand Duke's envoys, and of a hill with no stone on it. \"Then who has been letting old women hang their washing on my border?\" he says at last. He sends for a painter, to have it put on the map.",
+          "do": [ { "set": "stone", "to": 3 }, { "cancelLater": "men" }, { "reputation": [5, 10] }, { "endQuest": "stone", "outcome": "done", "entry": "border" } ], "next": "previous" },
+        { "id": "nothing-there",
+          "text": "You tell him about the coins and the shoe. He listens with his mouth a little open. \"A shoe,\" says the commander. He looks out at the hill for some time, and it seems to get smaller. \"My masons say that it would crack in the frost anyway,\" he says. Nobody has said so.",
+          "do": [ { "set": "stone", "to": 2 }, { "cancelLater": "men" }, { "endQuest": "stone", "outcome": "done", "entry": "empty" } ], "next": "previous" },
+        { "id": "foundations",
+          "text": "You tell him about the coins and the shoe. \"Then it was not deep enough,\" says the commander, \"or you are cleverer than you look. In any case it is still a stone. I have a wall standing on mud.\" He will not hear any more about it.",
+          "next": "yard-talk" }
+      ]
+    },
+
+    {
+      "number": 379, "title": "The men from Königsberg", "name": "$Stone02", "savesAs": 12, "picture": 193,
+      "pages": [
+        { "id": "news",
+          "text": "A raftsman brings news from the Nemunas. Twelve men came to Ragnit from K{nigsberg, with iron wedges, and the stone at Rambynas is broken. \"They found no gold,\" he says. \"One of them has lost an eye. The commander says that it was a chip. The people say that it was the first one who struck.\"",
+          "do": [ { "set": "stone", "to": 5 }, { "set": "brokeOn", "to": "today" }, { "endQuest": "stone", "outcome": "failed", "entry": "late" } ], "next": "previous" }
+      ]
+    },
+
+    // the one who carries the splinter; when it has been thrown away or sold, the leader
+    {
+      "number": 380, "title": "The splinter", "name": "$Stone03", "savesAs": 12, "picture": 145,
+      "pages": [
+        { "id": "start", "if": "state.wounds == 0", "next": "again", "otherwise": "last" },
+        { "id": "again", "text": "You wake before it is light. Somebody has been walking around the fire. There are the prints of bare feet, close together, and they are wet, though it has not rained.",
+          "do": [ { "set": "wounds", "to": 1 }, { "later": "wound", "in": { "days": 12 } } ], "next": "who1" },
+        { "id": "last", "text": "Before dawn there are wet footprints around the fire again. This time they come from the river, go once around the sleepers, and stop. Then they lead away, and they do not come back.",
+          "do": { "set": "wounds", "to": 2 }, "next": "who1" },
+        { "id": "who1", "if": { "has": "old-faith:splinter", "who": 1 }, "next": "is1", "otherwise": "who2" },
+        { "id": "is1", "test": { "attribute": "Strength", "who": 1, "chance": 99 }, "next": "opens", "otherwise": "nobody" },
+        { "id": "who2", "if": { "has": "old-faith:splinter", "who": 2 }, "next": "is2", "otherwise": "who3" },
+        { "id": "is2", "test": { "attribute": "Strength", "who": 2, "chance": 99 }, "next": "opens", "otherwise": "nobody" },
+        { "id": "who3", "if": { "has": "old-faith:splinter", "who": 3 }, "next": "is3", "otherwise": "who4" },
+        { "id": "is3", "test": { "attribute": "Strength", "who": 3, "chance": 99 }, "next": "opens", "otherwise": "nobody" },
+        { "id": "who4", "if": { "has": "old-faith:splinter", "who": 4 }, "next": "is4", "otherwise": "who5" },
+        { "id": "is4", "test": { "attribute": "Strength", "who": 4, "chance": 99 }, "next": "opens", "otherwise": "nobody" },
+        { "id": "who5", "if": { "has": "old-faith:splinter", "who": 5 }, "next": "is5", "otherwise": "nobody" },
+        { "id": "is5", "test": { "attribute": "Strength", "who": 5, "chance": 99 }, "next": "opens", "otherwise": "nobody" },
+        { "id": "nobody", "test": { "attribute": "Strength", "who": "leader", "chance": 99 }, "next": "opens", "otherwise": "previous" },
+        { "id": "opens",
+          "text": "$ChosenOneName is sitting up, holding one hand in the other. The place where the splinter went in has opened, and it is as cold as river water. By noon $ChosenOneName can hardly lift a pack.",
+          "do": { "injure": "chosen", "strength": 4, "endurance": 4 }, "next": "end" },
+        { "id": "end", "if": "state.wounds == 2", "next": "healed", "otherwise": "previous" },
+        { "id": "healed",
+          "text": "In the evening the wound closes by itself, and leaves a thin white line. A friar on the road says that he has seen a hundred such splinters. He asks whose hand it was that struck first, and then he says that he was only curious.",
           "next": "previous" }
       ]
     }

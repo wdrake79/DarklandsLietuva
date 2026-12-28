@@ -69,6 +69,16 @@ ours brings. The sun comes back whatever the party does, 45 days after the quest
 
 The people who honoured a great iron hammer, and their story of the king, the tower and the sun, are also in Jerome's account. The robbery, the smiths and Mantas are invented.
 
+**The Stone at Rambynas** can be begun until the end of 1409, while the Order builds Ragnit castle: the keeper at Kernave sends a party that is a friend of the old faith, or the
+commander at Ragnit (the castle, by day) offers the work to anyone. He wants the sacred stone on the hill across the river for his foundations, and the gold that is said to lie
+under it. The party may break it (two flasks of Thunderbolt, or hammers and three days), dig under it by night, find the holy wood in the Order's own route book and prove that the
+stone marks the border, or call the villages up to sit on it. After 21 days other men break it. There is no gold. Whoever strikes first carries a splinter, and the wound opens twice
+more within a month; when the splinter is thrown away, it opens for the leader. While the stone stands, the water on it heals the injured once in 30 days (all Endurance, half the
+Strength lost). `stone` says what became of it: 1 broken by the party, 2 the commander lost interest, 3 the border, 4 the villages sat on it, 5 broken by others.
+
+The holy wood of Rambynas is a landmark in the Order's route reports, and Ragnit was rebuilt from 1397 to 1409. That visitors had to come clean, the gold, the healing water and the
+harm to those who broke the stone (a miller did, in 1811) are later records and tales. The commander's plan, the weaver and every scene are invented.
+
 Medeina is a goddess named in the 13th century (the Hypatian Chronicle, on King Mindaugas), and a wood near Kernave still has the name
 Gojus, "the grove". The keeper, the rite and the numbers are ours.
 

@@ -238,7 +238,7 @@ public sealed partial class StoryTests
     }
 
     // the options of the grove's page, by their number
-    private const int Work = 1, Snares = 2, Learn = 3, Offer = 4, Stone = 5, Leave = 6;
+    private const int Work = 1, Snares = 2, Learn = 3, Offer = 4, Stone = 5, Rambynas = 6, Leave = 7;
 
     [Fact]
     public void The_grove_receives_the_party_on_its_own_map_until_the_altar_is_cast_down()
@@ -497,7 +497,7 @@ public sealed partial class StoryTests
             var before = game.Standing;
             if (fate == 2)
             {
-                Assert.Equal(12, game.Play(366, 0));
+                Assert.Equal(12, game.Play(366, 0, 1));
             }
             else
             {
@@ -771,6 +771,245 @@ public sealed partial class StoryTests
         var (visits, state, _) = ModDungeonPlayTests.Play(Files, mods, null, ModDungeonPlayTests.WalkOut);
         Assert.Equal((0x7D, 2), (Assert.Single(visits).Type, visits[0].Result));
         Assert.All(state.Party.Slots.Where(m => m.OccupiesSlot), m => Assert.Equal(CharacterStatus.Able, m.Status));
+    }
+
+    private static readonly int Hill = Lithuania.NumberOf("rambynas")!.Value, Ragnit = Lithuania.NumberOf("ragnit")!.Value;
+
+    // the options of the hill, and those of the commander's table
+    private const int WashWounds = 1, Villages = 2, Strike = 3, Dig = 4, Down = 5;
+
+    private const int RouteBook = 0, Border = 1, NothingThere = 2;
+
+    private static string? StoneEntry(Journey game) => ModStates.Of(game.State, "old-faith").Quests.GetValueOrDefault("stone")?.Entry;
+
+    // the commander's offer is taken, by a party on this path; it stands at the foot of the hill
+    private static Journey Hired(int path = 0)
+    {
+        var game = new Journey();
+        var s = game.State;
+        game.Told.Write("path", null, path, null);
+        s.Party.Purse = Core.Economy.Money.From(20, 0, 0);
+        s.CurrentLocation = Ragnit;
+        s.Date = s.Date with { Hour = 10 };
+        Assert.Equal([378], Offered(game, 0xF2));
+        Assert.Null(StoneEntry(game));
+        s.PreviousCard = 0xF2;
+        Assert.Equal(0xF2, game.Play(378, 0, 0, 3));
+        Assert.Equal(("deal", 1), (StoneEntry(game), Value(game, "deal")));
+        s.CurrentLocation = Hill;
+        return game;
+    }
+
+    [Fact]
+    public void The_keeper_at_Kernave_sends_a_friend_to_Rambynas()
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        var game = new Journey();
+        var s = game.State;
+        game.Told.Write("met", null, 1, null);
+        game.Told.Write("thanked", null, 1, null);
+        game.Told.Write("fate", null, 1, null);
+        s.CurrentLocation = Kernave;
+        var screen = new Choices(Leave);
+        game.Play(366, 0, screen);
+        Assert.Equal(OptionState.Hidden, screen.Offered[Rambynas]);
+
+        game.Told.Write("path", null, 1, null);
+        Assert.Equal(12, game.Play(366, 0, Rambynas, Leave));
+        Assert.Equal("keeper", StoneEntry(game));
+        // the weaver knows of the party; the commander can be spoken to without taking his work
+        s.CurrentLocation = Hill;
+        Assert.Equal(12, game.Play(377, 0, Down));
+        Assert.Equal(1, Value(game, "weaver"));
+        s.CurrentLocation = Ragnit;
+        game.Play(378, 0, 2, RouteBook, 0, Border, 0);
+        Assert.Equal((3, 0, "border"), (Value(game, "stone"), Value(game, "deal"), StoneEntry(game)));
+
+        // the grove that was cut down sends its friends too
+        var other = new Journey();
+        other.Told.Write("path", null, 1, null);
+        other.Told.Write("fate", null, 2, null);
+        other.State.CurrentLocation = Kernave;
+        Assert.Equal(12, other.Play(366, 0, 0));
+        Assert.Equal("keeper", StoneEntry(other));
+    }
+
+    [Theory]
+    [InlineData(0, false, 10)]
+    [InlineData(2, false, 15)]
+    [InlineData(0, true, 10)]
+    public void The_stone_is_broken_and_the_one_who_struck_it_carries_the_wound(int path, bool potions, int florins)
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        var game = Hired(path);
+        var s = game.State;
+        var today = ModStates.DayNumber(s.Date);
+        game.Told.Write("standing", null, 10, null);
+        foreach (var member in s.Party.Slots)
+        {
+            (member[Attribute.Strength], member[Skill.Artifice]) = (20, 10);
+        }
+        var striker = s.Party.Slots[2];
+        (striker.AttributeMaximums[(int)Attribute.Strength], striker[Attribute.Strength], striker[Skill.Artifice]) = (40, 40, 60);
+        if (potions)
+        {
+            Inventory.AddMany(s, 1, 102, 2);
+        }
+        // a friend of the Church waits a day for the weaver
+        game.Play(377, 0, path == 2 ? [0, 0, Strike, potions ? 0 : 1] : [0, Strike, potions ? 0 : 1]);
+        Assert.Equal((1, 2, "broken"), (Value(game, "stone"), game.Standing, StoneEntry(game)));
+        Assert.Equal((path == 2 ? 1 : 0) + (potions ? 0 : 3), ModStates.DayNumber(s.Date) - today);
+        Assert.Equal(1, Inventory.Count(s, 2, game.Code("item", "old-faith:splinter")));
+        Assert.Equal(0, Inventory.Count(s, 1, 102));
+        Assert.True(striker[Attribute.Strength] <= 36);
+
+        s.CurrentLocation = Ragnit;
+        var before = s.Party.Purse.TotalPfennigs;
+        game.Play(378, 0);
+        game.Play(378, 0);
+        Assert.Equal((florins * 240L, "wages"), (s.Party.Purse.TotalPfennigs - before, StoneEntry(game)));
+
+        // the wound opens twice within the month and then no more; the men from Koenigsberg are not sent for
+        for (var time = 1; time <= 2; time++)
+        {
+            Assert.False(AxesDue(game));
+            Core.Rules.TimePassage.AdvanceDays(s, 12);
+            Assert.True(AxesDue(game));
+            striker[Attribute.Strength] = 40;
+            var others = s.Party.Slots[0][Attribute.Strength];
+            game.Play(380, 0);
+            Assert.True(striker[Attribute.Strength] <= 36);
+            Assert.Equal((others, time), (s.Party.Slots[0][Attribute.Strength], Value(game, "wounds")));
+        }
+        Core.Rules.TimePassage.AdvanceDays(s, 60);
+        Assert.False(AxesDue(game));
+        s.CurrentLocation = Hill;
+        var slid = new Choices();
+        Assert.Equal(12, game.Play(377, 0, slid));
+        Assert.Equal(0, slid.Taken);
+    }
+
+    [Fact]
+    public void Who_digs_under_the_stone_greets_the_woman_first()
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        var game = Hired();
+        var s = game.State;
+        // heard; then the water, for one who takes no notice; then the coins
+        Assert.Equal(12, game.Play(377, 99, 0, Dig, 0));
+        Assert.Equal(12, game.Play(377, 0, Dig, Down));
+        Core.Rules.TimePassage.AdvanceDays(s, 3);
+        game.Play(377, 0, Dig, 0, 1);
+        Assert.Equal((0, 0), (Value(game, "heardUs"), Value(game, "dug")));
+        var before = s.Party.Purse.TotalPfennigs;
+        game.Play(377, 0, Dig, 0, 0, 0, 1);
+        Assert.Equal((1, 1, 96L, "dug", 5), (Value(game, "dug"), Value(game, "coins"), s.Party.Purse.TotalPfennigs - before, StoneEntry(game), s.Date.Hour));
+
+        // told that there is nothing, the commander loses interest; the weaver wants the coins back first
+        s.CurrentLocation = Ragnit;
+        game.Play(378, 0, NothingThere);
+        Assert.Equal((2, "empty"), (Value(game, "stone"), StoneEntry(game)));
+        s.CurrentLocation = Hill;
+        game.Play(377, 0, 0, Down);
+        Assert.Equal((0, 6, before), (Value(game, "coins"), game.Standing, s.Party.Purse.TotalPfennigs));
+        Assert.False(AxesDue(game));
+    }
+
+    [Theory]
+    [InlineData(0, 95, 1)]
+    [InlineData(3, 45, 1)]
+    [InlineData(3, 45, 0)]
+    public void The_border_is_easier_to_argue_for_those_who_struck_the_bargain(int path, int roll, int oak)
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        var game = Hired(path);
+        var s = game.State;
+        s.CurrentLocation = Ragnit;
+        foreach (var member in s.Party.Slots)
+        {
+            (member[Attribute.Charisma], member[Skill.SpeakCommon]) = (20, 20);
+        }
+        game.Play(378, 0, RouteBook, 0, 3);
+        Assert.Equal(1, Value(game, "routes"));
+        var won = path == 3 && oak == 1;
+        game.Play(378, roll, Border, path == 3 ? oak : 0);
+        Assert.Equal((won ? 3 : 0, won ? 0 : 1), (Value(game, "stone"), Value(game, "tired")));
+    }
+
+    [Theory]
+    [InlineData(new[] { 0 }, 0, 4, "sat")]
+    [InlineData(new[] { 0, Down }, 99, 0, "deal")]
+    [InlineData(new[] { 1, 0 }, 0, 4, "sat")]
+    [InlineData(new[] { 1, 2 }, 0, 5, "late")]
+    public void The_villages_are_called_a_few_at_a_time_or_all_at_once(int[] choices, int roll, int stone, string entry)
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        var game = Hired();
+        Assert.Equal(12, game.Play(377, roll, [0, Villages, .. choices]));
+        Assert.Equal((stone, entry), (Value(game, "stone"), StoneEntry(game)));
+    }
+
+    [Fact]
+    public void The_water_on_the_stone_heals_once_a_month()
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        var game = new Journey();
+        var (s, hurt) = (game.State, game.State.Party.Slots[1]);
+        s.CurrentLocation = Hill;
+        Assert.Equal(game.Mods.Cards.NumberOf("old-faith", 377), Arrival(game, Hill));
+        // nobody is hurt: the water is not used up
+        game.Play(377, 0, 0, WashWounds, Down);
+        Assert.Equal(0, Value(game, "water"));
+        for (var time = 0; time < 2; time++)
+        {
+            hurt[Attribute.Endurance] = 5;
+            game.Play(377, 0, WashWounds, Down);
+            Assert.Equal(time == 0 ? hurt.AttributeMaximums[(int)Attribute.Endurance] : 5, hurt[Attribute.Endurance]);
+        }
+        // without the quest nothing is done to the stone
+        var screen = new Choices(Down);
+        game.Play(377, 0, screen);
+        Assert.Equal(3, screen.Offered.Count(o => o != OptionState.Hidden));
+    }
+
+    [Fact]
+    public void Other_men_break_the_stone_in_twenty_one_days()
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        var game = Hired();
+        Core.Rules.TimePassage.AdvanceDays(game.State, 20);
+        Assert.False(AxesDue(game));
+        Core.Rules.TimePassage.AdvanceDays(game.State, 1);
+        Assert.True(AxesDue(game));
+        game.Play(379, 0);
+        Assert.Equal((5, "late", false), (Value(game, "stone"), StoneEntry(game), AxesDue(game)));
+
+        // the castle is finished: the commander asks nobody any more
+        var late = new Journey();
+        late.State.CurrentLocation = Ragnit;
+        late.State.Date = late.State.Date with { Year = 1410, Hour = 10 };
+        Assert.Empty(Offered(late, 0xF2));
     }
 
     // a story marks a game only once the party has met it: before that the files are those of a game without stories
