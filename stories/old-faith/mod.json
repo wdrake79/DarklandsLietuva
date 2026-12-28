@@ -1,11 +1,13 @@
-// The Old Faith, first part: the keeper of the grove at Kernave, the rite of Medeina and the offerings (docs/WORLDS.md "Stories").
+// The Old Faith (docs/WORLDS.md "Stories"): the keeper of the grove at Kernave, the rite of Medeina and the offerings; and the quest of the
+// women of the grove, whose end sets the party on one of three paths. Jerome of Prague, the oak, the man's leg, the women's complaint and
+// Vytautas's answer are from Jerome's own account, told years later; its date is disputed. The rest of the quest is invented.
 // Medeina's name is recorded, and a wood near Kernave still has the name Gojus, "the grove". The keeper, the rite and the words are invented.
 {
   "spec": 1,
   "id": "old-faith",
   "name": "The Old Faith",
-  "version": "0.1.0",
-  "description": "The keeper of the grove at Kernave, and the rite of Medeina.",
+  "version": "0.2.0",
+  "description": "The keeper of the grove at Kernave, the rite of Medeina, and the women who came to save the trees.",
   "authors": ["Darklands Lituvia"],
   "licence": "GPL-3.0-or-later",
   "engine": ">=1.3.0 <2.0.0",
@@ -22,22 +24,109 @@
     // an offering was made this month
     "offered": { "kind": "flag" },
     // the party laid hands on the altar: from then on the grove is the game's own altar, with what guards it
-    "castDown": { "kind": "flag" }
+    "castDown": { "kind": "flag" },
+
+    // the women of the grove. How far it is: 1 the talk in the market, 2 the oak is down and both sides have asked, 3 it is settled
+    "stage": { "kind": "counter" },
+    // the path it left the party on: 1 friend of the old faith, 2 friend of the Church, 3 go-between; 0 none
+    "path": { "kind": "counter" },
+    // the grove at Kernave: 1 it stands, 2 it is cut down, 3 one oak stands with the Virgin's picture on it; 0 not decided
+    "fate": { "kind": "counter" },
+    // what the leg and the axes weigh with Vytautas, for the women's plea and for the bargain
+    "plea": { "kind": "counter" },
+    "bargain": { "kind": "counter" },
+    // a healer saw the leg and has told nobody yet
+    "secret": { "kind": "flag" },
+    "hired": { "kind": "flag" },
+    "hid": { "kind": "flag" },
+    "caught": { "kind": "flag" },
+    "delayed": { "kind": "flag" },
+    "paid": { "kind": "flag" },
+    "thanked": { "kind": "flag" }
   },
 
+  "quests": {
+    "women": {
+      "title": "The women of the grove",
+      "journal": {
+        "rumour": "In the market of Vilnius the women speak of Jerome of Prague, a preacher who cuts down the holy trees. He is at Maisiagala, north of the city.",
+        "asked": "The oak at Maisiagala is down, and Kernave is next, in fourteen days. Jerome offers five florins for a guard, at his lodging in the church district of Vilnius. The women ask that someone speak to Grand Duke Vytautas, who hears people by day in the castle of Vilnius.",
+        "hired": "You have promised to guard Jerome's axemen. They are waiting for you at Kernave.",
+        "delayed": "Jerome's axes were not found, and the smiths are making new ones. There are fourteen days more.",
+        "wages": "The grove at Kernave is cut down. Jerome will pay you at his lodging in Vilnius.",
+        "stands": "Vytautas heard you, and wrote to end Jerome's preaching. The grove at Kernave stands.",
+        "oak": "Vytautas took your bargain. One oak is left at Kernave, with the Virgin's picture on it.",
+        "refused": "Vytautas heard you and let the axes go to Kernave. The women will remember who spoke for the trees.",
+        "church": "The grove at Kernave is cut down, and Jerome has paid you for it.",
+        "turned": "You sent the axemen home from Kernave. The grove stands, and Jerome will not forget it.",
+        "late": "The fourteen days went by. The grove at Kernave is cut down."
+      }
+    }
+  },
+
+  "events": [
+    // the axes reach Kernave
+    { "id": "axes", "card": 372, "if": "state.stage == 2" }
+  ],
+
   "arrivals": [
-    { "at": "lithuania:kernave", "card": 366, "if": "not state.castDown" }
+    { "at": "lithuania:kernave", "card": 366, "if": "not state.castDown or state.hired or state.fate == 2" }
   ],
 
   "attachments": [
-    { "at": "marketplace", "when": "day", "card": 367, "if": "at(lithuania:vilnius)", "text": "...a countrywoman selling honey and wax." }
+    { "at": "marketplace", "when": "day", "card": 367, "if": "at(lithuania:vilnius)", "text": "...a countrywoman selling honey and wax." },
+    { "at": "marketplace", "when": "day", "card": 368, "if": "at(lithuania:vilnius) and state.stage == 0", "text": "...some women talking low by the well." },
+    { "at": "villageSquare", "card": 369, "if": "at(lithuania:maisiagala) and state.stage == 1", "text": "...the crowd around the old oak." },
+    { "at": "churchDistrict", "card": 370, "if": "at(lithuania:vilnius) and (state.stage == 2 or state.path == 2 and not state.paid)", "text": "...the lodging of Jerome of Prague." },
+    { "at": "fortress", "when": "day", "card": 371, "if": "at(lithuania:vilnius) and state.stage == 2 and not state.hired and not state.castDown", "text": "...the Grand Duke, who is hearing petitions." }
   ],
 
   "cards": [
     {
       "number": 366, "title": "The grove at Kernave", "name": "$Grove00", "savesAs": 254, "picture": 100,
       "pages": [
-        { "id": "start", "if": "state.met", "next": "grove", "otherwise": "first" },
+        { "id": "start", "if": "state.fate == 2", "next": "stumps", "otherwise": "guards" },
+        { "id": "guards", "if": "state.hired", "next": "axemen", "otherwise": "known" },
+        { "id": "known", "if": "state.met", "next": "spared", "otherwise": "first" },
+        { "id": "spared", "if": "state.fate == 0 or state.thanked", "next": "back", "otherwise": "thanks" },
+        { "id": "back", "if": "state.fate == 3", "next": "chapel", "otherwise": "grove" },
+        { "id": "thanks", "if": "state.fate == 3", "next": "shared", "otherwise": "standing" },
+        { "id": "standing",
+          "text": "The keeper is waiting where the path goes in. She has put on a clean apron. \"The women told me who spoke for us,\" she says. \"I have nothing to give you. But whatever I know, you may ask, and I will not make you wait for it.\"",
+          "do": [ { "set": "thanked", "to": true }, { "set": "standing", "to": "state.standing + 10" } ], "next": "grove" },
+        { "id": "shared",
+          "text": "Most of the wood is gone. The oldest oak stands alone among the stumps, and on its trunk hangs a small painted Virgin with a lamp. \"So she has company,\" says the keeper. \"The friar comes on Sundays. I come on the other days. We do not talk.\" She does not thank you, and she does not send you away.",
+          "do": [ { "set": "thanked", "to": true }, { "set": "standing", "to": "state.standing + 3" } ], "next": "chapel" },
+
+        { "id": "axemen",
+          "text": "Eight men with axes sit on their cloaks where the path goes into the wood. Jerome is reading to them. When he sees you he closes the book. \"Now we can begin,\" he says. From under the trees someone is singing, very low, and does not stop.",
+          "options": [
+            { "text": "...stand guard while they cut.", "do": [ { "days": 2 }, { "clear": "hired" }, { "clear": "standing" }, { "set": "fate", "to": 2 }, { "set": "path", "to": 2 }, { "set": "stage", "to": 3 }, { "cancelLater": "axes" }, { "journal": "women", "entry": "wages" } ], "next": "felled" },
+            { "text": "...send the axemen home.", "do": { "hours": 1 },
+              "test": { "attribute": "Charisma", "who": "leader", "chance": "attr(leader, Charisma) + 20" }, "next": "turned", "otherwise": "unmoved" },
+            { "text": "...go back to the road for now.", "next": 12 }
+          ] },
+        { "id": "felled",
+          "text": "It takes two days. Nobody attacks you. A few people stand on the hillforts and watch, and by the second evening they have gone home. When the last oak comes down there is suddenly a great deal of sky. Jerome kneels among the stumps. The axemen look at their hands.",
+          "next": 12 },
+        { "id": "turned",
+          "text": "You step into the path and say that nothing will be cut here today. The men look at one another. They are farmers, and their mothers have sat under these trees. One by one they put the axes over their shoulders. \"You took my hand on it,\" says Jerome. He is not shouting. That is worse.",
+          "do": [ { "clear": "hired" }, { "set": "fate", "to": 1 }, { "set": "path", "to": 1 }, { "set": "stage", "to": 3 }, { "cancelLater": "axes" }, { "endQuest": "women", "outcome": "done", "entry": "turned" } ], "next": 12 },
+        { "id": "unmoved",
+          "text": "\"We are paid until Sunday,\" says the eldest of them, and does not get up. Jerome looks at you for a while. \"Rest,\" he says. \"It is a hard thing to do. Then come and stand with us.\"",
+          "next": "axemen" },
+
+        { "id": "stumps", "if": "state.path == 1", "next": "sweeping", "otherwise": "empty-wood" },
+        { "id": "empty-wood",
+          "text": "Where the wood was there are stumps, grey and already splitting. The flat stone is gone. Somebody has set up a cross of new planks. No one comes to meet you.",
+          "next": 12 },
+        { "id": "sweeping",
+          "text": "Where the wood was there are stumps, and among them the old woman with her broom. \"I still sweep,\" she says. \"I do not know where she has gone. The rite is no use without her.\" She leans on the broom. \"But the women told me who tried. There are other places, and the ones who keep them will hear of it.\"",
+          "next": 12 },
+
+        { "id": "chapel",
+          "text": "The lamp under the painted Virgin is burning. At the foot of the same oak there is wax on the flat stone, and a few ears of rye. The keeper of the grove looks up at you.",
+          "next": "grove" },
 
         { "id": "first",
           "text": "The old hillforts of Kernave stand empty above the river. Below them is a wood of oaks that no one has ever cut. An old woman sits where the path goes in. \"Iron stays out here,\" she says. \"And whatever is alive in there stays alive.\"",
@@ -55,12 +144,12 @@
           "next": "grove" },
 
         { "id": "grove",
-          "text": "It is quiet under the oaks. Wax has run down the flat stone and hardened there, year upon year. The keeper of the grove looks up at you.",
+          "text": "It is quiet here. Wax has run down the flat stone and hardened there, year upon year. The keeper of the grove looks up at you.",
           "options": [
             { "text": "...ask whose grove this is.", "next": "whose" },
             { "text": "...give her a day's work.", "if": "not state.worked",
               "do": [ { "days": 1 }, { "set": "standing", "to": "state.standing + 2" }, { "set": "worked", "to": true, "for": { "days": 7 } } ], "next": "worked" },
-            { "text": "...search the edge of the wood for snares.", "if": "not state.snares", "do": { "hours": 3 },
+            { "text": "...search the edge of the wood for snares.", "if": "not state.snares and state.fate != 3", "do": { "hours": 3 },
               "test": { "skill": "Woodwise", "who": "best", "chance": "skill(chosen, Woodwise) + 20" }, "next": "hare", "otherwise": "nothing" },
             { "text": "...ask her to teach you the rite.", "if": { "not": { "knows": "old-faith:medeina" } }, "next": "rite" },
             { "text": "...bring Medeina an offering.", "if": { "knows": "old-faith:medeina" }, "next": "offering" },
@@ -82,7 +171,8 @@
           "text": "You walk the ditch from end to end and find trodden grass, a scrap of cord and nothing else. \"They are there,\" the keeper says. \"Look again when your eyes are rested.\"",
           "next": "grove" },
 
-        { "id": "rite", "if": "state.standing >= 10", "next": "wood", "otherwise": "stranger" },
+        // friends of the old faith are taught sooner, go-betweens later
+        { "id": "rite", "if": "state.standing >= 10 and (state.fate != 3 or state.standing >= 16)", "next": "wood", "otherwise": "stranger" },
         { "id": "stranger",
           "text": "\"To whom should I teach it? I know your boots and your names.\" She is not angry. \"There is work here, and there are snares along the ditch. Let the wood get used to you. Then ask.\"",
           "next": "grove" },
@@ -99,9 +189,12 @@
           "options": [
             { "text": "...sit down with her and listen until evening.", "do": [ { "hours": 6 }, { "set": "asked", "to": true, "for": { "days": 3 } } ],
               "test": { "skill": "SpeakCommon", "who": "leader", "chance": "(attr(leader, Charisma) + skill(leader, SpeakCommon)) / 2" },
-              "next": "learned", "otherwise": "unlearned" },
+              "next": "learned", "otherwise": "again" },
             { "text": "...thank her, and leave it be.", "next": "grove" }
           ] },
+        // the keeper says it all once more for one who spoke for the grove
+        { "id": "again", "if": "state.path == 1", "next": "once-more", "otherwise": "unlearned" },
+        { "id": "once-more", "chance": 30, "next": "learned", "otherwise": "unlearned" },
         { "id": "learned",
           "text": "By evening your leader can say it without help: who is called, what is given, and the place where one must stop and wait. \"Only here,\" says the keeper. \"Only to her. And no more than once in a month, for she does not like to be nagged.\"",
           "do": { "teachSaint": "old-faith:medeina", "to": "leader" }, "next": "grove" },
@@ -149,7 +242,9 @@
         { "id": "unheard",
           "text": "Your leader waits until the light is going. A branch drips. The gift lies on the stone, and that is all. \"She was elsewhere,\" says the keeper. \"It happens. The gift stays.\"",
           "next": "eyes" },
-        { "id": "eyes", "chance": 25, "next": "seen", "otherwise": "grove" },
+        { "id": "eyes", "if": "state.path == 1", "next": "watched", "otherwise": "unwatched" },
+        { "id": "watched", "chance": 40, "next": "seen", "otherwise": "grove" },
+        { "id": "unwatched", "chance": 25, "next": "seen", "otherwise": "grove" },
         { "id": "seen",
           "text": "On the path you meet a grey friar with a basket of mushrooms. He looks at the wax on your leader's fingers and crosses himself. By Sunday it will be known in every sacristy in Vilnius.",
           "do": { "addSkill": "Virtue", "by": -1, "to": "leader" }, "next": 12 },
@@ -157,7 +252,7 @@
         { "id": "stone",
           "text": "The keeper sees where you are looking. \"It has been tried,\" she says. \"I will not fight you. I am old. But it is not me you will have to deal with, and no one who honours this place will speak to you again.\"",
           "options": [
-            { "text": "...overturn it, in the name of the Church.", "do": [ { "clear": "standing" }, { "set": "castDown", "to": true } ], "next": 254 },
+            { "text": "...overturn it, in the name of the Church.", "do": [ { "clear": "standing" }, { "set": "castDown", "to": true }, { "set": "path", "to": 0 } ], "next": 254 },
             { "text": "...take your hands away.", "next": "grove" }
           ] }
       ]
@@ -179,6 +274,157 @@
         { "id": "who",
           "text": "\"The friars, for their candles.\" She lowers her voice. \"And some who burn it elsewhere. There is a grove at Kernave, up the river to the north-west, with an old woman who keeps it. Go in with empty hands and clean ones. And do not say who told you.\"",
           "next": "stall" }
+      ]
+    },
+
+    {
+      "number": 368, "title": "The talk in the market", "name": "$Women00", "savesAs": 21, "picture": 78,
+      "pages": [
+        { "id": "start", "if": "state.castDown", "next": "silence", "otherwise": "well" },
+        { "id": "silence",
+          "text": "Three women stand close together by the well. When they see you they stop talking and pick up their buckets. A friar who has watched it laughs. \"They know who overturned the stone at Kernave. There is a man you should meet. Jerome of Prague is preaching at Maisiagala, and he has only just begun.\"",
+          "options": [
+            { "text": "...say you will go and hear him.", "do": [ { "set": "stage", "to": 1 }, { "startQuest": "women", "entry": "rumour" } ], "next": "previous" },
+            { "text": "...go back to the market.", "next": "previous" }
+          ] },
+        { "id": "well",
+          "text": "Three women stand close together by the well. They fall silent as you come up, and then one of them goes on, as if it no longer mattered who heard. \"He was at the lake on Tuesday. He put out the fire there and killed the snakes. Now it is the oak at Maisiagala.\"",
+          "options": [
+            { "text": "...ask who they mean.", "next": "who" },
+            { "text": "...go back to the market.", "next": "previous" }
+          ] },
+        { "id": "who",
+          "text": "\"Jerome. From Prague. He is a holy man, they say, and I believe it. He eats nothing and he is not afraid of anyone.\" She twists her apron. \"We were baptised. We go to Mass. But my mother asked for rain under that oak, and so did hers. Where is he going to put God, when the trees are gone?\"",
+          "options": [
+            { "text": "...say you will go to Maisiagala and see.", "do": [ { "set": "stage", "to": 1 }, { "startQuest": "women", "entry": "rumour" } ], "next": "north" },
+            { "text": "...say it is a matter for the priests.", "next": "previous" }
+          ] },
+        { "id": "north",
+          "text": "\"North, half a day. You will hear him before you see him.\" She looks at the other two. \"We will come as well. Not all together. If too many of us stand under a tree, there will be talk of witches.\"",
+          "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 369, "title": "The oak at Maisiagala", "name": "$Women01", "savesAs": 133, "picture": 100,
+      "pages": [
+        { "id": "crowd",
+          "text": "The whole village stands around an oak that five men could not reach around. A thin man in a white habit holds up an axe. \"It is wood,\" says Jerome of Prague. \"Which of you will show the others that it is wood?\" For a long time nobody moves. Then a farmer takes the axe from him.",
+          "next": "swing" },
+        { "id": "swing",
+          "text": "He swings hard. The blade slides off the bark and goes into his own leg, and he falls down among the roots. A cry goes up, and it is a cry of joy. \"She has answered!\" Jerome does not look at the crowd. He looks at the man on the ground.",
+          "options": [
+            { "text": "...kneel down and look at the leg.", "if": "maxSkill(Healing) >= 30", "next": "leg" },
+            { "text": "...wait and see what Jerome will do.", "next": "stand" }
+          ] },
+        { "id": "leg",
+          "text": "There is a good deal of blood and not much of a wound. The blade was turned by the boot. The man could stand now, if he were not so frightened. Jerome has come up beside you. He has not seen what you have seen.",
+          "options": [
+            { "text": "...say it aloud, so that everyone hears.", "do": [ { "set": "plea", "to": 10 }, { "set": "bargain", "to": -5 } ], "next": "aloud" },
+            { "text": "...tell Jerome, and nobody else.", "do": { "set": "bargain", "to": 15 }, "next": "whisper" },
+            { "text": "...say nothing.", "do": { "set": "secret", "to": true }, "next": "stand" }
+          ] },
+        { "id": "aloud",
+          "text": "\"It is a scratch,\" you say. \"No one struck him down.\" The joy goes out of the crowd. But when Jerome lifts his hand to begin, a woman says clearly, \"Then no one will have raised him up, either.\" A few people laugh. Jerome waits until they have finished.",
+          "next": "stand" },
+        { "id": "whisper",
+          "text": "He listens with his head bent. \"Thank you,\" he says. \"You might have shouted it.\" He thinks for a moment. \"He believes that he cannot stand. That is the thing I have to heal. The leg is God's business, and yours.\"",
+          "next": "stand" },
+        { "id": "stand",
+          "text": "\"Get up,\" says Jerome. The man gets up. He walks three steps, and then he laughs out loud. After that nobody holds back. The axes go in from every side, and near evening the oak comes down with a noise that is felt more than heard.",
+          "do": { "hours": 6 }, "next": "evening" },
+        { "id": "evening",
+          "text": "Jerome finds you while people are still carrying off the branches. \"In fourteen days I shall be at Kernave,\" he says. \"The wood there is old and people love it. I need someone beside my axemen who will not run. Five florins. I lodge in the church district in Vilnius, if you want time to think.\"",
+          "do": [ { "set": "stage", "to": 2 }, { "later": "axes", "in": { "days": 14 } }, { "journal": "women", "entry": "asked" } ], "next": "women" },
+        { "id": "women", "if": "state.castDown", "next": "previous", "otherwise": "ask" },
+        { "id": "ask",
+          "text": "The woman from the well is waiting behind the last house, with one other. \"We saw you with him,\" she says. \"Someone must go to the Grand Duke. He hears people in the castle at Vilnius, by day. He will not hear us. Tell him that God lived in those trees, and now we do not know where to look for him.\"",
+          "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 370, "title": "Jerome's lodging in Vilnius", "name": "$Women02", "savesAs": 19, "picture": 92,
+      "pages": [
+        { "id": "start", "if": "state.path == 2", "next": "wages", "otherwise": "door" },
+        { "id": "wages",
+          "text": "Jerome counts five florins on to the table. \"The bishop has asked your names,\" he says. \"I told him that you stood there for two days and did not once look pleased. That is how it should be done.\"",
+          "do": [ { "florins": 5 }, { "addSkill": "Virtue", "by": 2, "to": "party" }, { "reputation": [5, 10] }, { "set": "paid", "to": true }, { "endQuest": "women", "outcome": "done", "entry": "church" } ], "next": "previous" },
+        { "id": "door", "if": "state.caught", "next": "shut", "otherwise": "hired" },
+        { "id": "shut",
+          "text": "The porter knows your faces. \"He says he forgives you,\" says the porter, \"and that you are not to come in.\"",
+          "next": "previous" },
+        { "id": "hired", "if": "state.hired", "next": "waiting", "otherwise": "room" },
+        { "id": "waiting",
+          "text": "The room is empty, and the bed has not been slept in. \"He has gone ahead to Kernave with his men,\" says the porter. \"He said that you would know the way.\"",
+          "next": "previous" },
+        { "id": "room",
+          "text": "Jerome has a bare room behind the friary, with a bed, a book and a window. The axes are in the shed across the yard. He clears the stool for you and stays standing himself.",
+          "options": [
+            { "text": "...agree to guard his axemen at Kernave.", "do": [ { "set": "hired", "to": true }, { "journal": "women", "entry": "hired" } ], "next": "agreed" },
+            { "text": "...ask him why it has to be the trees.", "next": "why" },
+            { "text": "...tell him the farmer's leg was only scratched.", "if": "state.secret", "do": [ { "clear": "secret" }, { "set": "bargain", "to": "state.bargain + 15" } ], "next": "told" },
+            { "text": "...come back after dark and hide the axes.", "if": "not state.hid", "do": { "until": 23 },
+              "test": { "skill": "Stealth", "who": "best", "chance": "skill(chosen, Stealth) + 15" }, "next": "hidden", "otherwise": "caught" },
+            { "text": "...take your leave.", "next": "previous" }
+          ] },
+        { "id": "agreed",
+          "text": "He takes your hand on it. \"They will hate you for a year,\" he says. \"Their children will not know what it was about.\" He is already looking for his boots.",
+          "next": "previous" },
+        { "id": "why",
+          "text": "\"Because they ask the tree for rain,\" says Jerome, \"and when the rain comes they thank the tree. I have seen men in Bohemia burn for less than that. I would rather burn the tree.\" He rubs his eyes. \"I do not hate it. It was the most beautiful oak I ever saw.\"",
+          "next": "room" },
+        { "id": "told",
+          "text": "He is silent for a while. \"I wondered,\" he says. \"You could have told the Grand Duke first, and you came to me.\" He seems to weigh something. \"If you ever have something to ask of me, ask it.\"",
+          "next": "room" },
+        { "id": "hidden",
+          "text": "The shed is not even locked. $ChosenOneName hands the axes out one by one, and by midnight they are lying at the bottom of the Vilnia. In the morning Jerome will have to send to the smiths, and the smiths are in no hurry.",
+          "do": { "set": "hid", "to": true }, "next": 25 },
+        { "id": "caught",
+          "text": "$ChosenOneName has the third axe in hand when the lantern comes around the corner. It is Jerome himself. He looks at the axe, and at all of you, and says only, \"I will have to tell him.\" By noon the Grand Duke's marshal knows your names.",
+          "do": [ { "set": "hid", "to": true }, { "set": "delayed", "to": true }, { "set": "caught", "to": true }, { "set": "plea", "to": "state.plea - 20" }, { "set": "bargain", "to": "state.bargain - 20" }, { "reputation": [-5, -10] } ], "next": 25 }
+      ]
+    },
+
+    {
+      "number": 371, "title": "The hearing before Vytautas", "name": "$Women03", "savesAs": 27, "picture": 236,
+      "pages": [
+        { "id": "hall",
+          "text": "Grand Duke Vytautas hears petitions standing up, a small man with a smooth face who walks while others talk. Clerks write down his answers in three languages. \"The groves,\" he says, before you have opened your mouth. \"Half my women have been crying at my gate. Speak, then. You have it once.\"",
+          "options": [
+            { "text": "...speak for the women, and ask him to end it.", "do": { "hours": 1 },
+              "test": { "skill": "SpeakCommon", "who": "best", "chance": "(attr(chosen, Charisma) + skill(chosen, SpeakCommon)) / 2 + state.plea" }, "next": "ended", "otherwise": "refused" },
+            { "text": "...offer a bargain: leave one oak, for the Virgin.", "do": { "hours": 1 },
+              "test": { "skill": "Religion", "who": "best", "chance": "(attr(chosen, Charisma) + skill(chosen, Religion)) / 2 - 10 + state.bargain" }, "next": "bargain", "otherwise": "refused" },
+            { "text": "...say that you are not ready, and withdraw.", "next": "previous" }
+          ] },
+        { "id": "ended",
+          "text": "$ChosenOneName gives him the women's words and adds nothing. God lived there, and now they do not know where to find him. Vytautas has stopped walking. \"I can rule a people that is angry with me,\" he says. \"I cannot rule one that is lost.\" He nods to a clerk. \"Write to the preacher. He is to leave my land.\"",
+          "do": [ { "set": "stage", "to": 3 }, { "set": "fate", "to": 1 }, { "set": "path", "to": 1 }, { "cancelLater": "axes" }, { "reputation": [2, 5] }, { "endQuest": "women", "outcome": "done", "entry": "stands" } ], "next": "previous" },
+        { "id": "bargain",
+          "text": "\"Hang her picture on the oldest one,\" says $ChosenOneName, \"and let whoever comes kneel there. The Church will have its tree, and so will they.\" Vytautas laughs for the first time. \"Neither of them will thank you for it. That is how I know that it is fair.\" He has it written down.",
+          "do": [ { "set": "stage", "to": 3 }, { "set": "fate", "to": 3 }, { "set": "path", "to": 3 }, { "cancelLater": "axes" }, { "reputation": [5, 10] }, { "endQuest": "women", "outcome": "done", "entry": "oak" } ], "next": "previous" },
+        { "id": "refused",
+          "text": "He hears you to the end, which the clerks seem to find surprising. \"The Order tells the Pope that I am a heathen with a crown,\" he says. \"Every oak I spare is a letter against me. Let him cut.\" In the yard a woman who has been waiting takes your hand, and then lets go of it.",
+          "do": [ { "set": "stage", "to": 3 }, { "set": "fate", "to": 2 }, { "set": "path", "to": 1 }, { "cancelLater": "axes" }, { "endQuest": "women", "outcome": "failed", "entry": "refused" } ], "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 372, "title": "The axes reach Kernave", "name": "$Women04", "savesAs": 12, "picture": 193,
+      "pages": [
+        { "id": "start", "if": "state.hid and not state.delayed", "next": "smiths", "otherwise": "news" },
+        { "id": "smiths",
+          "text": "A carter brings news from Vilnius. The preacher Jerome has lost his axes, and nobody knows how. The smiths have promised him new ones in fourteen days.",
+          "do": [ { "set": "delayed", "to": true }, { "later": "axes", "in": { "days": 14 } }, { "journal": "women", "entry": "delayed" } ], "next": "previous" },
+        { "id": "news",
+          "text": "A carter brings news from Kernave. The preacher Jerome has been there with his axemen, and the old wood below the hillforts is down. It took two days. Some people wept, he says, and some took home firewood.",
+          "do": [ { "clear": "hired" }, { "set": "stage", "to": 3 }, { "set": "fate", "to": 2 }, { "endQuest": "women", "outcome": "failed", "entry": "late" } ], "next": "tried" },
+        // the women remember who hid the axes
+        { "id": "tried", "if": "state.hid and not state.castDown", "next": "remembered", "otherwise": "previous" },
+        { "id": "remembered",
+          "text": "\"They say someone tried to stop him,\" the carter adds, and looks at you a moment longer than he needs to. \"The women remember a thing like that.\"",
+          "do": { "set": "path", "to": 1 }, "next": "previous" }
       ]
     }
   ]

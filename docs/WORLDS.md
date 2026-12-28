@@ -53,6 +53,15 @@ are healed (all Endurance, half the Strength lost). When nobody is hurt, the par
 through woods for a week. A friar on the path may see the wax on the leader's fingers, which costs a point of Virtue. Wax and amber are
 sold at the market of Vilnius. The altar stone can still be overturned, as any pagan altar in the game; the grove is then lost for good.
 
+**The Women of the Grove** is its first quest, and its end sets the party's path. It begins among the women by the well in the market of Vilnius (by
+day), goes on at the oak in Maisiagala, and leaves fourteen days before the preacher Jerome of Prague cuts down the wood at Kernave. The party may
+speak for the women before Grand Duke Vytautas (the fortress of Vilnius, by day), offer the Grand Duke a bargain, guard Jerome's axemen (his lodging is
+in the church district) or hide the axes. `path` in the story's state then says what the party has become: 1 a friend of the old faith, 2 a friend of
+the Church, 3 a go-between; `fate` says what became of the grove. Later quests read both.
+
+Jerome's preaching, the sacred oak, the man who cut his own leg, the women's complaint and Vytautas's answer are in Jerome's own account, told years
+later to Enea Silvio Piccolomini. When it happened is disputed. The places, the bargain, the axes and the words are invented.
+
 Medeina is a goddess named in the 13th century (the Hypatian Chronicle, on King Mindaugas), and a wood near Kernave still has the name
 Gojus, "the grove". The keeper, the rite and the numbers are ours.
 
