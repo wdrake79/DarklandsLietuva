@@ -1,6 +1,6 @@
 # Maps of our own
 
-Darklands Lituvia adds to Walpurgis more than one map, and a party that travels between them. This page says how it works and how to make a map.
+Darklands Lietuva adds to Walpurgis more than one map, and a party that travels between them. This page says how it works and how to make a map.
 
 ## In play
 

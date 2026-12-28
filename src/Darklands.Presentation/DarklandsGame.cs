@@ -136,7 +136,7 @@ public sealed partial class DarklandsGame
     }
 
     /// <summary>The maps of our own the party can sail to (docs/WORLDS.md); default none: the game's own map only.</summary>
-    // Not in the original: Darklands Lituvia's maps.
+    // Not in the original: Darklands Lietuva's maps.
     public IReadOnlyList<Content.Worlds.WorldPack> Worlds { get; set; } = [];
 
     // the names of the game's own ports that passages lead to, read before the first change of map

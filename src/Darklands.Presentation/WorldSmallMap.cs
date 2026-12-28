@@ -9,7 +9,7 @@ namespace Darklands.Presentation;
 /// The small map of the party information screen on a map of our own (docs/WORLDS.md): the screen's picture holds the game's own map,
 /// so this one is drawn over it from the terrain, with a dot for each town, in colours the picture already has.
 /// </summary>
-// Not in the original: Darklands Lituvia's maps.
+// Not in the original: Darklands Lietuva's maps.
 public static class WorldSmallMap
 {
     /// <summary>The inside of the picture's frame around the small map.</summary>

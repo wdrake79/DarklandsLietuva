@@ -11,11 +11,11 @@ namespace Darklands.Core.Worlds;
 /// <param name="ToWorld">The map it leads to: a world pack's id, or <see cref="WorldTravel.Home"/> for the game's own map.</param>
 /// <param name="ToCity">The city of that map it lands at.</param>
 /// <param name="PortName">That city's name, as the docks show it.</param>
-// Not in the original: Darklands Lituvia's maps.
+// Not in the original: Darklands Lietuva's maps.
 public sealed record Crossing(int FromCity, string ToWorld, int ToCity, string PortName);
 
 /// <summary>What the game keeps of a map the party is not on: its places as the party left them, its events and the items stored there.</summary>
-// Not in the original: Darklands Lituvia's maps.
+// Not in the original: Darklands Lietuva's maps.
 public sealed class AwayWorld
 {
     public List<Location> Places { get; } = [];
@@ -28,7 +28,7 @@ public sealed class AwayWorld
 }
 
 /// <summary>Which map the game is played on, what it keeps of the others, and the passages between them (docs/WORLDS.md).</summary>
-// Not in the original: Darklands Lituvia's maps. A game that never leaves the game's own map has nothing here but its crossings.
+// Not in the original: Darklands Lietuva's maps. A game that never leaves the game's own map has nothing here but its crossings.
 public sealed class WorldTravel
 {
     /// <summary>The id of the game's own map.</summary>

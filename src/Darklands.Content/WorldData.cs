@@ -111,7 +111,7 @@ public sealed class WorldData : IGameData
     public static WorldData Load(GameFiles files) => GameData.For(files).World;
 
     /// <summary>The map of our own these places are of, or "" for the game's own (docs/WORLDS.md).</summary>
-    // Not in the original: Darklands Lituvia's maps.
+    // Not in the original: Darklands Lietuva's maps.
     public string World { get; internal init; } = "";
 
     /// <summary>The text keys of the names of this world's records (the played mods' new ones by their own).</summary>

@@ -171,7 +171,7 @@ public static class ModFolders
     }
 
     /// <summary>The stories that come with the maps of our own (docs/WORLDS.md "Stories"): the mods in the folders of <paramref name="folder"/>; none when it is not there.</summary>
-    // Not in the original: Darklands Lituvia's stories.
+    // Not in the original: Darklands Lietuva's stories.
     public static IReadOnlyList<ModManifest> ReadStories(string folder) =>
         Directory.Exists(folder)
             ? [.. Directory.EnumerateDirectories(folder).Where(d => File.Exists(Path.Combine(d, ManifestName))).Order(StringComparer.Ordinal).Select(Read)]

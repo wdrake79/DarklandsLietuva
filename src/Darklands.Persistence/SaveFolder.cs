@@ -135,7 +135,7 @@ public sealed class SaveFolder(string path)
     /// The map the party of a saved game is on: a world pack's id, "" for the game's own (docs/WORLDS.md). Null when the .SAV is of another
     /// map but the file that says which (<see cref="WorldSaves"/>) is missing or not its own: such a game cannot be played.
     /// </summary>
-    // Not in the original: Darklands Lituvia's maps.
+    // Not in the original: Darklands Lietuva's maps.
     public string? WorldOf(string fileName)
     {
         if (FindIgnoringCase(fileName) is not { } file)

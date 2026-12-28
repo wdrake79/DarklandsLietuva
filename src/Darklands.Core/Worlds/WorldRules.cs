@@ -5,7 +5,7 @@ using Darklands.Core.World;
 namespace Darklands.Core.Worlds;
 
 /// <summary>The party goes from one map to another: what stays behind and what comes along (docs/WORLDS.md).</summary>
-// Not in the original: Darklands Lituvia's maps.
+// Not in the original: Darklands Lietuva's maps.
 public static class WorldRules
 {
     /// <summary>

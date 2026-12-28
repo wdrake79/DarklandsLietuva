@@ -9,7 +9,7 @@ namespace Darklands.Simulation.Mods;
 /// <param name="Place">The town's or place's number there.</param>
 /// <param name="Card">The mod's card.</param>
 /// <param name="If">What must hold for the scene to be shown, or null: always.</param>
-// Not in the original: Darklands Lituvia's stories (docs/WORLDS.md "Stories").
+// Not in the original: Darklands Lietuva's stories (docs/WORLDS.md "Stories").
 public sealed record ArrivalEntry(string Mod, string World, int Place, int Card, CardCondition? If);
 
 /// <summary>The played mods' scenes on arrival, asked as the party steps from the map into a place (<see cref="Core.GameState.ArrivalScene"/>).</summary>

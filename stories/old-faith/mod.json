@@ -10,7 +10,7 @@
   "name": "The Old Faith",
   "version": "0.3.0",
   "description": "The keeper of the grove at Kernave, the rite of Medeina, the women who came to save the trees, and the hammer that freed the sun.",
-  "authors": ["Darklands Lituvia"],
+  "authors": ["Darklands Lietuva"],
   "licence": "GPL-3.0-or-later",
   "engine": ">=1.3.0 <2.0.0",
   "kinds": ["cards", "records"],
