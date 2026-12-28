@@ -239,6 +239,9 @@ PLACES = {
                 ("Garwolin", 21.62, 51.9)],
 }
 
+# the places the stories name (docs/WORLDS.md "Stories"), with their ids: an id never changes once players have it
+IDS = {"Kernave": "kernave"}
+
 # from town to town and place to place: each road seeks its own way over the land between
 ROADS = [["elbing", "Tolkemit", "Frauenburg", "braunsberg", "Heiligenbeil", "Brandenburg", "koenigsberg"], ["koenigsberg", "Tapiau", "wehlau", "Norkitten", "Insterburg"],
          ["elbing", "Preussisch Holland", "Wormditt", "heilsberg", "bartenstein", "rastenburg", "Lötzen", "Lyck"], ["braunsberg", "Mehlsack", "heilsberg"],
@@ -449,7 +452,7 @@ def main():
             c["exit"] = exits[c["id"]]
     else:
         draw(cities, spots)
-    places = [dict(name=name, kind=kind, x=spots[key][0], y=spots[key][1]) for kind, name, key in places]
+    places = [dict(name=name, kind=kind, x=spots[key][0], y=spots[key][1]) | ({"id": IDS[key]} if key in IDS else {}) for kind, name, key in places]
 
     world = dict(about="Prussia, Livonia and the Grand Duchy of Lithuania around 1400: a first draft. Made by tools/worlds/draw_lithuania.py; the terrain may be touched up by hand (docs/WORLDS.md).",
                  id="lithuania", number=2, name="Prussia and Lithuania", map="map.txt", crossings=[dict(city="koenigsberg", homeCity=39)])

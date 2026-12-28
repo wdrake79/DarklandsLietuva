@@ -33,6 +33,7 @@ months, every card of the game, a long walk and the bytes of the `.SAV` are the 
 | `Cards/CardContext.Memory.cs` | the city on a square; the name of a place by number | the walk no (92), the name yes |
 | `Cards/Scripts/S133/BaphometsPlagues.cs` | the cities' plagues | no: 92 |
 | `Simulation/Overland/OverlandTravel.cs` | arrival, the encounter near a place, the music cue, the dangers' weights | arrival yes, **after** the game's places (`NewPlaceAt`); all the rest no |
+| `Simulation/Mods/ModArrivals.cs` | a story's scene on arriving at a place of a map of ours ([WORLDS.md](WORLDS.md#stories)) | no: a place of our map, by its number there |
 | `Simulation/Overland/WorldMap.cs` | `LayIcons`: the map's pictures of places | yes: laid after the game's |
 | `Simulation/Overland/MapSquares.cs` | which squares a mod may pick | yes: another place's ground |
 | `Simulation/Overland/OnFoot.cs` | where the party can walk; a square in words | yes, for mods' quests and map events only |

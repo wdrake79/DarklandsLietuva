@@ -149,9 +149,9 @@ public sealed partial class ModFolder
     /// gives the number of a played mod's new record by its kind and id (null when no played mod adds it); without it, a card naming a
     /// new record holds <see cref="UnnumberedNewRecord"/> (enough to check the mod, not to play it).
     /// </summary>
-    public static ModFolder From(ModManifest manifest, NewRecordNumber? newRecordNumber = null) =>
+    public static ModFolder From(ModManifest manifest, NewRecordNumber? newRecordNumber = null, IReadOnlyList<Content.Worlds.WorldPack>? worlds = null) =>
         manifest.Json is { } json
-            ? Parse(manifest.Folder, manifest.Id, json, newRecordNumber)
+            ? Parse(manifest.Folder, manifest.Id, json, newRecordNumber, worlds)
             : manifest.Pack is { } pack
                 ? FromPack(manifest.Folder, manifest.Id, pack)
                 : new ModFolder(manifest.Folder, new CardSource(manifest.Id, manifest.Id, ""), "", [], [manifest.Problem ?? $"{manifest.Id}: no {ManifestName}"]);
@@ -184,11 +184,11 @@ public sealed partial class ModFolder
 
     /// <summary>Reads a mod.json's text (the folder gives the mod's id).</summary>
     /// <remarks>Never throws for a bad text: JSON that cannot be read, or a value of the wrong type, is a problem line naming the mod.</remarks>
-    public static ModFolder Parse(string folder, string id, string json, NewRecordNumber? newRecordNumber = null)
+    public static ModFolder Parse(string folder, string id, string json, NewRecordNumber? newRecordNumber = null, IReadOnlyList<Content.Worlds.WorldPack>? worlds = null)
     {
         try
         {
-            return ParseOrThrow(folder, id, json, newRecordNumber);
+            return ParseOrThrow(folder, id, json, newRecordNumber, worlds ?? []);
         }
         catch (Exception e) when (e is JsonException or InvalidOperationException or FormatException or ArgumentException)
         {
@@ -196,7 +196,7 @@ public sealed partial class ModFolder
         }
     }
 
-    private static ModFolder ParseOrThrow(string folder, string id, string json, NewRecordNumber? newRecordNumber)
+    private static ModFolder ParseOrThrow(string folder, string id, string json, NewRecordNumber? newRecordNumber, IReadOnlyList<Content.Worlds.WorldPack> worlds)
     {
         var problems = new List<string>();
         var newRecordsNamed = new HashSet<NewRecordId>();
@@ -213,13 +213,13 @@ public sealed partial class ModFolder
         var description = info.Description;
         var state = ReadState(root, id, problems);
         var cityStateNames = DeclareCityStates(root, id, state, problems);
-        var quests = ReadQuests(root, id, new CardReader(id, -1, folder, state, new Dictionary<string, QuestDeclaration>(), newRecordNumber, newRecordsNamed), problems);
+        var quests = ReadQuests(root, id, new CardReader(id, -1, folder, state, new Dictionary<string, QuestDeclaration>(), newRecordNumber, newRecordsNamed) { Worlds = worlds }, problems);
         var (askedEvents, eventsAskedFor) = (ReadAskedEvents(root), new HashSet<string>(StringComparer.Ordinal));
         var (cityStatesStarted, inTheGamesPlaces) = (new HashSet<string>(StringComparer.Ordinal), new HashSet<string>(StringComparer.Ordinal));
         CardReader Reader(int card = -1) => new(id, card, folder, state, quests, newRecordNumber, newRecordsNamed)
         {
             AskedEvents = askedEvents, EventsAskedFor = eventsAskedFor, CityStateNames = cityStateNames, CityStatesStarted = cityStatesStarted,
-            CityStatesInTheGamesPlaces = inTheGamesPlaces,
+            CityStatesInTheGamesPlaces = inTheGamesPlaces, Worlds = worlds,
         };
         var cards = new List<DataCardDefinition>();
         if (root.TryGetProperty("cards", out var list) && list.ValueKind == JsonValueKind.Array)
@@ -261,6 +261,7 @@ public sealed partial class ModFolder
         var encounters = ReadEncounters(root, id, cards, Reader(), problems, warnings);
         var mapEvents = ReadMapEvents(root, id, folder, cards, quests, places, Reader(), problems, warnings);
         var attachments = ReadAttachments(root, id, cards, Reader(), problems, warnings);
+        var arrivals = ReadArrivals(root, id, cards, Reader(), problems, warnings);
         var events = ReadEvents(root, id, cards, quests, Reader(), problems, warnings);
         warnings.AddRange(events.Where(e => e.Trigger is EventTrigger.WhenAsked && !eventsAskedFor.Contains(e.Id))
             .Select(e => $"{id}: event \"{e.Id}\" never comes: it has no \"on\", \"after\" or \"deadline\", and no card asks for it with \"later\""));
@@ -270,7 +271,7 @@ public sealed partial class ModFolder
         // a mod without cards that holds a translation or fonts, with a pack.json saying which: a language or font pack too (step L2)
         var pack = cards.Count == 0 && (held.Contains("text") || held.Contains("fonts")) ? ModPacks.Read(folder, evenWithManifest: true) : null;
         return new ModFolder(folder, new CardSource(id, name, version), description, cards, problems, [.. state.Values], [.. quests.Values], newRecordsNamed,
-            info, warnings, held, encounters, attachments) { Pack = pack is { Language: not null } or { Fonts: true } ? pack : null, MapEvents = mapEvents, Places = places, Events = events, CityStates = cityStates };
+            info, warnings, held, encounters, attachments) { Pack = pack is { Language: not null } or { Fonts: true } ? pack : null, MapEvents = mapEvents, Places = places, Events = events, CityStates = cityStates, Arrivals = arrivals };
     }
 
     /// <summary>
@@ -710,6 +711,9 @@ public sealed partial class ModFolder
         IReadOnlyDictionary<string, QuestDeclaration> quests, NewRecordNumber? newRecordNumber, HashSet<NewRecordId> newRecordsNamed)
     {
         public List<string> Problems { get; } = [];
+
+        /// <summary>The maps of our own its expressions may name (docs/WORLDS.md); none for a mod read by itself.</summary>
+        public IReadOnlyList<Content.Worlds.WorldPack> Worlds { get; init; } = [];
 
         /// <summary>The quests the mod declares, for the $-words of its texts.</summary>
         public IReadOnlyList<QuestDeclaration> Quests => [.. quests.Values];
@@ -1292,7 +1296,7 @@ public sealed partial class ModFolder
                 return null;
             }
             var text = at is null ? $"state.{value.Name}" : $"state.{value.Name}({at})";
-            var expression = CardExpression.Parse(text, condition: true, out _, state, quests, NewPlaceNumber)!;
+            var expression = CardExpression.Parse(text, condition: true, out _, state, quests, NewPlaceNumber, Worlds)!;
             return new CardTest.Expression(expression);
         }
 
@@ -1655,7 +1659,7 @@ public sealed partial class ModFolder
         /// <summary>An expression's text (see <see cref="ReadExpression"/>), with the mod's declared state.</summary>
         private CardExpression? ReadExpressionText(string text, string where, bool asCondition)
         {
-            if (CardExpression.Parse(text, asCondition, out var problem, state, quests, NewPlaceNumber) is not { } expression)
+            if (CardExpression.Parse(text, asCondition, out var problem, state, quests, NewPlaceNumber, Worlds) is not { } expression)
             {
                 return Fail<CardExpression>($"{where}: \"{text}\" {problem}");
             }
@@ -1686,6 +1690,7 @@ public sealed partial class ModFolder
             ["loseItems"] = [],
             ["keepItems"] = ["percent"],
             ["teachSaint"] = ["to"],
+            ["saintHelps"] = ["to"],
             ["teachFormula"] = ["grade", "to"],
             ["addSkill"] = ["by", "to"],
             ["addAttribute"] = ["by", "to"],
@@ -1847,6 +1852,12 @@ public sealed partial class ModFolder
                     }
                     var percent = Whole(effects, "percent", 0, 0, 100, where);
                     return keeper is null || percent is null ? null : new CardAction.KeepItems(keeper, percent.Value);
+                }
+                case "saintHelps":
+                {
+                    var saint = ReadId(value, "saint", SaintCount, at);
+                    var to = WhoOf("to", CardWho.Leader, OneOrParty);
+                    return saint is null || to is null ? null : new CardAction.SaintHelps(saint.Value, to);
                 }
                 case "teachSaint":
                 {

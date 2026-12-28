@@ -421,6 +421,9 @@ static int Play(SdlHost host, ResolvedSettings settings, string folder, string v
     //   (loader question 6)
     var modFolders = new List<string>();
     var mods = Darklands.Simulation.Mods.ModSet.None();
+    // the maps of our own the party can sail to, and the stories told there (docs/WORLDS.md), beside the program
+    var worlds = Darklands.Content.Worlds.WorldPack.ReadAll(Path.Combine(AppContext.BaseDirectory, "worlds"), Console.Error.WriteLine);
+    var stories = worlds.Count > 0 ? ModFolders.ReadStories(Path.Combine(AppContext.BaseDirectory, "stories")) : [];
     if (settings.Mods.Count > 0)
     {
         var modBase = settings.ModsFromCommandLine || settingsPath is null ? Environment.CurrentDirectory : Path.GetDirectoryName(Path.GetFullPath(settingsPath));
@@ -435,8 +438,11 @@ static int Play(SdlHost host, ResolvedSettings settings, string folder, string v
                 Console.Error.WriteLine($"mod {mod}: no mod folder, pack folder or zip of that name (as given, or in a mods folder next to the program, in the game folder or next to it)");
             }
         }
+    }
+    if (modFolders.Count > 0 || stories.Count > 0)
+    {
         mods = Darklands.Simulation.Mods.ModSet.Load(modFolders.Select(ModFolders.Read), Console.Error.WriteLine, new GameAssets(files).IsGameMessageFile,
-            Darklands.Content.GameData.For(files), packs: new Darklands.Simulation.Mods.ModPackSettings(settings.LanguagePack, fontPack));
+            Darklands.Content.GameData.For(files), packs: new Darklands.Simulation.Mods.ModPackSettings(settings.LanguagePack, fontPack), worlds: worlds, stories: stories);
     }
     // replacement graphics (docs/SETTINGS.md, display.hdPack), then the played mods' pictures over them: drawn by Darklands.Rendering,
     //   the game plays the same
@@ -461,7 +467,7 @@ static int Play(SdlHost host, ResolvedSettings settings, string folder, string v
     var volumes = AudioVolumes.FromPercent(settings.MusicVolume, settings.EffectsVolume);
     using var audioOutput = settings.NoAudio ? null : StartAudio(host, files, settings.SoundChoice, settings.Mt32Roms,
         [.. (settings.AudioPack is { } audioPack ? [audioPack] : Array.Empty<string>()), .. mods.SoundLayers], settings.SoundFont, settings.CommandLine, audioTrace,
-        mods.Played.Count > 0, volumes, (pack, mixer) => (soundPack, soundMixer) = (pack, mixer));
+        mods.Played.Count > mods.Stories.Count, volumes, (pack, mixer) => (soundPack, soundMixer) = (pack, mixer));
     // rules.preset (docs/SETTINGS.md): the preset new games play with (Fixed by default). A recorded rule a saved game names that this
     //   program does not know is logged.
     Darklands.Core.OriginalBehaviour.ReportUnknown = Console.Error.WriteLine;
@@ -488,8 +494,8 @@ static int Play(SdlHost host, ResolvedSettings settings, string folder, string v
         //   recorded (RecordedRules).
         Behaviour = Darklands.Core.OriginalBehaviour.Of(NewGamesPreset(settings.RulesPreset)),
         RecordedRules = true,
-        // the maps of our own the party can sail to (docs/WORLDS.md), beside the program; a game with the Original rules never offers them
-        Worlds = Darklands.Content.Worlds.WorldPack.ReadAll(Path.Combine(AppContext.BaseDirectory, "worlds"), Console.Error.WriteLine),
+        // the maps of our own the party can sail to (docs/WORLDS.md); a game with the Original rules never offers them
+        Worlds = worlds,
     };
     // the language and the fonts: the settings' packs, else a played mod's (one of each at a time, loader question 6)
     var languageFolder = settings.LanguagePack ?? mods.LanguageMod?.Folder;
@@ -533,7 +539,7 @@ static int Play(SdlHost host, ResolvedSettings settings, string folder, string v
     };
     // the mods read above (docs/MODS.md): their cards, records and texts
     game.Log = Console.Error.WriteLine;
-    if (settings.Mods.Count > 0)
+    if (mods.Mods.Count > 0)
     {
         foreach (var modFolder in modFolders)
         {
@@ -601,7 +607,7 @@ static int Play(SdlHost host, ResolvedSettings settings, string folder, string v
         var read = modFolders.Select(ModFolders.Read).ToList();
         var again = read.Count == 0 ? Darklands.Simulation.Mods.ModSet.None()
             : Darklands.Simulation.Mods.ModSet.Load(read, _ => { }, new GameAssets(files).IsGameMessageFile,
-                Darklands.Content.GameData.For(files), packs: new Darklands.Simulation.Mods.ModPackSettings(settings.LanguagePack, fontPack));
+                Darklands.Content.GameData.For(files), packs: new Darklands.Simulation.Mods.ModPackSettings(settings.LanguagePack, fontPack), worlds: worlds);
         foreach (var mod in again.Mods.Where(m => !again.Played.Contains(m)))
         {
             lines.AddRange(again.WhyNotPlayed(mod).Select(why => $"{mod.Source.Id} is left out: {why}"));

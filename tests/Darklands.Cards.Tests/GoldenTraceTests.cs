@@ -269,6 +269,7 @@ public sealed class GoldenTraceTests
                     // game's map and has never left it
                     || value is Core.World.Location && property.Name == nameof(Core.World.Location.IsEmptySlot) && got is false
                     || got is Core.Worlds.WorldTravel { NeedsSaving: false, Crossings.Count: 0 }
+                    || value is GameState && property.Name == nameof(GameState.ArrivalScene) && got is null
                     // the items of a stack that are a mod's not played now (release 1.3), added after the traces: left out while there are none
                     || value is Core.Characters.ItemStack && property.Name == nameof(Core.Characters.ItemStack.Absent) && got is null
                     || value is Core.Items.StoredItem && property.Name == nameof(Core.Items.StoredItem.Absent) && got is null

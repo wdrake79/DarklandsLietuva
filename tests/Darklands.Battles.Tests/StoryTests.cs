@@ -1,0 +1,455 @@
+using Darklands.Cards;
+using Darklands.Content;
+using Darklands.Content.Worlds;
+using Darklands.Core;
+using Darklands.Core.Characters;
+using Darklands.Core.Events;
+using Darklands.Core.Randomness;
+using Darklands.Core.Rules;
+using Darklands.Core.Worlds;
+using Darklands.Persistence;
+using Darklands.Presentation;
+using Darklands.Simulation;
+using Darklands.Simulation.Mods;
+using Darklands.Simulation.Overland;
+using Attribute = Darklands.Core.Characters.Attribute;
+
+namespace Darklands.Battles.Tests;
+
+/// <summary>
+/// The stories told on the maps of our own (docs/WORLDS.md "Stories"): scenes that know the map, a scene on arriving at a place, what a
+/// story may not do, the mark in a saved game; and the first one, the keeper of the grove at Kernavė (stories/old-faith).
+/// </summary>
+public sealed class StoryTests
+{
+    private static readonly GameFiles? Files =
+        Darklands.Platform.LocalPaths.Get("game", "DARKLANDS_DIR") is { } folder && GameFiles.IsGameFolder(folder) ? new GameFiles(folder) : null;
+
+    private static readonly string Root = FindRoot();
+
+    private static readonly WorldPack Lithuania = WorldPack.Read(Path.Combine(Root, "worlds", "lithuania"));
+
+    private static readonly int Kernave = Lithuania.NumberOf("kernave")!.Value, Vilnius = Lithuania.NumberOf("vilnius")!.Value;
+
+    private const string Rite = "old-faith:medeina", Wax = "old-faith:wax", Amber = "old-faith:amber";
+
+    private const int Altar = 254;
+
+    private static string FindRoot()
+    {
+        var at = new DirectoryInfo(AppContext.BaseDirectory);
+        while (!Directory.Exists(Path.Combine(at!.FullName, "stories")))
+        {
+            at = at.Parent;
+        }
+        return at.FullName;
+    }
+
+    private static IReadOnlyList<ModManifest> Stories => ModFolders.ReadStories(Path.Combine(Root, "stories"));
+
+    // a mod of one card, with whatever else is given
+    private static ModSet Load(string rest, bool asStory = false, List<string>? log = null, string page = """{ "text": "a", "next": 2 }""")
+    {
+        var mod = new ModManifest("x", "tale", $$"""{ {{rest}} "cards": [ { "number": 366, "savesAs": 2, "pages": [ {{page}} ] } ] }""", null);
+        return ModSet.Load(asStory ? [] : [mod], line => log?.Add(line), worlds: [Lithuania], stories: asStory ? [mod] : null);
+    }
+
+    [Theory]
+    [InlineData("world(lithuania)", "", 5, false)]
+    [InlineData("world(lithuania)", "lithuania", 5, true)]
+    [InlineData("world(home)", "", 5, true)]
+    [InlineData("world(home)", "lithuania", 5, false)]
+    [InlineData("at(lithuania:kernave)", "lithuania", -1, true)]
+    [InlineData("at(lithuania:kernave)", "", -1, false)]
+    [InlineData("at(lithuania:kernave)", "lithuania", 5, false)]
+    [InlineData("not at(lithuania:vilnius) and at(place:5)", "lithuania", 5, true)]
+    public void An_expression_knows_the_map(string text, string world, int place, bool holds)
+    {
+        var expression = CardExpression.Parse(text, condition: true, out var problem, worlds: [Lithuania]);
+        Assert.True(problem is null, problem);
+        var state = new GameState(new MscRandom(1)) { CurrentLocation = place < 0 ? Kernave : place };
+        state.Worlds.Current = world;
+        Assert.Equal(holds, expression!.Holds(new CardContext(state, null!, new Choices())));
+    }
+
+    [Theory]
+    [InlineData("world(livonia)", "home, lithuania")]
+    [InlineData("at(lithuania:kernav)", "no town or place with the id \"kernav\"")]
+    [InlineData("reputation(lithuania:kernave) > 0", "no played mod adds the place")]
+    public void A_map_or_a_place_that_is_not_there_is_refused(string text, string said)
+    {
+        Assert.Null(CardExpression.Parse(text, condition: true, out var problem, worlds: [Lithuania]));
+        Assert.Contains(said, problem, StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("\"at\": \"lithuania:kernav\", \"card\": 366", "needs an \\\"at\\\"")]
+    [InlineData("\"at\": \"kernave\", \"card\": 366", "needs an \\\"at\\\"")]
+    [InlineData("\"at\": \"lithuania:kernave\", \"card\": 254", "needs a \\\"card\\\"")]
+    [InlineData("\"at\": \"lithuania:kernave\", \"card\": 366, \"when\": \"day\"", "knows at, card and if")]
+    public void An_arrival_that_cannot_be_used_is_refused(string arrival, string said)
+    {
+        var log = new List<string>();
+        Assert.Empty(Load($$""" "arrivals": [ { {{arrival}} } ], """, log: log).Played);
+        Assert.Contains(log, l => l.Contains(said.Replace("\\", "", StringComparison.Ordinal), StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void A_story_only_adds_and_a_mod_of_its_name_takes_its_place()
+    {
+        const string Overrides = """{ "cards": [ { "number": 2, "overrides": true, "pages": [ { "text": "a", "next": "original" } ] } ] }""";
+        var bad = new ModManifest("x", "tale", Overrides, null);
+        Assert.Empty(ModSet.Load([], worlds: [Lithuania], stories: [bad]).Played);
+        Assert.Single(ModSet.Load([bad], worlds: [Lithuania]).Played);
+
+        var story = Load(""" "arrivals": [ { "at": "lithuania:kernave", "card": 366 } ], """, asStory: true);
+        Assert.Equal(["tale"], story.Stories);
+        Assert.Equal((Kernave, 366), (Assert.Single(story.Arrivals).Place, story.Arrivals[0].Card));
+        Assert.Empty(story.WithoutStories().Arrivals);
+
+        var own = ModSet.Load([bad], worlds: [Lithuania], stories: [bad]);
+        Assert.Empty(own.Stories);
+        Assert.Single(own.Played);
+    }
+
+    // the stories as they ship are played whole, and only on their maps
+    [Fact]
+    public void Every_story_that_ships_is_played()
+    {
+        if (Files is null)
+        {
+            // without the game's data the records are not read: the cards' texts and conditions still are
+            Assert.All(Stories, s => Assert.Empty(ModFolder.From(s, worlds: [Lithuania]).Problems));
+            return;
+        }
+        var game = new Journey();
+        Assert.Equal(Stories.Count, game.Mods.Played.Count);
+        Assert.All(game.Mods.Played, m => Assert.Empty(m.Warnings));
+    }
+
+    // a card screen that takes the options it is told, by their number on the page
+    private sealed class Choices(params int[] choices) : ICardScreen
+    {
+        private int _next;
+
+        public int Taken => _next;
+
+        public IReadOnlyList<OptionState> Offered { get; private set; } = [];
+
+        public OptionHint? Hint { get; private set; }
+
+        public void Show(string cardName, string picture)
+        {
+        }
+
+        public void ShowPicture(string picture)
+        {
+        }
+
+        public void Text(int block, TextFrame frame = TextFrame.OnPicture)
+        {
+        }
+
+        public int Choose(int block, IReadOnlyList<OptionState> options, Func<int, OptionHint>? hint = null)
+        {
+            Offered = [.. options];
+            var choice = choices[_next++];
+            Assert.Equal(OptionState.Enabled, options[choice]);
+            Hint = hint?.Invoke(choice);
+            return choice;
+        }
+
+        public void Post(GameMessage message)
+        {
+        }
+
+        public void Tell(GameText message, int member = OptionHint.WholeParty)
+        {
+        }
+
+        public void PassTime(int hours)
+        {
+        }
+    }
+
+    // a party on the eastern map, with the stories
+    private sealed class Journey
+    {
+        public Journey(bool abroad = true)
+        {
+            var view = Files!.ForOneGame();
+            Mods = ModSet.Load([], null, game: GameData.For(view), worlds: [Lithuania], stories: Stories);
+            GameData.Use(view, Mods.Records);
+            Files_ = view;
+            State = NewGame.Quickstart(GameData.For(view).World, 7);
+            State.Behaviour = OriginalBehaviour.Of(RulePreset.Fixed);
+            if (abroad)
+            {
+                view.SetWorld(Lithuania.Id, Lithuania.Compile(view.Read));
+                WorldRules.Cross(State, 0, Lithuania.Id, Lithuania.Number, 0, World, World.CreateLocations);
+            }
+            State.Data = World;
+            Leader = State.Party.Slots[State.Party.LeaderIndex];
+        }
+
+        public GameFiles Files_ { get; }
+
+        public ModSet Mods { get; }
+
+        public GameState State { get; set; }
+
+        public Character Leader { get; }
+
+        public WorldData World => GameData.For(Files_).World;
+
+        public int Code(string kind, string id) => GameData.For(Files_).NewRecordCode(kind, id)!.Value;
+
+        public ModState Told => ModStates.Of(State, "old-faith");
+
+        public int Standing => Told.Read("standing", null, ModStates.HourNumber(State.Date));
+
+        public bool Knows => Saints.Knows(State, State.Party.LeaderIndex, Code("saint", Rite));
+
+        public void Give(string item) => Assert.True(new CardAction.GiveItem(Code("item", item), 1, null, CardWho.Leader).Apply(new CardContext(State, World, new Choices())));
+
+        public int Carried(string item) => Inventory.Count(State, State.Party.LeaderIndex, Code("item", item));
+
+        // the story's card with these choices and every roll the same; where it led
+        public int Play(int card, int roll, params int[] choices) => Play(card, roll, new Choices(choices));
+
+        public int Play(int card, int roll, Choices screen)
+        {
+            var context = new CardContext(State, World, screen) { Rolls = (_, _) => roll };
+            return Mods.Cards.Find(Mods.Cards.NumberOf("old-faith", card)!.Value)!.Run(context);
+        }
+    }
+
+    // the options of the grove's page, by their number
+    private const int Work = 1, Snares = 2, Learn = 3, Offer = 4, Stone = 5, Leave = 6;
+
+    [Fact]
+    public void The_grove_receives_the_party_on_its_own_map_until_the_altar_is_cast_down()
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        var game = new Journey();
+        var s = game.State;
+        var grove = game.Mods.Cards.NumberOf("old-faith", 366)!.Value;
+        Assert.Equal(("Kernave", Altar), (s.Locations[Kernave].Name, s.Locations[Kernave].ArrivalCard));
+
+        Assert.Equal(Altar, WalkTo(Kernave));
+        s.ArrivalScene = new ModArrivals(game.Mods.Arrivals, new CardContext(s, game.World, new Choices())).At;
+        Assert.Equal(grove, WalkTo(Kernave));
+        Assert.Equal(Altar, WalkTo(s.Locations.First(l => l.Name == "Kukaveitis").Index));
+
+        // the same number on the game's own map is another place
+        s.Worlds.Current = WorldTravel.Home;
+        Assert.Equal(Altar, WalkTo(Kernave));
+        s.Worlds.Current = Lithuania.Id;
+
+        Assert.Equal(Altar, game.Play(366, 50, 0, Stone, 0));
+        Assert.Equal((0, Altar), (game.Standing, WalkTo(Kernave)));
+
+        int WalkTo(int place)
+        {
+            var map = new WorldMap(Darklands.Content.Formats.Maps.WorldMapData.Decode(game.Files_.Read("DARKLAND.MAP")), s.Locations);
+            var travel = new OverlandTravel(s, map, _ => false);
+            var at = s.Locations[place];
+            s.MapPosition = new(at.X, at.Y - 1);
+            travel.Begin();
+            var (x, y) = ((at.X * WorldMap.TileWidth) + (at.Y % 2 == 1 ? 8 : 0), (at.Y * WorldMap.RowHeight) - 6);
+            var step = travel.Step(x, y);
+            Assert.Equal((StepOutcome.Arrived, place), (step.Outcome, s.CurrentLocation));
+            return step.Card;
+        }
+    }
+
+    [Fact]
+    public void The_rite_is_learned_from_the_keeper_by_one_who_has_earned_it()
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        var game = new Journey();
+        var (s, leader) = (game.State, game.Leader);
+        s.CurrentLocation = Kernave;
+        (leader[Skill.Woodwise], leader[Skill.SpeakCommon], leader[Attribute.Charisma]) = (40, 44, 28);
+
+        // clean hands, a day's work, the snares: a stranger is told what to do, and then is none
+        Assert.Equal(12, game.Play(366, 0, 0, Learn, Leave));
+        Assert.Equal((3, false), (game.Standing, game.Knows));
+        var day = ModStates.DayNumber(s.Date);
+        Assert.Equal(12, game.Play(366, 0, Work, Snares, Leave));
+        Assert.Equal((11, day + 1), (game.Standing, ModStates.DayNumber(s.Date)));
+        // neither again now, and the offering is not spoken of
+        var seen = new Choices(Leave);
+        game.Play(366, 0, seen);
+        Assert.DoesNotContain(OptionState.Enabled, new[] { seen.Offered[Work], seen.Offered[Snares], seen.Offered[Offer] });
+
+        // one who sees planks is not taught; one who knows the wood is, by a good talk: (28 + 44) / 2
+        leader[Skill.Woodwise] = 29;
+        Assert.Equal(12, game.Play(366, 0, Learn, Leave));
+        leader[Skill.Woodwise] = 30;
+        Assert.Equal(12, game.Play(366, 37, Learn, 0, Leave));
+        Assert.False(game.Knows);
+        Assert.Equal(12, game.Play(366, 0, Learn, Leave));
+        Core.Rules.TimePassage.AdvanceDays(s, 3);
+        var talk = new Choices(Learn, 0, Leave);
+        Assert.Equal(12, game.Play(366, 36, talk));
+        Assert.Equal((true, 3), (game.Knows, talk.Taken));
+        Assert.Single(s.Party.Slots, m => m.Saints.Contains(game.Code("saint", Rite)));
+    }
+
+    [Theory]
+    [InlineData(Wax, 0, 48)]
+    [InlineData(Amber, 1, 63)]
+    public void An_offering_costs_the_gift_and_favor_and_may_be_heard(string gift, int option, int chance)
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        foreach (var roll in new[] { chance, chance + 1 })
+        {
+            var game = Ready(gift);
+            var (s, leader) = (game.State, game.Leader);
+            var heard = roll == chance;
+            var screen = new Choices(Offer, option, Leave);
+            Assert.Equal(12, game.Play(366, roll, screen));
+            Assert.Equal((0, 50, heard ? 17 : 16), (game.Carried(gift), leader[Attribute.DivineFavor], game.Standing));
+            Assert.Equal(22, leader[Skill.Virtue]);
+            // nobody is hurt: a roll over 25 to 50 gives the safe road, a higher one the quick one
+            Assert.Equal(heard && roll <= 50, s.Events.Started(0x4F));
+            Assert.Equal(heard && roll > 50, DayProtections.RunsOnTheParty(s, DayProtections.EustaceTravel));
+            // not again this month
+            game.Give(gift);
+            Assert.Equal(12, game.Play(366, 0, Offer, Leave));
+            Assert.Equal((1, 50), (game.Carried(gift), leader[Attribute.DivineFavor]));
+            Core.Rules.TimePassage.AdvanceDays(s, 31);
+            Assert.False(s.Events.Started(0x4F));
+            Assert.False(DayProtections.RunsOnTheParty(s, DayProtections.EustaceTravel));
+        }
+    }
+
+    [Fact]
+    public void An_offering_heals_the_hurt_before_anything_else()
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        foreach (var (slot, hurt) in Enumerable.Range(0, 4).SelectMany(i => new[] { (i, Attribute.Endurance), (i, Attribute.Strength) }))
+        {
+            var game = Ready(Wax);
+            var member = game.State.Party.Slot(slot);
+            member.AttributeMaximums[(int)hurt] = 30;
+            member[hurt] = 10;
+            Assert.Equal(12, game.Play(366, 48, Offer, 0, Leave));
+            Assert.Equal(hurt == Attribute.Endurance ? 30 : 20, member[hurt]);
+            Assert.False(game.State.Events.Started(0x4F));
+            Assert.False(DayProtections.RunsOnTheParty(game.State, DayProtections.EustaceTravel));
+        }
+    }
+
+    [Fact]
+    public void A_friar_may_see_the_offering_and_an_empty_heart_offers_nothing()
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        // heard (0 of 48) and seen (0 of 25)
+        var game = Ready(Wax);
+        Assert.Equal(12, game.Play(366, 0, Offer, 0));
+        Assert.Equal((17, 21), (game.Standing, game.Leader[Skill.Virtue]));
+
+        var empty = Ready(Wax);
+        empty.Leader[Attribute.DivineFavor] = 10;
+        Assert.Equal(12, empty.Play(366, 0, Offer, Leave));
+        Assert.Equal((1, 10), (empty.Carried(Wax), empty.Leader[Attribute.DivineFavor]));
+
+        // and nobody reaches her by praying from afar
+        (game.Leader[Skill.Virtue], game.Leader.AttributeMaximums[(int)Attribute.DivineFavor], game.Leader[Attribute.DivineFavor]) = (99, 99, 99);
+        Assert.Equal(0, Saints.ChanceHigh(game.State, game.State.Party.LeaderIndex, game.Code("saint", Rite)));
+    }
+
+    // the example of the design: a hunter who knows the rite, at standing 16, with one gift
+    private static Journey Ready(string gift)
+    {
+        var game = new Journey();
+        var (s, leader) = (game.State, game.Leader);
+        s.CurrentLocation = Kernave;
+        (leader[Skill.Woodwise], leader[Skill.Virtue]) = (52, 22);
+        (leader.AttributeMaximums[(int)Attribute.DivineFavor], leader[Attribute.DivineFavor]) = (99, 60);
+        Saints.Learn(s, s.Party.LeaderIndex, game.Code("saint", Rite));
+        game.Told.Write("met", null, 1, null);
+        game.Told.Write("standing", null, 16, null);
+        game.Give(gift);
+        return game;
+    }
+
+    [Fact]
+    public void Wax_and_amber_are_sold_in_the_market_of_Vilnius_only()
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        var game = new Journey();
+        var s = game.State;
+        s.CurrentLocation = Vilnius;
+        s.Party.Purse = Core.Economy.Money.From(0, 11, 0);
+        game.Play(367, 0, 0, 1, 2, 3);
+        Assert.Equal((1, 1, 0L), (game.Carried(Wax), game.Carried(Amber), s.Party.Purse.TotalPfennigs));
+
+        var lines = new ModAttachments(game.Mods.Attachments, new CardContext(s, game.World, new Choices()));
+        Assert.Single(lines.At(0x15)!);
+        s.CurrentLocation = Vilnius + 1;
+        Assert.Null(lines.At(0x15));
+        (s.CurrentLocation, s.Worlds.Current) = (Vilnius, WorldTravel.Home);
+        Assert.Null(lines.At(0x15));
+    }
+
+    // a story marks a game only once the party has met it: before that the files are those of a game without stories
+    [Fact]
+    public void A_saved_game_knows_of_a_story_once_the_party_has_been_on_the_map()
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        var folder = Directory.CreateTempSubdirectory("stories");
+        try
+        {
+            var home = new Journey(abroad: false);
+            var saves = Saves(home);
+            saves.Save(home.State, "home", true, true);
+            new SaveFolder(folder.FullName).Save(home.State, "home", true, true);
+            Assert.Empty(folder.GetFiles("*.JSON"));
+            Assert.Equal(File.ReadAllBytes(Path.Combine(folder.FullName, "DKSAVE0.SAV")), File.ReadAllBytes(Path.Combine(folder.FullName, "DKSAVE1.SAV")));
+
+            var game = Ready(Wax);
+            game.State.CurrentCard = game.Mods.Cards.NumberOf("old-faith", 366)!.Value;
+            saves = Saves(game);
+            var name = saves.Save(game.State, "abroad", true, true);
+            var loaded = saves.Load(name, game.World);
+            Assert.Empty(loaded.Mods.MissingMods);
+            Assert.Equal(game.State.CurrentCard, loaded.State.CurrentCard);
+            game.State = loaded.State;
+            Assert.Equal((16, 1, true), (game.Standing, game.Carried(Wax), game.Knows));
+
+            // without the stories' folder: the game's own altar, and the player is told
+            var without = new SaveFolder(folder.FullName).Load(name, game.World);
+            Assert.Equal((Altar, "old-faith"), (without.State.CurrentCard, Assert.Single(without.Mods.MissingMods).Id));
+        }
+        finally
+        {
+            folder.Delete(recursive: true);
+        }
+
+        SaveFolder Saves(Journey game) => new(folder.FullName) { Mods = DarklandsGame.SaveModsOf(game.Mods, GameData.For(game.Files_)) };
+    }
+}

@@ -56,6 +56,7 @@ internal static class ModCardCheck
             CardAction.LoseItems lose => $"loses things ({lose.Who})",
             CardAction.KeepItems keep => $"keeps each stack with {keep.Percent}% ({keep.Who})",
             CardAction.TeachSaint teach => $"teaches {Saint(teach.Saint)} to {teach.To}",
+            CardAction.SaintHelps help => $"gives the help of {Saint(help.Saint)} to {help.To}",
             CardAction.TeachFormula teach => $"teaches the formula {Formula(teach.Formula)} to {teach.To}",
             CardAction.AddSkill add => $"{Skill(add.Skill)} {Signed(add.By)} for {add.To}",
             CardAction.AddAttribute add => $"{Attribute(add.Attribute)} {Signed(add.By)} for {add.To}",

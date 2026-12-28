@@ -227,8 +227,16 @@ public sealed class WorldPack
                 throw Bad($"{city.Name}: the docks have four lines for its ports and passages together");
             }
         }
+        if (_file.Places.Select(p => p.Id).OfType<string>().Concat(_file.Cities.Select(c => c.Id)).GroupBy(i => i).FirstOrDefault(g => g.Count() > 1) is { } same)
+        {
+            throw Bad($"two places have the id \"{same.Key}\"");
+        }
         foreach (var place in _file.Places)
         {
+            if (place.Id is { } given && !Records.NewItems.IsPlainName(given))
+            {
+                throw Bad($"{place.Name}: the id \"{given}\" must be small letters, digits and hyphens");
+            }
             if (!PlaceKinds.ContainsKey(place.Kind))
             {
                 throw Bad($"{place.Name}: there is no kind of place \"{place.Kind}\"");
@@ -281,6 +289,14 @@ public sealed class WorldPack
     private bool Dry(int x, int y) => !Terrain.IsDeepWater(Letters[Letter(x, y)]);
 
     private CityEntry CityOf(string id) => _file.Cities.FirstOrDefault(c => c.Id == id) ?? throw new InvalidDataException($"there is no city \"{id}\"");
+
+    /// <summary>The number the engine has for a city or a place of this map, by its id; null when nothing here has it.</summary>
+    public int? NumberOf(string id)
+    {
+        var city = _file.Cities.FindIndex(c => c.Id == id);
+        var place = city >= 0 ? -1 : _file.Places.FindIndex(p => p.Id == id);
+        return city >= 0 ? city : place >= 0 ? Location.CityCount + place : null;
+    }
 
     private int CityNumber(string id) => _file.Cities.IndexOf(CityOf(id));
 
@@ -455,6 +471,8 @@ public sealed class WorldPack
 
     private sealed record PlaceEntry(string Name, string Kind, int X, int Y)
     {
+        /// <summary>The name the stories have for it (docs/WORLDS.md "Stories"); most places need none.</summary>
+        public string? Id { get; init; }
         public int? Size { get; init; }
     }
 

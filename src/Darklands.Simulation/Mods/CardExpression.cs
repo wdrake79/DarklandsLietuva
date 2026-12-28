@@ -77,8 +77,9 @@ public sealed class CardExpression
     /// <param name="state">The values the mod declared, by name (<c>state.name</c> reads them); null or empty: none.</param>
     /// <param name="quests">The quests the mod declared, by id (<c>quest.id.active</c> reads them); null or empty: none.</param>
     /// <param name="newPlace">The number of a mod's new place by its id (docs/MODS.md "New places"), or null when no played mod adds it.</param>
+    /// <param name="worlds">The maps of our own (docs/WORLDS.md), which <c>world(...)</c> and <c>at(...)</c> name; null or empty: none.</param>
     public static CardExpression? Parse(string text, bool condition, out string? problem, IReadOnlyDictionary<string, StateValue>? state = null,
-        IReadOnlyDictionary<string, QuestDeclaration>? quests = null, Func<string, int?>? newPlace = null)
+        IReadOnlyDictionary<string, QuestDeclaration>? quests = null, Func<string, int?>? newPlace = null, IReadOnlyList<Content.Worlds.WorldPack>? worlds = null)
     {
         problem = null;
         if (text.Length > MaxLength)
@@ -88,7 +89,7 @@ public sealed class CardExpression
         }
         try
         {
-            var parser = new Parser(text, state ?? new Dictionary<string, StateValue>(), quests ?? new Dictionary<string, QuestDeclaration>(), newPlace);
+            var parser = new Parser(text, state ?? new Dictionary<string, StateValue>(), quests ?? new Dictionary<string, QuestDeclaration>(), newPlace, worlds ?? []);
             var root = parser.Whole();
             var wanted = condition ? ValueType.Bool : ValueType.Int;
             if (root.Type != wanted)
@@ -187,7 +188,7 @@ public sealed class CardExpression
     /// minus sign, then a number, a name, a call or brackets). Each part is checked for its type as it is read.
     /// </summary>
     private sealed class Parser(string text, IReadOnlyDictionary<string, StateValue> state, IReadOnlyDictionary<string, QuestDeclaration> quests,
-        Func<string, int?>? newPlace)
+        Func<string, int?>? newPlace, IReadOnlyList<Content.Worlds.WorldPack> worlds)
     {
         private int _at;
         private int _nodes;
@@ -476,7 +477,7 @@ public sealed class CardExpression
         [
             "skill", "attr", "attrMax", "able", "female", "has", "count", "knows",
             "maxSkill", "minSkill", "avgSkill", "maxAttr", "minAttr", "avgAttr",
-            "reputation", "standingBand", "at", "hasBuilding", "min", "max", "clamp", "abs",
+            "reputation", "standingBand", "at", "world", "hasBuilding", "min", "max", "clamp", "abs",
         ];
 
         /// <summary>The <c>place-query</c> codes an expression reads (<see cref="LocationRules.Query"/>, the original's numbering).</summary>
@@ -517,6 +518,7 @@ public sealed class CardExpression
             "reputation" => "reputation(city:3)",
             "standingBand" => "standingBand(city:3)",
             "at" => "at(city:3)",
+            "world" => "world(home)",
             "hasBuilding" => "hasBuilding(Cathedral)",
             "clamp" => "clamp(1, 99, skill(leader, Healing))",
             "abs" => "abs(reputation)",
@@ -614,8 +616,27 @@ public sealed class CardExpression
                 {
                     // whether "here" (what $PlaceName, reputation and a value per place read) is that place: the city, village or
                     // other place the party is in, and on the road the nearest city
+                    if (WorldPlace() is var (world, number))
+                    {
+                        // a town or place of a map of our own: never while the party is on another map
+                        result = Bool(c => c.State.Worlds.Current == world && number == CardPlace.Here.Location(c));
+                        break;
+                    }
                     var place = Place();
                     result = Bool(c => place.Location(c) == CardPlace.Here.Location(c));
+                    break;
+                }
+                case "world":
+                {
+                    // Not in the original: which map the game is on (docs/WORLDS.md)
+                    var start = Column;
+                    var id = WorldId();
+                    if (id != "home" && worlds.All(w => w.Id != id))
+                    {
+                        throw Error($"a map is needed here: {string.Join(", ", worlds.Select(w => w.Id).Prepend("home"))}", start);
+                    }
+                    var on = id == "home" ? Core.Worlds.WorldTravel.Home : id;
+                    result = Bool(c => c.State.Worlds.Current == on);
                     break;
                 }
                 case "hasBuilding":
@@ -783,6 +804,34 @@ public sealed class CardExpression
                 return new CardPlace(k.Evaluate(null!));
             }
             throw Error($"a place is needed here: here, city:0 to city:{Core.World.Location.CityCount - 1}, place:0 to place:{CardPlace.PlaceCount - 1}, or a mod's new place by its id", column);
+        }
+
+        // a map's id or "home", taken; empty when none is next
+        private string WorldId()
+        {
+            Skip();
+            var start = _at;
+            while (_at < text.Length && (char.IsAsciiLetterLower(text[_at]) || char.IsAsciiDigit(text[_at]) || text[_at] == '-'))
+            {
+                _at++;
+            }
+            return text[start.._at];
+        }
+
+        // a map of our own, a colon and the id of a town or place there; null, and nothing taken, when no such map is named
+        private (string World, int Place)? WorldPlace()
+        {
+            var column = Column;
+            var before = _at;
+            var id = WorldId();
+            if (worlds.FirstOrDefault(w => w.Id == id) is not { } world || !Symbol(":"))
+            {
+                _at = before;
+                return null;
+            }
+            var name = WorldId();
+            return world.NumberOf(name) is { } number ? (world.Id, number)
+                : throw Error($"the map \"{world.Id}\" has no town or place with the id \"{name}\"", column);
         }
 
         // a mod's id, a colon and a place's name, taken when they are next; null, and nothing taken, for the game's places

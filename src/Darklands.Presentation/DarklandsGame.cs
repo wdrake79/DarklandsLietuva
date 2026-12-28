@@ -146,6 +146,10 @@ public sealed partial class DarklandsGame
     private bool WorldsOpen => Worlds.Count > 0 && _mods.NewPlaces.Count == 0
         && GameData.For(_files).Patches.All(p => p.Kind is not ("city" or "place"));
 
+    // the mods a game plays: a story (docs/WORLDS.md "Stories") only where its maps can be sailed to, so never in a game with the Original rules
+    private ModSet ModsOf(GameState state) =>
+        _mods.Stories.Count == 0 || WorldsOpen && (state.Worlds.Current != WorldTravel.Home || RulesRecord.Records(state.Behaviour)) ? _mods : _mods.WithoutStories();
+
     private Content.Worlds.WorldPack? Pack(string world) => Worlds.FirstOrDefault(w => w.Id == world);
 
     /// <summary>Makes everything that reads the map, its cities and its places read those of <paramref name="world"/>.</summary>
@@ -194,6 +198,7 @@ public sealed partial class DarklandsGame
         ? new SaveMods
         {
             Active = mods.Marks,
+            Stories = mods.Stories,
             SavedCardOf = n => mods.Cards.ModCards.TryGetValue(n, out var r) ? r.SavesAs : null,
             HasCard = mods.Cards.Contains,
             CardId = mods.Cards.IdOf,
@@ -988,9 +993,9 @@ public sealed partial class DarklandsGame
         {
             CharacterSheet = sheet, Camp = camp, Memory = _mapMemory, PlaceNamed = place => _cardVariables.Location = place,
             // Not in the original: the played mods' encounters on the road (release 1.3 V7); none without such a mod
-            ModEncounters = _mods.Encounters is { Count: > 0 } encounters ? new Simulation.Mods.ModEncounters(encounters, context) : null,
+            ModEncounters = ModsOf(state).Encounters is { Count: > 0 } encounters ? new Simulation.Mods.ModEncounters(encounters, context) : null,
             // Not in the original: the played mods' events at spots on the map; none without such a mod
-            ModMapEvents = _mods.MapEvents is { Count: > 0 } mapEvents ? new Simulation.Mods.ModMapEvents(mapEvents, context) : null,
+            ModMapEvents = ModsOf(state).MapEvents is { Count: > 0 } mapEvents ? new Simulation.Mods.ModMapEvents(mapEvents, context) : null,
             ModEvents = events,
             // Not in the original: the played mods' new places, opened and closed by the story; none without such a mod
             RefreshNewPlaces = _mods.NewPlaces.Count > 0 ? () => Simulation.Mods.ModNewPlaces.Refresh(context) : null,
@@ -1197,16 +1202,19 @@ public sealed partial class DarklandsGame
         context.ModText = ModTextShown;
         context.TakeEngineGlobals(_lastCards);
         _lastCards = context;
+        var mods = ModsOf(state);
+        // Not in the original: the stories' scenes on arriving at a place of a map of our own; none without one
+        state.ArrivalScene = mods.Arrivals is { Count: > 0 } arrivals ? new Simulation.Mods.ModArrivals(arrivals, context).At : null;
         // the mods' lines on the game's menus (release 1.3 V8); none without such a mod: every menu is the original's
-        if (_mods.Attachments is { Count: > 0 } attachments)
+        if (mods.Attachments is { Count: > 0 } attachments)
         {
             context.Attachments = new Simulation.Mods.ModAttachments(attachments, context).At;
         }
         // Not in the original: the played mods' events on a date; none without such a mod: no menu, step or stay asks anything
-        var events = _mods.Events is { Count: > 0 } dated ? new Simulation.Mods.ModEvents(dated, context) : null;
+        var events = mods.Events is { Count: > 0 } dated ? new Simulation.Mods.ModEvents(dated, context) : null;
         context.DueEvent = events is null ? null : events.AtMenu;
         // Not in the original: the states the played mods declare for cities; null without such a mod: every rule, menu and price is the original's
-        state.CityStates = _mods.CityStates is { Count: > 0 } cityStates
+        state.CityStates = mods.CityStates is { Count: > 0 } cityStates
             ? Simulation.Mods.ModCityStates.Of(state, cityStates, World.CreateLocations(), GameData.For(_files).Original.World.CreateLocations())
             : null;
         context.PersonalNames = _personalNames ??= new TablePersonalNames(Content.Formats.Characters.PersonalNamesDecoder.Decode(_ui.Assets.Files.Read("DARKLAND.EXE")));
