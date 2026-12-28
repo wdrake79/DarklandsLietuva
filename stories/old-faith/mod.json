@@ -1,0 +1,171 @@
+// The Old Faith, first part: the keeper of the grove at Kernave, the rite of Medeina and the offerings (docs/WORLDS.md "Stories").
+// Medeina's name is recorded, and a wood near Kernave still has the name Gojus, "the grove". The keeper, the rite and the words are invented.
+{
+  "spec": 1,
+  "id": "old-faith",
+  "name": "The Old Faith",
+  "version": "0.1.0",
+  "description": "The keeper of the grove at Kernave, and the rite of Medeina.",
+  "authors": ["Darklands Lituvia"],
+  "licence": "GPL-3.0-or-later",
+  "engine": ">=1.3.0 <2.0.0",
+  "kinds": ["cards", "records"],
+
+  "state": {
+    // standing with the old believers, the whole party's: 10 and more opens the rite
+    "standing": { "kind": "counter" },
+    "met": { "kind": "flag" },
+    // a day's work and a talk about the rite, each again after some days
+    "worked": { "kind": "flag" },
+    "asked": { "kind": "flag" },
+    "snares": { "kind": "flag" },
+    // an offering was made this month
+    "offered": { "kind": "flag" },
+    // the party laid hands on the altar: from then on the grove is the game's own altar, with what guards it
+    "castDown": { "kind": "flag" }
+  },
+
+  "arrivals": [
+    { "at": "lithuania:kernave", "card": 366, "if": "not state.castDown" }
+  ],
+
+  "attachments": [
+    { "at": "marketplace", "when": "day", "card": 367, "if": "at(lithuania:vilnius)", "text": "...a countrywoman selling honey and wax." }
+  ],
+
+  "cards": [
+    {
+      "number": 366, "title": "The grove at Kernave", "name": "$Grove00", "savesAs": 254, "picture": 100,
+      "pages": [
+        { "id": "start", "if": "state.met", "next": "grove", "otherwise": "first" },
+
+        { "id": "first",
+          "text": "The old hillforts of Kernave stand empty above the river. Below them is a wood of oaks that no one has ever cut. An old woman sits where the path goes in. \"Iron stays out here,\" she says. \"And whatever is alive in there stays alive.\"",
+          "options": [
+            { "text": "...lay down your weapons, wash your hands and go in quietly.",
+              "do": [ { "hours": 1 }, { "set": "met", "to": true }, { "set": "standing", "to": "state.standing + 3" } ], "next": "welcome" },
+            { "text": "...walk in past her, armed.", "do": { "set": "met", "to": true }, "next": "armed" },
+            { "text": "...leave the wood in peace.", "next": 12 }
+          ] },
+        { "id": "welcome",
+          "text": "She walks behind you and says nothing until you come to a flat stone among the roots. \"Most who come from the city bring an axe or a priest,\" she says. \"You brought clean hands. I keep this place. Sit.\"",
+          "next": "grove" },
+        { "id": "armed",
+          "text": "She does not try to stop you. But no bird sings while you are under the trees, and when you reach the flat stone among the roots she is there before you, waiting for you to be done.",
+          "next": "grove" },
+
+        { "id": "grove",
+          "text": "It is quiet under the oaks. Wax has run down the flat stone and hardened there, year upon year. The keeper of the grove looks up at you.",
+          "options": [
+            { "text": "...ask whose grove this is.", "next": "whose" },
+            { "text": "...give her a day's work.", "if": "not state.worked",
+              "do": [ { "days": 1 }, { "set": "standing", "to": "state.standing + 2" }, { "set": "worked", "to": true, "for": { "days": 7 } } ], "next": "worked" },
+            { "text": "...search the edge of the wood for snares.", "if": "not state.snares", "do": { "hours": 3 },
+              "test": { "skill": "Woodwise", "who": "best", "chance": "skill(chosen, Woodwise) + 20" }, "next": "hare", "otherwise": "nothing" },
+            { "text": "...ask her to teach you the rite.", "if": { "not": { "knows": "old-faith:medeina" } }, "next": "rite" },
+            { "text": "...bring Medeina an offering.", "if": { "knows": "old-faith:medeina" }, "next": "offering" },
+            { "text": "...put your hands to the altar stone.", "next": "stone" },
+            { "text": "...go back to the road.", "next": 12 }
+          ] },
+
+        { "id": "whose",
+          "text": "\"Hers. Medeina's. She keeps the wood, not the hunter in it. The hare is her beast: if one crosses before you, go no further that day.\" The keeper picks a leaf from the stone. \"Some hold that God lived in these trees before anyone built him a house. I only sweep.\"",
+          "next": "grove" },
+        { "id": "worked",
+          "text": "You clear the path, carry water from the river and mend the fence that keeps the pigs out of the acorns. She lets no one touch a living branch. At dusk she shares her bread with you.",
+          "next": "grove" },
+        { "id": "hare",
+          "text": "$ChosenOneName finds them along the ditch: a dozen loops of new cord, and in the last one a hare, still kicking. $ChosenOneName cuts it loose. The keeper takes the cords and burns them. \"The bailiff's men,\" she says. \"She will have seen what you did.\"",
+          "do": [ { "set": "snares", "to": true }, { "set": "standing", "to": "state.standing + 6" } ],
+          "next": "grove" },
+        { "id": "nothing",
+          "text": "You walk the ditch from end to end and find trodden grass, a scrap of cord and nothing else. \"They are there,\" the keeper says. \"Look again when your eyes are rested.\"",
+          "next": "grove" },
+
+        { "id": "rite", "if": "state.standing >= 10", "next": "wood", "otherwise": "stranger" },
+        { "id": "stranger",
+          "text": "\"To whom should I teach it? I know your boots and your names.\" She is not angry. \"There is work here, and there are snares along the ditch. Let the wood get used to you. Then ask.\"",
+          "next": "grove" },
+        { "id": "wood", "if": "skill(leader, Woodwise) >= 30", "next": "talked", "otherwise": "blind" },
+        { "id": "blind",
+          "text": "She asks the one who leads you which way the wind will turn, and what slept under that root last night. The answers are wrong. \"She does not speak to those who walk through a wood and see planks. Send me one who knows it.\"",
+          "next": "grove" },
+        { "id": "talked", "if": "state.asked", "next": "rested", "otherwise": "talk" },
+        { "id": "rested",
+          "text": "\"I have said all I have to say for now,\" the keeper tells you. \"Come back in a few days.\"",
+          "next": "grove" },
+        { "id": "talk",
+          "text": "\"The words are short. Knowing when to be silent takes longer.\" She looks at your leader. \"The friars will tell you it is a sin. You should know that before you begin.\"",
+          "options": [
+            { "text": "...sit down with her and listen until evening.", "do": [ { "hours": 6 }, { "set": "asked", "to": true, "for": { "days": 3 } } ],
+              "test": { "skill": "SpeakCommon", "who": "leader", "chance": "(attr(leader, Charisma) + skill(leader, SpeakCommon)) / 2" },
+              "next": "learned", "otherwise": "unlearned" },
+            { "text": "...thank her, and leave it be.", "next": "grove" }
+          ] },
+        { "id": "learned",
+          "text": "By evening your leader can say it without help: who is called, what is given, and the place where one must stop and wait. \"Only here,\" says the keeper. \"Only to her. And no more than once in a month, for she does not like to be nagged.\"",
+          "do": { "teachSaint": "old-faith:medeina", "to": "leader" }, "next": "grove" },
+        { "id": "unlearned",
+          "text": "The talk goes well enough, but it goes round and round. The words will not stay, or your leader asks the wrong questions. The keeper gets up and brushes off her skirt. \"Another day.\"",
+          "next": "grove" },
+
+        { "id": "offering", "if": "state.offered", "next": "nagging", "otherwise": "favor" },
+        { "id": "nagging",
+          "text": "\"You have asked her once already,\" says the keeper. \"Let the moon go round before you ask again.\"",
+          "next": "grove" },
+        { "id": "favor", "if": "attr(leader, DivineFavor) > 10", "next": "lay", "otherwise": "empty" },
+        { "id": "empty",
+          "text": "Your leader stands before the stone and feels nothing at all, as before a shut door. The keeper shakes her head. \"You have nothing left to give of yourself. Go and pray wherever it is you pray, and come back.\"",
+          "next": "grove" },
+        { "id": "lay",
+          "text": "The keeper goes a little way off and turns her back. It is for your leader alone to do. The stone is cold, and the wood is listening.",
+          "options": [
+            { "text": "...lay down a cake of wax.", "if": { "has": "old-faith:wax", "who": "anyone" },
+              "do": [ { "takeItem": "old-faith:wax", "from": "anyone" }, { "addAttribute": "DivineFavor", "by": -10, "to": "leader" }, { "set": "offered", "to": true, "for": { "days": 30 } }, { "hours": 1 } ],
+              "test": { "skill": "Woodwise", "who": "leader", "chance": "45 + (state.standing - 10) / 2", "practice": false }, "next": "heard", "otherwise": "unheard" },
+            { "text": "...lay down a piece of amber.", "if": { "has": "old-faith:amber", "who": "anyone" },
+              "do": [ { "takeItem": "old-faith:amber", "from": "anyone" }, { "addAttribute": "DivineFavor", "by": -10, "to": "leader" }, { "set": "offered", "to": true, "for": { "days": 30 } }, { "hours": 1 } ],
+              "test": { "skill": "Woodwise", "who": "leader", "chance": "60 + (state.standing - 10) / 2", "practice": false }, "next": "heard", "otherwise": "unheard" },
+            { "text": "...step back. She takes wax, or amber, and you will not come empty-handed.", "next": "grove" }
+          ] },
+        { "id": "heard",
+          "text": "Nothing moves. Then a hare is sitting on the far side of the stone, and it looks at your leader for a long time before it goes. Walking back, you find that you know where the ground is soft, which way the deer went, and where a man might lie hidden.",
+          "do": [ { "saintHelps": "old-faith:medeina", "to": "leader" }, { "set": "standing", "to": "state.standing + 1" } ],
+          "next": "eyes" },
+        { "id": "unheard",
+          "text": "Your leader waits until the light is going. A branch drips. The gift lies on the stone, and that is all. \"She was elsewhere,\" says the keeper. \"It happens. The gift stays.\"",
+          "next": "eyes" },
+        { "id": "eyes", "chance": 25, "next": "seen", "otherwise": "grove" },
+        { "id": "seen",
+          "text": "On the path you meet a grey friar with a basket of mushrooms. He looks at the wax on your leader's fingers and crosses himself. By Sunday it will be known in every sacristy in Vilnius.",
+          "do": { "addSkill": "Virtue", "by": -1, "to": "leader" }, "next": 12 },
+
+        { "id": "stone",
+          "text": "The keeper sees where you are looking. \"It has been tried,\" she says. \"I will not fight you. I am old. But it is not me you will have to deal with, and no one who honours this place will speak to you again.\"",
+          "options": [
+            { "text": "...overturn it, in the name of the Church.", "do": [ { "clear": "standing" }, { "set": "castDown", "to": true } ], "next": 254 },
+            { "text": "...take your hands away.", "next": "grove" }
+          ] }
+      ]
+    },
+
+    {
+      "number": 367, "title": "The wax seller in Vilnius", "name": "$Wax00", "savesAs": 21, "picture": 78,
+      "pages": [
+        { "id": "stall",
+          "text": "Between the German saddlers and the Ruthenian furriers a countrywoman sits behind combs of honey and yellow cakes of wax. At the bottom of one basket something glows like an ember. It is amber, from the Samogitian shore.",
+          "options": [
+            { "text": "...buy a cake of wax for a groschen.", "if": { "groschen": 1 }, "do": { "groschen": -1, "giveItem": "old-faith:wax" }, "next": "sold", "ifNoRoom": "full" },
+            { "text": "...buy a piece of amber for ten groschen.", "if": { "groschen": 10 }, "do": { "groschen": -10, "giveItem": "old-faith:amber" }, "next": "sold", "ifNoRoom": "full" },
+            { "text": "...ask who buys so much wax.", "next": "who" },
+            { "text": "...go back to the market.", "next": "previous" }
+          ] },
+        { "id": "sold", "text": "She wraps it in a cabbage leaf, as she would a cheese.", "next": "stall" },
+        { "id": "full", "text": "She holds it out to you, but there is no room left in your packs, and she gives you back your money.", "next": "stall" },
+        { "id": "who",
+          "text": "\"The friars, for their candles.\" She lowers her voice. \"And some who burn it elsewhere. There is a grove at Kernave, up the river to the north-west, with an old woman who keeps it. Go in with empty hands and clean ones. And do not say who told you.\"",
+          "next": "stall" }
+      ]
+    }
+  ]
+}

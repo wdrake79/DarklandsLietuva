@@ -1,0 +1,7 @@
+// What is laid down in a grove. A saved game holds an iron spike in their place, so the game loads without the story too.
+{
+  // wax for the friars' candles and for older altars
+  "old-faith:wax": { "kind": "trinket", "name": "Cake of wax", "shortName": "Wax", "value": 12 },
+  // from the shore of Samogitia; a piece is worth ten groschen
+  "old-faith:amber": { "kind": "trinket", "name": "Piece of amber", "shortName": "Amber", "value": 120 }
+}

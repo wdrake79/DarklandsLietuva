@@ -44,7 +44,17 @@ own come with the stories (below).
 ## Stories
 
 A story is what there is to do on a map of ours. It is an ordinary mod ([MODS.md](MODS.md)) in the folder `stories/`, beside `worlds/`, and
-it is played without being switched on.
+it is played without being switched on. The first is `stories/old-faith`.
+
+**The Old Faith**, first part: the oak wood at Kernave has a keeper. Go in unarmed, work for the keeper, look for poachers' snares, and in
+time a leader who knows the woods can learn the **Rite of Medeina**, the goddess of the forest. It stands with the saints on the character
+sheet, but it cannot be prayed: it is an offering, made at the grove, of wax or amber and 10 Divine Favor. If it is taken, the leader is
+better in the woods for a day (Woodwise up by 10 to 20) and the party is not ambushed for a week. A friar on the path may see the
+wax on the leader's fingers, which costs a point of Virtue. Wax and amber are sold at the market of Vilnius. The altar stone can still be overturned, as any pagan altar
+in the game; the grove is then lost for good.
+
+Medeina is a goddess named in the 13th century (the Hypatian Chronicle, on King Mindaugas), and a wood near Kernave still has the name
+Gojus, "the grove". The keeper, the rite and the numbers are ours.
 
 What a story can do that is for our maps:
 
@@ -137,4 +147,4 @@ A saved game stays in the original's format and holds the map the party is on. O
 the 1992 program should not be given such a save.
 
 The headless host takes `worlds:<folder>` and `stories:<folder>` (`worlds:worlds stories:stories` from the repository). Tests:
-`tests/Darklands.Cards.Tests/WorldTests.cs`.
+`tests/Darklands.Cards.Tests/WorldTests.cs`, `tests/Darklands.Battles.Tests/StoryTests.cs`.
