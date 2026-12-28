@@ -63,7 +63,9 @@
   },
 
   "attachments": [
-    { "at": "church", "when": "day", "card": 366, "if": "world(home) and at(city:39)", "text": "...speak to the priest by the shrine of St. Adalbert." },
+    // the church menu already has "...talk to a priest", so neither line names one
+    { "at": "church", "when": "day", "card": 366, "if": "world(home) and at(city:39) and not quest.relic.started", "text": "...ask why St. Adalbert's shrine is curtained off." },
+    { "at": "church", "when": "day", "card": 366, "if": "world(home) and at(city:39) and quest.relic.started", "text": "...go back to the shrine of St. Adalbert." },
     { "at": "craftsQuarter", "card": 367, "if": "world(home) and at(city:39) and quest.relic.active and not state.searched and not state.fire", "text": "...look into the dead carver's workshop." },
     { "at": "docks", "card": 368, "if": "world(home) and at(city:39) and quest.relic.active and not state.trail and not state.asked", "text": "...look for the men who move amber by night." },
     { "at": "docks", "card": 372, "if": "world(home) and at(city:39) and state.grove > 0", "text": "...speak to a captain about the ports of Prussia." },
