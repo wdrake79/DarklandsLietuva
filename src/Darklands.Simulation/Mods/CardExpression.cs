@@ -375,7 +375,7 @@ public sealed class CardExpression
                 {
                     throw Error($"\"state.{name}\" is one value for the whole game: it takes no place", column);
                 }
-                at = Place();
+                at = WorldPlace() is var (world, number) ? new CardPlace(number) { World = worlds.First(w => w.Id == world) } : Place();
                 if (!Symbol(")"))
                 {
                     throw Error("a \")\" is missing", column);

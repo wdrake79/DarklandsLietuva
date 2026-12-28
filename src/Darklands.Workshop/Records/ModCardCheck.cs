@@ -36,7 +36,7 @@ internal static class ModCardCheck
             + $" ({(formula >= 0 && formula < game.Formulas.Count ? game.Formulas[formula].Name : "?")})";
         string Place(CardPlace place) => place.Index < 0
             ? "here (the place shown; on the road the nearest city)"
-            : place.Index < game.World.Cities.Cities.Count ? $"{place} ({game.World.Cities.Cities[place.Index].ShortName})" : place.ToString();
+            : place.World is null && place.Index < game.World.Cities.Cities.Count ? $"{place} ({game.World.Cities.Cities[place.Index].ShortName})" : place.ToString();
         string Skill(int skill) => ((Core.Characters.Skill)skill).ToString();
         string Attribute(int attribute) => ((Core.Characters.Attribute)attribute).ToString();
         string Test(CardTest test) => test switch
@@ -83,6 +83,7 @@ internal static class ModCardCheck
             CardAction.EndQuest end => $"ends the quest \"{end.Quest.Id}\" as {Core.ModQuest.Word(end.Outcome)}"
                 + (end.Entry is { } e ? $", its journal at \"{e}\"" : ""),
             CardAction.PayReward pay => $"pays the reward of the quest \"{pay.Quest.Id}\" ({Reward(pay.Quest.Reward!)}), once",
+            CardAction.Sail sail => $"takes the party by ship to {(sail.World.Length == 0 ? "the game's own map" : $"the map \"{sail.World}\"")}",
             _ => null,
         };
         string Reward(QuestReward reward) => string.Join(", ", new[]

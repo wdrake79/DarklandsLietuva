@@ -39,7 +39,7 @@ public sealed record ModInfo
         "mapEvents", "places",
         "events",
         "cityStates",
-        "arrivals",
+        "arrivals", "passages",
     };
 
     /// <summary>An id: lowercase letters, digits and <c>-</c>, 3 to 40 characters (mod spec §3.1).</summary>

@@ -144,6 +144,7 @@ internal static class CardPhrases
         ["journal"] = ["entry"],
         ["endQuest"] = ["outcome", "entry", "forget"],
         ["payReward"] = [],
+        ["sail"] = [],
         ["later"] = ["in"],
         ["cancelLater"] = [],
         ["cityState"] = ["at", "for"],

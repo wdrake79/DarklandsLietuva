@@ -1,0 +1,13 @@
+// St. Adalbert is not among the game's saints. The feast (23 April) is the day he was killed on the Prussian shore; the numbers and the help are ours.
+{
+  "amber-road:adalbert": {
+    "name": "St.Adalbert", "shortName": "Adalbert",
+    "description": "Bishop of Prague, who gave up his city to preach to the Prussians. They killed him on their shore in the year 997, and the Duke of Poland paid the weight of the body in gold. He gives the words that make strangers listen, and spares the traveller who goes unarmed in heart among them.",
+    "feastDay": 113, "background": 3, "minFavor": 15, "maxFavor": 60, "minVirtue": 25, "baseChance": 30,
+    "help": [
+      { "raise": "SpeakCommon", "by": [15, 30] },
+      { "raise": "Charisma", "by": [4, 9] },
+      { "if": "open-country", "help": [ { "sparedFromAmbush": 72 } ], "else": [ { "standing": [5, 20] } ] }
+    ]
+  }
+}

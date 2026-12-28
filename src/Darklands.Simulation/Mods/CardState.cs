@@ -42,8 +42,15 @@ public sealed record StateValue(string Mod, string Name, StateKind Kind, bool Pe
     public string KindWord => Kind switch { StateKind.Flag => "flag", StateKind.Counter => "counter", _ => "date" };
 
     /// <summary>The value now, at <paramref name="at"/> for a value per place (here: where the party is; on the road the nearest city).</summary>
-    public int Read(CardContext c, CardPlace? at) =>
-        ModStates.Of(c.State, Mod).Read(Name, PerPlace ? (at ?? CardPlace.Here).Location(c) : null, ModStates.HourNumber(c.State.Date));
+    public int Read(CardContext c, CardPlace? at)
+    {
+        var hour = ModStates.HourNumber(c.State.Date);
+        int? place = PerPlace ? (at ?? CardPlace.Here).Key(c) : null;
+        return Dates is { } dates && dates.On(place, hour) ? 1 : ModStates.Of(c.State, Mod).Read(Name, place, hour);
+    }
+
+    /// <summary>For a city state that comes and goes by the calendar: when and where; else null.</summary>
+    public CityStateDates? Dates { get; init; }
 
     /// <summary>
     /// Sets the value (kept within its kind: a flag 1 or 0, a counter within ±<see cref="MaxCounter"/>, a date 0 or more) for
@@ -58,7 +65,7 @@ public sealed record StateValue(string Mod, string Name, StateKind Kind, bool Pe
             _ => Math.Max(0, value),
         };
         var now = ModStates.HourNumber(c.State.Date);
-        ModStates.Of(c.State, Mod).Write(Name, PerPlace ? (at ?? CardPlace.Here).Location(c) : null, kept, forHours is { } hours ? now + hours : null);
+        ModStates.Of(c.State, Mod).Write(Name, PerPlace ? (at ?? CardPlace.Here).Key(c) : null, kept, forHours is { } hours ? now + hours : null);
     }
 
     /// <summary>How the Workshop's Check names it: <c>visits (a counter)</c>, <c>blessed (a flag per place)</c>.</summary>

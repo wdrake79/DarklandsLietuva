@@ -43,6 +43,7 @@ public sealed partial class ModFolder
             MapEvents = [.. MapEvents.Select(e => e with { Card = Own(e.Card) })],
             Places = [.. Places.Select(p => p with { ArrivalCard = Own(p.ArrivalCard) })],
             Arrivals = [.. Arrivals.Select(a => a with { Card = Own(a.Card) })],
+            Passages = Passages,
             Events = [.. Events.Select(e => e with { Card = Own(e.Card) })],
             CityStates = [.. CityStates.Select(s => s with { Look = s.Look with { ArrivalCard = s.Look.ArrivalCard is { } card ? Own(card) : null } })],
         };

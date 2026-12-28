@@ -700,6 +700,7 @@ public sealed partial class DarklandsGame
         }
         SetWorld(world);
         var loaded = Saves.Load(name, World, running);
+        loaded.State.Worlds.Number = Pack(world)?.Number ?? 0;
         // DIVERGENCE: no original: in a game played with mods that change an item's type or weight, the party's packs take the changed
         //   type and weight of those items when it loads (ModdedSaves.RefreshItemCopies); without such a mod nothing changes.
         if (GameData.For(_files).ItemCopiesChanged is { Count: > 0 } changed && ModdedSaves.RefreshItemCopies(loaded.State, changed) is > 0 and var refreshed)
@@ -1205,6 +1206,8 @@ public sealed partial class DarklandsGame
         var mods = ModsOf(state);
         // Not in the original: the stories' scenes on arriving at a place of a map of our own; none without one
         state.ArrivalScene = mods.Arrivals is { Count: > 0 } arrivals ? new Simulation.Mods.ModArrivals(arrivals, context).At : null;
+        // Not in the original: a passage a story keeps closed is not offered at the docks
+        state.Worlds.Offered = mods.Passages is { Count: > 0 } passages ? x => Simulation.Mods.ModPassages.Offered(passages, context, x) : null;
         // the mods' lines on the game's menus (release 1.3 V8); none without such a mod: every menu is the original's
         if (mods.Attachments is { Count: > 0 } attachments)
         {

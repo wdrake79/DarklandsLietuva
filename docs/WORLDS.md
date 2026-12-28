@@ -5,8 +5,8 @@ Darklands Lituvia adds to Walpurgis more than one map, and a party that travels 
 ## In play
 
 A map is reached by sea. The docks of a city have four lines for the ports its ships sail to; a passage to another map takes a line
-the city leaves free. At **Danzig** that is a boat to **Königsberg**, on the days it sails, for the usual fare. The docks at
-Königsberg sell the passage back.
+the city leaves free. At **Danzig** that is a boat to **Königsberg**, on the days it sails, for the usual fare, once
+the party has found a captain who goes there ([The Amber Road](#stories)). The docks at Königsberg sell the passage back.
 
 - **What comes along:** the party with everything it carries, its money, fame, bank notes and philosopher's stone, the date, hired
   members' terms, and the potions and blessings at work on its members.
@@ -29,9 +29,9 @@ How far the Grand Duchy reaches follows the map "Lithuania at the Time of Vytaut
 
 | Lord | Towns |
 |---|---|
-| Teutonic Order, Ermland | Prussia with Memel, down to Neidenburg and Strasburg |
+| Teutonic Order, Ermland | Prussia with Memel, down to Neidenburg and Strasburg; Raseiniai and Varniai in Samogitia, but for the uprisings |
 | Livonian Order, Archbishop of Riga | Riga, Libau, Mitau, Goldingen, Kokenhusen |
-| Grand Duke Vytautas | Lithuania; Samogitia under its elder; Grodno, Brest, Minsk, Polotsk, Vitebsk, Smolensk and the Dnieper towns |
+| Grand Duke Vytautas | Lithuania; Grodno, Brest, Minsk, Polotsk, Vitebsk, Smolensk and the Dnieper towns |
 | princes under the Grand Duke | Mstislavl, Slutsk, Kobrin, Pinsk |
 | Duke of Mazovia, Bishop of Plock | Warsaw, Plock, Lomza, Pultusk |
 
@@ -44,7 +44,7 @@ own come with the stories (below).
 ## Stories
 
 A story is what there is to do on a map of ours. It is an ordinary mod ([MODS.md](MODS.md)) in the folder `stories/`, beside `worlds/`, and
-it is played without being switched on. The first is `stories/old-faith`.
+it is played without being switched on. There are three: `old-faith`, `amber-road` and `samogitia`.
 
 **The Old Faith**, first part: the oak wood at Kernave has a keeper. Go in unarmed, work for the keeper, look for poachers' snares, and in
 time a leader who knows the woods can learn the **Rite of Medeina**, the goddess of the forest. It stands with the saints on the character
@@ -72,6 +72,31 @@ The people who honoured a great iron hammer, and their story of the king, the to
 Medeina is a goddess named in the 13th century (the Hypatian Chronicle, on King Mindaugas), and a wood near Kernave still has the name
 Gojus, "the grove". The keeper, the rite and the numbers are ours.
 
+**The Amber Road** is the way to the eastern map. It begins at the church in Danzig, by day, with the priest of an empty shrine, and leads
+by the docks, a fire in the woods and an inn in Marienburg to an oak wood and an old man. **No ship leaves Danzig for Königsberg before the
+party has been to the wood** and has spoken to a captain at the docks. A saved game that has been to the eastern map already keeps its
+passage. What the party does with the bone it finds, and whom it names to the Teutonic Order, comes back later on both maps.
+
+St. Adalbert was killed on the coast of Prussia in 997. The theft of the bone, and everyone in the story, are ours.
+
+**The Samogitian Uprisings** happen on the eastern map by the calendar, whether the party takes part or not:
+
+| Date | What happens | What the party can do |
+|---|---|---|
+| 13 March 1401 | Samogitia rises; two castles of the Order burn; its elders hold Raseiniai and Varniai | speak to the elders at Raseiniai (their hostages in Königsberg), or to the commander of Memel (a letter to Goldingen) |
+| autumn 1401 | the Order raids by Kaunas, Merkine and Grodno | met on the road there in October and November |
+| January 1402 | Prince Svitrigaila rides to the Order | met on any road in the second half of January; Vilnius pays for the news |
+| 15 May to November 1402 | Memel burns, and lies in ruins | be in Memel that night |
+| July 1402 | the Order's raid south of Vilnius | met on the road near Vilnius, Trakai, Lida and Asmena |
+| 22 May 1404 | the peace of Raciaz gives Samogitia back to the Order | each side remembers its friends |
+| 1404 to 1409 | bailiffs take hostages; from autumn 1408 there is hunger | met on the roads of Samogitia |
+| 26 May 1409 | the second uprising; the new castles burn | go with the elders to Christmemel, or stand on the wall of Memel, which holds |
+| 8 September 1409 | a truce until midsummer 1410 | |
+
+"News of the war", at any inn of the eastern map, tells how things stand. The party chooses a side, or none, and can change what happens to
+people. It cannot change who wins. The dates, the castles and the raids are history; the days given to the autumn raid and to the fire of
+Memel stand for a longer time, of which only the month is known. Every conversation is ours.
+
 What a story can do that is for our maps:
 
 | In mod.json | Meaning |
@@ -79,9 +104,14 @@ What a story can do that is for our maps:
 | `world(lithuania)`, `world(home)` in an [expression](MODS.md#expressions) | the party is on that map; `home` is the game's |
 | `at(lithuania:kernave)` | the party is at that town or place of that map; never on another |
 | `"arrivals": [ { "at": "lithuania:kernave", "card": 366, "if": "..." } ]` | on arriving there, this card of the story is shown and not the place's own; `if` may be left out. The first that holds is taken |
+| `"passages": [ { "to": "lithuania", "if": "state.passage" } ]` | no ship is offered from the game's map to that one before the `if` holds. The way home is never closed, nor the way to a map the party has been to |
+| `{ "sail": "lithuania" }` in a `do` | the party takes that passage without paying at the docks, closed or not; `"home"` is the way back. Lead on to card 90, the arrival by boat |
+| `"lithuania:memel"` where a place is asked for in `set`, `clear`, `cityState`, `endCityState` and `state.x(...)`, and in a state's [`in`](MODS.md#city-states) | that place of that map, wherever the party is |
 | `{ "saintHelps": "old-faith:medeina" }` in a `do` | the [saint's help](MODS.md#new-saints) for the leader, without a prayer: no Divine Favor, no chance |
 
 * A town goes by its `id` in `world.json`. A place needs an `id` of its own there (the draw script's `IDS`); most have none yet.
+* A story cannot read another story's `state`. What one is to know of another goes by an item: the elders of Samogitia know the oak token of
+  The Amber Road (`"requires"` it, and ask for it with `has`).
 * **A story only adds.** One that overrides a card of the game, changes a record or has `places` is left out, and the log says why.
   `reputation()` and `standingBand()` do not take places of our maps.
 * **It is not there in the 1992 game.** With the Original rules, or with a mod that changes cities or places, no map of ours can be reached
@@ -102,12 +132,15 @@ from one it is *like*, out of the player's own copy, when the game lays the map 
 | `id`, `number` | saved games name the map by them: once players have the map, neither may change. `number` is 1 to 31 |
 | `map` | the terrain's file |
 | `crossings` | the sea passages: `city` (an id of this map) and `homeCity` (the number of a city of the game's map; Danzig is 39) |
-| `cities` | 2 to 92: `id`, `name`, `like` (the number of a city of the game), `x`, `y`, `exit` (the square outside the gate), `size`, `docks` (ids of the ports its ships sail to), `description`, `names` |
+| `cities` | 2 to 92: `id`, `name`, `like` (the number of a city of the game), `x`, `y`, `exit` (the square outside the gate), `size`, `docks` (ids of the ports its ships sail to), `description`, `names`, `changesHands` |
 | `places` | at most 322: `name`, `kind`, `x`, `y`; `id` for one that a story names |
 
 `names` gives a city's own names: `leader`, `ruler`, `square`, `townHall`, `fortress`, `cathedral`, `church`, `market`, `mint`, `slum`,
 `barracks`, `pawnshop`, `monastery`, `inn`, `university`. The game writes "the" before several of them. One that is left out, but that the
 city it is like has, is called by a plain word ("the market").
+
+`"changesHands": true` is for a town that a story gives to another lord for a time (the condition `otherLord` of a
+[city state](MODS.md#city-states)): `leader` holds it first, and `ruler` while the state is on.
 
 The kinds of place are `castle`, `robber-castle`, `monastery`, `devils-stone`, `cave`, `mine`, `village`, `tomb`, `dragon-lair`, `spring`,
 `lake`, `shrine`, `hermit-cave`, `pagan-altar` and `sabbat-site`. **A map needs at least one of each**, because the game's own quests look
@@ -148,11 +181,11 @@ Only the terrain comes back. Towns and places are moved, added and named in `wor
 
 | Part | Where |
 |---|---|
-| what stays and what comes along | `Darklands.Core/Worlds` |
+| what stays and what comes along; the number a place's own values go by, one for each map (`WorldTravel.PlaceKey`) | `Darklands.Core/Worlds` |
 | reading a map and laying it out as the four files the engine reads | `Darklands.Content/Worlds/WorldPack.cs`, `GameFiles.SetWorld` |
 | the passage | `Docks.cs`; the top loop (`DarklandsGame.ChangeWorld`) then changes the map and goes on as after a load |
 | saved games | `Darklands.Persistence/WorldSaves.cs` |
-| stories | `ModFolders.ReadStories`, `ModSet.Load`, `ModArrivals.cs`; which games play them: `DarklandsGame.ModsOf` |
+| stories | `ModFolders.ReadStories`, `ModSet.Load`, `ModArrivals.cs`, `ModPassages.cs`; which games play them: `DarklandsGame.ModsOf` |
 | the party screen's small map | `WorldSmallMap.cs` |
 
 The game counts on 92 cities and 414 places. A smaller map leaves the rest of the table empty (`Location.IsEmptySlot`), and no search finds

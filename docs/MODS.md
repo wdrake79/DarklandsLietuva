@@ -368,6 +368,7 @@ stand close together. You write nothing for it.
 | `startQuest`, `journal`, `endQuest`, `payReward` | a quest of the mod starts, moves its journal on, ends, or pays its reward ([Quests](#quests)); one in a `do` object |
 | `later`, `cancelLater` | a card of the mod comes by itself some days from now, or no longer comes ([Events on a date](#events-on-a-date)); one in a `do` object |
 | `cityState`, `endCityState` | a city or village changes for a time, or is as before again ([City states](#city-states)); one in a `do` object |
+| `sail` | the party takes ship to another map, `"lithuania"` or `"home"` ([WORLDS.md](WORLDS.md#stories)); one in a `do` object |
 
 A `do` object is done in this order: the money, the hours, then its one action. For more than one action, or
 another order, `do` may be a list of such objects (up to 20), done one after another, with one `sound` in all:
@@ -1465,6 +1466,7 @@ out, the place is as it was. A mod describes its states at the top of `mod.json`
 | `prices` | the game's | in % of the game's: `buy`, what the party pays (50 to 300), and `sell`, what it is paid (50 to 150) |
 | `closedShops` | none | shops shut while it lasts: `blacksmith`, `swordsmith`, `armourer`, `bowyer`, `artificer`, `clothmaker`, `merchant`, `arms-outfitter`, `foreign-trader`, `pawnshop`, `stable`, `herbalist`, `physician`, `alchemist` |
 | `menus` | none | changes to the game's menus there (below) |
+| `dates`, `in` | none | when and where it is on by the calendar (below); both or neither |
 
 **Beginning and ending.** An effect of a card begins a state; the same place may be named again to set a new end:
 
@@ -1478,6 +1480,16 @@ out, the place is as it was. A mod describes its states at the top of `mod.json`
 lasts until a card ends it. A condition asks for it by its name: `"if": "state.besieged"` (here), `"state.besieged(city:12)"`,
 or `{ "state": "besieged", "at": "city:12" }`.
 
+**By the calendar.** A state that is history needs no card to begin it: `dates` says from which day until which (that day not
+included), and `in` at which places, each written as for `at`. It is then on in that time wherever the party is, and a saved game
+holds nothing of it. A card may still begin the same state elsewhere or at another time; it cannot end one that the calendar holds.
+`state.besieged` holds for both.
+
+```json
+"dates": [ { "from": { "day": 1, "month": 6, "year": 1409 }, "until": { "day": 8, "month": 9, "year": 1409 } } ],
+"in": ["lithuania:memel"]
+```
+
 **Conditions.** They say what the game's own cards show, and only those that already react:
 
 | `conditions` | what the player sees |
@@ -1486,6 +1498,7 @@ or `{ "state": "besieged", "at": "city:12" }`.
 | `precautions` | the city prepares for war: the docks are patrolled, the notices and the gossip speak of it, goods are dearer, and the watch looks out. With `siege` too, the siege is what shows |
 | `alert` | the guards are on the alert, as after trouble in the city |
 | `ban` | the guards want the party, as if it were banished |
+| `otherLord` | the city is held by its other lord, as after an uprising in the game: the title of its lord, and what the game takes from the kind of the city |
 | `fair` | the city square and the marketplace show their fair by day, with the player's chance to lose money at it, once a day |
 
 These are the game's own reactions, prices included; `prices` comes on top of them. The game's own story comes first: an uprising stays the game's, and a village its story has changed keeps that change and takes no

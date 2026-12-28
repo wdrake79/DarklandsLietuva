@@ -1,0 +1,646 @@
+// The Samogitian uprisings of 1401 to 1404 and of 1409 (docs/WORLDS.md "Stories").
+// History: the days, the castles and Memel burned, the raids, Svitrigaila's flight, the peace of 1404, the famine, the second rising, the truce.
+// Invented: every conversation, and all that the party does. It can choose a side and change what happens to people, never who wins.
+// In the cards' texts { is the letter o with two dots and | the letter u with two dots, as in the game's own files.
+// A date in an "if" is year * 10000 + month * 100 + day, with the month counted from 0 (docs/MODS.md "Expressions"): 13 March 1401 is 14010213.
+{
+  "spec": 1,
+  "id": "samogitia",
+  "name": "The Samogitian Uprisings",
+  "version": "0.1.0",
+  "description": "Samogitia rises against the Teutonic Order, in 1401 and again in 1409.",
+  "authors": ["Darklands Lietuva"],
+  "licence": "GPL-3.0-or-later",
+  "engine": ">=1.3.0 <2.0.0",
+  "kinds": ["cards", "records"],
+  "requires": { "amber-road": ">=0.1.0" },
+
+  "state": {
+    // whose friend the party was in the first rising, and in the second: 1 the Samogitians', -1 the Order's
+    "side": { "kind": "counter" },
+    "side2": { "kind": "counter" },
+    "freed": { "kind": "flag" },
+    "asked": { "kind": "flag" },
+    // Svitrigaila was seen on the road; it was told
+    "prince": { "kind": "flag" },
+    "bailiffs": { "kind": "flag" },
+    "castle": { "kind": "flag" },
+    "held": { "kind": "flag" }
+  },
+
+  "quests": {
+    "hostages": {
+      "title": "The hostages of Samogitia",
+      "journal": {
+        "asked": "Samogitia has risen. The elders at Raseiniai hold the crews of two burned castles, and want their own sons for them, whom the Order keeps in the castle at Königsberg. Speak for them there, by day, or fetch them by night.",
+        "freed": "The hostages are out of the castle of Königsberg and on their way home. The elders at Raseiniai will want to thank you.",
+        "done": "The sons of Samogitia are home, and their fathers do not forget it.",
+        "late": "Peace was made before the hostages were free. The Order has Samogitia again, and its hostages too."
+      }
+    },
+    "letter": {
+      "title": "A letter to Livonia",
+      "journal": {
+        "asked": "The commander of Memel wants a sealed letter carried to the Livonian Order's castle at Goldingen, through the rising. The elders of Samogitia, at Raseiniai, would like to read it.",
+        "done": "The letter reached Goldingen, and the Order paid for it.",
+        "betrayed": "You gave the commander's letter to the elders of Samogitia."
+      }
+    }
+  },
+
+  "cityStates": {
+    // the free elders hold Samogitia from the rising to the peace of Raciaz, and again from the second rising on
+    "elders": {
+      "title": "Samogitia in the elders' hands", "conditions": ["otherLord"],
+      "dates": [
+        { "from": { "day": 13, "month": 3, "year": 1401 }, "until": { "day": 22, "month": 5, "year": 1404 } },
+        { "from": { "day": 26, "month": 5, "year": 1409 }, "until": { "day": 31, "month": 12, "year": 1600 } }
+      ],
+      "in": ["lithuania:raseiniai", "lithuania:varniai"]
+    },
+    // the Order's raids of autumn 1401, of July 1402, and the war of 1409
+    "prepares": {
+      "title": "Lithuania prepares for war", "conditions": ["precautions"],
+      "dates": [
+        { "from": { "day": 15, "month": 9, "year": 1401 }, "until": { "day": 15, "month": 12, "year": 1401 } },
+        { "from": { "day": 1, "month": 7, "year": 1402 }, "until": { "day": 1, "month": 9, "year": 1402 } },
+        { "from": { "day": 6, "month": 8, "year": 1409 }, "until": { "day": 8, "month": 9, "year": 1409 } }
+      ],
+      "in": ["lithuania:kaunas", "lithuania:grodno", "lithuania:vilnius", "lithuania:trakai"]
+    },
+    // the Order's own towns while Samogitia is up
+    "watchful": {
+      "title": "The Order's towns on their guard", "conditions": ["precautions"],
+      "dates": [
+        { "from": { "day": 13, "month": 3, "year": 1401 }, "until": { "day": 1, "month": 6, "year": 1401 } },
+        { "from": { "day": 15, "month": 5, "year": 1402 }, "until": { "day": 1, "month": 9, "year": 1402 } },
+        { "from": { "day": 26, "month": 5, "year": 1409 }, "until": { "day": 8, "month": 9, "year": 1409 } }
+      ],
+      "in": ["lithuania:koenigsberg"]
+    },
+    "burnt": {
+      "title": "Memel burned down", "conditions": ["alert"], "arrival": 373,
+      "dates": [ { "from": { "day": 15, "month": 5, "year": 1402 }, "until": { "day": 1, "month": 11, "year": 1402 } } ],
+      "in": ["lithuania:memel"],
+      "prices": { "buy": 220, "sell": 80 },
+      "closedShops": ["foreign-trader", "stable", "clothmaker", "artificer", "swordsmith", "armourer", "bowyer", "pawnshop"],
+      "menus": [
+        { "at": "mainStreet", "picture": 128, "text": "You stand where the main street of $PlaceName was. A path has been trodden through the ash, and on it you set off toward..." },
+        { "at": "citySquare", "hide": ["notices"], "text": "Where the houses round the square stood there are chimneys. People have put up boards against them, and live between." },
+        { "at": "marketplace", "when": "day", "hide": ["foreignTraders"], "text": "A few stalls stand on the black ground of the market. What there is to buy came by ship, and costs what they like to ask." },
+        { "at": "inn", "text": "The inn is a sail stretched over four posts. The ale is sour, but there is a roof of a kind, and there is company." }
+      ]
+    },
+    "besieged": {
+      "title": "Memel under siege", "conditions": ["siege"], "arrival": 379,
+      "dates": [ { "from": { "day": 1, "month": 6, "year": 1409 }, "until": { "day": 8, "month": 9, "year": 1409 } } ],
+      "in": ["lithuania:memel"],
+      "prices": { "buy": 160 },
+      "closedShops": ["foreign-trader", "stable"]
+    },
+    "famine": {
+      "title": "The hungry year",
+      "dates": [ { "from": { "day": 1, "month": 9, "year": 1408 }, "until": { "day": 1, "month": 8, "year": 1409 } } ],
+      "in": ["lithuania:raseiniai", "lithuania:varniai", "lithuania:kedainiai", "lithuania:kaunas"],
+      "prices": { "buy": 150 },
+      "menus": [ { "at": "marketplace", "when": "day", "text": "It is a hungry year. There is iron to buy, and cloth, and saddles from horses that have been eaten. Where the grain was sold a dog is asleep." } ]
+    },
+    // begun by a card: the Order has the party's names
+    "hunted": { "title": "The Order looks for the party", "conditions": ["ban"] }
+  },
+
+  "attachments": [
+    { "at": "mainStreet", "when": "day", "card": 367, "if": "at(lithuania:raseiniai)", "text": "...go to the elders at the meeting ground." },
+    { "at": "fortress", "card": 368, "if": "at(lithuania:koenigsberg) and quest.hostages.active and not state.freed and not state.asked", "text": "...see about the hostages from Samogitia." },
+    { "at": "fortress", "when": "day", "card": 383, "if": "at(lithuania:memel)", "text": "...ask for the commander of Memel." },
+    { "at": "fortress", "when": "day", "card": 384, "if": "at(lithuania:goldingen) and quest.letter.active", "text": "...deliver the commander's letter." },
+    { "at": "fortress", "when": "day", "card": 371, "if": "at(lithuania:vilnius) and state.prince", "text": "...tell the Grand Duke's people about the merchant with the fine hands." },
+    { "at": "inn", "card": 381, "if": "world(lithuania) and year * 10000 + month * 100 + day >= 14010213 and year < 1411", "text": "...ask for news of the war in Samogitia." }
+  ],
+
+  "events": [
+    { "id": "rising", "on": { "day": 13, "month": 3, "year": 1401 }, "card": 366, "within": { "days": 90 }, "if": "world(lithuania)" },
+    { "id": "autumn", "on": { "day": 1, "month": 10, "year": 1401 }, "card": 369, "where": "road", "within": { "days": 60 }, "if": "at(lithuania:kaunas) or at(lithuania:grodno) or at(lithuania:merkine)" },
+    { "id": "prince", "on": { "day": 15, "month": 1, "year": 1402 }, "card": 370, "where": "road", "within": { "days": 30 }, "if": "world(lithuania)" },
+    { "id": "memel", "on": { "day": 15, "month": 5, "year": 1402, "hour": 2 }, "card": 372, "where": "city", "within": { "days": 2 }, "if": "at(lithuania:memel)" },
+    { "id": "summer", "on": { "day": 10, "month": 7, "year": 1402 }, "card": 374, "where": "road", "within": { "days": 30 }, "if": "at(lithuania:vilnius) or at(lithuania:asmena) or at(lithuania:trakai) or at(lithuania:lida)" },
+    { "id": "peace", "on": { "day": 22, "month": 5, "year": 1404 }, "card": 375, "within": { "days": 180 }, "if": "world(lithuania)" },
+    { "id": "second", "on": { "day": 26, "month": 5, "year": 1409 }, "card": 378, "within": { "days": 90 }, "if": "world(lithuania)" },
+    { "id": "truce", "on": { "day": 8, "month": 9, "year": 1409 }, "card": 380, "within": { "days": 180 }, "if": "world(lithuania)" }
+  ],
+
+  "encounters": [
+    { "card": 376, "terrain": ["road", "woods"], "when": "day", "weight": 4, "if": "(at(lithuania:raseiniai) or at(lithuania:varniai) or at(lithuania:kedainiai)) and not state.bailiffs and year * 10000 + month * 100 + day >= 14040422 and year * 10000 + month * 100 + day < 14090426" },
+    { "card": 377, "terrain": ["road", "plains"], "when": "day", "weight": 4, "notAgainDays": 30, "if": "(at(lithuania:raseiniai) or at(lithuania:varniai) or at(lithuania:kedainiai) or at(lithuania:kaunas)) and year * 10000 + month * 100 + day >= 14080801 and year * 10000 + month * 100 + day < 14090701" },
+    { "card": 382, "terrain": ["road", "woods"], "weight": 6, "notAgainDays": 20, "if": "(at(lithuania:raseiniai) or at(lithuania:varniai)) and quest.letter.active" }
+  ],
+
+  "cards": [
+    {
+      "number": 366, "title": "The castles burn", "name": "$Samog00", "savesAs": 12, "picture": 160,
+      "pages": [
+        { "id": "news",
+          "text": "Everyone tells it differently, but it is the same story. On the thirteenth of March the Samogitians rose. They burned the two new castles the Teutonic Order had built on their rivers, and took the crews alive. For three years they have paid the Order's taxes, and given it their sons as hostages. Now they mean to have them back.",
+          "next": "sides" },
+        { "id": "sides",
+          "text": "The elders sit at Raseiniai, and are said to be looking for strangers whom nobody in Prussia knows. The Order's commander in Memel is looking for strangers too. And a wise man, says the one who tells you this, will be somewhere else until it is over.",
+          "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 367, "title": "The elders at Raseiniai", "name": "$Samog01", "savesAs": 6, "picture": 100,
+      "pages": [
+        { "id": "start", "if": "year * 10000 + month * 100 + day < 14010213", "next": "before", "otherwise": "start2" },
+        { "id": "start2", "if": "year * 10000 + month * 100 + day < 14040422", "next": "first", "otherwise": "start3" },
+        { "id": "start3", "if": "year * 10000 + month * 100 + day < 14090426", "next": "between", "otherwise": "second" },
+
+        { "id": "before",
+          "text": "The elders sit on their benches under the lime trees and talk of cattle. When you come near they talk of cattle more loudly. Two sergeants of the Order lean on the fence. Every house here with a son has given one to Prussia as a hostage, and no one will say so in front of you.",
+          "next": "previous" },
+
+        // the first rising
+        { "id": "first", "if": { "has": "samogitia:letter", "who": "anyone" }, "next": "letter", "otherwise": "first2" },
+        { "id": "letter",
+          "text": "The benches under the lime trees are full, and there are spears stacked against the trunks. An elder with one eye looks at your saddlebags as if he could see through leather. \"There is a letter on its way from Memel to Livonia,\" he says to the air. \"I would give a good horse to read it.\"",
+          "options": [
+            { "text": "...give him the letter.", "do": [ { "takeItem": "samogitia:letter", "from": "anyone" }, { "endQuest": "letter", "outcome": "failed", "entry": "betrayed" }, { "set": "side", "to": 1 }, { "giveItem": "item:69" }, { "reputation": [15, 30] } ], "next": "read" },
+            { "text": "...say that you have seen no letter.", "next": "previous" }
+          ] },
+        { "id": "read",
+          "text": "He cannot read, but his granddaughter can. She was a hostage for a year, and learned it there. When she has finished nobody speaks for a while. Then somebody goes to fetch the horse.",
+          "next": "previous" },
+        { "id": "first2", "if": "state.freed and quest.hostages.active", "next": "home", "otherwise": "first3" },
+        { "id": "home",
+          "text": "They have come home before you. You see it at the gate: a boy on every fence, and mothers who will not let go of a sleeve. The one-eyed elder leads out a grey horse by the mane. \"We have no money,\" he says. \"This is the best thing I have.\" It is a very good horse.",
+          "do": [ { "endQuest": "hostages", "outcome": "done", "entry": "done" }, { "giveItem": "item:68" }, { "reputation": [25, 45] }, { "fame": 3 }, { "addSkill": "Virtue", "by": 2, "to": "party" } ], "next": "previous" },
+        { "id": "first3", "if": "state.side == 0", "next": "offer", "otherwise": "first4" },
+        { "id": "first4", "if": "state.side > 0", "next": "friends", "otherwise": "foes" },
+        { "id": "friends",
+          "text": "They make room for you on the bench, and someone brings bread and smoked bacon. The country is theirs from here to the sea, they say, all but Memel. Nobody says how long. Your wounds are looked to, and your horses.",
+          "do": [ { "hours": 8 }, { "heal": "party", "attribute": "Endurance", "percent": 100 }, { "heal": "party", "attribute": "Strength", "percent": 25 } ], "next": "previous" },
+        { "id": "foes",
+          "text": "The talk stops as you come up, and it does not start again. The one-eyed elder looks at you for some time. \"You carry letters,\" he says. That is all. You would do well not to be here after dark.",
+          "next": "previous" },
+        { "id": "offer",
+          "text": "The benches under the lime trees are full, and there are spears stacked against the trunks. \"Strangers,\" says an elder with one eye. \"Good. We have forty men of the Order in a barn. They have our sons, in K{nigsberg. We want to exchange them. But whoever we send there, they keep. Who are you?\"",
+          "options": [
+            { "text": "...show him the token of oak.", "if": { "has": "amber-road:oak-token", "who": "anyone" }, "next": "token" },
+            { "text": "...say that you will go to K{nigsberg for them.", "test": { "skill": "SpeakCommon", "who": "leader", "chance": "(attr(leader, Charisma) + skill(leader, SpeakCommon)) / 2 + reputation + 25" }, "next": "trusted", "otherwise": "untrusted" },
+            { "text": "...wish them luck, and go.", "next": "previous" }
+          ] },
+        { "id": "token",
+          "text": "The disc of oak goes from hand to hand along the bench, and each man puts his thumb to the cut in it. The oldest of them holds it against his forehead. \"I thought they were all dead over there,\" he says. After that nobody asks who you are.",
+          "do": [ { "startQuest": "hostages", "entry": "asked" }, { "set": "side", "to": 1 }, { "reputation": [10, 20] } ], "next": "asked" },
+        { "id": "trusted",
+          "text": "The one-eyed elder listens to all of it with his head on one side. \"You talk too much,\" he says at last, \"but you looked at me and not at the spears.\" The others nod.",
+          "do": [ { "startQuest": "hostages", "entry": "asked" }, { "set": "side", "to": 1 } ], "next": "asked" },
+        { "id": "asked",
+          "text": "\"Eleven boys and two girls. They are kept in the castle at K{nigsberg. The Marshal there is a man you can talk to, by day. By night there is a kitchen gate on the pond side. My granddaughter knew it. Do as seems best to you.\"",
+          "next": "previous" },
+        { "id": "untrusted",
+          "text": "\"Fine words,\" says the one-eyed elder. \"The Order has clerks for those.\" You are given bread, for that is the custom, and shown the road. Perhaps they will think better of it another day.",
+          "do": { "hours": 4 }, "next": "previous" },
+
+        // the Order is back
+        { "id": "between", "if": "state.side > 0", "next": "hidden", "otherwise": "silent" },
+        { "id": "hidden",
+          "text": "White mantles stand about under the lime trees. Nobody greets you. But as you pass a barn a hand takes hold of your sleeve, and there is bread, and a dry bed in the hay, and somebody who knows about wounds. \"Not now,\" whispers the one-eyed elder. \"But not never.\"",
+          "do": [ { "until": 6 }, { "heal": "party", "attribute": "Endurance", "percent": 100 }, { "heal": "party", "attribute": "Strength", "percent": 25 } ], "next": "previous" },
+        { "id": "silent",
+          "text": "The benches under the lime trees are empty. A clerk of the Order sits at a table there and writes down cows. On the hill they are building in oak again, and then, he tells you with some pride, in stone.",
+          "next": "previous" },
+
+        // the second rising
+        { "id": "second", "if": "year * 10000 + month * 100 + day >= 14090808", "next": "free", "otherwise": "second2" },
+        { "id": "free",
+          "text": "The one-eyed elder is blind now, and his granddaughter speaks for him. The barns are empty, but there are no white mantles on the road. \"They will come once more,\" she says. \"With everyone they have. And everyone we have will be there too. Then we shall see.\"",
+          "next": "previous" },
+        { "id": "second2", "if": "state.castle", "next": "friends", "otherwise": "second3" },
+        { "id": "second3", "if": "state.side2 < 0 or state.side < 0 and state.side2 == 0", "next": "foes", "otherwise": "castle" },
+        { "id": "castle",
+          "text": "\"Thirteen months of bark bread,\" says the one-eyed elder, \"and they stopped the grain ships on the river. Now it is enough.\" The spears are out of the thatch. The Order has built its castles again on the Nemunas. A band is going to Christmemel tonight, two days from here. There is a place in it for you.",
+          "options": [
+            { "text": "...go with them to Christmemel.", "do": [ { "set": "side2", "to": 1 }, { "days": 2 } ], "next": "gate" },
+            { "text": "...say that it is not your war.", "next": "previous" }
+          ] },
+        { "id": "gate",
+          "text": "The band lies down in the wet grass before the castle and waits. They will hold the gate and the horses. The bailiff in there has a list, they say, with the name of every man in the country on it, and what is owed by him. You are to go in and see that he does not take it with him.",
+          "next": "assault" },
+        { "id": "assault",
+          "dungeon": { "kind": "castle", "size": "small", "foes": [ { "enemy": "enemy:79", "count": { "from": 2, "to": 4 }, "quality": "lore / 3 + 1" }, { "enemy": "enemy:21", "count": 2, "quality": "lore / 3 + 1" } ], "guard": "few",
+            "leader": { "enemy": "enemy:33", "quality": "lore / 3 + 3" } },
+          "won": "burns", "fled": "left", "beaten": "thrown", "surrendered": "thrown" },
+        { "id": "burns",
+          "text": "The list burns first. It takes a long time, for the Order's parchment is good. Then the roof catches, and by morning Christmemel is a black ring in the grass. On the road home the band sings the whole way, one song, with a great many verses.",
+          "do": [ { "rejoin": true }, { "set": "castle", "to": true }, { "fame": 3 }, { "days": 2 }, { "reputation": [20, 40] } ], "next": 6 },
+        { "id": "left",
+          "text": "You come out with smoke in your hair and nothing in your hands. The band looks at you, and looks at the castle, and somebody begins to strike a light. It burns well enough without you. You ride home at the back.",
+          "do": [ { "rejoin": true }, { "set": "castle", "to": true }, { "days": 2 } ], "next": 6 },
+        { "id": "thrown",
+          "text": "The next thing you know is grass, and a woman pulling something out of your shoulder. Christmemel is on fire, so somebody else must have managed it. They take you home on a cart, among the wounded, and you are nobody's hero and nobody's fool.",
+          "do": [ { "dropAway": true }, { "set": "castle", "to": true }, { "days": 4 } ], "next": 6 }
+      ]
+    },
+
+    {
+      "number": 368, "title": "The hostages in Königsberg castle", "name": "$Samog02", "savesAs": 27, "picture": 67,
+      "pages": [
+        { "id": "start", "if": "night", "next": "pond", "otherwise": "marshal" },
+        { "id": "marshal",
+          "text": "The Marshal of the Order eats while he listens to you. \"Forty of my men for thirteen children,\" he says. \"It is a good bargain, and that is why I mistrust it. If I give them up today, every village will learn what it costs to burn a castle. Tell me why I should.\"",
+          "options": [
+            { "text": "...speak for the children.", "do": { "set": "asked", "to": true, "for": { "days": 3 } }, "test": { "skill": "SpeakCommon", "who": "leader", "chance": "(attr(leader, Charisma) + skill(leader, SpeakCommon)) / 2 + 5" }, "next": "yes", "otherwise": "no" },
+            { "text": "...speak for them in Latin, out of the Fathers.", "do": { "set": "asked", "to": true, "for": { "days": 3 } }, "test": { "skill": "SpeakLatin", "who": "best", "chance": "skill(chosen, SpeakLatin) + 20" }, "next": "yes", "otherwise": "no" },
+            { "text": "...lay the safe-conduct from Marienburg beside his plate.", "if": { "has": "amber-road:safe-conduct", "who": "anyone" }, "next": "yes" },
+            { "text": "...offer ten florins toward the rebuilding.", "if": { "florins": 10 }, "do": { "florins": -10 }, "next": "yes" },
+            { "text": "...thank him for his time.", "next": "previous" }
+          ] },
+        { "id": "yes",
+          "text": "He wipes his knife. \"My men have wives in Thuringia,\" he says. \"Take the children. Let the barn be opened the same day, or I shall come and open it.\" They are brought up into the light, thirteen of them, in good Prussian cloth. The youngest has forgotten how to say thank you in his own language, and is ashamed.",
+          "next": "freed" },
+        { "id": "no",
+          "text": "\"You mean it well,\" says the Marshal, \"and you have not said one thing I can put in a letter to the Grand Master.\" A sergeant is already holding the door. He might hear you again in a few days, when he has read worse news.",
+          "next": "previous" },
+        { "id": "pond",
+          "text": "The kitchen gate on the pond side is where they said it would be. A lamp is moving to and fro behind the wall. It smells of cabbage and wet dog.",
+          "options": [
+            { "text": "...wait for the lamp to pass, and go in.", "do": [ { "hours": 1 }, { "set": "asked", "to": true, "for": { "days": 3 } } ], "test": { "skill": "Stealth", "who": "worst", "chance": "skill(chosen, Stealth) + 20" }, "next": "stolen", "otherwise": "alarm" },
+            { "text": "...pick the lock of the low door by the water.", "if": { "has": "item:64", "who": "anyone" }, "do": [ { "hours": 1 }, { "set": "asked", "to": true, "for": { "days": 3 } } ], "test": { "skill": "Artifice", "who": "best", "chance": "skill(chosen, Artifice) + 35" }, "next": "stolen", "otherwise": "alarm" },
+            { "text": "...come back by day.", "next": "previous" }
+          ] },
+        { "id": "stolen",
+          "text": "Thirteen children walk out behind you in their stockings, holding on to one another's belts, without a sound. They have clearly practised it. By first light they are under the nets in a fishing boat, and the oldest girl is telling the fisherman where to steer.",
+          "next": "freed" },
+        { "id": "freed",
+          "text": "They will be home before you.",
+          "do": [ { "set": "freed", "to": true }, { "journal": "hostages", "entry": "freed" } ], "next": "previous" },
+        { "id": "alarm", "text": "A dog that was only wet a moment ago is now also awake. The lamp stops. Then there are three lamps.", "next": "fight" },
+        { "id": "fight",
+          "battle": { "field": "street", "foes": [ { "enemy": "enemy:79", "count": { "from": 4, "to": 6 }, "quality": "lore / 3 + 1" } ] },
+          "won": "won", "fled": "ran", "beaten": "beaten", "surrendered": "beaten" },
+        { "id": "won",
+          "text": "The children have heard it all, and are standing dressed behind the door when you open it. There is no time to be quiet now. You run for the boats with the smallest ones under your arms, and every bell in K{nigsberg begins to ring.",
+          "do": [ { "rejoin": true }, { "cityState": "hunted", "at": "here", "for": { "days": 90 } }, { "reputation": [-15, -30] }, { "set": "freed", "to": true }, { "journal": "hostages", "entry": "freed" } ], "next": 10 },
+        { "id": "ran",
+          "text": "You go over the wall with the dog behind you. They saw your faces, some of them, and will be looking for you for a while.",
+          "do": [ { "rejoin": true }, { "cityState": "hunted", "at": "here", "for": { "days": 30 } } ], "next": 10 },
+        { "id": "beaten",
+          "text": "You are held for a week in a place where the pond comes in. Then the Marshal has you put out at the gate. \"I might have given them to you,\" he says, \"if you had asked.\"",
+          "do": [ { "dropAway": true }, { "days": 7 }, { "until": 9 }, { "keepItems": "party", "percent": 75 }, { "reputation": [-10, -20] } ], "next": 6 }
+      ]
+    },
+
+    {
+      "number": 369, "title": "The raid of autumn 1401", "name": "$Samog03", "savesAs": 12, "picture": 87,
+      "pages": [
+        { "id": "met",
+          "text": "Smoke stands over the Nemunas in five places. The Order cannot reach the Samogitians in their woods, and so it has come down on the Grand Duke's own towns instead. A string of cattle comes along the road, and behind the cattle a string of people, roped at the neck, with a few tired riders to drive both.",
+          "options": [
+            { "text": "...attack the riders.", "next": "fight" },
+            { "text": "...lie down in the ditch until they are past.", "test": { "skill": "Stealth", "who": "worst", "chance": "skill(chosen, Stealth) + 40" }, "next": "hid", "otherwise": "fight" },
+            { "text": "...show them the safe-conduct from Marienburg.", "if": { "has": "amber-road:safe-conduct", "who": "anyone" }, "next": "shown" },
+            { "text": "...buy the people from them. (6 florins)", "if": { "florins": 6 }, "do": { "florins": -6 }, "next": "bought" }
+          ] },
+        { "id": "hid",
+          "text": "The cattle go by, and then the feet. One child sees you in the ditch, and looks, and says nothing. You go on hearing that nothing for some days.",
+          "next": 12 },
+        { "id": "shown",
+          "text": "The sergeant reads the seal, if not the letter, and salutes. \"You should not be on this road, sirs. There are robbers about.\" Behind him the rope jerks and moves on.",
+          "do": { "addSkill": "Virtue", "by": -1, "to": "leader" }, "next": 12 },
+        { "id": "bought",
+          "text": "The riders are paid by the head in any case, and it is a long way to Ragnit. They cut the rope and keep the cattle. The people stand in the road with their hands at their necks, and do not yet believe you.",
+          "do": [ { "addSkill": "Virtue", "by": 2, "to": "party" }, { "reputation": [10, 20] }, { "fame": 1 } ], "next": 12 },
+        { "id": "fight",
+          "battle": { "field": "road", "foes": [ { "enemy": "enemy:21", "count": { "from": 4, "to": 6 }, "quality": "lore / 3 + 1" }, { "enemy": "enemy:33", "count": 1, "quality": "lore / 3 + 1" } ] },
+          "won": "won", "fled": "ran", "beaten": "beaten", "surrendered": "beaten" },
+        { "id": "won",
+          "text": "When it is over an old woman takes the sergeant's knife and cuts the rope herself, all the way along. The cattle have gone into the river to drink. Everybody goes home, except that for most of them there is no home.",
+          "do": [ { "rejoin": true }, { "reputation": [15, 30] }, { "fame": 2 }, { "addSkill": "Virtue", "by": 1, "to": "party" } ], "next": 12 },
+        { "id": "ran", "text": "You outrun them, for they have cattle to mind. The smoke stands over the river until evening.", "do": { "rejoin": true }, "next": 12 },
+        { "id": "beaten",
+          "text": "They have no rope left, and that is all that saves you. They take what is worth carrying.",
+          "do": [ { "dropAway": true }, { "keepItems": "party", "percent": 70 }, { "florins": -10 } ], "next": 12 }
+      ]
+    },
+
+    {
+      "number": 370, "title": "A merchant with fine hands", "name": "$Samog04", "savesAs": 12, "picture": 102,
+      "pages": [
+        { "id": "met",
+          "text": "It is January, and nobody travels who need not. But here is a merchant with six servants, riding west as if the Devil held the lantern. His cloth is poor and his gloves are not. When his horse slips he swears like a man who has never been told not to.",
+          "options": [
+            { "text": "...look at him more closely.", "test": { "attribute": "Perception", "who": "best", "chance": "attr(chosen, Perception) * 2 + 20" }, "next": "seen", "otherwise": "gone" },
+            { "text": "...give him the road.", "next": "gone" }
+          ] },
+        { "id": "seen",
+          "text": "$ChosenOneName has seen that face on a coin, or one very like it. This is Prince Svitrigaila, the King of Poland's youngest brother, who thinks that the Grand Duke's chair was meant for him. And he is riding toward the Order. He has seen that you have seen.",
+          "options": [
+            { "text": "...take the four florins he holds out, and forget him.", "do": { "florins": 4 }, "next": "gone" },
+            { "text": "...bow, and say that you saw a merchant.", "do": { "set": "prince", "to": true, "for": { "days": 60 } }, "next": "gone" },
+            { "text": "...call him by his name.", "do": { "set": "prince", "to": true, "for": { "days": 60 } }, "next": "named" }
+          ] },
+        { "id": "named",
+          "text": "For a moment his hand is on his sword. Then he laughs, and it changes him, and you see why men follow him, and why they are sorry afterwards. \"Then tell my cousin Vytautas that I send him my love,\" he says, \"and that I am coming back.\"",
+          "next": "gone" },
+        { "id": "gone", "text": "The riders go on into the snow, and it fills their tracks behind them.", "next": 12 }
+      ]
+    },
+
+    {
+      "number": 371, "title": "Told in Vilnius", "name": "$Samog05", "savesAs": 27, "picture": 96,
+      "pages": [
+        { "id": "told",
+          "text": "You are passed from a clerk to a captain, and from the captain to a small man in a plain coat, with no beard, who does not sit down. He makes you tell it twice. \"In gloves,\" says Vytautas, Grand Duke of Lithuania. \"He never could do anything properly.\" Then he begins to give orders, and you are not in the room any more.",
+          "do": [ { "clear": "prince" }, { "florins": 6 }, { "reputation": [15, 30] }, { "fame": 2 } ], "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 372, "title": "Memel burns", "name": "$Samog06", "savesAs": 9, "picture": 128,
+      "pages": [
+        { "id": "night",
+          "text": "Shouting wakes you, and light, where there should be neither. The Samogitians have come out of the woods in their thousands, and the thatch of Memel is burning from one end to the other. The castle has pulled up its bridge. Between the castle and the fire is everyone who lives here.",
+          "options": [
+            { "text": "...carry the children to the boats.", "test": { "attribute": "Endurance", "who": "best", "chance": "attr(chosen, Endurance) * 2 + 10" }, "next": "boats", "otherwise": "burned" },
+            { "text": "...stand with the townsmen at the gate.", "do": { "set": "side", "to": -1 }, "next": "gate" },
+            { "text": "...open the gate to the Samogitians.", "if": "state.side > 0", "next": "opened" },
+            { "text": "...get yourselves out over the wall.", "next": "out" }
+          ] },
+        { "id": "boats",
+          "text": "You go up the street and down the street until you have lost count, and at last there is nobody left to carry. From the water it looks almost peaceful. Somebody puts a blanket on you, and somebody else says a prayer in one language or the other.",
+          "do": [ { "injure": "party", "strength": 0, "endurance": 4, "times": 10 }, { "addSkill": "Virtue", "by": 3, "to": "party" }, { "addAttribute": "DivineFavor", "by": 10, "to": "party" }, { "fame": 2 }, { "reputation": [20, 40] } ], "next": 12 },
+        { "id": "burned",
+          "text": "The third time a roof comes down in front of you, and $ChosenOneName is pulled out from under it with both hands burned. You have done what you could. There are eleven children on the boats who would not be there otherwise.",
+          "do": [ { "injure": "chosen", "strength": 3, "endurance": 8, "times": 10 }, { "addSkill": "Virtue", "by": 2, "to": "party" }, { "fame": 1 }, { "reputation": [10, 20] } ], "next": 12 },
+        { "id": "gate",
+          "battle": { "field": "street", "foes": [ { "enemy": "enemy:14", "count": { "from": 5, "to": 7 }, "quality": "lore / 3 + 1" }, { "enemy": "enemy:27", "count": 1, "quality": "lore / 3 + 2" } ] },
+          "won": "held", "fled": "ran", "beaten": "fallen", "surrendered": "fallen" },
+        { "id": "held",
+          "text": "You hold the gate for as long as it takes the people to reach the castle ditch, and then there is no gate. In the grey morning the commander has planks thrown across for you, first of all, and that is worth more than the purse he gives you with it.",
+          "do": [ { "rejoin": true }, { "florins": 8 }, { "fame": 2 }, { "reputation": [25, 45] } ], "next": 12 },
+        { "id": "ran", "text": "The street behind you is on fire and the street before you is full of spears. You find a third.", "do": { "rejoin": true }, "next": 12 },
+        { "id": "fallen",
+          "text": "They step over you. They have not come for you. You wake with ash on your face, and the town is gone, and so is your purse.",
+          "do": [ { "dropAway": true }, { "florins": -20 }, { "hours": 12 } ], "next": 12 },
+        { "id": "opened",
+          "text": "The bar is heavy, and nobody is guarding it from the inside. They pour in past you. You had thought it would be soldiers they looked for. Somebody claps you on the back, and laughs, and has blood on his sleeve to the elbow. In the morning they give you a share. It is mostly spoons.",
+          "do": [ { "florins": 6 }, { "addSkill": "Virtue", "by": -4, "to": "party" }, { "reputation": [-40, -50] }, { "cityState": "hunted", "at": ["lithuania:memel", "lithuania:koenigsberg"], "for": { "days": 365 } } ], "next": 12 },
+        { "id": "out", "text": "You drop from the wall into nettles, and nobody looks up. Behind you the light grows, and it is easy to see the road.", "next": 12 }
+      ]
+    },
+
+    {
+      "number": 373, "title": "The ruins of Memel", "name": "$Samog07", "savesAs": 4, "picture": 128,
+      "pages": [
+        { "id": "ruin",
+          "text": "There was a town here. The castle still stands, with its bridge up, and round it lies a black field with chimneys in it. The Samogitians burned Memel in May of this year. A few people have come back, and are pulling nails out of the ash, for nails can be used again.",
+          "options": [
+            { "text": "...go in among the ruins.", "next": "gate" },
+            { "text": "...leave them to it.", "next": 12 }
+          ] },
+        { "id": "gate", "if": "night", "next": 8, "otherwise": 6 }
+      ]
+    },
+
+    {
+      "number": 374, "title": "The raid of July 1402", "name": "$Samog08", "savesAs": 12, "picture": 128,
+      "pages": [
+        { "id": "met",
+          "text": "The Order has gone round Vilnius, and Svitrigaila rides with it. South of the city they have burned Medininkai and all the farms as far as Asmena. In this village the well is stopped up with a cow. The people are sitting beside the road with what they saved, and most of what they saved is wounded.",
+          "options": [
+            { "text": "...tend the wounded.", "do": { "hours": 6 }, "test": { "skill": "Healing", "who": "best", "chance": "skill(chosen, Healing) + 25" }, "next": "healed", "otherwise": "tried" },
+            { "text": "...lead them through the woods to Vilnius.", "do": { "days": 1 }, "test": { "skill": "Woodwise", "who": "best", "chance": "skill(chosen, Woodwise) + 25" }, "next": "led", "otherwise": "foragers" },
+            { "text": "...go after the ones who did it.", "next": "foragers" },
+            { "text": "...give them two florins, and ride on.", "if": { "florins": 2 }, "do": { "florins": -2 }, "next": "gave" },
+            { "text": "...ride on.", "next": 12 }
+          ] },
+        { "id": "healed",
+          "text": "$ChosenOneName works until there are no clean shirts left to tear. Two die who would have died. Seven live who would not have. A man who can hardly stand insists on carrying your bags to the end of the village.",
+          "do": [ { "addSkill": "Virtue", "by": 2, "to": "party" }, { "fame": 1 }, { "reputation": [10, 25] } ], "next": 12 },
+        { "id": "tried", "text": "It is beyond $ChosenOneName, and beyond most people. But hands were held, and water was fetched from a long way off, and that is not nothing.", "do": { "addSkill": "Virtue", "by": 1, "to": "party" }, "next": 12 },
+        { "id": "led",
+          "text": "$ChosenOneName finds a way where there is none, along the backs of streams, and forty people walk it without once seeing a white mantle. At the edge of the woods they can hear the bells of Vilnius. The Order never took the city.",
+          "do": [ { "addSkill": "Virtue", "by": 2, "to": "party" }, { "fame": 2 }, { "reputation": [15, 30] } ], "next": 12 },
+        { "id": "gave", "text": "They thank you. There is nothing to buy with it for twenty miles, but they thank you.", "next": 12 },
+        { "id": "foragers", "text": "A foraging party of the Order comes out between the last two barns, with sacks over their saddles. They are as surprised as you are.", "next": "fight" },
+        { "id": "fight",
+          "battle": { "field": "roadside", "foes": [ { "enemy": "enemy:21", "count": { "from": 4, "to": 6 }, "quality": "lore / 3 + 2" }, { "enemy": "enemy:0", "count": 1, "quality": "lore / 3 + 2" } ] },
+          "won": "won", "fled": "ran", "beaten": "beaten", "surrendered": "beaten" },
+        { "id": "won", "text": "The sacks are full of flour. It goes back into the houses that still have doors.", "do": [ { "rejoin": true }, { "fame": 2 }, { "reputation": [15, 30] } ], "next": 12 },
+        { "id": "ran", "text": "You know when to go, and you go.", "do": { "rejoin": true }, "next": 12 },
+        { "id": "beaten", "text": "They leave you with the others by the road, and somebody who has nothing gives you a drink of water.", "do": [ { "dropAway": true }, { "keepItems": "party", "percent": 75 } ], "next": 12 }
+      ]
+    },
+
+    {
+      "number": 375, "title": "The peace of 1404", "name": "$Samog09", "savesAs": 12, "picture": 92,
+      "pages": [
+        { "id": "peace",
+          "text": "There is peace. On the twenty-second of May the King, the Grand Duke and the Grand Master met at Raciaz on the Vistula and set their seals to it. The Order has Samogitia again. Nobody from Samogitia was asked.",
+          "next": "whose" },
+        { "id": "whose", "if": "quest.hostages.active", "next": "late", "otherwise": "whose2" },
+        { "id": "late",
+          "text": "Whatever was promised under the lime trees at Raseiniai, it is too late for it now.",
+          "do": { "endQuest": "hostages", "outcome": "failed", "entry": "late" }, "next": "whose2" },
+        { "id": "whose2", "if": "state.side > 0", "next": "listed", "otherwise": "whose3" },
+        { "id": "whose3", "if": "state.side < 0", "next": "thanked", "otherwise": "previous" },
+        { "id": "listed",
+          "text": "The white mantles come back with lists, and your names are on one of them. It would be as well to keep away from K{nigsberg and Memel until the clerks have found something else to do. By autumn, perhaps.",
+          "do": { "cityState": "hunted", "at": ["lithuania:koenigsberg", "lithuania:memel"], "for": { "days": 120 } }, "next": "previous" },
+        { "id": "thanked",
+          "text": "A rider in a white mantle finds you, which is not difficult, and gives you a purse with the Marshal's compliments. The Order does not forget its friends. You notice that he says it the way other people say it of enemies.",
+          "do": [ { "florins": 6 }, { "fame": 1 } ], "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 376, "title": "The bailiff's men", "name": "$Samog10", "savesAs": 12, "picture": 102,
+      "pages": [
+        { "id": "met",
+          "text": "Four men of the Order are walking three boys along the road on a cord. The boys are clean and have bundles with them, so that somebody has packed for them. \"Hostages,\" says the sergeant, to be friendly. \"It keeps the villages quiet. They learn a trade.\"",
+          "do": { "set": "bailiffs", "to": true },
+          "options": [
+            { "text": "...offer him four florins for the cord.", "if": { "florins": 4 }, "do": { "florins": -4 }, "next": "bought" },
+            { "text": "...show him the safe-conduct, and say that you will take them from here.", "if": { "has": "amber-road:safe-conduct", "who": "anyone" }, "test": { "skill": "SpeakCommon", "who": "leader", "chance": "(attr(leader, Charisma) + skill(leader, SpeakCommon)) / 2 + 30" }, "next": "handed", "otherwise": "doubt" },
+            { "text": "...draw your weapons.", "next": "fight" },
+            { "text": "...wish the boys a good journey.", "next": 12 }
+          ] },
+        { "id": "bought", "text": "\"Three ran away,\" says the sergeant, counting. \"Boys do.\" They run as he says it, with their bundles, and the smallest comes back to give you half of his bread.", "do": [ { "addSkill": "Virtue", "by": 1, "to": "party" }, { "reputation": [10, 20] } ], "next": 12 },
+        { "id": "handed", "text": "He looks at the seal, and then at the long road to Ragnit, and gives you the end of the cord. When he is out of sight you cut it.", "do": [ { "addSkill": "Virtue", "by": 1, "to": "party" }, { "reputation": [10, 20] }, { "fame": 1 } ], "next": 12 },
+        { "id": "doubt", "text": "\"I cannot read, sir,\" says the sergeant, politely, \"but I can count, and I must bring three.\" The cord moves on. One of the boys looks back, and then he does not.", "next": 12 },
+        { "id": "fight",
+          "battle": { "field": "road", "foes": [ { "enemy": "enemy:21", "count": 3, "quality": "lore / 3 + 1" }, { "enemy": "enemy:0", "count": 1, "quality": "lore / 3 + 2" } ] },
+          "won": "won", "fled": "ran", "beaten": "beaten", "surrendered": "beaten" },
+        { "id": "won", "text": "The boys have sat down in the grass with their hands over their eyes, as somebody must have told them to. By evening three doors have been opened, and shut again very quickly behind them.", "do": [ { "rejoin": true }, { "reputation": [15, 30] }, { "fame": 1 } ], "next": 12 },
+        { "id": "ran", "text": "You get away, and the boys do not.", "do": { "rejoin": true }, "next": 12 },
+        { "id": "beaten", "text": "\"I said it was to keep things quiet,\" says the sergeant, not angrily, going through your purse.", "do": [ { "dropAway": true }, { "florins": -10 } ], "next": 12 }
+      ]
+    },
+
+    {
+      "number": 377, "title": "The hungry year", "name": "$Samog11", "savesAs": 12, "picture": 155,
+      "pages": [
+        { "id": "met",
+          "text": "The harvest failed, and then the winter came early. A family sits at the edge of a field that has been dug over by hand, for roots. The bread the mother holds is grey, and half of it is bark. The Grand Duke has sent grain, she has heard. The Order has stopped the boats, she has heard that too.",
+          "options": [
+            { "text": "...give them a florin's worth of what you carry.", "if": { "florins": 1 }, "do": [ { "florins": -1 }, { "hours": 1 } ], "next": "fed" },
+            { "text": "...buy them a cow in the next village. (3 florins)", "if": { "florins": 3 }, "do": [ { "florins": -3 }, { "hours": 5 } ], "next": "cow" },
+            { "text": "...hunt for them.", "do": { "hours": 8 }, "test": { "skill": "Woodwise", "who": "best", "chance": "skill(chosen, Woodwise) + 15" }, "next": "hunted", "otherwise": "nothing" },
+            { "text": "...go on. You cannot feed a country.", "next": 12 }
+          ] },
+        { "id": "fed", "text": "They eat slowly, as people do who know about hunger. The father puts a piece back in his shirt, for tomorrow.", "do": { "reputation": [2, 5] }, "next": 12 },
+        { "id": "cow", "text": "The cow is thin, and gives half a jug. The children stand round it in a ring, and do not take their eyes off it. They have already given it a name.", "do": [ { "addSkill": "Virtue", "by": 1, "to": "party" }, { "reputation": [5, 12] } ], "next": 12 },
+        { "id": "hunted", "text": "$ChosenOneName comes back at dusk with a roe deer across the shoulders. That night the whole hamlet smells of it, and somebody plays a pipe.", "do": [ { "addSkill": "Virtue", "by": 1, "to": "party" }, { "reputation": [5, 12] } ], "next": 12 },
+        { "id": "nothing", "text": "The woods have been hunted empty. $ChosenOneName brings back two crows, and they are glad of them.", "do": { "reputation": [1, 3] }, "next": 12 }
+      ]
+    },
+
+    {
+      "number": 378, "title": "The second rising", "name": "$Samog12", "savesAs": 12, "picture": 160,
+      "pages": [
+        { "id": "news",
+          "text": "On the twenty-sixth of May, in the year 1409, Samogitia has risen again. It was the hunger that did it, people say, and the grain ships the Order seized on the river. But it was very well arranged for hunger, and nobody in Vilnius seems surprised. The new castles on the Nemunas are to burn like the old ones.",
+          "next": "whose" },
+        { "id": "whose", "if": "state.side > 0", "next": "friend", "otherwise": "whose2" },
+        { "id": "whose2", "if": "state.side < 0", "next": "foe", "otherwise": "either" },
+        { "id": "friend", "text": "A boy comes up to you in the road. He has grown since you saw him last, if it is the same boy. \"My grandfather says there is a place for you on the bench,\" he says, and is gone.", "next": "previous" },
+        { "id": "foe", "text": "Eight years ago you carried the Order's part in this country. There are people at Raseiniai who still know your names. The commander of Memel will know them as well, and would be glad of you behind his wall.", "next": "previous" },
+        { "id": "either", "text": "The elders are gathering at Raseiniai. The commander of Memel is laying in arrows. Either of them would be glad of you, and this time it will not be over in a summer.", "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 379, "title": "Memel besieged", "name": "$Samog13", "savesAs": 4, "picture": 6,
+      "pages": [
+        { "id": "camp",
+          "text": "Everything else the Order had in Samogitia has burned. Memel has not. Its people have built it up again in brick, and this time the walls are manned. Between you and the gate are a great many Samogitians, asleep in the sun, with one man awake for every ten.",
+          "options": [
+            { "text": "...show them the token of oak.", "if": { "has": "amber-road:oak-token", "who": "anyone" }, "next": "through" },
+            { "text": "...say that you were at Christmemel.", "if": "state.castle", "next": "through" },
+            { "text": "...walk through as if you had business there.", "test": { "skill": "SpeakCommon", "who": "leader", "chance": "(attr(leader, Charisma) + skill(leader, SpeakCommon)) / 2 + 20" }, "next": "through", "otherwise": "turned" },
+            { "text": "...wait for night, and go round by the shore.", "do": { "until": 23 }, "test": { "skill": "Stealth", "who": "worst", "chance": "skill(chosen, Stealth) + 30" }, "next": "through", "otherwise": "turned" },
+            { "text": "...keep away.", "next": 12 }
+          ] },
+        { "id": "through", "text": "They let you by with a shrug. It is getting out again, says one, that people find difficult.", "next": "gate" },
+        { "id": "gate", "if": "night", "next": 3, "otherwise": 2 },
+        { "id": "turned", "text": "Somebody wakes who is good at his work. You are walked back to the road by a dozen men, and your bread and your smaller coins stay with them.", "do": { "groschen": -15 }, "next": 12 }
+      ]
+    },
+
+    {
+      "number": 380, "title": "The truce of 1409", "name": "$Samog14", "savesAs": 12, "picture": 92,
+      "pages": [
+        { "id": "truce",
+          "text": "In August the Grand Master declared war on the King of Poland, and on the eighth of September they made a truce, until midsummer next. Both sides are buying horses. Samogitia is free, for a while. Everyone you meet speaks quietly of the coming summer, as people do of a tree that is about to fall.",
+          "next": "whose" },
+        { "id": "whose", "if": "state.castle or state.side2 > 0", "next": "sung", "otherwise": "whose2" },
+        { "id": "whose2", "if": "state.held", "next": "paid", "otherwise": "whose3" },
+        { "id": "whose3", "if": "state.freed", "next": "sung2", "otherwise": "previous" },
+        { "id": "sung", "text": "At an inn, one evening, they sing a song you have not heard before. It has a castle in it, and strangers who came from the west. The verses do not get your names right. But they get the horse right.", "do": { "fame": 3 }, "next": "previous" },
+        { "id": "sung2", "text": "At an inn, one evening, they sing a song you have not heard before. It has thirteen children in it, and strangers who brought them home. The verses do not get your names right. But they get the horse right.", "do": { "fame": 2 }, "next": "previous" },
+        { "id": "paid", "text": "The commander of Memel sends you the last of what he owes you, to the penny, and a letter. \"I have asked for more men,\" he writes. \"I was told that by next summer it will be settled one way or the other.\"", "do": [ { "florins": 5 }, { "fame": 2 } ], "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 381, "title": "News of the war", "name": "$Samog15", "savesAs": 29, "picture": 71,
+      "pages": [
+        { "id": "n1", "if": "year * 10000 + month * 100 + day < 14010901", "next": "t1", "otherwise": "n2" },
+        { "id": "t1", "text": "\"Two castles burned in March, one on the Nevezis and one by the Dubysa, and the crews taken alive. The Grand Duke says he knows nothing about it. He says so to anyone who will listen, and his captains are in Samogitia, on leave.\"", "next": "previous" },
+        { "id": "n2", "if": "year * 10000 + month * 100 + day < 14020001", "next": "t2", "otherwise": "n3" },
+        { "id": "t2", "text": "\"The Order cannot catch the Samogitians, and so it burns the country round Kaunas and Grodno instead. The Grand Duke no longer says that he knows nothing about it.\"", "next": "previous" },
+        { "id": "n3", "if": "year * 10000 + month * 100 + day < 14020415", "next": "t3", "otherwise": "n4" },
+        { "id": "t3", "text": "\"Prince Svitrigaila has gone over to the Order, dressed as a merchant! He wants to be Grand Duke in his cousin's place, and will pay for it with land that is not his.\"", "next": "previous" },
+        { "id": "n4", "if": "year * 10000 + month * 100 + day < 14020610", "next": "t4", "otherwise": "n5" },
+        { "id": "t4", "text": "\"Memel is burned to the ground, all but the castle. And the Grand Duke has taken the Order's castle at Gotteswerder, by Kaunas, in three days. The Marshal will want something for that.\"", "next": "previous" },
+        { "id": "n5", "if": "year * 10000 + month * 100 + day < 14030301", "next": "t5", "otherwise": "n6" },
+        { "id": "t5", "text": "\"They came past Vilnius in July, Svitrigaila with them, and burned Medininkai, and everything as far as Asmena. But the gates of Vilnius stayed shut, and they went home again with cattle.\"", "next": "previous" },
+        { "id": "n6", "if": "year * 10000 + month * 100 + day < 14031101", "next": "t6", "otherwise": "n7" },
+        { "id": "t6", "text": "\"In April the Grand Duke went north and burned D|naburg, so now the Livonians have their share too. The Pope has forbidden the Order to make war on Christians. They are thinking about it.\"", "next": "previous" },
+        { "id": "n7", "if": "year * 10000 + month * 100 + day < 14040422", "next": "t7", "otherwise": "n8" },
+        { "id": "t7", "text": "\"There has been a truce since December. The great lords are to meet in the spring. I am told that the Samogitians are not invited.\"", "next": "previous" },
+        { "id": "n8", "if": "year < 1408", "next": "t8", "otherwise": "n9" },
+        { "id": "t8", "text": "\"War? There is no war. The Order has Samogitia, by treaty, and is building. K{nigsburg on the Susve, Christmemel, Friedeburg, Dobesinburg. A man might ask why they need so many castles, if there is no war.\"", "next": "previous" },
+        { "id": "n9", "if": "year * 10000 + month * 100 + day < 14090426", "next": "t9", "otherwise": "n10" },
+        { "id": "t9", "text": "\"There is nothing to eat in Samogitia. The King and the Grand Duke have met at Navahrudak, and nobody will say what about. It was not about grain.\"", "next": "previous" },
+        { "id": "n10", "if": "year * 10000 + month * 100 + day < 14090808", "next": "t10", "otherwise": "t11" },
+        { "id": "t10", "text": "\"They are up again, and this time the Grand Duke does not even pretend. All the new castles have burned, one after another. Only Memel holds.\"", "next": "previous" },
+        { "id": "t11", "text": "\"A truce, until midsummer. The King of Bohemia is to judge who is right. I would sell my inn, but nobody is buying anything this year except horses.\"", "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 382, "title": "Stopped in the woods", "name": "$Samog16", "savesAs": 12, "picture": 145,
+      "pages": [
+        { "id": "met",
+          "text": "There were trees beside the way, and now there are men beside the trees. \"There is a letter on this road,\" says one of them in slow German. \"Perhaps you have seen it.\"",
+          "options": [
+            { "text": "...give them the letter.", "if": { "has": "samogitia:letter", "who": "anyone" }, "do": [ { "takeItem": "samogitia:letter", "from": "anyone" }, { "endQuest": "letter", "outcome": "failed", "entry": "betrayed" }, { "set": "side", "to": 1 }, { "reputation": [5, 15] } ], "next": "gave" },
+            { "text": "...be pilgrims, and rather stupid ones.", "test": { "attribute": "Charisma", "who": "leader", "chance": "attr(leader, Charisma) + skill(leader, SpeakCommon) / 2 + 10" }, "next": "passed", "otherwise": "fight" },
+            { "text": "...run for it.", "test": { "attribute": "Agility", "who": "worst", "chance": "attr(chosen, Agility) * 2" }, "next": "away", "otherwise": "fight" },
+            { "text": "...draw.", "next": "fight" }
+          ] },
+        { "id": "gave", "text": "He puts it in his shirt unopened, and tells you a way to the next village that does not go through the bog. You had not known that you were going through the bog.", "next": 12 },
+        { "id": "passed", "text": "They look at your boots, and at one another. \"Pray for us, then,\" says the one with the German, and there are only trees again.", "next": 12 },
+        { "id": "away", "text": "A spear goes into the ground where you were. By then you are not there.", "next": 12 },
+        { "id": "fight",
+          "battle": { "field": "road", "foes": [ { "enemy": "enemy:14", "count": { "from": 4, "to": 6 }, "quality": "lore / 3 + 1" } ] },
+          "won": "won", "fled": "ran", "beaten": "beaten", "surrendered": "beaten" },
+        { "id": "won", "text": "They were farmers, most of them. The letter is still in your bag.", "do": [ { "rejoin": true }, { "reputation": [-10, -20] } ], "next": 12 },
+        { "id": "ran", "text": "You run until the woods are only woods.", "do": { "rejoin": true }, "next": 12 },
+        { "id": "beaten",
+          "text": "They find the letter in the first place they look. Nothing else is taken, not even your money, and that is somehow worse.",
+          "do": [ { "dropAway": true }, { "takeItem": "samogitia:letter", "from": "anyone" }, { "endQuest": "letter", "outcome": "failed" } ], "next": 12 }
+      ]
+    },
+
+    {
+      "number": 383, "title": "The commander of Memel", "name": "$Samog17", "savesAs": 27, "picture": 96,
+      "pages": [
+        { "id": "start", "if": "year * 10000 + month * 100 + day >= 14010213 and year * 10000 + month * 100 + day < 14020415 and state.side == 0", "next": "offer", "otherwise": "start2" },
+        { "id": "start2", "if": "year * 10000 + month * 100 + day >= 14090426 and year * 10000 + month * 100 + day < 14090808 and not state.held", "next": "wall", "otherwise": "busy" },
+        { "id": "busy",
+          "text": "The commander of Memel is counting barrels, and goes on counting. This is the last corner of Prussia, says his face, and you have not come to improve it.",
+          "next": "previous" },
+        { "id": "offer",
+          "text": "\"A hundred miles,\" says the commander, and lays his hand on the map, over Samogitia. \"Prussia here. Livonia there. And between them that. My riders do not come back. You are nobody's riders. Take this letter to our brothers at Goldingen, and there are eight florins for you at the other end.\"",
+          "options": [
+            { "text": "...take the letter.", "do": [ { "startQuest": "letter", "entry": "asked" }, { "giveItem": "samogitia:letter" }, { "set": "side", "to": -1 } ], "next": "taken" },
+            { "text": "...say that you like your heads where they are.", "next": "previous" }
+          ] },
+        { "id": "taken",
+          "text": "The seal is as large as a child's hand. \"North, by the coast, if you are wise,\" says the commander. \"If you go by Raseiniai, do not let them see it. They would give a great deal to know what is in there.\"",
+          "next": "previous" },
+        { "id": "wall", "if": "state.side2 > 0", "next": "busy", "otherwise": "wall2" },
+        { "id": "wall2",
+          "text": "\"Christmemel is burned, and Friedeburg, and Dobesinburg,\" says the commander. He has not slept. \"They will try the north wall tonight, because it is what I should do. I have eleven men for it. I pay six florins to anyone who will be the twelfth.\"",
+          "options": [
+            { "text": "...stand on the north wall tonight.", "do": [ { "set": "side2", "to": -1 }, { "until": 23 } ], "next": "fight" },
+            { "text": "...wish him eleven good men.", "next": "previous" }
+          ] },
+        { "id": "fight",
+          "battle": { "field": "street", "foes": [ { "enemy": "enemy:14", "count": { "from": 5, "to": 7 }, "quality": "lore / 3 + 2" }, { "enemy": "enemy:27", "count": 1, "quality": "lore / 3 + 3" } ] },
+          "won": "won", "fled": "ran", "beaten": "beaten", "surrendered": "beaten" },
+        { "id": "won",
+          "text": "They come over the north wall, and they go back over it. In the morning the commander pays you, and looks out at the smoke of their cooking fires, and says what everyone in Memel is thinking. There are a great many of them, and it is their country.",
+          "do": [ { "rejoin": true }, { "until": 7 }, { "set": "held", "to": true }, { "florins": 6 }, { "fame": 2 }, { "reputation": [20, 40] } ], "next": 6 },
+        { "id": "ran", "text": "You leave the wall by the inner stair. Others hold it. Nobody says anything to you, and nobody pays you.", "do": [ { "rejoin": true }, { "set": "held", "to": true }, { "reputation": [-10, -20] } ], "next": 10 },
+        { "id": "beaten", "text": "You are carried down with the others, and wake among them. The wall held. The commander has left six florins under your blanket, and you lie there wondering when he found the time.", "do": [ { "dropAway": true }, { "set": "held", "to": true }, { "florins": 6 }, { "days": 3 }, { "until": 9 } ], "next": 6 }
+      ]
+    },
+
+    {
+      "number": 384, "title": "The letter delivered", "name": "$Samog18", "savesAs": 27, "picture": 96,
+      "pages": [
+        { "id": "start", "if": { "has": "samogitia:letter", "who": "anyone" }, "next": "deliver", "otherwise": "lost" },
+        { "id": "deliver",
+          "text": "The bailiff of Goldingen breaks the seal, reads, turns the letter over to see if there is more, and laughs without any pleasure. \"He asks us for help,\" he says. \"We were about to ask him.\" But he pays, eight florins, and the falls outside his window go on roaring over all of it.",
+          "do": [ { "takeItem": "samogitia:letter", "from": "anyone" }, { "endQuest": "letter", "outcome": "done", "entry": "done" }, { "florins": 8 }, { "fame": 1 }, { "reputation": [15, 30] } ], "next": "previous" },
+        { "id": "lost",
+          "text": "You begin to explain about the letter. The bailiff of Goldingen hears you to the end, and then looks for a long time at the place on the table where it would have lain.",
+          "do": { "endQuest": "letter", "outcome": "failed" }, "next": "previous" }
+      ]
+    }
+  ]
+}

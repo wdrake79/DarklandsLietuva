@@ -162,10 +162,16 @@ public sealed record CardPlace(int Index)
     /// <summary>The location it means now: never the open country (the game's −1), which the reputation rules read as a null record.</summary>
     public int Location(CardContext c) => Index >= 0 ? Index : c.NearestCityToParty();
 
+    /// <summary>The map of our own the place is on (docs/WORLDS.md), or null: the game's, and <see cref="Here"/>.</summary>
+    public Content.Worlds.WorldPack? World { get; init; }
+
+    /// <summary>The number the place's own values are kept under: each map has its own (<see cref="Core.Worlds.WorldTravel.PlaceKey"/>).</summary>
+    public int Key(CardContext c) => Core.Worlds.WorldTravel.PlaceKey(World?.Number ?? (Index == -1 ? c.State.Worlds.Number : 0), Location(c));
+
     /// <summary>The id of a mod's new place ("old-mill:mill"), or null for the game's places and <see cref="Here"/>.</summary>
     public string? NewPlaceId { get; init; }
 
-    public override string ToString() => NewPlaceId ?? (Index < 0 ? "here" : Index < Core.World.Location.CityCount ? $"city:{Index}" : $"place:{Index}");
+    public override string ToString() => World is { } world ? $"{world.Id}:{world.IdOf(Index)}" : NewPlaceId ?? (Index < 0 ? "here" : Index < Core.World.Location.CityCount ? $"city:{Index}" : $"place:{Index}");
 }
 
 /// <summary>

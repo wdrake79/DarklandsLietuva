@@ -69,6 +69,7 @@ public static class WorldRules
         MoveTheRoster(s, fromNumber, toNumber);
 
         worlds.Current = world;
+        worlds.Number = toNumber;
         worlds.Taken = null;
         s.Data = data;
         s.CurrentLocation = city;

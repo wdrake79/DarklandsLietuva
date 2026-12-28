@@ -39,6 +39,7 @@ internal sealed partial class RecordsView
         ["alert"] = "The guards and the watch behave as after trouble in the city.",
         ["ban"] = "The guards behave as if the party were wanted here.",
         ["fair"] = "The city square and the marketplace show their fair by day. A village shows none.",
+        ["otherLord"] = "The city's own cards name its other lord, as after an uprising the game brings about.",
     };
 
     /// <summary>Shows the mod's city states in place of a record (the sidebar's City states, and the tests).</summary>

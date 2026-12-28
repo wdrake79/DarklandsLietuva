@@ -638,7 +638,10 @@ public sealed class ModSet
     /// </summary>
     public IReadOnlyList<AttachmentEntry> Attachments => [.. _played.SelectMany(m => m.Attachments)];
 
-    /// <summary>The played mods' scenes on arriving at a town or place of a map of our own (docs/WORLDS.md "Stories"), in play order.</summary>
+    /// <summary>The played mods' passages to maps of our own that are closed until something holds (docs/WORLDS.md "Stories"), in play order.</summary>
+    public IReadOnlyList<PassageEntry> Passages => [.. _played.SelectMany(m => m.Passages)];
+
+    /// <summary>The played mods' scenes on arriving at a place of a map of our own.</summary>
     public IReadOnlyList<ArrivalEntry> Arrivals => [.. _played.SelectMany(m => m.Arrivals)];
 
     /// <summary>The played mods' new places (docs/MODS.md "New places") in the order of their numbers; none without such a mod.</summary>

@@ -212,7 +212,7 @@ public sealed partial class ModFolder
         var version = info.Version;
         var description = info.Description;
         var state = ReadState(root, id, problems);
-        var cityStateNames = DeclareCityStates(root, id, state, problems);
+        var cityStateNames = DeclareCityStates(root, id, state, new CardReader(id, -1, folder, state, new Dictionary<string, QuestDeclaration>(), newRecordNumber, newRecordsNamed) { Worlds = worlds }, problems);
         var quests = ReadQuests(root, id, new CardReader(id, -1, folder, state, new Dictionary<string, QuestDeclaration>(), newRecordNumber, newRecordsNamed) { Worlds = worlds }, problems);
         var (askedEvents, eventsAskedFor) = (ReadAskedEvents(root), new HashSet<string>(StringComparer.Ordinal));
         var (cityStatesStarted, inTheGamesPlaces) = (new HashSet<string>(StringComparer.Ordinal), new HashSet<string>(StringComparer.Ordinal));
@@ -262,6 +262,7 @@ public sealed partial class ModFolder
         var mapEvents = ReadMapEvents(root, id, folder, cards, quests, places, Reader(), problems, warnings);
         var attachments = ReadAttachments(root, id, cards, Reader(), problems, warnings);
         var arrivals = ReadArrivals(root, id, cards, Reader(), problems, warnings);
+        var passages = ReadPassages(root, id, Reader(), problems);
         var events = ReadEvents(root, id, cards, quests, Reader(), problems, warnings);
         warnings.AddRange(events.Where(e => e.Trigger is EventTrigger.WhenAsked && !eventsAskedFor.Contains(e.Id))
             .Select(e => $"{id}: event \"{e.Id}\" never comes: it has no \"on\", \"after\" or \"deadline\", and no card asks for it with \"later\""));
@@ -271,7 +272,7 @@ public sealed partial class ModFolder
         // a mod without cards that holds a translation or fonts, with a pack.json saying which: a language or font pack too (step L2)
         var pack = cards.Count == 0 && (held.Contains("text") || held.Contains("fonts")) ? ModPacks.Read(folder, evenWithManifest: true) : null;
         return new ModFolder(folder, new CardSource(id, name, version), description, cards, problems, [.. state.Values], [.. quests.Values], newRecordsNamed,
-            info, warnings, held, encounters, attachments) { Pack = pack is { Language: not null } or { Fonts: true } ? pack : null, MapEvents = mapEvents, Places = places, Events = events, CityStates = cityStates, Arrivals = arrivals };
+            info, warnings, held, encounters, attachments) { Pack = pack is { Language: not null } or { Fonts: true } ? pack : null, MapEvents = mapEvents, Places = places, Events = events, CityStates = cityStates, Arrivals = arrivals, Passages = passages };
     }
 
     /// <summary>
@@ -1325,7 +1326,7 @@ public sealed partial class ModFolder
                 Fail<CardPlace>($"{where}: \"{value.Name}\" is one value for the whole game: \"at\" goes with a value per place");
                 return false;
             }
-            at = ReadPlace(place, $"{where}: \"at\"");
+            at = ReadPlace(place, $"{where}: \"at\"", onOurMaps: true);
             return at is not null;
         }
 
@@ -1709,6 +1710,7 @@ public sealed partial class ModFolder
             ["journal"] = ["entry"],
             ["endQuest"] = ["outcome", "entry", "forget"],
             ["payReward"] = [],
+            ["sail"] = [],
             ["later"] = ["in"],
             ["cancelLater"] = [],
             ["cityState"] = ["at", "for"],
@@ -1970,6 +1972,10 @@ public sealed partial class ModFolder
                 case "endQuest":
                 case "payReward":
                     return ReadQuestAction(effects, value, key, where, at);
+                case "sail":
+                    return value.ValueKind == JsonValueKind.String && (value.GetString() == "home" || Worlds.Any(w => w.Id == value.GetString()))
+                        ? new CardAction.Sail(value.GetString() == "home" ? Core.Worlds.WorldTravel.Home : value.GetString()!)
+                        : Fail<CardAction>($"{at} must be a map: {string.Join(", ", Worlds.Select(w => w.Id).Prepend("home"))}");
                 // an event of the mod in some days, or called off (docs/MODS.md "Events on a date")
                 case "later":
                 case "cancelLater":
@@ -2153,7 +2159,8 @@ public sealed partial class ModFolder
         /// A place: <c>"here"</c>, <c>"city:N"</c> (0 to 91), <c>"place:N"</c> (0 to 413), or a mod's new place by its id,
         /// <c>"old-mill:mill"</c> (docs/MODS.md "New places").
         /// </summary>
-        private CardPlace? ReadPlace(JsonElement value, string where)
+        /// <param name="onOurMaps">Whether it may be a town or place of a map of our own, <c>"lithuania:memel"</c> (docs/WORLDS.md "Stories").</param>
+        private CardPlace? ReadPlace(JsonElement value, string where, bool onOurMaps = false)
         {
             if (value.ValueKind == JsonValueKind.String && value.GetString() == "here")
             {
@@ -2165,6 +2172,12 @@ public sealed partial class ModFolder
             if (word.StartsWith(kind + ":", StringComparison.Ordinal))
             {
                 return ReadId(value, kind, count, where) is { } index ? new CardPlace(index) : null;
+            }
+            if (word.Split(':') is [var map, var town] && Worlds.FirstOrDefault(w => w.Id == map) is { } world)
+            {
+                return !onOurMaps ? Fail<CardPlace>($"{where} cannot be a place of the map \"{map}\"")
+                    : world.NumberOf(town) is { } number ? new CardPlace(number) { World = world }
+                    : Fail<CardPlace>($"{where}: the map \"{map}\" has no town or place with the id \"{town}\"");
             }
             if (Content.Records.NewItems.IsNewId(word))
             {
