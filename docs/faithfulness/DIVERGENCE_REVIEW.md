@@ -257,7 +257,7 @@ Each is a core-logic divergence where the C# does something the original does no
   original: `R039+0x0558` (1462:0558, matched)  
   divergence: `while (!place-query(loc, d + 3))` loops forever in a city without any shop; here the search stops after seven days.  
   recommendation: **justify** - The original loops for ever when no place has the shop or icon searched for. The bound (seven days; one round) only replaces a hang; reachable only in modified data.
-- **D-553226** `deliberate-fix` - `src/Darklands.Core/Rules/LocationRules.cs:403` `LocationRules.RandomOfType`  
+- **D-553226** `deliberate-fix` - `src/Darklands.Core/Rules/LocationRules.cs:404` `LocationRules.RandomOfType`  
   original: `R039+0x0504` (1462:0504, matched)  
   divergence: the original loops forever when no place has the icon; here the scan stops after one round.  
   recommendation: **justify** - The original loops for ever when no place has the shop or icon searched for. The bound (seven days; one round) only replaces a hang; reachable only in modified data.
@@ -498,7 +498,7 @@ Each is a core-logic divergence where the C# does something the original does no
   original: `R043+0x0100` (1462:0100, matched)  
   divergence: the original reads one city record and one description (those of location-now) and keeps them as city-record / city-description; here every city is decoded and the working copy comes from GameState.City; the events.tmp file is the saved game's event list (Persistence).  
   recommendation: **justify** - Representation difference: the original reads one city record and keeps the location records in its heap and in locs.tmp; this program decodes all cities up front and restores fields through Persistence. Equivalent as long as GameState.City and the save restore give the same bytes (covered by the persistence tests).
-- **D-22b44f** `other` - `src/Darklands.Content/WorldData.cs:123` `WorldData.CreateLocations`  
+- **D-22b44f** `other` - `src/Darklands.Content/WorldData.cs:127` `WorldData.CreateLocations`  
   original: `R043+0x0100` (1462:0100, matched), `R136+0xE9EE` (2E38:10BE, data)  
   divergence: the original keeps the records in its own heap and writes them to locs.tmp when the card engine shuts down (cards-teardown R043+0x054E); a new game starts from the file here, a saved game restores the fields through Persistence.  
   recommendation: **justify** - Representation difference: the original reads one city record and keeps the location records in its heap and in locs.tmp; this program decodes all cities up front and restores fields through Persistence. Equivalent as long as GameState.City and the save restore give the same bytes (covered by the persistence tests).
@@ -510,7 +510,7 @@ Each is a core-logic divergence where the C# does something the original does no
   original: `R037+0x2ACE` (1462:2ACE, draft)  
   divergence: the original always writes 414 records; a state with another number of places (tests) writes what it has.  
   recommendation: **justify** - Only tests use a state with another number of places; the game always has 414.
-- **D-6051e1** `other` - `src/Darklands.Persistence/SaveFolder.cs:231` `SaveFolder.WriteFiles`  
+- **D-6051e1** `other` - `src/Darklands.Persistence/SaveFolder.cs:267` `SaveFolder.WriteFiles`  
   original: `R037+0x8896` (1C7D:06E6, matched)  
   divergence: no original: a game saved inside a mod's dungeon writes the game's enemies and items for the mods' (DungeonSaves)  
   recommendation: **keep** (checked against the original) - New code for mods (1.3 S6): inside a mod's dungeon the battle file names the game's own enemies and items in place of the mod's while it is written, and they are put back after; without a mod's dungeon the files are written as before. Tests: ModDungeonSaveTests.
@@ -908,15 +908,15 @@ Where the original reads or writes outside its defined data, the outcome can sti
   original: `R133+0x169E` (1971:030E, matched)  
   divergence: the loops over the cities and the location writes are bounded by the location list here; the C indexes the 92 cities and locations[location-now ± k] without a check.  
   deterministic: **n/a** (checked against the original); action: **document** - The C loops local-in-si<0x5c over the 92 cities (always valid) and writes locations[location-now], [location-now+1] and [location-now-4] (+0x10C2/+0x10AE are locations[+1]/[-4]). In the shipped DARKLAND.LOC the last-castle sites are 189 Teufelstein, 190 Tafelfichte, 191 Hochkoenig (icon 0x17, arrival 0x158), 192 SeeWinkel, 193 Vogelsberg (icon 4 elsewhere), and the castle only ever moves to location-now+1 or location-now-4 among them, so every index stays inside the 414-entry table and the C# bounds never fire. Equivalent to the original; document only.
-- **D-8a7471** `undefined-memory` - `src/Darklands.Cards/Scripts/S133/BaphometsPlagues.cs:112` `BaphometsPlagues.AcceptTheGift`  
+- **D-8a7471** `undefined-memory` - `src/Darklands.Cards/Scripts/S133/BaphometsPlagues.cs:116` `BaphometsPlagues.AcceptTheGift`  
   original: `R133+0x169E` (1971:030E, matched)  
   divergence: the C calls place-standing-adjust(local-in-si, 50, 50) even when no city was found (local-in-si = −1), on the record before the location table (and with its random draws); the C# skips it then.  
   deterministic: **n/a** (checked against the original); action: **document** - closest-city(party-map-column) returns -1 only if no city is found with distance < 9999 over the 92 cities (draft R030: best=-1, min=9999), which cannot happen on the shipped map (coordinates are below ~1000); the C even has the location-now=0x22 fallback for it. If it did, place-standing-adjust(-1,..) would index locations[-1] (NULL pointer, interrupt table) with its random draws, which is not a modelled state. Unreachable.
-- **D-c68b70** `undefined-memory` - `src/Darklands.Cards/Scripts/S133/BaphometsPlagues.cs:134` `BaphometsPlagues.Refuse`  
+- **D-c68b70** `undefined-memory` - `src/Darklands.Cards/Scripts/S133/BaphometsPlagues.cs:138` `BaphometsPlagues.Refuse`  
   original: `R133+0x186C` (1971:04DC, matched)  
   divergence: as in AcceptTheGift, the C adjusts "city −1" (outside the table, drawing randoms) when no city was found; the C# skips it.  
   deterministic: **n/a** (checked against the original); action: **document** - closest-city(party-map-column) returns -1 only if no city is found with distance < 9999 over the 92 cities (draft R030: best=-1, min=9999), which cannot happen on the shipped map (coordinates are below ~1000); the C even has the location-now=0x22 fallback for it. If it did, place-standing-adjust(-1,..) would index locations[-1] (NULL pointer, interrupt table) with its random draws, which is not a modelled state. Unreachable. Same in the Refuse branch (R133 seg 1971:216-).
-- **D-1f2e76** `undefined-memory` - `src/Darklands.Cards/Scripts/S133/BaphometsPlagues.cs:192` `BaphometsPlagues.Place`  
+- **D-1f2e76** `undefined-memory` - `src/Darklands.Cards/Scripts/S133/BaphometsPlagues.cs:200` `BaphometsPlagues.Place`  
   original: `R133+0x169E` (1971:030E, matched)  
   divergence: a bounds guard the C does not have (it would read/write outside the location table).  
   deterministic: **n/a** (checked against the original); action: **document** - The C# Place() guard covers locations[location-now], [location-now+1] and [location-now-4] of the Baphomet card, which runs only at one of the five last-castle sites 189..193 (LOC data: indices 185..194 are all valid), so the guard never fires and the C# equals the original. Document only.
