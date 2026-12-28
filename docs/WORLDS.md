@@ -79,6 +79,16 @@ Strength lost). `stone` says what became of it: 1 broken by the party, 2 the com
 The holy wood of Rambynas is a landmark in the Order's route reports, and Ragnit was rebuilt from 1397 to 1409. That visitors had to come clean, the gold, the healing water and the
 harm to those who broke the stone (a miller did, in 1811) are later records and tales. The commander's plan, the weaver and every scene are invented.
 
+**The Ashes of Algirdas** begins with a blackened sword in the market of Vilnius (by day, for any party, until the end of 1429), with a priest in the church district (for a friend of the
+Church, once Jerome has paid) or with Vytautas's clerk in the fortress (for a go-between who has been back to Kernave). An old groom at Maisiagala knows which nights men dig in the grove
+of Kukaveitis; without him they come one night in two. The trail leads to Master Albrecht, who is building a church in the Potters' Quarter of Vilnius. The party may expose him before
+Vytautas, take a share, bury the goods again with the groom, or give them to Vytautas, who may then pay for the roof. After 40 days the digging ends by itself. Whoever keeps something from
+the grove, or has sold the sword, is visited on the road three times, a week apart. The sword can be laid back in the grove, or given to the visitor. `ashes` says how it ended: 1 exposed,
+2 a share, 3 buried, 4 given to Vytautas, 5 none of these.
+
+That eighteen horses were burned with Algirdas in 1377 is in Hermann of Wartberge's chronicle, and Dlugosz, about a century later, names the grove. The digging, Albrecht and his church, the
+groom, the sword and the rider are invented.
+
 Medeina is a goddess named in the 13th century (the Hypatian Chronicle, on King Mindaugas), and a wood near Kernave still has the name
 Gojus, "the grove". The keeper, the rite and the numbers are ours.
 

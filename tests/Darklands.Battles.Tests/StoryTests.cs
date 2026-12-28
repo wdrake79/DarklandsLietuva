@@ -419,7 +419,7 @@ public sealed partial class StoryTests
         Assert.Equal((1, 1, 0L), (game.Carried(Wax), game.Carried(Amber), s.Party.Purse.TotalPfennigs));
 
         var lines = new ModAttachments(game.Mods.Attachments, new CardContext(s, game.World, new Choices()));
-        Assert.Equal(2, lines.At(0x15)!.Count);
+        Assert.Equal(3, lines.At(0x15)!.Count);
         s.CurrentLocation = Vilnius + 1;
         Assert.Null(lines.At(0x15));
         (s.CurrentLocation, s.Worlds.Current) = (Vilnius, WorldTravel.Home);
@@ -437,11 +437,11 @@ public sealed partial class StoryTests
             member[Skill.Healing] = leg.Length > 0 ? 30 : 29;
         }
         s.CurrentLocation = Vilnius;
-        Assert.Equal([367, 368], Offered(game, 0x15));
+        Assert.Equal([367, 368, 381], Offered(game, 0x15));
         Assert.Empty(Offered(game, 0x1B));
         game.Play(368, 0, castDown ? [0] : [0, 0]);
         Assert.Equal(1, Value(game, "stage"));
-        Assert.Equal([367], Offered(game, 0x15));
+        Assert.Equal([367, 381], Offered(game, 0x15));
 
         s.CurrentLocation = Lithuania.NumberOf("maisiagala")!.Value;
         Assert.Equal([369], Offered(game, 0x85));
@@ -458,7 +458,7 @@ public sealed partial class StoryTests
     // the story's lines on one of the game's menus, by their cards' numbers
     private static List<int> Offered(Journey game, int menu) =>
         [.. (new ModAttachments(game.Mods.Attachments, new CardContext(game.State, game.World, new Choices())).At(menu) ?? [])
-            .Select(l => Enumerable.Range(366, 20).First(n => game.Mods.Cards.NumberOf("old-faith", n) == l.Card))];
+            .Select(l => Enumerable.Range(366, 30).First(n => game.Mods.Cards.NumberOf("old-faith", n) == l.Card))];
 
     // the card the story brings by itself now, or none
     private static bool AxesDue(Journey game) => new ModEvents(game.Mods.Events, new CardContext(game.State, game.World, new Choices())).OnTheRoad() is not null;
@@ -536,7 +536,8 @@ public sealed partial class StoryTests
             game.Play(370, 0);
             Assert.Equal(5 * 240, s.Party.Purse.TotalPfennigs - purse);
             Assert.True(game.Leader[Skill.Virtue] > virtue);
-            Assert.Empty(Offered(game, 0x13));
+            // Jerome is gone, and a priest has asked for the party
+            Assert.Equal([382], Offered(game, 0x13));
         }
 
         var turned = OakDown();
@@ -1010,6 +1011,263 @@ public sealed partial class StoryTests
         late.State.CurrentLocation = Ragnit;
         late.State.Date = late.State.Date with { Year = 1410, Hour = 10 };
         Assert.Empty(Offered(late, 0xF2));
+    }
+
+    private static readonly int Kukaveitis = Lithuania.NumberOf("kukaveitis")!.Value, Maisiagala = Lithuania.NumberOf("maisiagala")!.Value;
+
+    private const string BlackSword = "old-faith:sword";
+
+    private static string? AshesEntry(Journey game) => ModStates.Of(game.State, "old-faith").Quests.GetValueOrDefault("ashes")?.Entry;
+
+    private static int Swords(Journey game) => Enumerable.Range(0, 5).Sum(m => game.State.Party.OccupiedSlot(m) is null ? 0 : Inventory.Count(game.State, m, game.Code("item", BlackSword)));
+
+    // the sword is bought in Vilnius, the groom is won, and the diggers have been met: followed (0), talked to (1) or neither (none)
+    private static Journey Diggers(int path = 0, int? way = 1)
+    {
+        var game = new Journey();
+        var s = game.State;
+        game.Told.Write("path", null, path, null);
+        s.Party.Purse = Core.Economy.Money.From(20, 0, 0);
+        s.Date = s.Date with { Hour = 10 };
+        s.CurrentLocation = Vilnius;
+        Assert.Contains(381, Offered(game, 0x15));
+        s.PreviousCard = 0x15;
+        Assert.Equal(0x15, game.Play(381, 0, 1));
+        Assert.Equal(("market", 1, 18 * 240L), (AshesEntry(game), Swords(game), s.Party.Purse.TotalPfennigs));
+        Assert.DoesNotContain(381, Offered(game, 0x15));
+        s.CurrentLocation = Maisiagala;
+        Assert.Contains(384, Offered(game, 0x85));
+        game.Play(384, 0, path == 1 ? [] : [0]);
+        Assert.Equal(1, Value(game, "groom"));
+        s.CurrentLocation = Kukaveitis;
+        Assert.Equal(game.Mods.Cards.NumberOf("old-faith", 385), Arrival(game, Kukaveitis));
+        if (way is { } chosen)
+        {
+            Assert.Equal(12, game.Play(385, 0, 0, chosen));
+            Assert.Equal((1, chosen, "door"), (Value(game, "led"), Value(game, "witness"), AshesEntry(game)));
+            s.CurrentLocation = Vilnius;
+            s.Date = s.Date with { Hour = 10 };
+            Assert.Contains(386, Offered(game, 0x23));
+            Assert.Equal([387], Offered(game, 0x1B));
+        }
+        return game;
+    }
+
+    [Theory]
+    [InlineData(2, 382, 0x13, "priest")]
+    [InlineData(3, 383, 0x1B, "clerk")]
+    public void The_paths_have_their_own_ways_to_the_grove(int path, int card, int menu, string entry)
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        var game = new Journey();
+        var s = game.State;
+        (s.CurrentLocation, s.Date) = (Vilnius, s.Date with { Hour = 10 });
+        Assert.DoesNotContain(card, Offered(game, menu));
+        game.Told.Write("path", null, path, null);
+        // not before the women's quest is wound up: Jerome has paid, or the keeper has been seen again
+        Assert.DoesNotContain(card, Offered(game, menu));
+        game.Told.Write(path == 2 ? "paid" : "thanked", null, 1, null);
+        Assert.Contains(card, Offered(game, menu));
+        game.Play(card, 0, 0);
+        Assert.Equal((entry, 1, 1), (AshesEntry(game), Value(game, "sword"), Swords(game)));
+        Assert.DoesNotContain(card, Offered(game, menu));
+        Assert.DoesNotContain(381, Offered(game, 0x15));
+        // the groom does not speak of the Grand Duke to one who stood by the axes
+        s.CurrentLocation = Maisiagala;
+        var screen = new Choices(2);
+        game.Play(384, 0, screen);
+        Assert.Equal(path == 2 ? OptionState.Hidden : OptionState.Enabled, screen.Offered[1]);
+    }
+
+    [Fact]
+    public void The_grove_is_the_games_own_altar_before_the_quest_and_the_groom_knows_the_nights()
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        Assert.Null(Arrival(new Journey(), Kukaveitis));
+        var game = Diggers(path: 1, way: null);
+        Assert.Equal(Altar, game.Play(385, 0, 1));
+        // without the groom they may not come
+        game.Told.Write("groom", null, 0, null);
+        Assert.Equal(12, game.Play(385, 99, 0));
+        Assert.Equal((0, 5), (Value(game, "led"), game.State.Date.Hour));
+        // heard, they stay away for three days
+        game.Told.Write("groom", null, 1, null);
+        game.Play(385, 99, 0, 0);
+        Assert.Equal((0, 1), (Value(game, "led"), Value(game, "scared")));
+    }
+
+    [Theory]
+    [InlineData(0, 0, 30, false)]
+    [InlineData(0, 1, 30, true)]
+    [InlineData(2, 0, 30, true)]
+    public void Albrecht_is_exposed_sooner_with_a_word_to_go_with_the_sword(int path, int way, int roll, bool exposed)
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        var game = Diggers(path, way);
+        foreach (var member in game.State.Party.Slots)
+        {
+            (member[Attribute.Charisma], member[Skill.SpeakCommon]) = (20, 20);
+        }
+        game.Play(387, roll, 0, way == 1 || path == 2 ? 1 : 0);
+        Assert.Equal((exposed ? 1 : 0, exposed ? 0 : 1, exposed ? 0 : 1), (Value(game, "ashes"), Swords(game), Value(game, "dukeTired")));
+        Assert.Equal(exposed ? "exposed" : "door", AshesEntry(game));
+        Core.Rules.TimePassage.AdvanceDays(game.State, 41);
+        Assert.Equal(!exposed, AxesDue(game));
+    }
+
+    [Fact]
+    public void Who_takes_a_share_is_visited_three_times()
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        var game = Diggers();
+        var s = game.State;
+        var virtue = game.Leader[Skill.Virtue];
+        var purse = s.Party.Purse.TotalPfennigs;
+        game.Play(386, 0, 0);
+        Assert.Equal((2, "share", 8 * 240L, 2), (Value(game, "ashes"), AshesEntry(game), s.Party.Purse.TotalPfennigs - purse, Swords(game)));
+        Assert.Equal(Math.Max(0, virtue - 2), game.Leader[Skill.Virtue]);
+
+        // sold or thrown away: he comes all the same
+        for (var member = 0; member < 4; member++)
+        {
+            while (Inventory.Count(s, member, game.Code("item", BlackSword)) > 0)
+            {
+                Inventory.Take(s, member, game.Code("item", BlackSword));
+            }
+        }
+        Assert.Equal(0, Swords(game));
+        for (var night = 0; night < 3; night++)
+        {
+            Assert.False(AxesDue(game));
+            Core.Rules.TimePassage.AdvanceDays(s, 7);
+            Assert.True(AxesDue(game));
+            foreach (var member in s.Party.Slots)
+            {
+                (member[Attribute.Strength], member[Attribute.Endurance]) = (20, 20);
+            }
+            var screen = new Choices(2);
+            game.Play(388, 0, screen);
+            Assert.Equal((night == 2 ? 16 : 20, night == 0 ? 20 : 14), (game.Leader[Attribute.Strength], game.Leader[Attribute.Endurance]));
+            if (night == 2)
+            {
+                Assert.Equal([OptionState.Hidden, OptionState.Hidden, OptionState.Enabled], screen.Offered);
+            }
+        }
+        Assert.Equal((0, 0), (Value(game, "keeps"), Value(game, "nights")));
+        Core.Rules.TimePassage.AdvanceDays(s, 30);
+        Assert.False(AxesDue(game));
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void The_sword_given_back_ends_it(bool atTheGrove)
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        var game = Diggers();
+        var s = game.State;
+        game.Play(386, 0, 0);
+        Inventory.Take(s, s.Party.LeaderIndex, game.Code("item", BlackSword));
+        if (atTheGrove)
+        {
+            s.CurrentLocation = Kukaveitis;
+            Assert.Equal(12, game.Play(385, 0, 0));
+        }
+        else
+        {
+            game.Told.Write("nights", null, 2, null);
+            game.Play(388, 0, 1);
+        }
+        Assert.Equal((0, 0, 0), (Value(game, "keeps"), Value(game, "nights"), Swords(game)));
+        Core.Rules.TimePassage.AdvanceDays(s, 30);
+        Assert.False(AxesDue(game));
+    }
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    public void What_lay_in_the_cellar_goes_back_into_the_ground(int way)
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        var game = Diggers();
+        var s = game.State;
+        Assert.Equal(way == 1 ? 0x15 : 10, game.Play(386, 0, way));
+        Assert.Equal((1, "goods"), (Value(game, "goods"), AshesEntry(game)));
+        // Albrecht's cellar is empty now, and the grove wants more than the sword
+        var empty = new Choices();
+        game.Play(386, 0, empty);
+        Assert.Equal(0, empty.Taken);
+        s.CurrentLocation = Maisiagala;
+        var before = game.Standing;
+        game.Play(384, 0, 0);
+        Assert.Equal((3, before + 6, "buried", 0, 0), (Value(game, "ashes"), game.Standing, AshesEntry(game), Swords(game), Value(game, "keeps")));
+        Core.Rules.TimePassage.AdvanceDays(s, 60);
+        Assert.False(AxesDue(game));
+        var after = new Choices();
+        game.Play(384, 0, after);
+        Assert.Equal(0, after.Taken);
+    }
+
+    [Theory]
+    [InlineData(0, 45, 0)]
+    [InlineData(3, 45, 1)]
+    public void Vytautas_is_given_the_goods_and_may_pay_for_the_roof(int path, int roll, int roof)
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        var game = Diggers(path);
+        var s = game.State;
+        game.Leader[Attribute.Charisma] = 15;
+        game.Play(386, 0, 1);
+        var purse = s.Party.Purse.TotalPfennigs;
+        game.Play(387, roll, 1, path == 3 ? 0 : 1);
+        Assert.Equal((4, roof, 5 * 240L, "given"), (Value(game, "ashes"), Value(game, "roof"), s.Party.Purse.TotalPfennigs - purse, AshesEntry(game)));
+        Assert.Equal((0, 0), (Swords(game), Value(game, "keeps")));
+        Assert.Empty(Offered(game, 0x1B));
+        Assert.Contains(386, Offered(game, 0x23));
+    }
+
+    [Fact]
+    public void Goods_that_are_kept_are_fetched_and_a_quest_left_alone_ends_in_forty_days()
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        var kept = Diggers();
+        kept.Play(386, 0, 1);
+        kept.Told.Write("nights", null, 2, null);
+        kept.Play(388, 0, 0);
+        Assert.Equal((5, 0, "taken"), (Value(kept, "ashes"), Value(kept, "goods"), AshesEntry(kept)));
+
+        var left = Diggers();
+        Core.Rules.TimePassage.AdvanceDays(left.State, 40);
+        Assert.True(AxesDue(left));
+        left.Play(389, 0);
+        Assert.Equal((5, 1, "late"), (Value(left, "ashes"), Value(left, "keeps"), AshesEntry(left)));
+        Assert.False(AxesDue(left));
+        Core.Rules.TimePassage.AdvanceDays(left.State, 7);
+        Assert.True(AxesDue(left));
     }
 
     // a story marks a game only once the party has met it: before that the files are those of a game without stories

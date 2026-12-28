@@ -5,5 +5,11 @@
   // from the shore of Samogitia; a piece is worth ten groschen
   "old-faith:amber": { "kind": "trinket", "name": "Piece of amber", "shortName": "Amber", "value": 120 },
   // out of the stone at Rambynas; whoever carries it is the one the wound opens for
-  "old-faith:splinter": { "kind": "trinket", "name": "Splinter of stone", "shortName": "Splinter", "value": 1 }
+  "old-faith:splinter": { "kind": "trinket", "name": "Splinter of stone", "shortName": "Splinter", "value": 1 },
+  // burned with Algirdas in 1377, and still sharp. The numbers are ours
+  "old-faith:sword": {
+    "kind": "weapon", "category": "edged", "name": "Blackened sword", "shortName": "Blk. sword", "value": 300, "weight": 3,
+    "hands": 1, "blowTime": 45, "damage": 9, "penetration": 4, "leastSkill": 20, "leastStrength": 16, "fullStrength": 30,
+    "animation": "item:9"
+  }
 }
