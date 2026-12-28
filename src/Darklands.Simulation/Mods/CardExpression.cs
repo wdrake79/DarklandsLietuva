@@ -457,6 +457,7 @@ public sealed class CardExpression
             "lore" => Int(c => c.PartyLoreLevel()),
             // the game's own place values, read-only (the user's choice, 2026-12-12): only in a city, else 0 or no
             "inCity" => Bool(c => c.State.InCity),
+            "companion" => Bool(c => CardAction.JoinParty.Find(c.State) != -1),
             "citySize" => Int(c => c.State.InCity ? LocationRules.Query(c.State, c.State.CurrentLocation, PlaceQuery.CitySize) : 0),
             "festival" => Bool(c => c.State.InCity && LocationRules.Query(c.State, c.State.CurrentLocation, PlaceQuery.Festival) != 0),
             "true" => Bool(_ => true),
@@ -470,7 +471,7 @@ public sealed class CardExpression
         private static readonly string[] Names =
         [
             "size", "fame", "money", "hour", "day", "month", "year", "night", "difficulty", "reputation", "standingBand", "today", "lore",
-            "inCity", "citySize", "festival", "true", "false", "state.<name>", "quest.<id>.<active|done|...>",
+            "inCity", "companion", "citySize", "festival", "true", "false", "state.<name>", "quest.<id>.<active|done|...>",
         ];
 
         private static readonly string[] Functions =

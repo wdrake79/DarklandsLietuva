@@ -186,7 +186,7 @@ public sealed record CardPlace(int Index)
 /// </remarks>
 public abstract partial record CardAction
 {
-    /// <summary>Does it. False when an item found no member with room (a page's or an option's <c>ifNoRoom</c> then leads on).</summary>
+    /// <summary>Does it. False when an item found no member with room, or a companion no place (a page's or an option's <c>ifNoRoom</c> then leads on).</summary>
     public abstract bool Apply(CardContext c);
 
     /// <summary>Money in pfennigs: given (positive) or paid (negative; a party with less pays what it has).</summary>
@@ -345,6 +345,45 @@ public abstract partial record CardAction
             foreach (var member in To.Members(c))
             {
                 SaintBook.Help(c.State, member, Saint);
+            }
+            return true;
+        }
+    }
+
+    /// <summary>
+    /// <c>joinParty</c>: someone joins the party as the game's own hirelings do (<see cref="Core.Rules.PartyRules.AddMember"/>), for
+    /// <paramref name="Stay"/>. False when all five places are taken (<c>ifNoRoom</c> then leads on).
+    /// </summary>
+    public sealed record JoinParty(string Name, string ShortName, int Stay) : CardAction
+    {
+        /// <summary>The term's value in the game's events: none of the game's own cards uses it (theirs are 7 and 9).</summary>
+        public const int Term = 40;
+
+        public override bool Apply(CardContext c) => c.AddMember(Name, ShortName, "F01", Stay, Term) != -1;
+
+        /// <summary>The first member of the party who joined by a mod's card, or -1.</summary>
+        public static int Find(GameState s)
+        {
+            for (var i = s.Events.Next(Core.Events.EventKinds.MemberTerm, 0); i != -1; i = s.Events.Next(Core.Events.EventKinds.MemberTerm, i + 1))
+            {
+                if (s.Events[i] is { Value: Term } e && s.Party.OccupiedSlot(e.Type) is { } member && member.Status != Core.Characters.CharacterStatus.Dead)
+                {
+                    return e.Type;
+                }
+            }
+            return -1;
+        }
+    }
+
+    /// <summary><c>leaveParty</c>: whoever joined by a mod's card goes, now and with what they carry; the card says the words.</summary>
+    public sealed record LeaveParty : CardAction
+    {
+        public override bool Apply(CardContext c)
+        {
+            while (JoinParty.Find(c.State) is var member and not -1)
+            {
+                c.DeleteMember(member);
+                c.State.HirelingCount = c.State.Events.Count(Core.Events.EventKinds.MemberTerm);
             }
             return true;
         }

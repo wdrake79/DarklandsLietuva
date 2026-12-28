@@ -62,6 +62,13 @@ the Church, 3 a go-between; `fate` says what became of the grove. Later quests r
 Jerome's preaching, the sacred oak, the man who cut his own leg, the women's complaint and Vytautas's answer are in Jerome's own account, told years
 later to Enea Silvio Piccolomini. When it happened is disputed. The places, the bargain, the axes and the words are invented.
 
+**The Smith and the Stolen Sun** can be begun in December and January, at a forge in the crafts quarter of Kaunas or at the cold forge of Betygala. A robber knight
+at Raven's Rest has taken the great hammer that, people say, once freed the sun. The party may storm the castle, buy the hammer, forge a false one in Kaunas or say that it was
+only iron. **Mantas of Betygala** joins a party of four or fewer for the castle and goes home when the quest ends: the first [companion](MODS.md#a-companion) a card of
+ours brings. The sun comes back whatever the party does, 45 days after the quest began at the latest. Raven's Rest stands empty for 30 days after it is stormed.
+
+The people who honoured a great iron hammer, and their story of the king, the tower and the sun, are also in Jerome's account. The robbery, the smiths and Mantas are invented.
+
 Medeina is a goddess named in the 13th century (the Hypatian Chronicle, on King Mindaugas), and a wood near Kernave still has the name
 Gojus, "the grove". The keeper, the rite and the numbers are ours.
 

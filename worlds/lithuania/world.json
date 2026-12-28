@@ -290,7 +290,7 @@
     {"name": "Taurage", "kind": "village", "x": 73, "y": 245},
     {"name": "Kaltinenai", "kind": "village", "x": 76, "y": 206},
     {"name": "Ariogala", "kind": "village", "x": 100, "y": 242},
-    {"name": "Betygala", "kind": "village", "x": 97, "y": 230},
+    {"name": "Betygala", "kind": "village", "x": 97, "y": 230, "id": "betygala"},
     {"name": "Vilkija", "kind": "village", "x": 102, "y": 267},
     {"name": "Seta", "kind": "village", "x": 117, "y": 241},
     {"name": "Krekenava", "kind": "village", "x": 114, "y": 207},
