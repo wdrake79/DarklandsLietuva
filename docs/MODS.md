@@ -346,8 +346,8 @@ stand close together. You write nothing for it.
   cannot be chosen; when an item or saint test fails the line is left out. At least one option of a page has no `if`.
 * `do` (optional): what choosing it does. A text page can have a `do` too.
 * `next`: where it leads.
-* `ifNoRoom` (optional, with a `giveItem`): where it leads instead when an item it gives found no member with room
-  ([Items and saints](#items-and-saints)). A text page with a `giveItem` in its `do` may have one too.
+* `ifNoRoom` (optional, with a `giveItem` or a `joinParty`): where it leads instead when an item it gives found no member with
+  room ([Items and saints](#items-and-saints)), or a companion found all five places taken ([A companion](#a-companion)). A text page with a `giveItem` in its `do` may have one too.
 * `test` and `otherwise` (optional, together): a skill or attribute test made when the option is chosen, after its `do`
   ([Skill tests](#skill-tests)): `next` when it passes, `otherwise` when it fails. Shift over the line shows its chance.
 
@@ -363,6 +363,7 @@ stand close together. You write nothing for it.
 | `addSkill`, `addAttribute`, `practice`, `injure`, `heal`, `days`, `until` | a change to the members or the time ([Skills, wounds and time](#skills-wounds-and-time)); one in a `do` object |
 | `reputation`, `fame` | the party's standing at a place or its fame ([Standing and fame](#standing-and-fame)); one in a `do` object |
 | `set`, `clear` | a value of the mod's own state ([Mod state](#mod-state)); one in a `do` object |
+| `joinParty`, `leaveParty` | someone joins the party for a time, or leaves it ([A companion](#a-companion)); one in a `do` object |
 | `rejoin`, `dropAway` | after a battle, the members who left the field come back, or are lost ([Battles](#battles)); `true`, one in a `do` object |
 | `startQuest`, `journal`, `endQuest`, `payReward` | a quest of the mod starts, moves its journal on, ends, or pays its reward ([Quests](#quests)); one in a `do` object |
 | `later`, `cancelLater` | a card of the mod comes by itself some days from now, or no longer comes ([Events on a date](#events-on-a-date)); one in a `do` object |
@@ -442,6 +443,22 @@ page of a new card (its `savesAs`).
 **In the Workshop.** An enemy type's page (its tab *In the mod's cards*) lists the battles of the open project's cards that fight it, each
 with its field, groups and results and a *Play card* button that starts the card at a city (a scenario, as for a try of
 the type).
+
+### A companion
+
+The game's own cards let someone join the party for a time: a village's headman, a merchant's man. A mod's card can do the same.
+
+| in `do` | example | |
+|---|---|---|
+| `joinParty` | `{ "joinParty": "Mantas of Betygala", "shortName": "Mantas", "for": { "days": 60 } }` | the named one joins for that time (needed: 1 to 365 days, or hours). `shortName` (10 letters at most) is left out for the name's first ten; plain letters without accents |
+| `leaveParty` | `{ "leaveParty": true }` | whoever joined by a mod's card leaves now, with what they carry. Say good-bye in the page's words |
+
+* **The game's own rule.** The companion is the game's hireling: the same man of 25, good with a blade and a pole arm, with the same
+  attributes, skills, weapons and armour each time, whatever the name. The player leads them in battle, and may send them away at an inn.
+* **Five places.** A party of five has no room: nobody joins, and `ifNoRoom` leads on instead of `next`.
+* **When the time is up** the game's own card of leave-taking comes at the next way out to the map.
+* **Is there one?** The expression `companion` says yes while someone who joined by a mod's card is alive and in the party.
+* **Saved games.** All of it is in the `.SAV`, as with the game's own hirelings: without the mod the companion stays until the time is up.
 
 ### Dungeons
 
@@ -989,6 +1006,7 @@ and the world through the game's own rules, and changes nothing: it draws no ran
 | `at(city:12)`, `at(place:128)` | the party is at that city (`city:0` to `city:91`) or at that village or other place (`place:0` to `place:413`): yes or no. On the road, the nearest city counts, as for `$PlaceName`. On a menu line's `if` it makes the line show in that place only |
 | `world(lithuania)`, `at(lithuania:kernave)` | the party is on that map of ours, or at that place there ([WORLDS.md](WORLDS.md#stories)): yes or no; `world(home)` is the game's own map |
 | `inCity`, `citySize`, `festival`, `hasBuilding(Cathedral)` | the party is in a city (yes or no); its size as the game's city record holds it (the Workshop's Cities, Size), its festival is within 14 days, it has the building (`Fortress`, `Docks`, `Slums`, `Mint`, `TownHall`, `Barracks`, `University`, `Monastery`, `Cathedral`, `Pawnshop`); outside a city 0 or no |
+| `companion` | someone who [joined by a mod's card](#a-companion) is alive and in the party: yes or no |
 | `today` | the day, as a whole number that grows by 1 each day (for a date: `today - state.lastVisit >= 7`) |
 | `state.visits`, `state.blessed(city:7)` | a value of the mod's own state ([Mod state](#mod-state)) |
 | `quest.pilgrimage.active`, `.started`, `.done`, `.failed`, `.expired`; `quest.pilgrimage.daysLeft` | where a quest of the mod stands (yes or no), and the days left before its deadline ([Quests](#quests)) |

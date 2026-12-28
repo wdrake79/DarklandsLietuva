@@ -148,6 +148,8 @@ internal static class CardPhrases
         ["cancelLater"] = [],
         ["cityState"] = ["at", "for"],
         ["endCityState"] = ["at"],
+        ["joinParty"] = ["shortName", "for"],
+        ["leaveParty"] = [],
     };
 
     /// <summary>The group of the effects that change a city for a time.</summary>
@@ -172,6 +174,8 @@ internal static class CardPhrases
         ("The members", "practice", "Practise a skill"),
         ("The members", "injure", "Wound a member"),
         ("The members", "heal", "Heal a member"),
+        ("The members", "joinParty", "Someone joins the party for a time"),
+        ("The members", "leaveParty", "Whoever joined by a card leaves"),
         ("Saints and formulas", "teachSaint", "Teach a saint"),
         ("Saints and formulas", "saintHelps", "Give a saint's help, without a prayer"),
         ("Saints and formulas", "teachFormula", "Teach a formula"),
@@ -325,6 +329,10 @@ internal static class CardPhrases
                 return [W("The state"), Pick("endCityState", names.CityStates), W("ends"), .. StatePlaces(o, names)];
             case "rejoin":
                 return [W("The members who left the field come back")];
+            case "joinParty":
+                return [W($"{Str(o["joinParty"])} joins the party (the name is in All fields)"), .. ForPieces(o, "for no time given")];
+            case "leaveParty":
+                return [W("Whoever joined by a card leaves the party, with what they carry")];
             case "dropAway":
                 return [W("The members who left the field are lost for good")];
             default:
@@ -779,6 +787,8 @@ internal static class CardPhrases
             "endCityState" when names.CityStates.Count > 0 => new JsonObject { ["endCityState"] = names.CityStates[0].Value },
             "rejoin" => new JsonObject { ["rejoin"] = true },
             "dropAway" => new JsonObject { ["dropAway"] = true },
+            "joinParty" => new JsonObject { ["joinParty"] = "Companion", ["for"] = new JsonObject { ["days"] = 30 } },
+            "leaveParty" => new JsonObject { ["leaveParty"] = true },
             _ => null,
         };
         if (added is null)
@@ -856,12 +866,12 @@ internal static class CardPhrases
     }
 
     /// <summary>
-    /// Whether a <c>do</c> gives an item the party may have no room for: a <c>giveItem</c>, or a <c>payReward</c> whose quest
+    /// Whether a <c>do</c> gives what the party may have no room for: a <c>giveItem</c>, a companion (<c>joinParty</c>), or a <c>payReward</c> whose quest
     /// promises an item. Only then may its page or choice have an <c>ifNoRoom</c> (docs/MODS.md "Items and saints").
     /// </summary>
     public static bool GivesItem(JsonNode? effects, IReadOnlyList<QuestName>? quests) =>
         (effects switch { JsonArray list => list.OfType<JsonObject>(), JsonObject one => [one], _ => [] })
-        .Any(o => o.ContainsKey("giveItem") || Str(o["payReward"]) is { } paid && quests?.Any(q => q.Id == paid && q.RewardHasItem) == true);
+        .Any(o => o.ContainsKey("giveItem") || o.ContainsKey("joinParty") || Str(o["payReward"]) is { } paid && quests?.Any(q => q.Id == paid && q.RewardHasItem) == true);
 
     // a "do" as mod.json writes it: none, one object, or a list
     private static JsonNode? Pack(List<JsonObject> objects) => objects.Count switch

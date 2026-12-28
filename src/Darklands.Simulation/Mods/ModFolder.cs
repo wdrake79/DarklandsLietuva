@@ -1093,7 +1093,7 @@ public sealed partial class ModFolder
             }
             if (!gives)
             {
-                Problems.Add($"{_where}: {where}: \"ifNoRoom\" goes with a \"giveItem\" in its \"do\", or a \"payReward\" whose quest promises an item");
+                Problems.Add($"{_where}: {where}: \"ifNoRoom\" goes with a \"giveItem\" in its \"do\", a \"payReward\" whose quest promises an item, or a \"joinParty\"");
                 return false;
             }
             target = ReadTarget(holder, "ifNoRoom", where, overrides);
@@ -1713,6 +1713,8 @@ public sealed partial class ModFolder
             ["cancelLater"] = [],
             ["cityState"] = ["at", "for"],
             ["endCityState"] = ["at"],
+            ["joinParty"] = ["shortName", "for"],
+            ["leaveParty"] = [],
         };
 
         /// <summary>The longest a card may pass in days.</summary>
@@ -1982,6 +1984,11 @@ public sealed partial class ModFolder
                     return value.ValueKind == JsonValueKind.True
                         ? key == "rejoin" ? new CardAction.Rejoin() : new CardAction.DropAway()
                         : Fail<CardAction>($"{at} must be true");
+                // someone joins the party for a time, or leaves it (docs/MODS.md "A companion")
+                case "joinParty":
+                    return ReadJoin(effects, value, where, at);
+                case "leaveParty":
+                    return value.ValueKind == JsonValueKind.True ? new CardAction.LeaveParty() : Fail<CardAction>($"{at} must be true");
                 default:
                     return TryReadInt(value, out var size) && size is >= -4 and <= 5 and not 0
                         ? new CardAction.Fame(size)
@@ -2032,7 +2039,13 @@ public sealed partial class ModFolder
             {
                 return null;
             }
-            int? hours = null;
+            return ReadFor(effects, where, out var hours) ? new CardAction.SetState(value, expression, place, hours) : null;
+        }
+
+        // the optional "for": { "days": N } or { "hours": N }, at most a year; false on a problem
+        private bool ReadFor(JsonElement effects, string where, out int? hours)
+        {
+            hours = null;
             if (effects.TryGetProperty("for", out var time))
             {
                 var days = time.ValueKind == JsonValueKind.Object && time.TryGetProperty("days", out var d) && TryReadInt(d, out var n) ? n * 24L : (long?)null;
@@ -2040,11 +2053,32 @@ public sealed partial class ModFolder
                 long? count = only == 1 ? days ?? (time.TryGetProperty("hours", out var h) && TryReadInt(h, out var m) ? m : null) : null;
                 if (count is not { } c || c < 1 || c > StateValue.MaxForHours)
                 {
-                    return Fail<CardAction>($"{where}: \"for\" must be {{ \"days\": N }} (1 to 365) or {{ \"hours\": N }} (1 to {StateValue.MaxForHours})");
+                    Problems.Add($"{_where}: {where}: \"for\" must be {{ \"days\": N }} (1 to 365) or {{ \"hours\": N }} (1 to {StateValue.MaxForHours})");
+                    return false;
                 }
                 hours = (int)c;
             }
-            return new CardAction.SetState(value, expression, place, hours);
+            return true;
+        }
+
+        // joinParty: a name of the game's letters, a short one (else the name's first ten letters) and a time
+        private CardAction? ReadJoin(JsonElement effects, JsonElement value, string where, string at)
+        {
+            var name = value.ValueKind == JsonValueKind.String ? value.GetString()! : "";
+            var shortName = !effects.TryGetProperty("shortName", out var s) ? name[..Math.Min(10, name.Length)]
+                : s.ValueKind == JsonValueKind.String ? s.GetString()! : "";
+            if (!Plain(name, 24) || !Plain(shortName, 10))
+            {
+                return Fail<CardAction>($"{at} needs a name of 1 to 24 plain letters, and \"shortName\", if given, one of 1 to 10");
+            }
+            if (!ReadFor(effects, where, out var hours))
+            {
+                return null;
+            }
+            return hours is { } time ? new CardAction.JoinParty(name, shortName, time)
+                : Fail<CardAction>($"{where}: \"joinParty\" needs \"for\", how long the companion stays: {{ \"days\": 30 }}");
+
+            static bool Plain(string text, int most) => text.Trim().Length > 0 && text.Length <= most && text.All(c => c is >= ' ' and <= '~');
         }
 
         /// <summary>

@@ -94,6 +94,19 @@ public sealed class StoryTests
         Assert.Contains(log, l => l.Contains(said.Replace("\\", "", StringComparison.Ordinal), StringComparison.Ordinal));
     }
 
+    [Theory]
+    [InlineData("\"joinParty\": \"Mantas\"", "needs \"for\"")]
+    [InlineData("\"joinParty\": \"\", \"for\": { \"days\": 3 }", "needs a name of 1 to 24 plain letters")]
+    [InlineData("\"joinParty\": \"Mantas\", \"shortName\": \"Mantas Mantas\", \"for\": { \"days\": 3 }", "one of 1 to 10")]
+    [InlineData("\"joinParty\": \"Mantas\", \"for\": { \"days\": 366 }", "\"for\" must be")]
+    [InlineData("\"leaveParty\": 1", "must be true")]
+    public void A_companion_that_cannot_join_is_refused(string action, string said)
+    {
+        var log = new List<string>();
+        Assert.Empty(Load("", log: log, page: $$"""{ "text": "a", "do": { {{action}} }, "next": 2 }""").Played);
+        Assert.Contains(log, l => l.Contains(said, StringComparison.Ordinal));
+    }
+
     [Fact]
     public void A_story_only_adds_and_a_mod_of_its_name_takes_its_place()
     {
@@ -576,6 +589,188 @@ public sealed class StoryTests
         Core.Rules.TimePassage.AdvanceDays(game.State, 14);
         game.Play(372, 0);
         Assert.Equal(2, Value(game, "fate"));
+    }
+
+    private static readonly int Betygala = Lithuania.NumberOf("betygala")!.Value, RavensRest = Lithuania.NumberOf("ravens-rest")!.Value;
+
+    // the quest of the hammer, begun at Betygala in January
+    private static Journey Winter()
+    {
+        var game = new Journey();
+        var s = game.State;
+        s.Date = s.Date with { Month = 0, Day = 10 };
+        s.Party.Purse = Core.Economy.Money.From(20, 0, 0);
+        s.CurrentLocation = Betygala;
+        Assert.Equal([374], Offered(game, 0x85));
+        game.Play(374, 0, GoOn);
+        return game;
+    }
+
+    // the options of the cold forge, by their number
+    private const int AskTheWay = 0, OldHammer = 1, NewHammer = 2, OnlyIron = 3, GoOn = 4;
+
+    private static string? Entry(Journey game) => ModStates.Of(game.State, "old-faith").Quests["sun"].Entry;
+
+    private static int Members(Journey game) => game.State.Party.Slots.Count(m => m.OccupiesSlot);
+
+    private static int? Arrival(Journey game, int place) => new ModArrivals(game.Mods.Arrivals, new CardContext(game.State, game.World, new Choices())).At(place);
+
+    [Fact]
+    public void The_hammer_is_asked_for_in_winter_only()
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        var game = new Journey();
+        var s = game.State;
+        foreach (var month in Enumerable.Range(0, 12))
+        {
+            s.Date = s.Date with { Month = (short)month };
+            s.CurrentLocation = Lithuania.NumberOf("kaunas")!.Value;
+            Assert.Equal(month is 0 or 11 ? [373] : [], Offered(game, 0x1A));
+            s.CurrentLocation = Betygala;
+            Assert.Equal(month is 0 or 11 ? [374] : [], Offered(game, 0x85));
+        }
+        Assert.Null(Arrival(game, RavensRest));
+    }
+
+    [Fact]
+    public void Mantas_fills_the_fifth_place_and_goes_home_when_the_hammer_does()
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        var game = Winter();
+        var s = game.State;
+        Assert.Equal(4, Members(game));
+        game.Play(374, 0, AskTheWay, 0, GoOn);
+        Assert.Equal((5, "Mantas"), (Members(game), s.Party.Slot(4).ShortName));
+        Assert.Equal(1, s.HirelingCount);
+        // he is asked once
+        var again = new Choices(GoOn);
+        game.Play(374, 0, again);
+        Assert.Equal(OptionState.Hidden, again.Offered[AskTheWay]);
+
+        // the castle is stormed: first left again, then won
+        Assert.NotNull(Arrival(game, RavensRest));
+        s.CurrentLocation = RavensRest;
+        Assert.Equal(-2, game.Play(375, 0, 0));
+        ModStates.Dungeon(s)!.Result = 2;
+        Assert.Equal(12, game.Play(375, 0));
+        Assert.Equal((0, "asked"), (Value(game, "hammer"), Entry(game)));
+        game.Play(375, 0, 0);
+        ModStates.Dungeon(s)!.Result = 0;
+        Assert.Equal(12, game.Play(375, 0));
+        Assert.Equal((1, 1, "have"), (Value(game, "hammer"), Value(game, "fallen"), Entry(game)));
+        Assert.Equal(12, game.Play(375, 0));
+
+        s.CurrentLocation = Betygala;
+        game.Play(374, 0, OldHammer);
+        Assert.Equal((4, 0, 6, "home"), (Members(game), s.HirelingCount, game.Standing, Entry(game)));
+        Assert.Equal(1, Inventory.Count(s, s.Party.LeaderIndex, 10));
+        Assert.False(s.Events.Started(EventKinds.MemberTerm) || s.Events.Started(EventKinds.MemberLeft));
+        Assert.Empty(Offered(game, 0x85));
+
+        // the castle is the game's own again after a month, and the sun comes back after two weeks
+        Assert.False(AxesDue(game));
+        Core.Rules.TimePassage.AdvanceDays(s, 14);
+        Assert.True(AxesDue(game));
+        game.Play(376, 0);
+        Assert.False(AxesDue(game));
+        Core.Rules.TimePassage.AdvanceDays(s, 17);
+        Assert.Null(Arrival(game, RavensRest));
+    }
+
+    [Fact]
+    public void A_party_of_five_has_no_place_for_Mantas()
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        var game = Winter();
+        PartyRules.AddMember(game.State, "Wolf Bauer", "Wolf", "F01", 100, 7);
+        var screen = new Choices(AskTheWay, 0, GoOn);
+        game.Play(374, 0, screen);
+        Assert.Equal((5, 3, 0), (Members(game), screen.Taken, Value(game, "mantas")));
+        // the game's own hireling is no companion of ours: he stays when the quest ends
+        game.Play(374, 0, OnlyIron, 0);
+        Assert.Equal((5, 3), (Members(game), Value(game, "sunEnd")));
+    }
+
+    [Theory]
+    [InlineData(0, 4)]
+    [InlineData(1, 2)]
+    public void The_hammer_can_be_bought(int option, int florins)
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        var game = Winter();
+        var s = game.State;
+        s.CurrentLocation = RavensRest;
+        Assert.Equal(147, game.Play(375, 0, 2));
+        var before = s.Party.Purse.TotalPfennigs;
+        Assert.Equal(12, game.Play(375, 0, 1, option));
+        Assert.Equal((florins * 240L, 1), (before - s.Party.Purse.TotalPfennigs, Value(game, "hammer")));
+        Assert.Null(Arrival(game, RavensRest));
+    }
+
+    [Fact]
+    public void A_false_hammer_is_forged_in_Kaunas()
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        var game = Winter();
+        var s = game.State;
+        s.CurrentLocation = Lithuania.NumberOf("kaunas")!.Value;
+        game.Play(373, 99, 0);
+        Assert.Equal(0, Value(game, "hammer"));
+        game.Play(373, 0, 0);
+        Assert.Equal((2, "forged", 18 * 240L), (Value(game, "hammer"), Entry(game), s.Party.Purse.TotalPfennigs));
+        Assert.Empty(Offered(game, 0x1A));
+        s.CurrentLocation = Betygala;
+        game.Play(374, 0, NewHammer);
+        Assert.Equal((2, 3, "false"), (Value(game, "sunEnd"), game.Standing, Entry(game)));
+    }
+
+    [Fact]
+    public void The_sun_comes_back_by_herself_and_Mantas_goes_home()
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        var game = Winter();
+        game.Play(374, 0, AskTheWay, 0, GoOn);
+        Core.Rules.TimePassage.AdvanceDays(game.State, 45);
+        Assert.True(AxesDue(game));
+        game.Play(376, 0);
+        Assert.Equal((4, "late"), (Members(game), Entry(game)));
+        Assert.Empty(Offered(game, 0x85));
+        Assert.Null(Arrival(game, RavensRest));
+    }
+
+    // Raven's Rest as the story writes it, built and entered through the game's main loop by the party
+    [Fact]
+    public void Ravens_Rest_is_built_and_entered()
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        var story = File.ReadAllText(Path.Combine(Root, "stories", "old-faith", "mod.json"));
+        var from = story.IndexOf('{', story.IndexOf("\"dungeon\":", StringComparison.Ordinal)) + 1;
+        var castle = story[from..story.IndexOf("\"won\":", from, StringComparison.Ordinal)].TrimEnd().TrimEnd(',').TrimEnd().TrimEnd('}');
+        var mods = ModDungeonPlayTests.Mod(Files, ModDungeonPlayTests.Pages(castle));
+        var (visits, state, _) = ModDungeonPlayTests.Play(Files, mods, null, ModDungeonPlayTests.WalkOut);
+        Assert.Equal((0x7D, 2), (Assert.Single(visits).Type, visits[0].Result));
+        Assert.All(state.Party.Slots.Where(m => m.OccupiesSlot), m => Assert.Equal(CharacterStatus.Able, m.Status));
     }
 
     // a story marks a game only once the party has met it: before that the files are those of a game without stories
