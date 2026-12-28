@@ -57,7 +57,7 @@ above least (the game's draw counts a range of one as two). The game's own uses 
 | block | what it gives | limits |
 |---|---|---|
 | `{ "raise": "<attribute>", "by": [a, b] }` | the attribute raised by a to b for a day | 1 to 60 (game 1 to 59) |
-| `{ "raise": "<skill>", "by": [a, b], "hours": h }` | the skill raised by a to b for `hours` (24 when left out) | 1 to 150, hours 1 to 168 (game up to 139; 5, 10, 24) |
+| `{ "raise": "<skill>", "by": [a, b], "hours": h }` | the skill raised by a to b for `hours` (24 when left out); `"by": n` the same n each time | 1 to 150, hours 1 to 168 (game up to 139; 5, 10, 24) |
 | `{ "raise": "WeaponSkills", "by": [a, b] }` | the skills of the weapons the member holds, for a day; `"by": n` the same n each time | 1 to 60 (game 6 to 59; St. Michael 20). For a prayer for the whole party it reaches nobody, as in the game |
 | `{ "raise": "AllWeaponSkills", "by": [a, b] }` | each of the seven weapon skills, for a day | 1 to 60 (game 6 to 49) |
 | `{ "raiseByVirtue": "<skill>" }` | the skill raised by 1 to 4 and a fifth of Virtue, for a day | (St. John Climacus) |

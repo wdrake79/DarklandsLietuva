@@ -118,7 +118,7 @@
           "text": "Your leader stands before the stone and feels nothing at all, as before a shut door. The keeper shakes her head. \"You have nothing left to give of yourself. Go and pray wherever it is you pray, and come back.\"",
           "next": "grove" },
         { "id": "lay",
-          "text": "The keeper goes a little way off and turns her back. It is for your leader alone to do. The stone is cold, and the wood is listening.",
+          "text": "The keeper goes a little way off and turns her back. This task is for your leader alone. The stone feels cold, and the woods grow quiet as if listening.",
           "options": [
             { "text": "...lay down a cake of wax.", "if": { "has": "old-faith:wax", "who": "anyone" },
               "do": [ { "takeItem": "old-faith:wax", "from": "anyone" }, { "addAttribute": "DivineFavor", "by": -10, "to": "leader" }, { "set": "offered", "to": true, "for": { "days": 30 } }, { "hours": 1 } ],

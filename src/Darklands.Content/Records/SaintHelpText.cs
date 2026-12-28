@@ -219,6 +219,11 @@ public static class SaintHelpText
         if (SkillNamed(what) is { } k)
         {
             var hours = r.Has("hours") ? r.Number("hours", 1, MostHours) : 24;
+            // Not in the original: a single number, the same points every time and no draw (Darklands Lituvia's rites)
+            if (r.Has("by") && r.Field("by").ValueKind == JsonValueKind.Number)
+            {
+                return r.Number("by", 1, MostSkillPoints) is { } same && hours is { } time ? new Block.RaiseSkill(k, same, same, time) : null;
+            }
             return r.Range("by", 1, MostSkillPoints) is { } rs && hours is { } h ? new Block.RaiseSkill(k, rs.Least, rs.Most, h) : null;
         }
         r.Problem($"\"raise\" names an attribute ({string.Join(", ", Attributes)}), a skill ({string.Join(", ", Enum.GetNames<Skill>())}), "
@@ -839,7 +844,7 @@ public static class SaintHelpText
     private static string Text(int n) => n.ToString(CultureInfo.InvariantCulture);
 
     private static string Range(int least, int most, string between = ", ") =>
-        between == ", " ? $"[{Text(least)}, {Text(most)}]" : $"{Text(least)}{between}{Text(most)}";
+        least == most ? Text(least) : between == ", " ? $"[{Text(least)}, {Text(most)}]" : $"{Text(least)}{between}{Text(most)}";
 
     private static string Standing(int a, int b) => b > 0 ? $"may rise by {Text(a)} to {Text(b - 1)}" : $"may fall by {Text(-a)} to {Text(-b - 1)}";
 

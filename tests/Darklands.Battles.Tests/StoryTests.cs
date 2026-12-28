@@ -322,8 +322,8 @@ public sealed class StoryTests
             Assert.Equal(12, game.Play(366, roll, screen));
             Assert.Equal((0, 50, heard ? 17 : 16), (game.Carried(gift), leader[Attribute.DivineFavor], game.Standing));
             Assert.Equal(22, leader[Skill.Virtue]);
-            // Medeina's help is what her record says: Woodwise 10 to 20 better, and no ambush for a week
-            Assert.Equal(heard, MemberRules.Skill(s, s.Party.LeaderIndex, (int)Skill.Woodwise) - wood is >= 10 and <= 20);
+            // Medeina's help is what her record says: Woodwise 10 better, and no ambush for a week
+            Assert.Equal(heard, MemberRules.Skill(s, s.Party.LeaderIndex, (int)Skill.Woodwise) - wood == 10);
             Assert.Equal(heard, s.Events.Started(0x4F));
             // not again this month
             game.Give(gift);
