@@ -1,0 +1,121 @@
+# Development log
+
+What was done on Darklands Lietuva, session by session, and what went wrong on the way. It is written for the author of Walpurgis and for
+other modders. How the finished parts work is in [docs/WORLDS.md](docs/WORLDS.md); this file is about how we got there.
+
+**How it is kept.** Claude writes the code and adds an entry at the end of each working session, newest first. An entry says what was done, what
+got in the way, what failed, and what has not been tested. Failures stay as they happened, also after they are fixed. An entry names the Walpurgis
+versions when they differ from the ones here or when something looks odd. No text, pictures or data of the original game go in here.
+
+**Versions**
+
+| Part | Version |
+|---|---|
+| Walpurgis we started from | `master` at `a31d0b7`, a few commits after 1.3.0-rc2; imported unchanged as our first commit, `99c6d14` |
+| Engine | 1.3.0, as `Directory.Build.props` says there (our own builds show this too) |
+| Workshop | 1.3.0-beta.2, from the same source |
+| DARK (map editor) | 0.91b3 |
+| Original game | English 483.07 |
+
+All builds are from source. We have no record of using the Workshop's own screens: the stories were written straight into `mod.json`.
+
+## Where Walpurgis could make this easier
+
+The short version, as of 29 December 2026. Details are in the entries below.
+
+1. **The map format did not have to change.** The engine reads width and height from `DARKLAND.MAP`, and a map wider than the original's loaded with no code change.
+   We compile each map into `DARKLAND.MAP`, `.LOC`, `.CTY` and `.DSC` in memory. Our map writer's rule, run over the original's `DARKLAND.MAP`, gives the same file byte for byte.
+2. **Most of the work was what the game remembers, not the map.** Places, reputation, quests, stored items and characters left at inns are all kept by place number,
+   and two maps share those numbers. `WorldRules.Cross` has the list of what travels with the party and what stays.
+3. **Fixed counts.** 92 cities and 414 places are assumed throughout, also in saved games. Smaller maps need empty slots that every search skips; larger ones do not fit.
+4. **Fixed size on the party screen.** The small map there scales by 327 by 931 and uses a picture of the original map. We draw our own for other maps.
+5. **What a mod could not say, so we added it:** which map the party is on, a scene on arriving at a place, a saint's help without a prayer, a companion joining and leaving,
+   a dated city state, a town going to its other lord, and a closed or a forced sea passage.
+6. **Mod values kept per place use the bare place number.** With more than one map, the same number is two places.
+7. **64 state values per mod** is tight for a mod with many quests. `old-faith` uses about 62 with its sixth quest (PR 11).
+8. **GitHub's checks cannot see most of our mistakes.** Without the original's files, tests that need them pass without checking anything.
+
+## 29 December 2026: this log
+
+Started at the request of Walpurgis's author. The entries for 28 December were put together afterwards from the commits, the pull requests and the notes of those sessions,
+so failures that nobody wrote down then are missing. Only this file and a link to it in the README were added; nothing was built or played. The byte-for-byte check of the map format above was made today, with a small
+script that follows the rule in `WorldPack.MapFile`.
+
+Open: PR 11 (The Last Fire of Samogitia) and PR 12 (crowded places and wrong villages) are not merged. They change the same lines of `worlds/lithuania/world.json`, so the second one will conflict.
+
+## 28 December 2026, evening: the first play-through on Windows
+
+A ready-to-run Windows copy was made and the project's owner began to play it. PR 10 came from this, and PR 12, which is still open. **The faults in the villages, the date
+and the menu came to light because a person played. Our automatic tests had passed.**
+
+- **Villages opened their neighbours.** The village of Rudau opened the ruined church beside it, and Germau a shrine. A step onto a village opens the *first* place in the list
+  within about four squares, not the nearest. That is the 1992 rule. We had put places too close together: 15 villages were affected. By our reading, the original map has the same at Simmern, Lauf and Putten.
+  PR 12 moves 22 places and adds a test that every place opens itself. Games already saved in the east keep the old positions, because places are stored in the save.
+- **All 85 villages opened with the Devil's Bridge scene.** Found while fixing the fault above. Our loader gave each place the record of the *first* place of its kind in the player's files. The first village is
+  South Nürn, the only one with that scene. This hid the village squares where some of our quests continue. PR 12 copies the most common kind instead.
+- **Segewold castle could not be entered at all**, because we had put it on the very edge of the map. PR 12 moves it.
+- **"January 0".** The talking rabbit gave this as the night of the next witches' sabbat. A new map starts with no events, and no sabbat is planned before `MonthlyUpdate` runs on the 1st. So the date is
+  missing until then, and right afterwards. **Not fixed.** The proposed fix is to call `Quests.StartSabbat` on the first landing. The ready-made saves had no sabbat date either; those were corrected in the third copy.
+- **The quest's priest was taken for the game's priest.** Our church line named a priest, next to the game's own "talk to a priest". The player chose the wrong one, got small talk, and thought the quest was broken.
+  PR 10 rewords our line. Lesson for modders: a menu line of a mod should not resemble one of the game's.
+- **The wrong program was started.** The PC also had the official Walpurgis 1.3.0-rc2. It loaded our save without our stories or maps, so the quest line was simply not there. The only sign was the window title: "1.3.0-rc2" there,
+  "1.3.0" in ours. Our copy should have a name of its own; it does not yet.
+- **A made-up save played without our maps** until it carried the record of the Fixed rules. Without that record a game counts as one with the Original rules, which is never offered our maps.
+- **Wine crashed** when the program was started with our cloud machine's full environment. It ran with only `HOME`, `PATH`, `DISPLAY` and `WINEPREFIX` set.
+
+Not tested: sound, any fight to its end, any quest from start to finish.
+
+## 28 December 2026, afternoon: The Amber Road and the Samogitian uprisings
+
+PR 7. The boat to Königsberg stays closed until The Amber Road is played, and the uprisings of 1401 to 1404 and 1409 happen by the calendar.
+
+- **Values leaked between maps.** Mod values and city states were kept by place number, so a state set at Memel would also have shown in a town of the original map. Both are now kept per map (`WorldTravel.PlaceKey`).
+  This was seen while planning, not in play.
+- **City states had no dates of their own and could not change a town's lord.** Both were added. The change of lord sets the original's own uprising flag.
+- **A Workshop test broke.** One test reads the source code to see where place flags are used, and our new helper method was not where it looks. `FlagsSeen` is now used in place instead. The rule was not obvious from the code we were changing.
+- **A sentence we could not avoid.** On arrival the game calls Raseiniai and Varniai "the capital of all lands ruled by" their lord. It is the original's only sentence for a town whose lord is named.
+- **Battles hold at most eight opponents**, so sieges are played as skirmishes.
+- **Two sessions worked at once** and PR 6 and PR 7 changed the same line, a list of place ids. The conflict was resolved by keeping both.
+
+Tests with the original's files on our cloud machine: 135 failed. 123 need SDL 3, which it lacks. Of the other 12, three Workshop tests were seen to fail on `main` that day, and nine had failed there in earlier runs. Our notes do not say why those 12 fail.
+
+## 28 December 2026: stories, and The Old Faith
+
+PRs 4, 5, 6, 8 and 9; PR 11 is still open. Our stories are ordinary mods in `stories/`, played without being switched on.
+
+- **A mod could not tell which map the party was on**, nor show a scene on arriving at a place. Added: `world()`, `at()` and `arrivals`.
+- **The travel effects were out of reach.** The game can spare a party from ambush or speed it through woods, but only a saint's prayer could give that. We added `saintHelps` rather than new effects.
+- **The rite was changed three times.** First a random gain of 10 to 20 in Woodwise, then exactly 10, then a random 5 to 10, and finally no Woodwise at all but healing or safer travel. The fixed gain needed an engine change, which was taken out
+  again a few minutes later. We should have agreed on the effect before building it.
+- **The first shared commit failed two older tests** (`GoldenTraceTests` and `ModStateTests`). They compare the whole game state, and the exact wording of an error message. A later commit adjusted the tests: the traces now
+  leave out our map state while a party has never left the game's map.
+- **A companion had no card action.** `joinParty` and `leaveParty` were added. They use the game's own rule for hirelings, so the saved game did not change.
+- **Reputation functions do not take places of our maps.** `reputation()` and `standingBand()` still know only the original's.
+
+## 28 December 2026: the eastern map
+
+PRs 2 and 3. A script draws the map from real longitudes and latitudes: 307 by 676 squares, 50 towns and 284 other places.
+
+- **DARK 0.91b3 works on a map of our own.** We painted a lake, saved, and converted it back with nothing else changed. It takes any map size, but it cannot start a new map, resize one or add towns and places. So we wrote
+  `worlds-export` and `worlds-import`, and only terrain goes through DARK. It saves over the files it opened, so work on a copy.
+- **Growing the map broke saved games.** PR 3 replaced the smaller map of PR 2, and every square moved. Games saved on the small map do not fit the new one.
+- **The game's own quests look for every kind of place**, so a map needs at least one of each. The loader refuses a map without them.
+- **Names are written without š, ė and the like**, because the original's character set does not have them.
+- **Borders cannot be shown** on the map. A town's lord is the only sign of whose land it is.
+- **Placeholders without a source:** Perun's Oak, Veles' Stone, Elks' Hill and Thunder Hill are our inventions.
+
+## 28 December 2026, early morning: a second map, reached by sea
+
+PR 1. The first question was whether the engine can hold more than one map.
+
+- **Two trials before any code.** We widened the original's map to 480 columns, moved Marienburg into the new land and walked a party to its gate: this worked with the engine unchanged. Then we joined one party's saved game to
+  another world's places, outside the game: strength and money came along.
+- **What was missing** was changing maps during play and keeping two sets of places. Now the docks set the passage, and the game's top loop changes the map and goes on as after a load (`DarklandsGame.ChangeWorld`).
+- **Saved games.** The `.SAV` keeps the original's format and holds the map the party is on. The other maps are in a second file beside it. A game saved abroad does not load without that file.
+- **Characters left at inns are found by place number alone.** Their number is shifted by map while the party is elsewhere, which limits us to 31 maps beside the game's.
+- **Mods that add or change places** do so by number on the original map, so no passage is offered while one is on.
+- **The first run of GitHub's checks failed**, on Windows and Linux, in two tests: `EveryReaderOfThePlacesIsInTheDevelopersList` and `TheGeneratedRegistersAreUpToDate`. New code that reads the places must be listed in `docs/PLACES.md`, and
+  `python3 tools/faithfulness/registers.py` must be run again whenever line numbers shift. Neither was a fault in the game.
+- **The .NET version in `global.json` (10.0.403) was newer than our cloud machine's package (10.0.116).** We lower it there only and do not commit that.
+
+Not built: a passage between two maps of our own. Each leads only to the original's.
