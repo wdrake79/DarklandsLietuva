@@ -245,6 +245,9 @@ IDS = {"Betygala": "betygala", "Birute's Hill": "birutes-hill", "Kernave": "kern
 # the towns that a story gives to their ruler for a time. The Order held Samogitia from the treaty of Salynas (1398), but for the years of the uprisings
 CHANGES_HANDS = {"raseiniai", "varniai"}
 
+# set by hand: Tolkemit and Frauenburg stay west of Braunsberg along the lagoon, and Segewold comes down from the edge, where the party cannot walk
+SET_APART = {"Tolkemit": (7, 366), "Frauenburg": (11, 360), "Segewold": (131, 9)}
+
 # from town to town and place to place: each road seeks its own way over the land between
 ROADS = [["elbing", "Tolkemit", "Frauenburg", "braunsberg", "Heiligenbeil", "Brandenburg", "koenigsberg"], ["koenigsberg", "Tapiau", "wehlau", "Norkitten", "Insterburg"],
          ["elbing", "Preussisch Holland", "Wormditt", "heilsberg", "bartenstein", "rastenburg", "Lötzen", "Lyck"], ["braunsberg", "Mehlsack", "heilsberg"],
@@ -428,6 +431,43 @@ def draw(cities, spots):
     return exits
 
 
+def crowds(kind, at, other):
+    """Whether stepping onto a place at one square may open the other: the game takes the first place in its list that is near enough,
+    not the nearest, and looks four squares around on a village's ground and one square around on any other place's."""
+    reach = 4 if kind == "village" else 1
+    return at[0] - reach - 1 <= other[0] <= at[0] + reach + 1 and at[1] - reach <= other[1] <= at[1] + reach + 1
+
+
+def move_apart(cities, places, spots):
+    """Moves places that stand too close together, the shortest way first, each to a free square. The terrain stays: a place on a road stays on it."""
+    grid = (OUT / "map.txt").read_text(encoding="utf-8").splitlines()
+    roads, dry = "+fH", ".;,:_glsStT"
+    stops = {s for road in ROADS for s in road}
+    kinds = {key: kind for kind, _, key in places}
+    towns = [(c["x"], c["y"]) for c in cities]
+    taken = {(sx, sy) for x, y in towns for sx in range(x - 1, x + 2) for sy in range(y - 1, y + 2)} | {tuple(c["exit"]) for c in cities}
+
+    def crowded(key, at):
+        """What a place would stand too close to at a square."""
+        return [t for t in towns if crowds(kinds[key], at, t)] + [k for k in kinds if k != key and (crowds(kinds[key], at, spots[k]) or crowds(kinds[k], spots[k], at))]
+
+    def way_out(key):
+        """The nearest free square for a place: how far, which and where."""
+        x, y = spots[key]
+        on_road = key in stops and any(grid[b][a] in roads for a, b in [(x, y)] + around(x, y) if on_map(a, b))
+        near = sorted((math.hypot(a - x, (b - y) / 4), a, b) for a in range(x - 7, x + 8) for b in range(y - 20, y + 21)
+                      if on_map(a, b) and grid[b][a] in (roads if on_road else dry) and (a, b) not in taken)
+        return next(((far, key, (a, b)) for far, a, b in near if not crowded(key, (a, b))), (math.inf, key, None))
+
+    spots.update((key, at) for key, at in SET_APART.items())
+    while close := {k for key in kinds if (by := crowded(key, spots[key])) for k in [key, *by] if k in kinds}:
+        far, key, to = min(map(way_out, sorted(close)))
+        if to is None:
+            sys.exit(f"no free square for any of {sorted(close)}")
+        print(f"{key}: {spots[key]} -> {to}")
+        spots[key] = to
+
+
 def main():
     cities = []
     for id_, name, lon, lat, like, size, docks, leader, ruler, description, names in CITIES:
@@ -455,6 +495,7 @@ def main():
             c["exit"] = exits[c["id"]]
     else:
         draw(cities, spots)
+    move_apart(cities, places, spots)
     places = [dict(name=name, kind=kind, x=spots[key][0], y=spots[key][1]) | ({"id": IDS[key]} if key in IDS else {}) for kind, name, key in places]
 
     world = dict(about="Prussia, Livonia and the Grand Duchy of Lithuania around 1400: a first draft. Made by tools/worlds/draw_lithuania.py; the terrain may be touched up by hand (docs/WORLDS.md).",

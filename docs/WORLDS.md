@@ -178,6 +178,9 @@ The kinds of place are `castle`, `robber-castle`, `monastery`, `devils-stone`, `
 `lake`, `shrine`, `hermit-cave`, `pagan-altar` and `sabbat-site`. **A map needs at least one of each**, because the game's own quests look
 for them. As in the original, a `dragon-lair` is never drawn on the map, and a `devils-stone` only once the story opens it.
 
+Keep places apart. A step onto a village opens the first place in the game's list within four squares, not the nearest, so nothing else may stand
+that close to one; around other places one square is enough. The drawing script moves crowded places to the nearest free square.
+
 The terrain is one letter for each square, at least 24 columns by 60 rows. Odd rows stand half a square to the right, and a square
 touches those above and below it at its corners: roads and rivers run from corner to corner.
 

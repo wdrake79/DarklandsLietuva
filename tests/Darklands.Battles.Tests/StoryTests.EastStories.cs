@@ -1,11 +1,15 @@
 using Darklands.Cards;
+using Darklands.Content;
 using Darklands.Core;
 using Darklands.Core.Characters;
+using Darklands.Simulation;
 using Darklands.Core.Economy;
 using Darklands.Core.Rules;
 using Darklands.Core.Time;
+using Darklands.Core.World;
 using Darklands.Core.Worlds;
 using Darklands.Simulation.Mods;
+using Darklands.Simulation.Overland;
 using Attribute = Darklands.Core.Characters.Attribute;
 
 namespace Darklands.Battles.Tests;
@@ -29,6 +33,46 @@ public sealed partial class StoryTests
         var log = new List<string>();
         Assert.Empty(Load(rest, log: log).Played);
         Assert.Contains(log, l => l.Contains(said, StringComparison.Ordinal));
+    }
+
+    // the game enters the first place in its list within reach of the square, not the nearest: tools/worlds/draw_lithuania.py keeps them apart
+    [Fact]
+    public void Every_place_of_the_eastern_map_opens_itself()
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        var view = Files.ForOneGame();
+        view.SetWorld(Lithuania.Id, Lithuania.Compile(view.Read));
+        var map = MapSquares.Of(GameData.For(view));
+        var entered = map.PlacesFrom(map.MainLand);
+        var open = map.Places.Select((place, number) => (place, number))
+            .Where(p => p.place.ArrivalCard != CardDispatcher.EndOfCards && p.place.X < map.Width && p.place.Y < map.Height).ToList();
+        Assert.NotEmpty(open);
+        foreach (var (place, number) in open)
+        {
+            Assert.True(entered.Contains(number), $"the party cannot walk into {place.Name}");
+            var reach = Terrain.PlaceIconCode(place.Icon) == Terrain.City ? 4 : 1;
+            foreach (var column in new[] { place.X, place.X - 1 })
+            {
+                var first = open.First(p => p.place.X >= column - reach && p.place.X <= column + reach + 1 && p.place.Y >= place.Y - reach && p.place.Y <= place.Y + reach + 1);
+                Assert.True(first.number == number, $"{place.Name} opens {first.place.Name}");
+            }
+        }
+    }
+
+    [Fact]
+    public void A_village_of_the_eastern_map_opens_its_square()
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        const int Village = 8, Square = 0x85;
+        var villages = new Journey().State.Locations.Where(p => p.Icon == Village).ToList();
+        Assert.NotEmpty(villages);
+        Assert.All(villages, v => Assert.Equal(Square, v.ArrivalCard));
     }
 
     [Fact]
