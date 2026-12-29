@@ -12,6 +12,8 @@ on a first draft of a map of Prussia, Livonia and the Grand Duchy of Lithuania a
 Three stories go with it: **The Amber Road**, which begins at the church in Danzig and leads to that boat, **The Old Faith**, and **The
 Samogitian Uprisings** of 1401 to 1404 and 1409, which happen by the calendar whether the party takes a side or not.
 
+How it was made, with what went wrong on the way, is in the [development log](DEVLOG.md).
+
 Everything below is Walpurgis's own description; its links and downloads are Walpurgis's, not this version's.
 
 ---
