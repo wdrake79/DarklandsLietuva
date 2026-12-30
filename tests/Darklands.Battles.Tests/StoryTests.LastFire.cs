@@ -320,7 +320,9 @@ public sealed partial class StoryTests
         Assert.DoesNotContain(395, OldLines(game, Village));
         SetDate(game, 1413, 11, 5);
         Assert.Contains(395, OldLines(game, Village));
+        var virtue = game.Leader[Skill.Virtue];
         Assert.Equal(TheMap, Play(game, Old, 395, roll, 0, choice));
+        Assert.Equal(dubysa == 1 ? 1 : 0, game.Leader[Skill.Virtue] - virtue);
         Assert.Equal((dubysa, standing, entry), (Value(game, "dubysa"), game.Standing, Entry(game, "dubysa")));
         Assert.DoesNotContain(395, OldLines(game, Village));
 
@@ -349,8 +351,9 @@ public sealed partial class StoryTests
         // 1417: a child asks, once
         SetDate(game, 1417, 10, 1);
         Assert.Contains(396, OldLines(game, Village));
+        var fame = s.Party.Fame;
         Play(game, Old, 396, 0, 0);
-        Assert.Equal(9, Value(game, "hearths"));
+        Assert.Equal((9, 3), (Value(game, "hearths"), s.Party.Fame - fame));
         Play(game, Old, 396, 0, dubysa == 2 ? [1] : []);
     }
 

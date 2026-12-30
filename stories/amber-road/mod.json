@@ -48,6 +48,8 @@
   "quests": {
     "relic": {
       "title": "The bone of St. Adalbert",
+      // the thanks of Danzig from the priest, without a roll, as the 1992 game pays its quests
+      "reward": { "reputation": [5, 12], "hidden": true },
       "journal": {
         "asked": "A finger bone of St. Adalbert is gone from its shrine in a church of Danzig, and an amber carver was found dead the same night. The priest wants the bone back quietly, before the feast on 23 April. The carver sold to someone at the docks.",
         "trail": "The amber leaves Danzig by night, on carts. The smugglers have a fire in the woods beside the road that runs south to Dirschau and Marienburg, half a day from the gate.",
@@ -132,7 +134,7 @@
         { "id": "bone",
           "text": "The priest sees it in your face before you say a word. He draws you behind the altar, and his hands are shaking.",
           "options": [
-            { "text": "...give him the bone.", "do": [ { "takeItem": "amber-road:bone", "from": "anyone" }, { "endQuest": "relic", "outcome": "done", "entry": "priest" }, { "fame": 2 }, { "reputation": [5, 12] } ], "next": "pay" },
+            { "text": "...give him the bone.", "do": [ { "takeItem": "amber-road:bone", "from": "anyone" }, { "payReward": "relic" }, { "endQuest": "relic", "outcome": "done", "entry": "priest" }, { "fame": 2 } ], "next": "pay" },
             { "text": "...say nothing of it yet.", "next": "previous" }
           ] },
         { "id": "pay", "if": "state.feastMissed", "next": "late", "otherwise": "intime" },

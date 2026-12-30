@@ -47,6 +47,25 @@ A new story, `stories/eastern-arms`: a throwing club, a long knife, a thrusting 
 - **Guesses:** all the numbers and prices. The kinds of weapon are historical; which town sold which is ours. For the sabre in Lithuania itself we found no good source, so it is sold only in the south.
 - **Not in it:** enemies do not carry the new weapons, because our stories leave the game's own records alone.
 - **Not tested:** nobody has bought or fought with them by hand. Tests buy every item, check the price and the hour, and check that none can be sold again at a profit in any town and that none is offered on the original map.
+## 30 December 2026: rewards measured against the 1992 game
+
+We compared every ending of our ten quests with what the original pays for a similar deed, and changed the numbers that stood out. Only the three
+`mod.json` files and their tests changed, not the engine.
+
+- **More for the quiet endings.** Saving the stone at Rambynas without a fight, and saving the grove at Kernave, now give 10 fame, as a fetched item does
+  in 1992. Burying the goods of Algirdas gives 3. Bringing the true hammer home gives standing in Betygala.
+- **Less for three small things.** The child's question at Betygala gave 25 fame for any answer, as much as clearing a mine; now 3. The bucket gives 1 Virtue, not 3. The song of 1409 gives 10 fame, not 25.
+- **Certain thanks.** The original adds the standing for a finished quest without a roll. A `reputation` in a `do` can fail. Three endings now use the
+  quest's own `reward` with `payReward`: the bone given to the priest, the hostages, and the letter (whose thanks now come from Memel, which sent it).
+  A quest already running in a saved game has no such reward, so its standing is lost there.
+- **A wrong idea, dropped.** We wanted to soften two defeats that take up to 90 florins. The original's own robbers empty the whole purse and take goods too, so they stay.
+- **Not possible without the engine:** `reputation` with `at` takes places of the original map only, so Kaunas cannot thank a party for a castle stormed elsewhere.
+- **Found in the original's code:** the patron who asked for an item pays once it has been found, and nothing checks that the party still carries it.
+
+- **A test that failed for its own reason.** Our story tests make every roll the same number, 99. A quest's reward is drawn with those rolls when it
+  starts, so the hostages paid 124 standing instead of 25 to 45. The test now starts that quest with roll 0.
+
+Not tested by hand: none of these endings was played by clicking since the change.
 
 ## 30 December 2026: the eastern map in full
 
