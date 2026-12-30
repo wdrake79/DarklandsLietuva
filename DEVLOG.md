@@ -47,6 +47,7 @@ A new story, `stories/eastern-arms`: a throwing club, a long knife, a thrusting 
 - **Guesses:** all the numbers and prices. The kinds of weapon are historical; which town sold which is ours. For the sabre in Lithuania itself we found no good source, so it is sold only in the south.
 - **Not in it:** enemies do not carry the new weapons, because our stories leave the game's own records alone.
 - **Not tested:** nobody has bought or fought with them by hand. Tests buy every item, check the price and the hour, and check that none can be sold again at a profit in any town and that none is offered on the original map.
+
 ## 30 December 2026: rewards measured against the 1992 game
 
 We compared every ending of our ten quests with what the original pays for a similar deed, and changed the numbers that stood out. Only the three
