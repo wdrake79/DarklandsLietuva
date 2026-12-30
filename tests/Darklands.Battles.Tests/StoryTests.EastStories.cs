@@ -246,7 +246,8 @@ public sealed partial class StoryTests
             // the token of the old Prussian opens the door that words may not
             game.Give(Token);
             Assert.Single(Lines(game, War, 0x06));
-            Play(game, War, 367, 99, 0);
+            // (roll 0: the thanks promised at the start are drawn with it)
+            Play(game, War, 367, 0, 0);
             Assert.True(Holds(game, War, "side"));
 
             s.CurrentLocation = Town("koenigsberg");
@@ -256,8 +257,11 @@ public sealed partial class StoryTests
 
             s.CurrentLocation = Town("raseiniai");
             SetDate(game, 1401, 4, 20);
+            var known = s.Locations[Town("raseiniai")].Reputation = 50;
             Play(game, War, 367, 99);
             Assert.Contains(Enumerable.Range(0, 4), m => Inventory.Count(s, m, 68) > 0);
+            // the elders' thanks are sure: no roll, however well the party is known there
+            Assert.InRange(s.Locations[Town("raseiniai")].Reputation - known, 25, 45);
         }
     }
 
@@ -280,6 +284,8 @@ public sealed partial class StoryTests
             s.CurrentLocation = Town(betrayed ? "raseiniai" : "goldingen");
             Play(game, War, betrayed ? 367 : 384, 0, betrayed ? [0] : []);
             Assert.Equal((0, betrayed ? 0 : 8L * 240), (game.Carried("samogitia:letter"), s.Party.Purse.TotalPfennigs));
+            // Memel, which sent the letter, thanks the party for it; a letter given away earns nothing there
+            Assert.InRange(s.Locations[Town("memel")].Reputation, betrayed ? 0 : 15, betrayed ? 0 : 30);
             Assert.Equal(betrayed ? 1 : -1, ModStates.Of(s, War).Read("side", null, ModStates.HourNumber(s.Date)));
         }
     }

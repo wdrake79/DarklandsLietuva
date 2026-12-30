@@ -484,7 +484,9 @@ public sealed partial class StoryTests
             }
             Assert.Equal([371], Offered(game, 0x1B));
             var chance = option == 0 ? 40 + plea : 25 + bargain;
+            var fame = s.Party.Fame;
             game.Play(371, won ? chance : chance + 1, option);
+            Assert.Equal(fate == 2 ? 0 : 10, s.Party.Fame - fame);
             Assert.Equal((path, fate, 3), (Value(game, "path"), Value(game, "fate"), Value(game, "stage")));
             // it is settled: no hearing, no lodging, and no axes later
             Assert.Empty(Offered(game, 0x1B));
