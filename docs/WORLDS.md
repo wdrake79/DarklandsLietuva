@@ -52,7 +52,7 @@ own come with the stories (below).
 ## Stories
 
 A story is what there is to do on a map of ours. It is an ordinary mod ([MODS.md](MODS.md)) in the folder `stories/`, beside `worlds/`, and
-it is played without being switched on. There are three: `old-faith`, `amber-road` and `samogitia`.
+it is played without being switched on. There are four: `old-faith`, `amber-road`, `samogitia` and `eastern-arms`.
 
 **The Old Faith**, first part: the oak wood at Kernave has a keeper. Go in unarmed, work for the keeper, look for poachers' snares, and in
 time a leader who knows the woods can learn the **Rite of Medeina**, the goddess of the forest. It stands with the saints on the character
@@ -136,6 +136,21 @@ St. Adalbert was killed on the coast of Prussia in 997. The theft of the bone, a
 "News of the war", at any inn of the eastern map, tells how things stand. The party chooses a side, or none, and can change what happens to
 people. It cannot change who wins. The dates, the castles and the raids are history; the days given to the autumn raid and to the fire of
 Memel stand for a longer time, of which only the month is known. Every conversation is ours.
+
+**Weapons of the East** has no quest. In the streets of the arms makers, by day, sellers have the weapons of the country:
+
+| Weapon | Kind | Damage | Penetration | Price | Where |
+|---|---|---|---|---|---|
+| Throwing club | thrown | 8 | 2 | 1 groschen (a javelin costs the same) | Raseiniai, Varniai, Kedainiai |
+| Long knife | edged | 9 | 2 | 8 groschen | Vilnius, Trakai, Kaunas, Ukmerge |
+| Thrusting sword | edged | 11 | 4 | 30 groschen | the same, from 1410 |
+| Russian bow | bow | 5 | 5 | 52 groschen | Polotsk, Vitebsk, Smolensk, Minsk, Pinsk, Volodymyr, Lutsk, Chernihiv, Kiev |
+| Feathered mace | impact | 9 | 5 | 32 groschen | the same |
+| Sabre | edged | 11 | 2 | 22 groschen | Lutsk, Lwow, Zhytomyr, Kiev, Pereiaslav |
+| Prussian shield | medium shield | | | 9 groschen | Königsberg, Elbing, Wehlau, Bartenstein |
+
+The weapons are history (the sources stand in `records/items.json`); which town sells which, the sellers, the prices and the fighting numbers are ours. They are sold by cards and
+not with `"shops"`: a shop's cities go by number, and the same number is another city on the game's own map.
 
 What a story can do that is for our maps:
 

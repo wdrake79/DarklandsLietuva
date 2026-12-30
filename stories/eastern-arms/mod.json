@@ -1,0 +1,115 @@
+// The everyday weapons of the eastern map, and who sells them (docs/WORLDS.md "Stories"). No quest and no state: only sellers, by day, in the streets of the arms makers.
+// The weapons are history, with their sources in records/items.json. The sellers, their words and the prices are ours.
+{
+  "spec": 1,
+  "id": "eastern-arms",
+  "name": "Weapons of the East",
+  "version": "0.1.0",
+  "description": "Sellers in the eastern towns with the weapons of the country: throwing clubs, long knives, thrusting swords, Russian bows, sabres, feathered maces and Prussian shields.",
+  "authors": ["Darklands Lietuva"],
+  "licence": "GPL-3.0-or-later",
+  "engine": ">=1.3.0 <2.0.0",
+  "kinds": ["cards", "records"],
+
+  "attachments": [
+    { "at": "militaryQuarter", "when": "day", "card": 366, "if": "at(lithuania:raseiniai) or at(lithuania:varniai) or at(lithuania:kedainiai)", "text": "...an old man selling short spears and clubs." },
+    { "at": "militaryQuarter", "when": "day", "card": 367, "if": "at(lithuania:vilnius) or at(lithuania:trakai) or at(lithuania:kaunas) or at(lithuania:ukmerge)", "text": "...a cutler with very long knives." },
+    { "at": "militaryQuarter", "when": "day", "card": 368, "if": "at(lithuania:polotsk) or at(lithuania:vitebsk) or at(lithuania:smolensk) or at(lithuania:minsk)", "text": "...a Ruthenian who sells bows and maces." },
+    { "at": "militaryQuarter", "when": "day", "card": 368, "if": "at(lithuania:pinsk) or at(lithuania:volodymyr) or at(lithuania:lutsk) or at(lithuania:chernihiv) or at(lithuania:kiev)", "text": "...a Ruthenian who sells bows and maces." },
+    { "at": "militaryQuarter", "when": "day", "card": 369, "if": "at(lithuania:lutsk) or at(lithuania:lwow) or at(lithuania:zhytomyr) or at(lithuania:kiev) or at(lithuania:pereiaslav)", "text": "...a man with curved swords on a carpet." },
+    { "at": "militaryQuarter", "when": "day", "card": 370, "if": "at(lithuania:koenigsberg) or at(lithuania:elbing) or at(lithuania:wehlau) or at(lithuania:bartenstein)", "text": "...a maker of Prussian shields." }
+  ],
+
+  "cards": [
+    {
+      "number": 366, "title": "The spear seller in Samogitia", "name": "$Spear00", "savesAs": 23, "picture": 23,
+      "pages": [
+        { "id": "stall",
+          "text": "An old man has stuck a dozen short spears into the earth in front of his door, like a fence. Beside them lies a heap of clubs with long handles and heavy heads. \"For throwing,\" he says. \"You throw, you turn your horse, you are gone.\"",
+          "options": [
+            { "text": "...buy a javelin for a groschen.", "if": { "groschen": 1 }, "do": { "groschen": -1, "giveItem": "item:24" }, "next": "sold", "ifNoRoom": "full" },
+            { "text": "...buy a throwing club for a groschen.", "if": { "groschen": 1 }, "do": { "groschen": -1, "giveItem": "eastern-arms:throwing-club" }, "next": "sold", "ifNoRoom": "full" },
+            { "text": "...ask who still throws clubs.", "next": "ask" },
+            { "text": "...go back to the arms makers' streets.", "next": "previous" }
+          ] },
+        { "id": "sold", "text": "He pulls it out of the heap, weighs it in his hand and gives it to you with the handle first.", "next": "stall" },
+        { "id": "full", "text": "He looks at your packs and shakes his head. You have no hand free to carry it, and he gives you back your money.", "next": "stall" },
+        { "id": "ask", "text": "\"My grandfather did, at knights. I do, at wolves.\" He thinks about it. \"A wolf turns round sooner.\"", "next": "stall" }
+      ]
+    },
+
+    {
+      "number": 367, "title": "The cutler", "name": "$Cutler00", "savesAs": 23, "picture": 23,
+      "pages": [
+        { "id": "start", "if": "year >= 1410", "next": "later", "otherwise": "stall" },
+        { "id": "stall",
+          "text": "The cutler sells knives as long as your forearm. \"This one cuts bread,\" he says, \"and it cuts whoever wants your bread. Do not call it a sword. The swordsmiths do not like it.\"",
+          "options": [
+            { "text": "...buy a long knife for eight groschen.", "if": { "groschen": 8 }, "do": { "groschen": -8, "giveItem": "eastern-arms:long-knife" }, "next": "sold", "ifNoRoom": "full" },
+            { "text": "...ask whether it is a tool or a weapon.", "next": "ask" },
+            { "text": "...go back to the arms makers' streets.", "next": "previous" }
+          ] },
+        { "id": "later",
+          "text": "The cutler sells knives as long as your forearm. Behind him, out of reach, hang a few narrow swords that taper to a point like an awl. \"For men in plate,\" he says. \"You do not cut those. You look for the gap.\"",
+          "options": [
+            { "text": "...buy a long knife for eight groschen.", "if": { "groschen": 8 }, "do": { "groschen": -8, "giveItem": "eastern-arms:long-knife" }, "next": "sold", "ifNoRoom": "full" },
+            { "text": "...buy a thrusting sword for thirty groschen.", "if": { "groschen": 30 }, "do": { "groschen": -30, "giveItem": "eastern-arms:thrusting-sword" }, "next": "sold", "ifNoRoom": "full" },
+            { "text": "...ask whether it is a tool or a weapon.", "next": "ask" },
+            { "text": "...go back to the arms makers' streets.", "next": "previous" }
+          ] },
+        { "id": "sold", "text": "He draws the edge once across his thumbnail, nods, and wraps the blade in a greased rag.", "next": "start" },
+        { "id": "full", "text": "He holds it out, but there is no room left in your packs, and he gives you back your money.", "next": "start" },
+        { "id": "ask", "text": "\"That depends on the evening,\" says the cutler.", "next": "start" }
+      ]
+    },
+
+    {
+      "number": 368, "title": "The Ruthenian armourer", "name": "$Rusarm00", "savesAs": 23, "picture": 23,
+      "pages": [
+        { "id": "stall",
+          "text": "The armourer crosses himself from right to left and lets you look. On one wall hang bows in cases of birch bark. On the other hang maces whose heads are made of iron blades, set round the shaft like the feathers of an arrow.",
+          "options": [
+            { "text": "...buy a Russian bow for fifty-two groschen.", "if": { "groschen": 52 }, "do": { "groschen": -52, "giveItem": "eastern-arms:russian-bow" }, "next": "sold", "ifNoRoom": "full" },
+            { "text": "...buy a feathered mace for thirty-two groschen.", "if": { "groschen": 32 }, "do": { "groschen": -32, "giveItem": "eastern-arms:feathered-mace" }, "next": "sold", "ifNoRoom": "full" },
+            { "text": "...ask what the mace is good for.", "next": "ask" },
+            { "text": "...go back to the arms makers' streets.", "next": "previous" }
+          ] },
+        { "id": "sold", "text": "He counts the coins twice and wishes you a quiet road, on which you will not need it.", "next": "stall" },
+        { "id": "full", "text": "He holds it out, but there is no room left in your packs, and he gives you back your money.", "next": "stall" },
+        { "id": "ask", "text": "He lays an old breastplate on the block and strikes it once. Then he turns it round, so that you can see the inside. He does not say anything.", "next": "stall" }
+      ]
+    },
+
+    {
+      "number": 369, "title": "The sabre seller", "name": "$Sabre00", "savesAs": 23, "picture": 23,
+      "pages": [
+        { "id": "stall",
+          "text": "A man in a quilted coat has spread a carpet in the street and laid curved swords on it, all with the edge the same way. \"From the steppe,\" he says. \"A straight sword is for a man who stands still.\"",
+          "options": [
+            { "text": "...buy a sabre for twenty-two groschen.", "if": { "groschen": 22 }, "do": { "groschen": -22, "giveItem": "eastern-arms:sabre" }, "next": "sold", "ifNoRoom": "full" },
+            { "text": "...ask how he came by them.", "next": "ask" },
+            { "text": "...go back to the arms makers' streets.", "next": "previous" }
+          ] },
+        { "id": "sold", "text": "He takes the money with his left hand and gives you the sabre with his right.", "next": "stall" },
+        { "id": "full", "text": "He holds it out, but there is no room left in your packs, and he gives you back your money.", "next": "stall" },
+        { "id": "ask", "text": "\"I bought some. Some were left lying.\" He turns one a little, until it lies like the others.", "next": "stall" }
+      ]
+    },
+
+    {
+      "number": 370, "title": "The shield maker", "name": "$Shield00", "savesAs": 23, "picture": 23,
+      "pages": [
+        { "id": "stall",
+          "text": "The shields in this workshop are not like the knights' shields. \"Prussian,\" says the shield maker. \"The native riders carry them, and the Order's stewards buy them by the cartload. My father made them before he could say the Our Father.\"",
+          "options": [
+            { "text": "...buy a Prussian shield for nine groschen.", "if": { "groschen": 9 }, "do": { "groschen": -9, "giveItem": "eastern-arms:prussian-shield" }, "next": "sold", "ifNoRoom": "full" },
+            { "text": "...ask whether it is better than a knight's shield.", "next": "ask" },
+            { "text": "...go back to the arms makers' streets.", "next": "previous" }
+          ] },
+        { "id": "sold", "text": "He knocks on the wood with his knuckles, listens, and hands it over.", "next": "stall" },
+        { "id": "full", "text": "He holds it out, but there is no room left in your packs, and he gives you back your money.", "next": "stall" },
+        { "id": "ask", "text": "\"It is as good, and it is cheaper to lose,\" he says.", "next": "stall" }
+      ]
+    }
+  ]
+}

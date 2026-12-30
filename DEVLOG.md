@@ -35,6 +35,19 @@ The short version, as of 29 December 2026. Details are in the entries below.
 7. **64 state values per mod** is tight for a mod with many quests. `old-faith` uses about 62 with its sixth quest (PR 11).
 8. **GitHub's checks cannot see most of our mistakes.** Without the original's files, tests that need them pass without checking anything.
 
+## 30 December 2026: weapons of the East
+
+A new story, `stories/eastern-arms`: a throwing club, a long knife, a thrusting sword, a Russian bow, a sabre, a feathered mace and a Prussian shield, sold in the military quarters of the eastern towns.
+**Nothing under `src/` changed**; it uses new items and cards as they were. It has no quest.
+
+- **Sold by cards, not by shops.** An item's `shops.cities` goes by city number, and the same number is another town on the original map. A card can test the place with `at(lithuania:...)`, so nothing turns up in Germany.
+- **Seven of the 55 new items a game can hold.** The other stories had used eight.
+- **Friction.** An `if` may be 200 characters long; a list of nine towns did not fit, so one armourer hangs on the quarter by two attachments. Ten of our tests failed at once from that single line.
+  A new shield is only a name: it takes no numbers of its own. A new item cannot carry the relic mark.
+- **Guesses:** all the numbers and prices. The kinds of weapon are historical; which town sold which is ours. For the sabre in Lithuania itself we found no good source, so it is sold only in the south.
+- **Not in it:** enemies do not carry the new weapons, because our stories leave the game's own records alone.
+- **Not tested:** nobody has bought or fought with them by hand. Tests buy every item, check the price and the hour, and check that none can be sold again at a profit in any town and that none is offered on the original map.
+
 ## 30 December 2026: the eastern map in full
 
 The map grows from 307 by 676 to 327 by 931 squares, the size of the original's, south to Krakow, Lwow and Kiev: 92 towns and 322 places, which is all the game can hold.
