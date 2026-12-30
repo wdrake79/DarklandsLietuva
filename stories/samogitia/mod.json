@@ -31,6 +31,8 @@
   "quests": {
     "hostages": {
       "title": "The hostages of Samogitia",
+      // the elders' thanks at the end, without a roll, as the 1992 game pays its quests
+      "reward": { "reputation": [25, 45], "hidden": true },
       "journal": {
         "asked": "Samogitia has risen. The elders at Raseiniai hold the crews of two burned castles, and want their own sons for them, whom the Order keeps in the castle at Königsberg. Speak for them there, by day, or fetch them by night.",
         "freed": "The hostages are out of the castle of Königsberg and on their way home. The elders at Raseiniai will want to thank you.",
@@ -40,6 +42,8 @@
     },
     "letter": {
       "title": "A letter to Livonia",
+      // the thanks of Memel, where the letter came from
+      "reward": { "reputation": [15, 30], "hidden": true },
       "journal": {
         "asked": "The commander of Memel wants a sealed letter carried to the Livonian Order's castle at Goldingen, through the rising. The elders of Samogitia, at Raseiniai, would like to read it.",
         "done": "The letter reached Goldingen, and the Order paid for it.",
@@ -173,7 +177,7 @@
         { "id": "first2", "if": "state.freed and quest.hostages.active", "next": "home", "otherwise": "first3" },
         { "id": "home",
           "text": "They have come home before you. You see it at the gate: a boy on every fence, and mothers who will not let go of a sleeve. The one-eyed elder leads out a grey horse by the mane. \"We have no money,\" he says. \"This is the best thing I have.\" It is a very good horse.",
-          "do": [ { "endQuest": "hostages", "outcome": "done", "entry": "done" }, { "giveItem": "item:68" }, { "reputation": [25, 45] }, { "fame": 3 }, { "addSkill": "Virtue", "by": 2, "to": "party" } ], "next": "previous" },
+          "do": [ { "endQuest": "hostages", "outcome": "done", "entry": "done" }, { "giveItem": "item:68" }, { "payReward": "hostages" }, { "fame": 3 }, { "addSkill": "Virtue", "by": 2, "to": "party" } ], "next": "previous" },
         { "id": "first3", "if": "state.side == 0", "next": "offer", "otherwise": "first4" },
         { "id": "first4", "if": "state.side > 0", "next": "friends", "otherwise": "foes" },
         { "id": "friends",
@@ -537,7 +541,7 @@
         { "id": "whose", "if": "state.castle or state.side2 > 0", "next": "sung", "otherwise": "whose2" },
         { "id": "whose2", "if": "state.held", "next": "paid", "otherwise": "whose3" },
         { "id": "whose3", "if": "state.freed", "next": "sung2", "otherwise": "previous" },
-        { "id": "sung", "text": "At an inn, one evening, they sing a song you have not heard before. It has a castle in it, and strangers who came from the west. The verses do not get your names right. But they get the horse right.", "do": { "fame": 3 }, "next": "previous" },
+        { "id": "sung", "text": "At an inn, one evening, they sing a song you have not heard before. It has a castle in it, and strangers who came from the west. The verses do not get your names right. But they get the horse right.", "do": { "fame": 2 }, "next": "previous" },
         { "id": "sung2", "text": "At an inn, one evening, they sing a song you have not heard before. It has thirteen children in it, and strangers who brought them home. The verses do not get your names right. But they get the horse right.", "do": { "fame": 2 }, "next": "previous" },
         { "id": "paid", "text": "The commander of Memel sends you the last of what he owes you, to the penny, and a letter. \"I have asked for more men,\" he writes. \"I was told that by next summer it will be settled one way or the other.\"", "do": [ { "florins": 5 }, { "fame": 2 } ], "next": "previous" }
       ]
@@ -636,7 +640,7 @@
         { "id": "start", "if": { "has": "samogitia:letter", "who": "anyone" }, "next": "deliver", "otherwise": "lost" },
         { "id": "deliver",
           "text": "The bailiff of Goldingen breaks the seal, reads, turns the letter over to see if there is more, and laughs without any pleasure. \"He asks us for help,\" he says. \"We were about to ask him.\" But he pays, eight florins, and the falls outside his window go on roaring over all of it.",
-          "do": [ { "takeItem": "samogitia:letter", "from": "anyone" }, { "endQuest": "letter", "outcome": "done", "entry": "done" }, { "florins": 8 }, { "fame": 1 }, { "reputation": [15, 30] } ], "next": "previous" },
+          "do": [ { "takeItem": "samogitia:letter", "from": "anyone" }, { "endQuest": "letter", "outcome": "done", "entry": "done" }, { "florins": 8 }, { "fame": 1 }, { "payReward": "letter" } ], "next": "previous" },
         { "id": "lost",
           "text": "You begin to explain about the letter. The bailiff of Goldingen hears you to the end, and then looks for a long time at the place on the table where it would have lain.",
           "do": { "endQuest": "letter", "outcome": "failed" }, "next": "previous" }
