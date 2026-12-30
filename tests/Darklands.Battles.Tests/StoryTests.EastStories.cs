@@ -105,7 +105,7 @@ public sealed partial class StoryTests
     }
 
     private static CardContext Context(Journey game, ICardScreen screen, int roll, Func<int>? battle = null) =>
-        new(game.State, game.World, screen) { Rolls = (_, _) => roll, Screens = new Outcomes(battle ?? (() => 0)) };
+        new(game.State, game.World, screen) { Rolls = (_, _) => roll, Screens = new Outcomes(battle ?? (() => 0)), Battle = (_, _, _) => (battle ?? (() => 0))() };
 
     private static int Play(Journey game, string story, int card, int roll, params int[] choices)
     {
@@ -326,7 +326,7 @@ public sealed partial class StoryTests
     // every page is a page that can be played: cards from anywhere in the stories, at every stage of the war, with whatever is chosen and rolled
     [Theory]
     [InlineData(Road, 366, 376)]
-    [InlineData(War, 366, 384)]
+    [InlineData(War, 366, 397)]
     [InlineData("old-faith", 366, 397)]
     public void No_choice_in_the_stories_leads_nowhere(string story, int first, int last)
     {
@@ -343,20 +343,21 @@ public sealed partial class StoryTests
             {
                 s.Worlds.Crossings = Lithuania.FromHome;
             }
-            SetDate(game, 1400, 3, 1);
+            // (every second journey of the war is one of 1418)
+            SetDate(game, story == War && journey % 2 == 1 ? 1418 : 1400, 3, 1);
             for (var step = 0; step < 60; step++)
             {
-                TimePassage.AdvanceDays(s, random.Next(story == War ? 90 : story != Road && journey % 2 == 1 ? 220 : 5));
+                TimePassage.AdvanceDays(s, random.Next(story == War ? journey % 2 == 1 ? 12 : 90 : story != Road && journey % 2 == 1 ? 220 : 5));
                 TimePassage.Advance(s, random.Next(24), _ => { });
                 s.CurrentLocation = story == Road ? random.Next(Danzig, Marienburg + 1)
-                    : Town((story == War ? new[] { "raseiniai", "koenigsberg", "memel", "goldingen", "vilnius" }
-                        : ["kernave", "rambynas", "ragnit", "betygala", "vilnius", "maisiagala", "kukaveitis", "raseiniai", "satrija", "birutes-hill", "kaunas"])[random.Next(story == War ? 5 : 11)]);
+                    : Town((story == War ? new[] { "raseiniai", "koenigsberg", "memel", "goldingen", "vilnius", "varniai", "veliuona" }
+                        : ["kernave", "rambynas", "ragnit", "betygala", "vilnius", "maisiagala", "kukaveitis", "raseiniai", "satrija", "birutes-hill", "kaunas"])[random.Next(story == War ? 7 : 11)]);
                 s.Party.Purse = Money.From(random.Next(2) * 30, 0, 0);
-                foreach (var item in new[] { Bone, Token, "amber-road:safe-conduct", Amber, "old-faith:splinter", "old-faith:sword" }.Where(_ => random.Next(4) == 0))
+                foreach (var item in new[] { Bone, Token, "amber-road:safe-conduct", Amber, "old-faith:splinter", "old-faith:sword", "samogitia:complaint" }.Where(_ => random.Next(4) == 0))
                 {
                     new CardAction.GiveItem(game.Code("item", item), 1, null, CardWho.Leader).Apply(new CardContext(s, game.World, new Choices()));
                 }
-                var context = Context(game, new AnyChoice(random), 0, () => random.Next(4));
+                var context = Context(game, new AnyChoice(random), 0, () => random.Next(5));
                 context.Rolls = (_, _) => random.Next(100);
                 var number = random.Next(first, last + 1);
                 // Raven's Rest leads into a castle, which only the main loop can play (Ravens_Rest_is_built_and_entered)
@@ -366,6 +367,11 @@ public sealed partial class StoryTests
                 }
                 var card = game.Mods.Cards.NumberOf(story, number)!.Value;
                 var next = game.Mods.Cards.Find(card)!.Run(context);
+                // (a card may lead to another of the stories' cards, never round and round)
+                for (var further = 0; next > 365 && further < 3; further++)
+                {
+                    next = game.Mods.Cards.Find(next)!.Run(context);
+                }
                 Assert.InRange(next, -1, 365);
                 // the dead and the lost make room for the next journey
                 if (s.Party.Slots.Take(4).Any(m => m[Attribute.Endurance] <= 0))
