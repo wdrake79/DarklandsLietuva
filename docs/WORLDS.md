@@ -52,7 +52,8 @@ own come with the stories (below).
 ## Stories
 
 A story is what there is to do on a map of ours. It is an ordinary mod ([MODS.md](MODS.md)) in the folder `stories/`, beside `worlds/`, and
-it is played without being switched on. There are four: `old-faith`, `amber-road`, `samogitia` and `eastern-arms`.
+it is played without being switched on. There are six: `old-faith`, `amber-road`, `samogitia`, `eastern-arms`,
+`welded-blade` and `seventh-spear`.
 
 **The Old Faith**, first part: the oak wood at Kernave has a keeper. Go in unarmed, work for the keeper, look for poachers' snares, and in
 time a leader who knows the woods can learn the **Rite of Medeina**, the goddess of the forest. It stands with the saints on the character
@@ -161,6 +162,19 @@ the clerk then makes his list from memory.
 
 The weapons are history (the sources stand in `records/items.json`); which town sells which, the sellers, the prices and the fighting numbers are ours. They are sold by cards and
 not with `"shops"`: a shop's cities go by number, and the same number is another city on the game's own map.
+
+**The Welded Blade** begins in Vilnius, by day, with an old cutler in the streets of the arms makers whose swords come apart at the weld. He tells the way
+to a forge in the marsh west of Medininkai, which is there only at night. The secret of joining iron is had for a month's work, or by watching from the
+reeds; a prayer ends the forge, and the quest. The blade is then made in Vilnius (three florins, a week, Artifice; a cracked one can be tried again):
+edged, one hand, damage 12, penetration 4, quality 60. The cutler can be taught or paid for his silence. Whoever worked for the smith is called on
+after four months. That the first smiths to join iron were not men, and that a man learned it by serving one, is Lithuanian folklore (Velius); the rest
+is ours. **No text of the story says who the smith is**, and a test keeps it so.
+
+**The Spear of St. Adalbert** begins at the shrine of St. Adalbert, by day, with an old fisherman. The early lives of the bishop have him killed with
+seven spears in 997; that one was kept in a roof is ours, and the game never says whether it is the true one. It can go to the cathedral of
+Königsberg, or into the sand, or along with the party (a short spear of quality 65: damage 9, penetration 3), or be stolen, and then the fisherman's sons come after it. The Order
+offers twelve florins to whoever carries it, and the Samogitians hear of the sale. While the bone of The Amber Road is with the party, the shrine shows that story's scene.
+Neither weapon counts as a relic for the game's own cards, because a new item cannot carry that mark.
 
 What a story can do that is for our maps:
 

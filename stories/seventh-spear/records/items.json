@@ -1,0 +1,9 @@
+{
+  // St. Adalbert was killed in 997 with seven spears (Scriptores rerum Prussicarum 1, p. 234). That one was kept is invented.
+  // It fights as the game's short spear; always given with quality 65. The game does not take it for one of its own relics
+  "seventh-spear:spear": {
+    "kind": "weapon", "category": "polearm", "name": "The seventh spear", "shortName": "7th spear", "value": 900, "weight": 7, "notTraded": true,
+    "hands": 2, "blowTime": 70, "damage": 9, "penetration": 3, "leastSkill": 8, "leastStrength": 17, "fullStrength": 30,
+    "animation": "item:21"
+  }
+}

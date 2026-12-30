@@ -35,6 +35,21 @@ The short version, as of 29 December 2026. Details are in the entries below.
 7. **64 state values per mod** is tight for a mod with many quests. `old-faith` uses about 62 with its sixth quest (PR 11).
 8. **GitHub's checks cannot see most of our mistakes.** Without the original's files, tests that need them pass without checking anything.
 
+## 30 December 2026: two special weapons
+
+Two new stories, `stories/welded-blade` and `stories/seventh-spear`, each with one weapon and the choices round it. The project's owner approved both plans first. **Nothing under `src/` changed.**
+All our stories together now use 17 of the 55 new items a game can hold.
+
+- **The forge is a map event** on the eastern map, at night only, without a mark; the cutler tells the way in words. The check looks at a map event's square on the original's map
+  only, so for a map of ours nothing says whether the square can be walked to. A test of ours looks at the terrain there instead.
+- **An expression cannot ask for a new item.** `has(anyone, seventh-spear:spear)` is refused in an attachment's or an event's `if`; only the object form `{ "has": ... }` takes it, and that does not go together
+  with an expression. We go by the story's own state, and the card looks into the packs.
+- **Order of play matters for arrivals.** Two stories have a scene at the same shrine and the first that holds is taken, so the new one is named to come after The Amber Road.
+- **A mistake of the session before, put right:** the sellers of `eastern-arms` had `"picture": 23`, a card's number instead of a picture's. They now show the arms makers' quarter, 36. No test looks at that.
+- **Guesses:** all numbers, prices and days. The smith's fight is a gallant and wolves, because the game shows an enemy's name and ours must not give him away.
+- **Not tested:** nobody has played either story by hand. In the headless host we looked at the first pages of most scenes and at the start of both fights, but no fight was fought to its end;
+  the tests only tell the cards how a battle ended. All choices were played by the tests.
+
 ## 30 December 2026, evening: Sixty Names, the revolt of 1418
 
 The project's owner approved the plan, and it is built into the `samogitia` story: 13 cards (385 to 397), one quest, one item, seven city states, no engine
