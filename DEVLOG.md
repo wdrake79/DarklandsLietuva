@@ -35,6 +35,25 @@ The short version, as of 29 December 2026. Details are in the entries below.
 7. **64 state values per mod** is tight for a mod with many quests. `old-faith` uses about 62 with its sixth quest (PR 11).
 8. **GitHub's checks cannot see most of our mistakes.** Without the original's files, tests that need them pass without checking anything.
 
+## 30 December 2026, evening: Sixty Names, the revolt of 1418
+
+The project's owner approved the plan, and it is built into the `samogitia` story: 13 cards (385 to 397), one quest, one item, seven city states, no engine
+change. It is our first try at a year in which towns change: a new church, a burned one, soldiers in the square, refugees at the inns next door.
+
+**What got in the way**
+
+- **`reputation` with `at` does take a town of ours, by its number.** We had written that it does not. `lithuania:vilnius` is refused, but `city:9` means the town numbered 9
+  on the map the party is on, and on ours that is Vilnius. A test holds the three numbers we use. `at` with a town's `id` would be better.
+- **Our test helper never lost a battle.** It handed the outcome to the wrong property, so every scripted fight since the first quest was won. Now all
+  outcomes are drawn, and the random journeys still end where they should.
+- **A dated event that lies before the first time the game knows a mod never comes.** That is documented, and right, but a saved game made for testing has to start the
+  day before the event, not on it.
+- **Changing a story's file changes its version.** A game saved half an hour earlier greets the player with a note about it. Harmless.
+- One edit by script landed in an older card with a page of the same name. A test found it.
+
+**Not tested:** nobody has played it by hand. The meetings on the road, the arrival at Veliuona and the end of the fight at the barn were run by tests only. The rest was
+looked at as pictures from the headless host. Balance is a guess, measured against the 1992 game's rewards.
+
 ## 30 December 2026: rewards measured against the 1992 game
 
 We compared every ending of our ten quests with what the original pays for a similar deed, and changed the numbers that stood out. Only the three

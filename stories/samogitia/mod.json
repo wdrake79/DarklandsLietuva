@@ -1,5 +1,7 @@
-// The Samogitian uprisings of 1401 to 1404 and of 1409 (docs/WORLDS.md "Stories").
-// History: the days, the castles and Memel burned, the raids, Svitrigaila's flight, the peace of 1404, the famine, the second rising, the truce.
+// The Samogitian uprisings of 1401 to 1404 and of 1409, and the revolt of 1418 against Vytautas (docs/WORLDS.md "Stories").
+// History: the days, the castles and Memel burned, the raids, Svitrigaila's flight, the peace of 1404, the famine, the second rising, the truce;
+// the churches burned in summer 1418, the sixty beheaded, the attack on Memel, the death of Anna on 31 July, the new church at Veliuona that autumn.
+// The chronicle gives the revolt of 1418 no month: St. John's Eve and the days of September are ours.
 // Invented: every conversation, and all that the party does. It can choose a side and change what happens to people, never who wins.
 // In the cards' texts { is the letter o with two dots and | the letter u with two dots, as in the game's own files.
 // A date in an "if" is year * 10000 + month * 100 + day, with the month counted from 0 (docs/MODS.md "Expressions"): 13 March 1401 is 14010213.
@@ -7,8 +9,8 @@
   "spec": 1,
   "id": "samogitia",
   "name": "The Samogitian Uprisings",
-  "version": "0.1.0",
-  "description": "Samogitia rises against the Teutonic Order, in 1401 and again in 1409.",
+  "version": "0.2.0",
+  "description": "Samogitia rises against the Teutonic Order, in 1401 and again in 1409, and against its own Grand Duke in 1418.",
   "authors": ["Darklands Lietuva"],
   "licence": "GPL-3.0-or-later",
   "engine": ">=1.3.0 <2.0.0",
@@ -25,7 +27,17 @@
     "prince": { "kind": "flag" },
     "bailiffs": { "kind": "flag" },
     "castle": { "kind": "flag" },
-    "held": { "kind": "flag" }
+    "held": { "kind": "flag" },
+    // Sixty Names. The farmers' complaint: 0 the party has nothing to do with it, 1 carried, 2 carried without the names, 3 given to Kesgaila,
+    // 4 given to him without the names, 5 lost. With 0 and 3 the clerk has the complaint in September; else a list from memory, easier to cheat
+    "complaint": { "kind": "counter" },
+    // St. John's Eve: 1 rowed the bishop away, 2 held the door, 3 saved the books, 4 walked with the crowd, 5 there but no help, 6 heard of it
+    "eve": { "kind": "counter" },
+    // the list: 1 the old man took her place, 2 dead men on it, 3 caught at it, 4 the barn opened, 5 the guilty named, 6 the barn stayed shut, 7 not there
+    "names": { "kind": "counter" },
+    "taught": { "kind": "flag" },
+    "nursed": { "kind": "flag" },
+    "guest": { "kind": "flag" }
   },
 
   "quests": {
@@ -48,6 +60,24 @@
         "asked": "The commander of Memel wants a sealed letter carried to the Livonian Order's castle at Goldingen, through the rising. The elders of Samogitia, at Raseiniai, would like to read it.",
         "done": "The letter reached Goldingen, and the Order paid for it.",
         "betrayed": "You gave the commander's letter to the elders of Samogitia."
+      }
+    },
+    "names": {
+      "title": "Sixty names",
+      "journal": {
+        "asked": "Grand Duke Vytautas has given free farmers of Samogitia to a lord. Their complaint is to go to Kesgaila, the elder of Samogitia, in the stockade at Varniai, by day and before St. John's Eve, the twenty-third of June.",
+        "given": "Kesgaila has the complaint, with all its names, and is sending it on to the Grand Duke. On St. John's Eve there will be fires at Varniai.",
+        "bare": "Kesgaila has the complaint without the names, and took it for a threat. On St. John's Eve there will be fires at Varniai.",
+        "lost": "The complaint of the farmers never reached Kesgaila. On St. John's Eve there will be fires at Varniai.",
+        "burned": "The Samogitians have driven out their bishop and burned the churches. Vytautas will not leave it at that.",
+        "summoned": "Vytautas is at Raseiniai and wants sixty heads. His clerk reads out the names on the meeting ground, by day, until the twentieth of September.",
+        "elder": "The blind elder of Raseiniai died in his granddaughter's place. She lives, and does not speak to you.",
+        "dead": "Dead men stood on the list at Raseiniai, and nine living ones went home. The chronicles will say sixty.",
+        "caught": "The clerk found a dead man on his list. The blind elder died with the others, and the Grand Duke's people know your names.",
+        "barn": "Eleven men and the elder's granddaughter are in the woods. Eleven men from the next village died in their place.",
+        "guilty": "You told the Grand Duke who burned the church at Varniai, and were paid for it.",
+        "failed": "The barn at Raseiniai was not opened in time. The blind elder died with the others.",
+        "missed": "Sixty men were beheaded at Raseiniai. You were not there."
       }
     }
   },
@@ -110,11 +140,70 @@
       "menus": [ { "at": "marketplace", "when": "day", "text": "It is a hungry year. There is iron to buy, and cloth, and saddles from horses that have been eaten. Where the grain was sold a dog is asleep." } ]
     },
     // begun by a card: the Order has the party's names
-    "hunted": { "title": "The Order looks for the party", "conditions": ["ban"] }
+    "hunted": { "title": "The Order looks for the party", "conditions": ["ban"] },
+
+    // 1418. The towns' own name for their church is still that of the old grove, so each time says what stands there
+    "newChurch": {
+      "title": "A new church in Samogitia",
+      "dates": [ { "from": { "day": 24, "month": 10, "year": 1417 }, "until": { "day": 24, "month": 6, "year": 1418 } } ],
+      "in": ["lithuania:raseiniai", "lithuania:varniai"],
+      "menus": [ { "at": "church", "when": "day", "text": "Where the old oaks of $PlaceName stood there is a church of new planks. The priest has swept it twice today, for want of anything else to do." } ]
+    },
+    "uneasy": {
+      "title": "Trouble is coming in Samogitia", "conditions": ["precautions"],
+      "dates": [ { "from": { "day": 1, "month": 6, "year": 1418 }, "until": { "day": 24, "month": 6, "year": 1418 } } ],
+      "in": ["lithuania:raseiniai", "lithuania:varniai"],
+      "prices": { "buy": 120 }
+    },
+    "churchBurned": {
+      "title": "The churches of Samogitia burned", "conditions": ["alert"],
+      "dates": [ { "from": { "day": 24, "month": 6, "year": 1418 }, "until": { "day": 1, "month": 9, "year": 1418 } } ],
+      "in": ["lithuania:raseiniai", "lithuania:varniai"],
+      "prices": { "buy": 180, "sell": 80 },
+      "closedShops": ["foreign-trader", "clothmaker", "artificer", "swordsmith", "armourer", "bowyer", "merchant"],
+      "menus": [
+        { "at": "churchDistrict", "hide": ["monastery"], "picture": 128, "text": "It smells of wet ash here, though it has not rained. No spire shows you the way to the church any more. You look around, and..." },
+        { "at": "church", "when": "day", "hide": ["mass", "confession", "priest", "alms", "sanctuary"], "picture": 128, "text": "Four black posts stand where the church of $PlaceName was. The bell lies on the ground, and a hen has found that one can sit under it." },
+        { "at": "church", "when": "night", "hide": ["mass", "altarBoy", "sanctuary"], "text": "Where the church of $PlaceName was it still smells of smoke when the dew falls. There is nobody here." },
+        { "at": "citySquare", "when": "day", "text": "Men sit about the square with axes across their knees, and wait for somebody to tell them what comes next. From here you may go to..." },
+        { "at": "marketplace", "when": "day", "hide": ["foreignTraders"], "text": "Among the few stalls is one with a lord's chairs on it, and a mirror. Nobody is buying. Everybody has a look in the mirror." }
+      ]
+    },
+    "refugees": {
+      "title": "Refugees from Samogitia", "conditions": ["precautions"],
+      "dates": [ { "from": { "day": 1, "month": 7, "year": 1418 }, "until": { "day": 1, "month": 9, "year": 1418 } } ],
+      "in": ["lithuania:kaunas", "lithuania:memel"],
+      "menus": [ { "at": "inn", "text": "The inn is full of priests, stewards and other people's aunts, all from Samogitia, and all with a story. There is still a corner for you." } ]
+    },
+    "soldiers": {
+      "title": "The Grand Duke's soldiers in Samogitia", "conditions": ["alert"],
+      "dates": [ { "from": { "day": 1, "month": 9, "year": 1418 }, "until": { "day": 1, "month": 4, "year": 1419 } } ],
+      "in": ["lithuania:raseiniai", "lithuania:varniai"],
+      "prices": { "buy": 140 },
+      "menus": [
+        { "at": "churchDistrict", "hide": ["monastery"], "picture": 107, "text": "You hear hammers, and somebody who is counting the nails. The new church will be bigger than the old one. You look around, and..." },
+        { "at": "church", "when": "day", "hide": ["mass", "confession", "sanctuary"], "text": "A frame of new timber stands on the burned ground. Soldiers are building it, since nobody else has offered. A priest is telling them where the door should be." },
+        { "at": "citySquare", "when": "day", "text": "The Grand Duke's soldiers have tied their horses to everything in the square that stands upright. From here you may go to..." },
+        { "at": "marketplace", "when": "day", "text": "There are only women at the market of $PlaceName, and boys who try to look like men, and old men who try to look like nothing at all." }
+      ]
+    },
+    // begun by cards: caught at the list, or at the barn
+    "wanted": { "title": "The Grand Duke looks for the party", "conditions": ["ban"] },
+    // begun by a card: the party named the men who lit the fire
+    "shutDoors": {
+      "title": "Raseiniai shuts its doors to the party",
+      "closedShops": ["blacksmith", "swordsmith", "armourer", "bowyer", "artificer", "clothmaker", "merchant", "arms-outfitter", "foreign-trader", "pawnshop", "stable", "herbalist", "physician", "alchemist"],
+      "menus": [ { "at": "inn", "hide": ["news", "meal", "stay", "stables"], "text": "It becomes quiet when you come in. The innkeeper of $PlaceName wipes the table in front of you, and goes on wiping it. All the beds are taken, she says, and will be tomorrow." } ]
+    }
   },
 
   "attachments": [
-    { "at": "mainStreet", "when": "day", "card": 367, "if": "at(lithuania:raseiniai)", "text": "...go to the elders at the meeting ground." },
+    { "at": "mainStreet", "when": "day", "card": 367, "if": "at(lithuania:raseiniai) and year * 10000 + month * 100 + day < 14180401", "text": "...go to the elders at the meeting ground." },
+    { "at": "mainStreet", "when": "day", "card": 385, "if": "at(lithuania:raseiniai) and year * 10000 + month * 100 + day >= 14180401 and not (state.names == 0 and year == 1418 and month == 8 and day < 21)", "text": "...go to the elders at the meeting ground." },
+    { "at": "mainStreet", "when": "day", "card": 392, "if": "at(lithuania:raseiniai) and state.names == 0 and year == 1418 and month == 8 and day < 21", "text": "...go to the table of the Grand Duke's clerk." },
+    { "at": "fortress", "when": "day", "card": 386, "if": "at(lithuania:varniai) and (state.complaint == 1 or state.complaint == 2) and year == 1418 and (month < 5 or month == 5 and day < 24)", "text": "...bring Kesgaila the farmers' complaint." },
+    { "at": "churchDistrict", "card": 394, "if": "at(lithuania:vilnius) and (state.eve == 1 or state.eve == 3) and year < 1423", "text": "...call on the bishop of Samogitia." },
+    { "at": "inn", "card": 396, "if": "world(lithuania) and (year == 1418 and month >= 4 or year == 1419 and month < 3)", "text": "...ask for news from Samogitia." },
     { "at": "fortress", "card": 368, "if": "at(lithuania:koenigsberg) and quest.hostages.active and not state.freed and not state.asked", "text": "...see about the hostages from Samogitia." },
     { "at": "fortress", "when": "day", "card": 383, "if": "at(lithuania:memel)", "text": "...ask for the commander of Memel." },
     { "at": "fortress", "when": "day", "card": 384, "if": "at(lithuania:goldingen) and quest.letter.active", "text": "...deliver the commander's letter." },
@@ -130,13 +219,25 @@
     { "id": "summer", "on": { "day": 10, "month": 7, "year": 1402 }, "card": 374, "where": "road", "within": { "days": 30 }, "if": "at(lithuania:vilnius) or at(lithuania:asmena) or at(lithuania:trakai) or at(lithuania:lida)" },
     { "id": "peace", "on": { "day": 22, "month": 5, "year": 1404 }, "card": 375, "within": { "days": 180 }, "if": "world(lithuania)" },
     { "id": "second", "on": { "day": 26, "month": 5, "year": 1409 }, "card": 378, "within": { "days": 90 }, "if": "world(lithuania)" },
-    { "id": "truce", "on": { "day": 8, "month": 9, "year": 1409 }, "card": 380, "within": { "days": 180 }, "if": "world(lithuania)" }
+    { "id": "truce", "on": { "day": 8, "month": 9, "year": 1409 }, "card": 380, "within": { "days": 180 }, "if": "world(lithuania)" },
+    { "id": "eve", "on": { "day": 23, "month": 6, "year": 1418, "hour": 20 }, "card": 387, "where": "city", "within": { "hours": 8 }, "if": "at(lithuania:varniai)" },
+    { "id": "burned", "on": { "day": 26, "month": 6, "year": 1418 }, "card": 388, "within": { "days": 60 }, "if": "world(lithuania) and state.eve == 0" },
+    { "id": "sixty", "on": { "day": 1, "month": 9, "year": 1418 }, "card": 397, "within": { "days": 19 }, "if": "world(lithuania)" },
+    { "id": "beheaded", "on": { "day": 21, "month": 9, "year": 1418 }, "card": 397, "within": { "days": 180 }, "if": "world(lithuania)" }
+  ],
+
+  "arrivals": [
+    { "at": "lithuania:veliuona", "card": 395, "if": "year == 1418 and month == 9 and not night and not state.guest" }
   ],
 
   "encounters": [
     { "card": 376, "terrain": ["road", "woods"], "when": "day", "weight": 4, "if": "(at(lithuania:raseiniai) or at(lithuania:varniai) or at(lithuania:kedainiai)) and not state.bailiffs and year * 10000 + month * 100 + day >= 14040422 and year * 10000 + month * 100 + day < 14090426" },
     { "card": 377, "terrain": ["road", "plains"], "when": "day", "weight": 4, "notAgainDays": 30, "if": "(at(lithuania:raseiniai) or at(lithuania:varniai) or at(lithuania:kedainiai) or at(lithuania:kaunas)) and year * 10000 + month * 100 + day >= 14080801 and year * 10000 + month * 100 + day < 14090701" },
-    { "card": 382, "terrain": ["road", "woods"], "weight": 6, "notAgainDays": 20, "if": "(at(lithuania:raseiniai) or at(lithuania:varniai)) and quest.letter.active" }
+    { "card": 382, "terrain": ["road", "woods"], "weight": 6, "notAgainDays": 20, "if": "(at(lithuania:raseiniai) or at(lithuania:varniai)) and quest.letter.active" },
+    { "card": 389, "terrain": ["road", "woods"], "when": "day", "weight": 8, "notAgainDays": 365, "if": "(at(lithuania:raseiniai) or at(lithuania:varniai)) and year == 1418 and (month == 6 or month == 7)" },
+    { "card": 390, "terrain": ["road", "plains"], "when": "day", "weight": 8, "notAgainDays": 365, "if": "(at(lithuania:raseiniai) or at(lithuania:varniai)) and year == 1418 and (month == 6 or month == 7)" },
+    { "card": 391, "terrain": ["road", "plains"], "when": "day", "weight": 8, "notAgainDays": 365, "if": "(at(lithuania:raseiniai) or at(lithuania:varniai)) and year == 1418 and (month == 6 or month == 7)" },
+    { "card": 393, "terrain": ["road", "woods"], "weight": 6, "notAgainDays": 60, "if": "(at(lithuania:raseiniai) or at(lithuania:varniai)) and state.names == 4 and year < 1421" }
   ],
 
   "cards": [
@@ -216,7 +317,11 @@
           "next": "previous" },
 
         // the second rising
-        { "id": "second", "if": "year * 10000 + month * 100 + day >= 14090808", "next": "free", "otherwise": "second2" },
+        { "id": "second", "if": "year * 10000 + month * 100 + day >= 14100615", "next": "peace", "otherwise": "second1" },
+        { "id": "peace",
+          "text": "The one-eyed elder is blind now, and his granddaughter speaks for him. There are gaps on the benches since Gr|nwald, and nobody has moved up to fill them. But no white mantle has been seen on the road since. \"Now we only have our own lords to be afraid of,\" she says, and the old man laughs.",
+          "next": "previous" },
+        { "id": "second1", "if": "year * 10000 + month * 100 + day >= 14090808", "next": "free", "otherwise": "second2" },
         { "id": "free",
           "text": "The one-eyed elder is blind now, and his granddaughter speaks for him. The barns are empty, but there are no white mantles on the road. \"They will come once more,\" she says. \"With everyone they have. And everyone we have will be there too. Then we shall see.\"",
           "next": "previous" },
@@ -644,6 +749,396 @@
         { "id": "lost",
           "text": "You begin to explain about the letter. The bailiff of Goldingen hears you to the end, and then looks for a long time at the place on the table where it would have lain.",
           "do": { "endQuest": "letter", "outcome": "failed" }, "next": "previous" }
+      ]
+    },
+
+    // Sixty Names, 1418: the complaint, St. John's Eve, the roads, the list, the new church
+    {
+      "number": 385, "title": "The meeting ground in 1418", "name": "$Sixty00", "savesAs": 6, "picture": 100,
+      "pages": [
+        { "id": "start", "if": "year == 1418 and (month < 5 or month == 5 and day < 23)", "next": "spring", "otherwise": "later" },
+        { "id": "spring", "if": "state.complaint > 0", "next": "waiting", "otherwise": "spring2" },
+        { "id": "waiting",
+          "text": "The line of farmers is gone, and there is grass where they stood. \"He sits at Varniai, in the stockade,\" says the granddaughter. \"By day. He is not hard to find. He is only hard to talk to.\"",
+          "next": "previous" },
+        { "id": "spring2", "if": "state.side < 0 and state.side2 <= 0 and not state.freed and not state.castle", "next": "cold", "otherwise": "spring3" },
+        { "id": "cold",
+          "text": "Farmers are standing in a line under the lime trees, and somebody is writing. When you come near, the paper is turned over. \"You have carried letters before,\" says the blind elder, who has known you by your step. \"We shall find somebody else for this one.\"",
+          "next": "previous" },
+        { "id": "spring3", "if": "state.side > 0 or state.side2 > 0 or state.freed or state.castle", "next": "known", "otherwise": "complaint" },
+        { "id": "known",
+          "text": "The one-eyed elder is blind now, but he turns his head before you have said a word. \"I know that step,\" he says to the others. \"Let them through.\" There is a long line of farmers under the lime trees, and room is made for you at the front of it.",
+          "next": "complaint" },
+        { "id": "complaint",
+          "text": "The elder's granddaughter sits with a board on her knees and writes. The Grand Duke has given eleven farms to a lord from Vilnius, she says, with the people on them. \"We are writing to tell him that we are not cows.\" One after another the men put a name at the bottom, or a mark.",
+          "next": "asks" },
+        { "id": "asks",
+          "text": "\"It has to go to Kesgaila, who is elder of Samogitia now,\" she says. \"He was not chosen by anybody here. A farmer would wait three days at his door. Strangers he would see at once, to find out what they are.\"",
+          "options": [
+            { "text": "...take the complaint to Kesgaila.", "next": "taken" },
+            { "text": "...tell them to send it without the names.", "test": { "skill": "SpeakCommon", "who": "leader", "chance": "(attr(leader, Charisma) + skill(leader, SpeakCommon)) / 2 + 10" }, "next": "nameless", "otherwise": "stubborn" },
+            { "text": "...wish them well, and go.", "next": "refused" }
+          ] },
+        { "id": "stubborn",
+          "text": "\"If a man will not put his name to it,\" says a farmer with earth on his knees, \"then he has not said it.\" The others nod. The granddaughter gives you the sheet as it is, with all the names, and does not quite let go of it.",
+          "next": "taken" },
+        { "id": "taken",
+          "text": "There are ninety names on it. She folds it twice and ties it with flax. \"He sits at Varniai, in the stockade, by day,\" she says. \"Go before St. John's Eve. There will be fires that night, and I do not like how they talk about them.\"",
+          "do": [ { "giveItem": "samogitia:complaint" }, { "set": "complaint", "to": 1 }, { "startQuest": "names", "entry": "asked" } ], "next": "previous" },
+        { "id": "nameless",
+          "text": "She thinks about it. Then she takes a knife and cuts off the lower half, with all ninety names. \"Now it is from nobody,\" says one of the men. \"It is from everybody,\" says the blind elder. \"He sits at Varniai, in the stockade, by day. Go before St. John's Eve.\"",
+          "do": [ { "giveItem": "samogitia:complaint" }, { "set": "complaint", "to": 2 }, { "startQuest": "names", "entry": "asked" } ], "next": "previous" },
+        { "id": "refused",
+          "text": "\"Then somebody will walk,\" she says, and dips her pen. The next man in the line has never held one. She puts it into his hand and closes the fingers for him.",
+          "next": "previous" },
+
+        // after St. John's Eve
+        { "id": "later", "if": "state.names == 0 and year == 1418 and month < 8", "next": "summer", "otherwise": "after1" },
+        { "id": "summer",
+          "text": "The meeting ground is empty, and it is not harvest time. The blind elder sits alone. \"I hear axes,\" he says, \"and nobody is cutting wood.\" His granddaughter comes to the door, looks up and down the road, and goes in again. \"We wrote to them first,\" she says.",
+          "next": "previous" },
+        { "id": "after1", "if": "state.names == 1", "next": "silent", "otherwise": "after2" },
+        { "id": "silent",
+          "text": "The bench under the lime trees is empty, and nobody has sat down on it since. The granddaughter sees you coming up the road. She finishes the line that she is writing. Then she gets up, goes in, and shuts the door, not loudly.",
+          "next": "previous" },
+        { "id": "after2", "if": "state.names == 2", "next": "after2b", "otherwise": "after3" },
+        { "id": "after2b", "if": "state.nursed", "next": "asleep", "otherwise": "friends" },
+        { "id": "asleep",
+          "text": "\"Here come my dead men's friends,\" says the blind elder. His granddaughter is writing again. It is only a list of whose sheep are whose, she says, but every name on it belongs to somebody who is alive.",
+          "next": "previous" },
+        { "id": "friends",
+          "text": "\"Here come my dead men's friends,\" says the blind elder. There is bread and smoked bacon, and somebody who knows about wounds. A man you do not know shakes your hand for a long time. On the Grand Duke's list, he tells you, he fell at Gr|nwald.",
+          "do": [ { "set": "nursed", "to": true, "for": { "days": 30 } }, { "hours": 8 }, { "heal": "party", "attribute": "Endurance", "percent": 100 }, { "heal": "party", "attribute": "Strength", "percent": 25 } ], "next": "previous" },
+        { "id": "after3", "if": "state.names == 4", "next": "woods", "otherwise": "after4" },
+        { "id": "woods",
+          "text": "The blind elder is alone on the bench. \"She is in the woods with the others,\" he says. \"I say it to anyone who asks, for there is a great deal of wood.\" He is quiet for a time. \"They took eleven from Girdiske instead. I knew some of them.\"",
+          "next": "previous" },
+        { "id": "after4", "if": "state.names == 5", "next": "shut", "otherwise": "bare" },
+        { "id": "shut",
+          "text": "Every door on the meeting ground is shut, and there is smoke from every roof. Somewhere a child begins to count aloud, and gets as far as sixty, and is told to be quiet.",
+          "next": "previous" },
+        { "id": "bare",
+          "text": "Of the men who used to sit under the lime trees there are three left, and they are the youngest. They move closer together when you come, as if to fill the bench. Nobody here writes any more, they tell you. The girl who could has thrown her pens in the river.",
+          "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 386, "title": "The complaint before Kesgaila", "name": "$Sixty01", "savesAs": 27, "picture": 236,
+      "pages": [
+        { "id": "start", "if": { "has": "samogitia:complaint", "who": "anyone" }, "next": "hall", "otherwise": "lost" },
+        { "id": "lost",
+          "text": "Kesgaila, the elder of Samogitia, holds out his hand for the paper. You tell him that you no longer have it. \"A complaint that got lost,\" he says. \"That is the best kind.\" But he has a clerk write down where you came from.",
+          "do": [ { "set": "complaint", "to": 5 }, { "journal": "names", "entry": "lost" } ], "next": "previous" },
+        { "id": "hall", "if": "state.complaint == 2", "next": "bare", "otherwise": "whole" },
+        { "id": "whole",
+          "text": "Kesgaila, the elder of Samogitia, has a rider's face and a table full of other people's letters. He is not yet used to the table. He holds out his hand. From where you stand you can see that he keeps the lists on the left, and that the pile on the left is higher.",
+          "options": [
+            { "text": "...give him the complaint as it is.", "next": "given" },
+            { "text": "...cut off the names behind your back.", "do": { "set": "complaint", "to": 2 }, "next": "bare" },
+            { "text": "...say that you will come back.", "next": "previous" }
+          ] },
+        { "id": "given",
+          "text": "He reads it twice, and the names once more. \"They write well for people who are not cows,\" he says. He seems to mean it. \"I shall send it on to the Grand Duke. He likes to know who people are.\" He puts it down on the left.",
+          "do": [ { "takeItem": "samogitia:complaint", "from": "anyone" }, { "set": "complaint", "to": 3 }, { "reputation": [5, 15], "at": "city:19" }, { "journal": "names", "entry": "given" } ], "next": "previous" },
+        { "id": "bare",
+          "text": "He reads it, and turns it over to look at the back. He runs his thumb along the edge, where the knife went. \"This was longer,\" says Kesgaila. \"A complaint with no names on it is a threat. Who sent you with a threat?\" You are shown out by two men, and one of them has been told to remember you.",
+          "do": [ { "takeItem": "samogitia:complaint", "from": "anyone" }, { "set": "complaint", "to": 4 }, { "reputation": [-5, -10] }, { "journal": "names", "entry": "bare" } ], "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 387, "title": "St. John's Eve at Varniai", "name": "$Sixty02", "savesAs": 6, "picture": 160,
+      "pages": [
+        { "id": "eve",
+          "text": "It is St. John's Eve, and there are fires on all the hills round the lake. Then one of the fires begins to move. It comes down the road in two hundred pieces, and it is singing. The new church stands at the end of the road, with a light in one window. The bishop is working late.",
+          "options": [
+            { "text": "...row the bishop over the lake.", "test": { "skill": "Stealth", "who": "worst", "chance": "skill(chosen, Stealth) + 35" }, "next": "rowed", "otherwise": "seen" },
+            { "text": "...stand in the church door, and talk.", "test": { "skill": "SpeakCommon", "who": "leader", "chance": "(attr(leader, Charisma) + skill(leader, SpeakCommon)) / 2 + 10" }, "next": "held", "otherwise": "pushed" },
+            { "text": "...carry out the books and the chalice.", "test": { "attribute": "Agility", "who": "best", "chance": "attr(chosen, Agility) * 2 + 10" }, "next": "saved", "otherwise": "smoke" },
+            { "text": "...take a torch, and walk with them.", "next": "crowd" },
+            { "text": "...stay out of it.", "next": "watched" }
+          ] },
+        { "id": "rowed",
+          "text": "The bishop sits in the boat with his shoes in his lap. Nobody speaks, and the oars are wrapped in his second-best cope. In the middle of the lake he turns round once. \"I asked them to come to church on St. John's Eve,\" he says. On the shore people are calling out what they will do to you.",
+          "do": [ { "set": "eve", "to": 1 }, { "fame": 2 }, { "addSkill": "Virtue", "by": 1, "to": "party" }, { "addAttribute": "DivineFavor", "by": 15, "to": "party" }, { "reputation": [-10, -20] } ], "next": "burns" },
+        { "id": "seen",
+          "text": "An oar knocks against the side, and twenty people walk into the water and take hold of the boat. They are quite careful with the bishop. They stand him on the road to Kaunas in his shirt and tell him to start. You they are less careful with.",
+          "do": [ { "set": "eve", "to": 5 }, { "injure": "chosen", "endurance": 6, "times": 5 } ], "next": "burns" },
+        { "id": "held",
+          "text": "You do not say much, but you say it slowly. You ask whose cousin laid the floor. You ask who was christened here. By the time they have finished telling you, the bishop and four priests have gone out through the vestry and across the beans. Then somebody lifts you out of the door, almost politely.",
+          "do": [ { "set": "eve", "to": 2 }, { "fame": 1 }, { "addSkill": "Virtue", "by": 1, "to": "party" } ], "next": "burns" },
+        { "id": "pushed",
+          "text": "You have got as far as \"good people\" when the door is no longer behind you but under you. The crowd goes over it, and over you. They let the bishop go, in his shirt, by the road to Kaunas. He does not look back at any of you.",
+          "do": [ { "set": "eve", "to": 5 }, { "injure": "leader", "endurance": 8, "times": 5 } ], "next": "burns" },
+        { "id": "saved",
+          "text": "$ChosenOneName goes in three times. The first time it is the chalice, and the second time the big Gospel, which weighs as much as a calf. The third time it is only the parish book, with eleven names in it. A priest without eyebrows takes it from you and kisses it.",
+          "do": [ { "set": "eve", "to": 3 }, { "fame": 1 }, { "addAttribute": "DivineFavor", "by": 5, "to": "party" } ], "next": "burns" },
+        { "id": "smoke",
+          "text": "The roof was thatched, to save money. $ChosenOneName comes out again on hands and knees with one candlestick, and it turns out to be tin.",
+          "do": [ { "set": "eve", "to": 5 }, { "injure": "chosen", "endurance": 8, "times": 5 } ], "next": "burns" },
+        { "id": "crowd",
+          "text": "Somebody hands you a torch, as one hands on a jug. From inside the song it does not sound angry at all. The bishop is led out in his shirt and pointed toward Kaunas. Then four men run ahead, and you are near enough to see their faces when they throw. Two are brothers. The youngest shuts his eyes.",
+          "do": [ { "set": "eve", "to": 4 }, { "addSkill": "Virtue", "by": -2, "to": "party" }, { "addAttribute": "DivineFavor", "by": -25, "to": "party" }, { "reputation": [10, 20] }, { "reputation": [10, 20], "at": "city:19" } ], "next": "burns" },
+        { "id": "watched",
+          "text": "You watch from a doorway, among others who are watching from doorways. The bishop is led out in his shirt and shown the road to Kaunas. \"It was a cold church,\" says the woman beside you. After a while she says, \"It was a church, though.\"",
+          "do": { "set": "eve", "to": 5 }, "next": "burns" },
+        { "id": "burns",
+          "text": "The church burns until morning. When the bell comes down it rings once. The old people take their hats off to it, and then do not know what to do with their hats. They say that every church in Samogitia is burning tonight.",
+          "do": [ { "startQuest": "names", "entry": "burned" }, { "journal": "names", "entry": "burned" }, { "until": 6 } ], "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 388, "title": "Samogitia in the summer of 1418", "name": "$Sixty03", "savesAs": 12, "picture": 144,
+      "pages": [
+        { "id": "news",
+          "text": "The Samogitians have risen again, and this time it is not against the Order. On St. John's Eve they drove out their bishop and all his priests, and burned the churches. Now they are emptying the houses of the lords. \"Against Vytautas!\" says the man who tells you. \"He was the only friend they had.\"",
+          "do": [ { "set": "eve", "to": 6 }, { "journal": "names", "entry": "burned" } ], "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 389, "title": "Priests on foot", "name": "$Sixty04", "savesAs": 12, "picture": 155,
+      "pages": [
+        { "id": "met",
+          "text": "Three priests are coming down the road on bare feet, and the smallest one is wearing a woman's shawl. They have not slept. Some way behind them there are dogs, and people calling to the dogs. The priests see you, and stop, and wait to find out who you are.",
+          "options": [
+            { "text": "...hide them, and wait until the dogs are past.", "test": { "skill": "Woodwise", "who": "best", "chance": "skill(chosen, Woodwise) + 30" }, "next": "hidden", "otherwise": "found" },
+            { "text": "...give them the road.", "next": "passed" },
+            { "text": "...see what they have saved.", "next": "robbed" },
+            { "text": "...call the dogs.", "next": "called" }
+          ] },
+        { "id": "hidden",
+          "text": "$ChosenOneName walks them up a stream for half a mile, and then under a bank where the roots hang down. The dogs go by. The smallest priest is praying without a sound, for you, by name. He has asked the others what your names are, and none of them knew, so he is describing you.",
+          "do": [ { "hours": 3 }, { "addSkill": "Virtue", "by": 1, "to": "party" }, { "addAttribute": "DivineFavor", "by": 5, "to": "party" } ], "next": 12 },
+        { "id": "found",
+          "text": "The dogs are better at it than $ChosenOneName. They come round the tree wagging their tails. \"Oh,\" says the farmer behind them, \"it is only those three.\" He turns the priests to the south again and gives them a push. Then he looks at you for some time.",
+          "do": [ { "hours": 1 }, { "reputation": [-5, -10] } ], "next": 12 },
+        { "id": "passed",
+          "text": "They go by on the other side. The last of them lifts a hand to bless you, and sees the hand, which is black, and puts it away.",
+          "next": 12 },
+        { "id": "robbed",
+          "text": "There are three florins sewn into a hem, for the poor of Varniai. The smallest one undoes the stitches himself, so that you will not tear the cloth. \"It is not mine,\" he says. He is only telling you.",
+          "do": [ { "florins": 3 }, { "addSkill": "Virtue", "by": -2, "to": "party" }, { "addAttribute": "DivineFavor", "by": -25, "to": "party" } ], "next": 12 },
+        { "id": "called",
+          "text": "The farmers thank you. They are not cruel. They only take the shawl, because it is somebody's, and the bread, and make the three of them run. You can see them for a long way, for it is flat there.",
+          "do": [ { "addSkill": "Virtue", "by": -1, "to": "party" }, { "addAttribute": "DivineFavor", "by": -10, "to": "party" }, { "reputation": [5, 10] } ], "next": 12 }
+      ]
+    },
+
+    {
+      "number": 390, "title": "A lord's house", "name": "$Sixty05", "savesAs": 12, "picture": 128,
+      "pages": [
+        { "id": "met",
+          "text": "A lord's house is being emptied through the windows. It is done in good order, by people who have often moved hay. The lord is in Vilnius. His old steward sits on a chest in the yard with his arms folded, and they are carrying things round him.",
+          "options": [
+            { "text": "...talk them into letting the old man go.", "test": { "skill": "SpeakCommon", "who": "leader", "chance": "(attr(leader, Charisma) + skill(leader, SpeakCommon)) / 2 + 20" }, "next": "freed", "otherwise": "sits" },
+            { "text": "...help carry, and keep something.", "next": "shared" },
+            { "text": "...drive them off with swords.", "next": "fight" },
+            { "text": "...ride on.", "next": "rode" }
+          ] },
+        { "id": "freed",
+          "text": "\"He counted our eggs for nineteen years,\" says a woman with a mirror under her arm. But they lift him down, and put him on a cart with a loaf and his own pillow. The chest is full of egg lists. They burn those first.",
+          "do": [ { "fame": 1 }, { "addSkill": "Virtue", "by": 1, "to": "leader" } ], "next": 12 },
+        { "id": "sits",
+          "text": "\"Ask him whether he wants to go,\" they say. You ask him. He does not. He has to be there, he says, when the lord comes back, to tell him what is missing.",
+          "next": 12 },
+        { "id": "shared",
+          "text": "There is a silver dish in the straw of the third cart. A boy sees you take it. \"That is fair,\" he says. \"You carried the bed.\" It is worth four florins, and it has somebody's initials on it.",
+          "do": [ { "florins": 4 }, { "addSkill": "Virtue", "by": -1, "to": "leader" } ], "next": 12 },
+        { "id": "rode",
+          "text": "For the next mile you keep meeting people with chairs.",
+          "next": 12 },
+        { "id": "fight",
+          "battle": { "field": "road", "foes": [ { "enemy": "enemy:14", "count": { "from": 4, "to": 6 }, "quality": "lore / 3 + 1" } ] },
+          "won": "won", "fled": "ran", "beaten": "beaten", "surrendered": "beaten" },
+        { "id": "won",
+          "text": "They leave the furniture on the grass and take their hurt away on the lord's own doors. The steward opens a drawer in the middle of the yard and pays you four florins out of it. He asks you to sign for them.",
+          "do": [ { "rejoin": true }, { "florins": 4 }, { "reputation": [-15, -30] }, { "reputation": [5, 15], "at": "city:9" } ], "next": 12 },
+        { "id": "ran", "text": "Somebody throws a footstool after you.", "do": { "rejoin": true }, "next": 12 },
+        { "id": "beaten",
+          "text": "When you wake up you are lying in the yard among the things that nobody wanted. Your purses have gone the way of the furniture.",
+          "do": [ { "dropAway": true }, { "florins": -10 } ], "next": 12 }
+      ]
+    },
+
+    {
+      "number": 391, "title": "Kesgaila's riders", "name": "$Sixty06", "savesAs": 12, "picture": 145,
+      "pages": [
+        { "id": "met",
+          "text": "The rye beside the road is moving, and there is no wind. Four men are lying in it with their faces down. Ten breaths later Kesgaila's riders come round the bend. \"Farmers,\" says the sergeant. \"Four of them, with axes. You must have met them.\"",
+          "options": [
+            { "text": "...say that you met nobody.", "test": { "skill": "SpeakCommon", "who": "leader", "chance": "(attr(leader, Charisma) + skill(leader, SpeakCommon)) / 2 + 25" }, "next": "believed", "otherwise": "searched" },
+            { "text": "...look at the rye until he looks at it too.", "next": "given" },
+            { "text": "...draw, and hold the road.", "next": "fight" }
+          ] },
+        { "id": "believed",
+          "text": "\"Nobody,\" says the sergeant. \"There is a great deal of him about this summer.\" They ride on. After a time a hand comes up out of the rye and lays a cheese on the edge of the road.",
+          "do": [ { "addSkill": "Virtue", "by": 1, "to": "leader" }, { "reputation": [5, 15] } ], "next": 12 },
+        { "id": "searched",
+          "text": "He has been lied to all day by people who do it better. The riders go into the rye in a line. One man gets away, and three do not. \"I did not see you either,\" says the sergeant, as he passes.",
+          "next": 12 },
+        { "id": "given",
+          "text": "You did not say anything, and he does not thank you for it. He lets two florins fall into the dust instead. One of the four looks at you the whole time while they tie his hands. He is trying to learn your face.",
+          "do": [ { "florins": 2 }, { "addSkill": "Virtue", "by": -1, "to": "party" }, { "reputation": [-10, -20] } ], "next": 12 },
+        { "id": "fight",
+          "battle": { "field": "road", "foes": [ { "enemy": "enemy:21", "count": { "from": 4, "to": 6 }, "quality": "lore / 3 + 1" } ] },
+          "won": "won", "fled": "ran", "beaten": "beaten", "surrendered": "beaten" },
+        { "id": "won",
+          "text": "The riders go back the way they came, some of them on foot. The four men stand up in the rye with straw in their hair. They want to know who sent you. Nobody has ever stopped on that road for them before.",
+          "do": [ { "rejoin": true }, { "fame": 2 }, { "reputation": [15, 30] }, { "reputation": [-10, -20], "at": "city:9" } ], "next": 12 },
+        { "id": "ran", "text": "You ride one way and the four men run the other. The sergeant has to choose, and he chooses them.", "do": { "rejoin": true }, "next": 12 },
+        { "id": "beaten",
+          "text": "\"For four farmers,\" says the sergeant, shaking his head. He takes your purses, as evidence, and leaves you your lives, as a favour.",
+          "do": [ { "dropAway": true }, { "florins": -20 }, { "reputation": [5, 15] } ], "next": 12 }
+      ]
+    },
+
+    {
+      "number": 392, "title": "The list", "name": "$Sixty07", "savesAs": 6, "picture": 193,
+      "pages": [
+        { "id": "yard",
+          "text": "There are more horses than people in Raseiniai. Grand Duke Vytautas has come in person, and he will not go home before sixty men have lost their heads. It is so that nobody can say that he wished it. Under the lime trees, where the elders used to sit, a clerk has set up his table.",
+          "next": "which" },
+        { "id": "which", "if": "state.complaint == 0 or state.complaint == 3", "next": "hand", "otherwise": "memory" },
+        { "id": "hand",
+          "text": "It is the complaint, with all ninety names. The clerk reads quickly, like a man counting his flock. At the ninth name he stops. \"This one is a woman's hand,\" he says. \"All of it is.\" The blind old man slowly rises from the bench. \"I taught her,\" he says. \"Someone must read for me.\"",
+          "next": "table" },
+        { "id": "memory",
+          "text": "He has no paper from them. He has only what people remembered when they were asked loudly. Some men are on it twice, and one has been dead since spring. \"And who wrote the complaint?\" asks the clerk. \"Who here can write?\" The blind old man slowly rises from the bench. \"I can,\" he says.",
+          "next": "table" },
+        { "id": "table",
+          "text": "Nobody laughs. The granddaughter is standing by the table between two soldiers, and there is ink on her fingers. The clerk looks from her to the old man, and then at you. You are the only people in the place whom he does not have to count.",
+          "options": [
+            { "text": "...say that the old man speaks the truth.", "next": "elder" },
+            { "text": "...help the clerk, and put dead men on the list.", "if": "state.complaint == 0 or state.complaint == 3", "do": { "hours": 4 }, "test": { "skill": "ReadWrite", "who": "best", "chance": "skill(chosen, ReadWrite) + 15" }, "next": "dead", "otherwise": "caught" },
+            { "text": "...help the clerk, and put dead men on the list.", "if": "state.complaint != 0 and state.complaint != 3", "do": { "hours": 4 }, "test": { "skill": "ReadWrite", "who": "best", "chance": "skill(chosen, ReadWrite) + 35" }, "next": "dead", "otherwise": "caught" },
+            { "text": "...open the prisoners' barn by night.", "do": { "until": 23 }, "test": { "skill": "Stealth", "who": "worst", "chance": "skill(chosen, Stealth) + 25" }, "next": "opened", "otherwise": "guards" },
+            { "text": "...name the men who lit the fire at Varniai.", "if": "state.eve == 4", "next": "named" },
+            { "text": "...go away, and think.", "next": "previous" }
+          ] },
+        { "id": "elder",
+          "text": "It is not the truth, and everybody at the table knows it. The clerk writes down the old man's name and lets go of the girl's sleeve. \"Good,\" says the elder. \"I have been looking for the way out for years, and could not see it.\" She does not weep. She looks at you once, very carefully, as one looks at a word before crossing it out.",
+          "do": [ { "set": "names", "to": 1 }, { "reputation": [5, 15] }, { "endQuest": "names", "outcome": "done", "entry": "elder" } ], "next": "previous" },
+        { "id": "dead",
+          "text": "$ChosenOneName writes a clear hand, and the clerk has a headache. Two brothers go down who fell at Gr|nwald, and a whole household that died of the plague. \"Is he here?\" asks the clerk each time. \"Here,\" says somebody at the back. He counts to sixty, and sixty is what the chronicles will say.",
+          "next": "home" },
+        { "id": "home",
+          "text": "On the day itself the lords from Vilnius stand well back, because of their shoes. That night nine men and a girl with ink on her fingers walk home behind the barns. Fifty-one do not. The blind elder says all fifty-one names, one after the other, and he does not need a paper for it.",
+          "do": [ { "set": "names", "to": 2 }, { "fame": 2 }, { "addSkill": "Virtue", "by": 2, "to": "party" }, { "reputation": [20, 40] }, { "reputation": [20, 40], "at": "city:20" }, { "endQuest": "names", "outcome": "done", "entry": "dead" } ], "next": "previous" },
+        { "id": "caught",
+          "text": "\"This man,\" says the clerk, and puts his finger on a line, \"was my cousin. I buried him.\" It becomes quiet. You are taken to the gate by more soldiers than you need. Behind you the old man is saying again, louder, that it was he who wrote it, and this time they are glad to believe him.",
+          "do": [ { "set": "names", "to": 3 }, { "cityState": "wanted", "at": ["lithuania:vilnius", "lithuania:raseiniai"], "for": { "days": 90 } }, { "reputation": [-20, -40], "at": "city:9" }, { "endQuest": "names", "outcome": "failed", "entry": "caught" } ], "next": 4 },
+        { "id": "guards",
+          "text": "The barn door has been oiled, and that ought to have warned you. There are soldiers sitting behind it in the straw. They had thought of it too.",
+          "next": "fight" },
+        { "id": "fight",
+          "battle": { "field": "street", "foes": [ { "enemy": "enemy:21", "count": { "from": 4, "to": 6 }, "quality": "lore / 3 + 1" } ] },
+          "won": "won", "fled": "ran", "beaten": "beaten", "surrendered": "beaten" },
+        { "id": "won",
+          "text": "It has made a great deal of noise. All over Raseiniai lamps are being lit, and inside the barn people are already on their feet.",
+          "do": { "rejoin": true }, "next": "opened" },
+        { "id": "opened",
+          "text": "Eleven men run for the woods, and the granddaughter runs in front, because she knows the way. The others stay where they are. They have children, and the clerk knows where they live. In the morning he sends riders to Girdiske, the next village, and they bring back eleven men from there.",
+          "do": [ { "set": "names", "to": 4 }, { "fame": 2 }, { "reputation": [15, 30] }, { "reputation": [-20, -40], "at": "city:9" }, { "endQuest": "names", "outcome": "done", "entry": "barn" } ], "next": 10 },
+        { "id": "ran",
+          "text": "You get out through the back of somebody's garden. In the morning there are twice as many soldiers, and the old man has told his story to the clerk again. This time it is written down.",
+          "do": [ { "rejoin": true }, { "set": "names", "to": 6 }, { "cityState": "wanted", "at": "here", "for": { "days": 30 } }, { "endQuest": "names", "outcome": "failed", "entry": "failed" } ], "next": 10 },
+        { "id": "beaten",
+          "text": "You wake up in the same barn, on the inside. They keep you there until it is over, and then they open the door and tell you to go. They have kept your purses. The straw beside you is still pressed flat, in rows.",
+          "do": [ { "dropAway": true }, { "set": "names", "to": 6 }, { "florins": -90 }, { "days": 3 }, { "until": 9 }, { "endQuest": "names", "outcome": "failed", "entry": "failed" } ], "next": 6 },
+        { "id": "named",
+          "text": "You say four names, and the clerk writes them at the top. Two of them are brothers. The Grand Duke sends you fifteen florins and does not ask how you come to know. The girl is let go, since nobody needs her now. \"I wrote down what was done to us,\" she says to you. \"You told them what we did.\"",
+          "do": [ { "set": "names", "to": 5 }, { "florins": 15 }, { "addSkill": "Virtue", "by": -2, "to": "party" }, { "reputation": [15, 30], "at": "city:9" }, { "reputation": [-40, -50] }, { "reputation": [-40, -50], "at": "city:20" }, { "cityState": "shutDoors", "at": "lithuania:raseiniai", "for": { "days": 365 } }, { "endQuest": "names", "outcome": "done", "entry": "guilty" } ], "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 393, "title": "The men from the barn", "name": "$Sixty08", "savesAs": 12, "picture": 145,
+      "pages": [
+        { "id": "met",
+          "text": "Somebody whistles in the trees, and it is not a bird, for a bird would do it better. Then they come out one by one, thin and grinning, the men from the barn at Raseiniai. They have a roof of branches, half a deer, and a woman who knows about wounds. You are to sit down. You are not to argue.",
+          "do": [ { "hours": 8 }, { "heal": "party", "attribute": "Endurance", "percent": 100 }, { "heal": "party", "attribute": "Strength", "percent": 25 } ], "next": "girl" },
+        { "id": "girl",
+          "text": "The granddaughter is teaching them to write, with a stick, in the ash. Most of them have got as far as their own names. In the evening they rub them out again. \"Eleven here,\" she says, \"and eleven at Girdiske.\" She has written those down somewhere too.",
+          "next": 12 }
+      ]
+    },
+
+    {
+      "number": 394, "title": "The bishop of Samogitia in Vilnius", "name": "$Sixty09", "savesAs": 19, "picture": 92,
+      "pages": [
+        { "id": "start", "if": "state.eve == 1 and not state.taught", "next": "bishop", "otherwise": "again" },
+        { "id": "bishop",
+          "text": "The bishop of Samogitia lives in two borrowed rooms, and has somebody else's shoes on. He gets up when you come in, which bishops do not do. \"There was a bishop in Krakow who spoke against his king, and it went worse with him,\" he says. He teaches your leader the prayer to St. Stanislaus.",
+          "do": [ { "teachSaint": "saint:118", "to": "leader" }, { "set": "taught", "to": true } ], "next": "again" },
+        { "id": "again", "if": "state.nursed", "next": "busy", "otherwise": "nurses" },
+        { "id": "nurses",
+          "text": "The priests from Varniai have turned the second room into a sickroom. They know you, and they will hear nothing about money. The one without eyebrows changes your bandages. He tells you that he is going back there as soon as there is a roof.",
+          "do": [ { "set": "nursed", "to": true, "for": { "days": 30 } }, { "hours": 8 }, { "heal": "party", "attribute": "Endurance", "percent": 100 }, { "heal": "party", "attribute": "Strength", "percent": 50 } ], "next": "previous" },
+        { "id": "busy",
+          "text": "All the beds are taken today. The priests ask you to come back in a few weeks. The bishop is dictating a letter to the Pope, and has been doing so, they say, since June.",
+          "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 395, "title": "The new church at Veliuona", "name": "$Sixty10", "savesAs": 242, "picture": 67,
+      "pages": [
+        { "id": "met",
+          "text": "Flags hang from the castle of Veliuona, and below it stands a church that still smells of the saw. The bishop of Vilnius is blessing it today. The Grand Duke has filled the front rows with foreign lords, who have come for talks with the Order. The people of the place are standing at the back, and are being shown when to kneel.",
+          "next": "guest" },
+        { "id": "guest",
+          "text": "One of the foreign lords has seen that you are strangers too. He leans over to your leader. \"You have travelled in this land,\" he says in careful German. \"The Order writes to us that they are heathens here. The Grand Duke shows us this. Tell me honestly. Is it a Christian country?\"",
+          "options": [
+            { "text": "...say yes.", "next": "yes" },
+            { "text": "...tell him what happened this summer.", "next": "told" },
+            { "text": "...say that you could not say.", "next": "nothing" }
+          ] },
+        { "id": "yes",
+          "text": "He nods, and is relieved, and says it to the man beside him in another language. You can hear it going along the row. By the time it reaches the Grand Duke he already knows who said it first.",
+          "do": [ { "set": "guest", "to": true }, { "reputation": [5, 15], "at": "city:9" } ], "next": 242 },
+        { "id": "told",
+          "text": "You tell him about the churches, and then about the sixty. He listens to the end, and he has stopped looking at the altar. \"And which of the two,\" he asks, \"was the Christian part?\" He does not say it to anyone else. At the back a man in a farmer's coat has heard you, and bows.",
+          "do": [ { "set": "guest", "to": true }, { "addSkill": "Virtue", "by": 1, "to": "party" }, { "reputation": [5, 15], "at": "city:19" }, { "reputation": [-5, -15], "at": "city:9" } ], "next": 242 },
+        { "id": "nothing",
+          "text": "\"That is what everybody says,\" says the foreign lord. In front the bishop is walking round the walls with holy water. At the back a child asks aloud whether it is going to rain.",
+          "do": { "set": "guest", "to": true }, "next": 242 }
+      ]
+    },
+
+    {
+      "number": 396, "title": "News from Samogitia", "name": "$Sixty11", "savesAs": 29, "picture": 71,
+      "pages": [
+        { "id": "n1", "if": "year == 1418 and (month < 5 or month == 5 and day < 23)", "next": "t1", "otherwise": "n2" },
+        { "id": "t1", "text": "\"The Grand Duke is giving away farmers in Samogitia. Not farms, farmers. They were free men when they fought for him, and now they are to thresh for some lord. And the priest wants his share of what is left. The elders at Raseiniai are writing a letter about it. I would not put my name to a letter.\"", "next": "previous" },
+        { "id": "n2", "if": "year == 1418 and month < 7", "next": "t2", "otherwise": "n3" },
+        { "id": "t2", "text": "\"They have burned every church in Samogitia, and chased the bishop out in his shirt. Then they went to Memel with axes, for they were on the road already. But Memel has a wall now. They stood in front of it for some days, and went home for the hay.\"", "next": "previous" },
+        { "id": "n3", "if": "year == 1418 and month < 8", "next": "t3", "otherwise": "n4" },
+        { "id": "t3", "text": "\"The Grand Duchess Anna is dead, on the last day of July. They say that she knew more than a Christian should, and told him that nothing would go well for him after her. He is riding to Samogitia now. I should not like to be the first person he meets there.\"", "next": "previous" },
+        { "id": "n4", "if": "year == 1418 and month == 8 and day < 21", "next": "t4", "otherwise": "n5" },
+        { "id": "t4", "text": "\"Kesgaila's riders have done their part, and now the Grand Duke is sitting at Raseiniai with a clerk and a list. Sixty, he wants. Not fifty and not seventy. He has a letter to write to the Pope, and it will look well in it.\"", "next": "previous" },
+        { "id": "n5", "if": "year == 1418 and month < 10", "next": "t5", "otherwise": "t6" },
+        { "id": "t5", "text": "\"Sixty heads, at Raseiniai, and the best men in the country. That will teach them to be Christians. Now he has built them a new church at Veliuona, for his foreign guests to look at.\"", "next": "previous" },
+        { "id": "t6", "text": "\"It is quiet in Samogitia. I had a man here from there, and I asked him how things were. He said that they were quiet. He said it three times.\"", "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 397, "title": "The Grand Duke in Samogitia", "name": "$Sixty12", "savesAs": 12, "picture": 22,
+      "pages": [
+        { "id": "start", "if": "month == 8 and day < 21 and year == 1418", "next": "coming", "otherwise": "over" },
+        { "id": "coming",
+          "text": "Grand Duke Vytautas has come to Raseiniai with his soldiers. He says that the rising was not his doing, and to prove it he will have sixty men of Samogitia beheaded, the best there are. His clerk is reading out the names on the meeting ground. By the twentieth of September it is to be done.",
+          "do": [ { "startQuest": "names", "entry": "summoned" }, { "journal": "names", "entry": "summoned" } ], "next": "previous" },
+        { "id": "over", "if": "state.names == 0", "next": "missed", "otherwise": "told" },
+        { "id": "missed",
+          "text": "It is done, people say. Sixty men of Samogitia were beheaded at Raseiniai, and the Grand Duke has gone home. A blind man was the first of them. He had said that he wrote something. \"Were you not there?\" they ask you. \"We thought that strangers always knew somebody.\"",
+          "do": [ { "set": "names", "to": 7 }, { "endQuest": "names", "outcome": "failed", "entry": "missed" } ], "next": "previous" },
+        { "id": "told",
+          "text": "It is done, people say. Sixty men of Samogitia were beheaded at Raseiniai, and the Grand Duke has gone home. They all say sixty. It is a round number, and easy to remember, and nobody asks you what you know about it.",
+          "next": "previous" }
       ]
     }
   ]

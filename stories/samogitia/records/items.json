@@ -1,4 +1,6 @@
 {
   // from the commander of Memel to the Livonian Order, through the country that lies between them
-  "samogitia:letter": { "kind": "trinket", "name": "Sealed letter", "shortName": "Letter", "value": 1, "notTraded": true }
+  "samogitia:letter": { "kind": "trinket", "name": "Sealed letter", "shortName": "Letter", "value": 1, "notTraded": true },
+  // of the farmers of Samogitia to their elder, in 1418, with or without their names; when it is lost the clerk makes his list from memory
+  "samogitia:complaint": { "kind": "trinket", "name": "Farmers' complaint", "shortName": "Complaint", "value": 1, "notTraded": true }
 }

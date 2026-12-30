@@ -132,10 +132,20 @@ St. Adalbert was killed on the coast of Prussia in 997. The theft of the bone, a
 | 1404 to 1409 | bailiffs take hostages; from autumn 1408 there is hunger | met on the roads of Samogitia |
 | 26 May 1409 | the second uprising; the new castles burn | go with the elders to Christmemel, or stand on the wall of Memel, which holds |
 | 8 September 1409 | a truce until midsummer 1410 | |
+| May 1418 | *Sixty Names:* Grand Duke Vytautas has given free farmers to a lord; the farmers at Raseiniai write a complaint and sign it | carry it to Kesgaila at Varniai by day, with the names or without |
+| 23 June 1418 | St. John's Eve: the bishop is driven out and the churches burn | be in Varniai that evening |
+| July and August 1418 | the lords' houses are emptied; Kesgaila's riders are out | met on the roads of Samogitia; refugees at Kaunas and Memel |
+| 1 to 20 September 1418 | Vytautas is at Raseiniai and has sixty men beheaded | the clerk's table at Raseiniai: whose names are on the list |
+| October 1418 | the new church at Veliuona is shown to foreign guests | arrive at Veliuona by day |
 
 "News of the war", at any inn of the eastern map, tells how things stand. The party chooses a side, or none, and can change what happens to
-people. It cannot change who wins. The dates, the castles and the raids are history; the days given to the autumn raid and to the fire of
+people. It cannot change who wins, and in 1418 the number is always sixty. The dates, the castles and the raids are history; the days given to the autumn raid and to the fire of
 Memel stand for a longer time, of which only the month is known. Every conversation is ours.
+
+For 1418 the chronicle of Johann von Posilge (*Scriptores rerum Prussicarum*, vol. 3, p. 376) tells of the churches, the bishop, the sixty beheaded
+and the attack on Memel, with no month. St. John's Eve, the days in September, the complaint, the list, the elder and his granddaughter are ours. In that
+year Raseiniai and Varniai look and sell differently (city states `newChurch`, `uneasy`, `churchBurned`, `soldiers`). A lost complaint does not end the quest:
+the clerk then makes his list from memory.
 
 What a story can do that is for our maps:
 
