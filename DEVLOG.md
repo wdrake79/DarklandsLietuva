@@ -54,6 +54,19 @@ change. It is our first try at a year in which towns change: a new church, a bur
 **Not tested:** nobody has played it by hand. The meetings on the road, the arrival at Veliuona and the end of the fight at the barn were run by tests only. The rest was
 looked at as pictures from the headless host. Balance is a guess, measured against the 1992 game's rewards.
 
+## 30 December 2026: weapons of the East
+
+A new story, `stories/eastern-arms`: a throwing club, a long knife, a thrusting sword, a Russian bow, a sabre, a feathered mace and a Prussian shield, sold in the military quarters of the eastern towns.
+**Nothing under `src/` changed**; it uses new items and cards as they were. It has no quest.
+
+- **Sold by cards, not by shops.** An item's `shops.cities` goes by city number, and the same number is another town on the original map. A card can test the place with `at(lithuania:...)`, so nothing turns up in Germany.
+- **Seven of the 55 new items a game can hold.** The other stories had used eight.
+- **Friction.** An `if` may be 200 characters long; a list of nine towns did not fit, so one armourer hangs on the quarter by two attachments. Ten of our tests failed at once from that single line.
+  A new shield is only a name: it takes no numbers of its own. A new item cannot carry the relic mark.
+- **Guesses:** all the numbers and prices. The kinds of weapon are historical; which town sold which is ours. For the sabre in Lithuania itself we found no good source, so it is sold only in the south.
+- **Not in it:** enemies do not carry the new weapons, because our stories leave the game's own records alone.
+- **Not tested:** nobody has bought or fought with them by hand. Tests buy every item, check the price and the hour, and check that none can be sold again at a profit in any town and that none is offered on the original map.
+
 ## 30 December 2026: rewards measured against the 1992 game
 
 We compared every ending of our ten quests with what the original pays for a similar deed, and changed the numbers that stood out. Only the three
@@ -66,7 +79,7 @@ We compared every ending of our ten quests with what the original pays for a sim
   quest's own `reward` with `payReward`: the bone given to the priest, the hostages, and the letter (whose thanks now come from Memel, which sent it).
   A quest already running in a saved game has no such reward, so its standing is lost there.
 - **A wrong idea, dropped.** We wanted to soften two defeats that take up to 90 florins. The original's own robbers empty the whole purse and take goods too, so they stay.
-- **Not possible without the engine:** `reputation` with `at` takes places of the original map only, so Kaunas cannot thank a party for a castle stormed elsewhere.
+- **Not possible without the engine:** `reputation` with `at` takes places of the original map only, so Kaunas cannot thank a party for a castle stormed elsewhere. (Wrong, see the later entry of this day: by its number it can.)
 - **Found in the original's code:** the patron who asked for an item pays once it has been found, and nothing checks that the party still carries it.
 
 - **A test that failed for its own reason.** Our story tests make every roll the same number, 99. A quest's reward is drawn with those rolls when it

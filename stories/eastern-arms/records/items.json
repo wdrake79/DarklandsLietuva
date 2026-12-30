@@ -1,0 +1,44 @@
+// The everyday weapons of the eastern map (docs/WORLDS.md "Stories"). The weapons are history; every fighting number is ours, set between those of the game's
+// own weapons. None has "shops": a shop's cities go by number, and the same number is another city on the game's own map. The sellers in mod.json have them.
+{
+  // Henry of Livonia, for 1208: Lithuanians threw spears and long-handled clubs
+  "eastern-arms:throwing-club": {
+    "kind": "weapon", "category": "thrown", "name": "Throwing club", "shortName": "Thr. club", "value": 12, "weight": 3,
+    "hands": 1, "blowTime": 0, "damage": 8, "penetration": 2, "leastSkill": 10, "leastStrength": 18, "fullStrength": 30, "reload": 60,
+    "animation": "item:23"
+  },
+  // two of the late 14th to the middle of the 15th century were found in the Lower Castle of Vilnius
+  "eastern-arms:long-knife": {
+    "kind": "weapon", "category": "edged", "name": "Long knife", "shortName": "Long knife", "value": 70, "weight": 2,
+    "hands": 1, "blowTime": 40, "damage": 9, "penetration": 2, "leastSkill": 10, "leastStrength": 13, "fullStrength": 28,
+    "animation": "item:4"
+  },
+  // the blade in the museum of Ukmerge is of a type used from about 1410 to 1510
+  "eastern-arms:thrusting-sword": {
+    "kind": "weapon", "category": "edged", "name": "Thrusting sword", "shortName": "Thr. sword", "value": 260, "weight": 5,
+    "hands": 1, "blowTime": 60, "damage": 11, "penetration": 4, "leastSkill": 19, "leastStrength": 18, "fullStrength": 29,
+    "animation": "item:3"
+  },
+  // "Russian bows" lay in the Order's store at Holland, near Elbing, in 1396; the list does not describe them
+  "eastern-arms:russian-bow": {
+    "kind": "weapon", "category": "bow", "name": "Russian bow", "shortName": "Russ. bow", "value": 450, "weight": 6,
+    "hands": 2, "blowTime": 170, "damage": 5, "penetration": 5, "leastSkill": 24, "leastStrength": 18, "fullStrength": 30, "reload": 44,
+    "animation": "item:28"
+  },
+  // the rider's curved sword of the steppe
+  "eastern-arms:sabre": {
+    "kind": "weapon", "category": "edged", "name": "Sabre", "shortName": "Sabre", "value": 190, "weight": 4,
+    "hands": 1, "blowTime": 45, "damage": 11, "penetration": 2, "leastSkill": 16, "leastStrength": 16, "fullStrength": 29,
+    "animation": "item:4"
+  },
+  // the pernach, a flanged mace known in Rus since the 12th century
+  "eastern-arms:feathered-mace": {
+    "kind": "weapon", "category": "impact", "name": "Feathered mace", "shortName": "Fth. mace", "value": 280, "weight": 4,
+    "hands": 1, "blowTime": 50, "damage": 9, "penetration": 5, "leastSkill": 12, "leastStrength": 16, "fullStrength": 29,
+    "animation": "item:14"
+  },
+  // the Order's native riders kept their own spear, helmet and shield. A shield has no numbers of its own: this is a medium one by another name
+  "eastern-arms:prussian-shield": {
+    "kind": "shield", "size": "medium", "name": "Prussian shield", "shortName": "Pr. shield", "value": 75, "weight": 6
+  }
+}
