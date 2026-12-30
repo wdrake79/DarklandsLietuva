@@ -22,7 +22,7 @@
 
   "cards": [
     {
-      "number": 366, "title": "The spear seller in Samogitia", "name": "$Spear00", "savesAs": 23, "picture": 23,
+      "number": 366, "title": "The spear seller in Samogitia", "name": "$Spear00", "savesAs": 23, "picture": 36,
       "pages": [
         { "id": "stall",
           "text": "An old man has stuck a dozen short spears into the earth in front of his door, like a fence. Beside them lies a heap of clubs with long handles and heavy heads. \"For throwing,\" he says. \"You throw, you turn your horse, you are gone.\"",
@@ -39,7 +39,7 @@
     },
 
     {
-      "number": 367, "title": "The cutler", "name": "$Cutler00", "savesAs": 23, "picture": 23,
+      "number": 367, "title": "The cutler", "name": "$Cutler00", "savesAs": 23, "picture": 36,
       "pages": [
         { "id": "start", "if": "year >= 1410", "next": "later", "otherwise": "stall" },
         { "id": "stall",
@@ -64,7 +64,7 @@
     },
 
     {
-      "number": 368, "title": "The Ruthenian armourer", "name": "$Rusarm00", "savesAs": 23, "picture": 23,
+      "number": 368, "title": "The Ruthenian armourer", "name": "$Rusarm00", "savesAs": 23, "picture": 36,
       "pages": [
         { "id": "stall",
           "text": "The armourer crosses himself from right to left and lets you look. On one wall hang bows in cases of birch bark. On the other hang maces whose heads are made of iron blades, set round the shaft like the feathers of an arrow.",
@@ -81,7 +81,7 @@
     },
 
     {
-      "number": 369, "title": "The sabre seller", "name": "$Sabre00", "savesAs": 23, "picture": 23,
+      "number": 369, "title": "The sabre seller", "name": "$Sabre00", "savesAs": 23, "picture": 36,
       "pages": [
         { "id": "stall",
           "text": "A man in a quilted coat has spread a carpet in the street and laid curved swords on it, all with the edge the same way. \"From the steppe,\" he says. \"A straight sword is for a man who stands still.\"",
@@ -97,7 +97,7 @@
     },
 
     {
-      "number": 370, "title": "The shield maker", "name": "$Shield00", "savesAs": 23, "picture": 23,
+      "number": 370, "title": "The shield maker", "name": "$Shield00", "savesAs": 23, "picture": 36,
       "pages": [
         { "id": "stall",
           "text": "The shields in this workshop are not like the knights' shields. \"Prussian,\" says the shield maker. \"The native riders carry them, and the Order's stewards buy them by the cartload. My father made them before he could say the Our Father.\"",

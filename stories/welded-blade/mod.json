@@ -1,0 +1,211 @@
+// The welded blade (docs/WORLDS.md "Stories"): a secret of smiths, and what it costs to learn it.
+// From folklore: iron was first joined in the fire by smiths who were not men, and a man learned it by serving one (N. Velius). Retold in our own words.
+// The cutler, the forge, its place and every conversation are invented. NOBODY in the story says who the smith is: the player is to guess (William, 2026).
+// So no text here, no title and no journal entry may name him; the hints are what he does.
+{
+  "spec": 1,
+  "id": "welded-blade",
+  "name": "The Welded Blade",
+  "version": "0.1.0",
+  "description": "A cutler in Vilnius cannot join iron so that it holds. A smith in the marsh can.",
+  "authors": ["Darklands Lietuva"],
+  "licence": "GPL-3.0-or-later",
+  "engine": ">=1.3.0 <2.0.0",
+  "kinds": ["cards", "records"],
+
+  "state": {
+    // the party knows how iron is joined; it learned it by a month's work; it was caught looking
+    "secret": { "kind": "flag" },
+    "served": { "kind": "flag" },
+    "caught": { "kind": "flag" },
+    // 0 not made, 1 made and hanging at the cutler's, 2 the party has had it
+    "blade": { "kind": "counter" }
+  },
+
+  "quests": {
+    "blade": {
+      "title": "The welded blade",
+      // the thanks of Vilnius for teaching the cutler, without a roll, as the 1992 game pays its quests
+      "reward": { "reputation": [5, 12], "hidden": true },
+      "journal": {
+        "asked": "The cutler in Vilnius cannot weld a blade that holds. His grandfather spoke of a forge in the marsh west of Medininkai, on the road south from Vilnius. It is only to be found at night, by the hammering.",
+        "secret": "You know how iron is joined. The cutler in Vilnius has the anvil and the iron. He will want three florins and a week.",
+        "cold": "You drove the smith out of the marsh. His forge is cold, and nobody will learn now how he joined iron.",
+        "taught": "The welded blade is yours, and the cutler of Vilnius knows how it was made. Soon everybody will.",
+        "kept": "The welded blade is yours, and there is no other. The cutler was paid too, in his way, to say nothing."
+      }
+    }
+  },
+
+  "attachments": [
+    { "at": "militaryQuarter", "when": "day", "card": 366, "if": "at(lithuania:vilnius) and (not quest.blade.started or quest.blade.active)", "text": "...an old cutler with a broken sword on his knees." }
+  ],
+
+  // the marsh west of Medininkai. No mark on the map: the cutler tells the way
+  "mapEvents": [
+    { "id": "forge", "at": [143, 333], "within": 2, "card": 367, "when": "night", "repeat": { "days": 1 }, "if": "world(lithuania) and quest.blade.active and not state.secret" }
+  ],
+
+  "events": [
+    { "id": "caller", "card": 368, "where": "road", "if": "world(lithuania)" }
+  ],
+
+  "cards": [
+    {
+      "number": 366, "title": "The cutler's broken sword", "name": "$Weld00", "savesAs": 23, "picture": 36,
+      "pages": [
+        { "id": "start", "if": "quest.blade.active", "next": "known", "otherwise": "broken" },
+        { "id": "broken",
+          "text": "The cutler has a sword on his knees, in two pieces. It did not break. It came apart along the middle, like a plank that was badly glued. \"Iron outside and steel inside,\" he says. \"I heat them, I beat them together, and they lie there like man and wife after a quarrel. All of mine do it.\"",
+          "options": [
+            { "text": "...ask whether anybody can do it better.", "next": "grandfather" },
+            { "text": "...wish him better iron.", "next": "previous" }
+          ] },
+        { "id": "grandfather",
+          "text": "\"My grandfather knew of a forge,\" he says. \"South on the big road until you see the tower of Medininkai, and then west, straight into the marsh. By day there is nothing. At night you hear the hammer. He never has a cracked blade, that smith.\" He looks for the right words. \"And never the same customer twice.\"",
+          "options": [
+            { "text": "...say that you will go and listen for it.", "do": { "startQuest": "blade", "entry": "asked" }, "next": "warned" },
+            { "text": "...leave him to his quarrel.", "next": "previous" }
+          ] },
+        { "id": "warned",
+          "text": "\"Look at how he does it, that is all I ask,\" says the cutler. \"I have good iron, and an anvil, and nobody at home who would miss me for a week. And eat before you go. Grandfather always said that. Do not eat there.\"",
+          "next": "previous" },
+
+        { "id": "known", "if": "state.blade == 2", "next": "who", "otherwise": "made" },
+        { "id": "made", "if": "state.blade == 1", "next": "ready", "otherwise": "learned" },
+        { "id": "learned", "if": "state.secret", "next": "anvil", "otherwise": "waiting" },
+        { "id": "waiting",
+          "text": "\"West from Medininkai, into the wet,\" says the cutler. \"At night. If you walk there by day you will only spoil your boots.\" He has put the two halves of the sword side by side on a cloth, as if they might still think better of it.",
+          "next": "previous" },
+        { "id": "anvil",
+          "text": "You tell him. He listens with his mouth a little open. \"Sand?\" he says. \"A handful of sand?\" He counts on his fingers what it will take: a week, and three florins for charcoal and steel. If it goes wrong the iron is gone, and the money with it.",
+          "options": [
+            { "text": "...pay him, and make the blade with him.", "if": { "florins": 3 }, "do": [ { "florins": -3 }, { "days": 7 } ],
+              "test": { "skill": "Artifice", "who": "best", "chance": "skill(chosen, Artifice) + 25" }, "next": "forged", "otherwise": "cracked" },
+            { "text": "...come back another day.", "next": "previous" }
+          ] },
+        { "id": "cracked",
+          "text": "On the seventh day it goes into the water, and there is a small dry sound. $ChosenOneName holds it up. You can see daylight through it. \"Too long in the fire,\" says the cutler, \"or not long enough.\" He is already looking at the next bar.",
+          "next": "previous" },
+        { "id": "forged",
+          "text": "On the seventh day $ChosenOneName draws it out of the water, and it does not make a sound. The cutler lays it over his knee and leans on it with his whole weight. It bends, and comes back straight. He does it again. Then he sits down on the floor among the ashes and laughs like a boy.",
+          "do": { "set": "blade", "to": 1 }, "next": "ready" },
+        { "id": "ready",
+          "text": "The blade hangs on two nails over the anvil. There is a pattern in the iron, like smoke, or like the hair of somebody lying in water. The cutler has not put his mark on it. He says that he did not make it.",
+          "options": [
+            { "text": "...take it down.", "do": [ { "giveItem": "welded-blade:blade", "quality": 60 }, { "set": "blade", "to": 2 } ], "next": "who", "ifNoRoom": "full" },
+            { "text": "...leave it where it hangs for now.", "next": "previous" }
+          ] },
+        { "id": "full",
+          "text": "You have no hand free for it, and no room in any pack. The cutler hangs it back on its nails. \"It will not run away,\" he says, and looks at it again to make sure.",
+          "do": { "set": "blade", "to": 1 }, "next": "previous" },
+        { "id": "who",
+          "text": "\"I saw the half of it,\" says the cutler. \"I had my eyes on the fire. If you showed me the rest, there would be no more swords like that other one, not from me and not from my sons. Or I saw nothing, and yours is the only one there is. That would be worth something to you, I think. It would be to me.\"",
+          "options": [
+            { "text": "...show him the rest.", "do": [ { "fame": 2 }, { "payReward": "blade" }, { "endQuest": "blade", "outcome": "done", "entry": "taught" } ], "next": "taught" },
+            { "text": "...agree that he saw nothing.", "do": [ { "florins": 2 }, { "endQuest": "blade", "outcome": "done", "entry": "kept" } ], "next": "kept" }
+          ] },
+        { "id": "taught",
+          "text": "He makes you say it three times, and then he says it back. His sons stand in the door, and he does not send them away. By evening you hear hammers in three yards of the street, and somebody shouting for sand.",
+          "next": "gone" },
+        { "id": "kept",
+          "text": "He takes two florins out of a stocking and puts them on the anvil between you. \"For my share of the silence,\" he says. \"So that I know what it cost. A man should always know that.\"",
+          "next": "gone" },
+        { "id": "gone", "if": "state.served", "next": "thought", "otherwise": "previous" },
+        { "id": "thought",
+          "text": "On the way out you think of the other smith, and of what he said when you left him: that he would call one day. He did not ask where you live.",
+          "do": { "later": "caller", "in": { "days": 120 } }, "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 367, "title": "The forge in the marsh", "name": "$Weld01", "savesAs": 12, "picture": 1,
+      "pages": [
+        { "id": "start",
+          "text": "You hear the hammer long before you see the light. The forge stands on a dry place no bigger than a barn floor, and there is no path to it. The smith is a small man in a good coat, with a hat, which he does not take off. He limps a little. He turns the iron in the fire with his fingers, sees you looking, and picks up the tongs.",
+          "next": "ask" },
+        { "id": "ask",
+          "text": "\"From Vilnius,\" he says, before you have said anything. \"You want to know how it is joined. People do.\" He is very polite. He offers you a bench, and there is meat on the table, still steaming. \"And what would you give for it?\"",
+          "options": [
+            { "text": "...offer him a month of your work.", "next": "terms" },
+            { "text": "...say goodnight, and watch him from the reeds.", "if": "not state.caught", "do": { "hours": 3 },
+              "test": { "skill": "Stealth", "who": "best", "chance": "skill(chosen, Stealth) + 10" }, "next": "seen", "otherwise": "caught" },
+            { "text": "...say a prayer, aloud, and bid him be gone.", "next": "prayer" },
+            { "text": "...thank him, and go back to the road.", "next": "away" }
+          ] },
+        { "id": "away",
+          "text": "\"Another night, then,\" says the smith, and turns back to the fire. The hammering goes with you as far as the road, and there it stops.",
+          "next": 12 },
+        { "id": "terms",
+          "text": "\"A month is fair,\" he says. \"You carry the coal and work the bellows, and you look as much as you like. There is nothing to sign.\" He smiles. \"I may call on you afterwards, some day. Only to see how the work holds.\"",
+          "options": [
+            { "text": "...take off your coats.", "do": [ { "days": 30 }, { "addSkill": "Virtue", "by": -2, "to": "party" }, { "set": "secret", "to": true }, { "set": "served", "to": true }, { "journal": "blade", "entry": "secret" } ], "next": "served" },
+            { "text": "...think about it again.", "next": "ask" }
+          ] },
+        { "id": "served",
+          "text": "It is a month, and you could not say what you ate in it, or whether it was ever day. But you have seen it: the handful of sand on the white iron, the moment when it runs like honey, the three soft blows before the hard ones. He pays you to the hour. When you look round from the road there is only marsh, and a heron.",
+          "next": 12 },
+        { "id": "seen",
+          "text": "$ChosenOneName lies in the reeds to the ears and does not move. When he thinks that he is alone the smith hums. He throws a handful of sand on the white iron, and it runs like honey. Three soft blows, then the hard ones. It is so simple that you could weep. He never looks up. Or he does not let you see that he does.",
+          "do": [ { "set": "secret", "to": true }, { "journal": "blade", "entry": "secret" } ], "next": 12 },
+        { "id": "caught",
+          "text": "\"You will catch cold down there,\" says the smith, just behind you. He laughs until he has to hold on to his hat. The iron has been put away, and the fire is covered. \"If you want to look, look. But then come in and carry coal, like honest people.\"",
+          "do": { "set": "caught", "to": true },
+          "options": [
+            { "text": "...ask what he wants for it, then.", "next": "terms" },
+            { "text": "...go, with what dignity you have left.", "next": 12 }
+          ] },
+        { "id": "prayer",
+          "text": "You have hardly begun when he puts down the hammer. He does not shout. He looks at you as one looks at guests who have broken a cup. \"That was not necessary,\" he says. \"I would have told you.\" The wind goes over the marsh, and the fire lies down flat, and it is dark.",
+          "next": "cold" },
+        { "id": "cold",
+          "text": "In the morning there is a ring of stones with cold ash in it, and an anvil sunk to its horn in the moss. It must have been sinking for a hundred years. You are wet to the skin and oddly light at heart. Nobody will learn anything here now.",
+          "do": [ { "until": 6 }, { "addAttribute": "DivineFavor", "by": 10, "to": "party" }, { "addSkill": "Virtue", "by": 2, "to": "party" }, { "endQuest": "blade", "outcome": "done", "entry": "cold" } ], "next": 12 }
+      ]
+    },
+
+    {
+      "number": 368, "title": "The smith calls", "name": "$Weld02", "savesAs": 12, "picture": 156,
+      "pages": [
+        { "id": "start", "if": { "has": "welded-blade:blade", "who": "anyone" }, "next": "asks", "otherwise": "knows" },
+        { "id": "knows",
+          "text": "A small man in a good coat is sitting on a milestone. He gets up when he sees you, and lifts one finger to his hat. \"You need not turn out your packs,\" he says. \"I know that it is gone. I know where, too.\" He seems neither glad nor sorry. When you look back the stone is empty.",
+          "next": 12 },
+        { "id": "asks",
+          "text": "A small man in a good coat is sitting on a milestone. \"I said that I would call,\" says the smith. He holds out his hand for the blade, looks along it, and breathes on it. \"Yes. It holds.\" He does not give it back at once. \"I should like to keep it, I think. It was my iron before it was yours.\"",
+          "options": [
+            { "text": "...let him keep it.", "next": "given" },
+            { "text": "...say that a month's work was the price, and was paid.", "test": { "skill": "SpeakCommon", "who": "best", "chance": "skill(chosen, SpeakCommon) + 10" }, "next": "argued", "otherwise": "answered" },
+            { "text": "...take it out of his hand, and stand ready.", "next": "whistle" }
+          ] },
+        { "id": "given",
+          "text": "He wraps it in his neckcloth as carefully as if it were asleep. \"You are easy people to deal with,\" he says. \"It is a pity.\" Then he limps off across the ploughed field, and you see that the crows do not fly up in front of him.",
+          "do": { "takeItem": "welded-blade:blade", "from": "anyone" }, "next": 12 },
+        { "id": "argued",
+          "text": "\"You said: a month,\" says $ChosenOneName. \"You said that it was fair. You said that there was nothing to sign.\" The smith opens his mouth and shuts it again. He hands the blade back, hilt first. Then, for the first time, he takes off his hat, and holds it so that you cannot see what was under it, and goes.",
+          "next": 12 },
+        { "id": "answered",
+          "text": "$ChosenOneName explains it well enough, but the smith only nods, as at a child that has learned its verse. \"The month was for the looking,\" he says. \"We never spoke of the iron.\" He is still holding the blade.",
+          "options": [
+            { "text": "...let him keep it.", "next": "given" },
+            { "text": "...take it out of his hand, and stand ready.", "next": "whistle" }
+          ] },
+        { "id": "whistle",
+          "text": "He lets go of it at once. He looks almost pleased. \"As you like,\" he says, and draws a thin sword out of his stick, and whistles through his teeth. Something grey gets up out of the furrows on both sides of the road.",
+          "next": "fight" },
+        { "id": "fight",
+          "battle": { "field": "road", "foes": [ { "enemy": "enemy:34", "count": 1, "quality": "lore / 3 + 4" }, { "enemy": "enemy:42", "count": { "from": 3, "to": 4 }, "quality": "lore / 3 + 1" } ] },
+          "won": "won", "fled": "ran", "beaten": "beaten", "surrendered": "beaten" },
+        { "id": "won",
+          "text": "The wolves lie in the road. Of the smith there is a hat, and a good coat with nobody in it. The tracks go off across the field, one boot and one other thing, one boot and one other thing. You do not follow them.",
+          "do": [ { "rejoin": true }, { "fame": 1 } ], "next": 12 },
+        { "id": "ran",
+          "text": "You run, and nobody runs after you. When you stop, there is only the sound of somebody a long way behind, laughing until he has to hold on to his hat. But the blade is still with you.",
+          "do": { "rejoin": true }, "next": 12 },
+        { "id": "beaten",
+          "text": "When you can sit up again the road is empty. Your purse lies beside you, tied up, with every penny in it. Only the blade is gone. He was always very correct about money.",
+          "do": [ { "dropAway": true }, { "takeItem": "welded-blade:blade", "from": "anyone" }, { "hours": 6 } ], "next": 12 }
+      ]
+    }
+  ]
+}

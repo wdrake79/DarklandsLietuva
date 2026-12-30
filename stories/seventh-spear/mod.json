@@ -1,0 +1,238 @@
+// The spear of St. Adalbert (docs/WORLDS.md "Stories"). History: the bishop was killed on the Prussian shore in 997, and an early life of him counts
+// seven spears (Scriptores rerum Prussicarum 1, p. 234). That one was kept, the fisherman, his sons and every conversation are invented.
+// The game never says whether it is the true spear.
+// Its name puts it after amber-road in the order of play: with the bone in the pack, the shore's own scene comes first.
+// In the cards' texts { is the letter o with two dots, as in the game's own files.
+{
+  "spec": 1,
+  "id": "seventh-spear",
+  "name": "The Spear of St. Adalbert",
+  "version": "0.1.0",
+  "description": "An old fisherman near the shrine of St. Adalbert has something in his roof that he wants to be rid of.",
+  "authors": ["Darklands Lietuva"],
+  "licence": "GPL-3.0-or-later",
+  "engine": ">=1.3.0 <2.0.0",
+  "kinds": ["cards", "records"],
+  "requires": { "amber-road": ">=0.1.0" },
+
+  "state": {
+    // the spear: 0 still in the roof, 1 promised to the cathedral, 2 kept with the old man's leave, 3 stolen, 4 out of the party's hands
+    "spear": { "kind": "counter" },
+    "looked": { "kind": "flag" }
+  },
+
+  "quests": {
+    "spear": {
+      "title": "The seventh spear",
+      "journal": {
+        "asked": "An old Prussian near the shrine of St. Adalbert has one of the seven spears in his roof, or says so. He is dying, and wants it gone, and will not sell it. He lives beside the shrine and is about by day.",
+        "promised": "You promised the old fisherman to carry the spear to the cathedral in K{nigsberg. The canons are there by day.",
+        "stolen": "You have the spear, and the old man did not give it to you. He has two sons.",
+        "cathedral": "The spear lies in the cathedral of K{nigsberg, behind a grille, with candles. The canons do not say where it came from.",
+        "shore": "The spear lies in the sand of the shore. The old man heard the spade, and slept.",
+        "kept": "The spear is yours to carry. You gave your word never to raise it against a man without a weapon.",
+        "thief": "You kept the spear against the old man's will and against his sons.",
+        "returned": "The old man's sons have the spear again. It is back in the roof, and nobody sleeps.",
+        "lost": "The spear is lost, and nobody can say where it lies."
+      }
+    },
+    // what became of it once it was the party's own
+    "after": {
+      "title": "The spear in other hands",
+      "journal": {
+        "sold": "You sold the seventh spear to the Teutonic Order for twelve florins, to be carried in front of its riders. In Samogitia they know who sold it.",
+        "cathedral": "You gave the seventh spear to the cathedral of K{nigsberg after all."
+      }
+    }
+  },
+
+  "arrivals": [
+    { "at": "lithuania:st-adalbert", "card": 366, "if": "state.spear == 0 and not night" }
+  ],
+
+  "attachments": [
+    { "at": "church", "when": "day", "card": 367, "if": "at(lithuania:koenigsberg) and state.spear >= 1 and state.spear <= 3", "text": "...ask the canons about an old spear." }
+  ],
+
+  "events": [
+    { "id": "sons", "card": 369, "where": "road", "if": "world(lithuania) and state.spear == 3" },
+    // the Order hears of it where it is at home
+    { "id": "officer", "card": 368, "if": "(at(lithuania:koenigsberg) or at(lithuania:elbing) or at(lithuania:memel) or at(lithuania:wehlau) or at(lithuania:bartenstein)) and state.spear >= 2 and state.spear <= 3" }
+  ],
+
+  "cards": [
+    {
+      "number": 366, "title": "The man who sweeps the sand", "name": "$Spear00", "savesAs": 12, "picture": 155,
+      "pages": [
+        { "id": "start", "if": "quest.spear.started", "next": "again", "otherwise": "sweeps" },
+        { "id": "sweeps",
+          "text": "An old man is sweeping the sand away from the foot of the cross. The wind puts it back behind him, and he begins again. He is a Prussian and a fisherman, by his boots. When you ask him why he does it he says that somebody has to, and that it is not a thing to talk about.",
+          "options": [
+            { "text": "...kneel down beside the cross, and pray with him.", "do": { "hours": 1 }, "next": "prayed" },
+            { "text": "...say the prayer for the hand that strikes.", "if": { "knows": "amber-road:adalbert", "who": "anyone" }, "do": { "hours": 1 }, "next": "words" },
+            { "text": "...take the broom, finish the work, and help him home.", "do": { "hours": 2 }, "next": "home" },
+            { "text": "...go past him to the shrine.", "next": 251 },
+            { "text": "...go on your way.", "next": 12 }
+          ] },
+        { "id": "prayed",
+          "text": "He kneels badly, one leg at a time. He knows the words, but he leaves some out, always the same ones, those about forgiveness. When it is over he stays where he is until you pull him up. \"You had better come,\" he says.",
+          "next": "home" },
+        { "id": "words",
+          "text": "He stops sweeping at the first line. At the last one he has the broom in both hands and is holding on to it. \"My grandmother said that over the bread,\" he says. \"We never knew what it was. Who taught it to you?\" He does not wait to be told. \"You had better come.\"",
+          "next": "home" },
+        { "id": "home",
+          "text": "It is one room, with nets and a smoking hearth. He is worse than he looked in the wind. He has to sit down before he can talk. \"There were seven of them,\" he says. \"Each one had a spear. The priests tell you that much. They do not tell you that they had names, and children.\"",
+          "do": { "startQuest": "spear", "entry": "asked" }, "next": "roof" },
+        { "id": "roof",
+          "text": "He points up. It lies along the beam under the thatch, black with four hundred years of smoke. \"The seventh was ours. My father slept under it, and his father, and not one of them slept well. I shall not see the winter. It must be gone before I am. I do not want money for it. Nobody in this house ever took money for it.\"",
+          "next": "house" },
+        { "id": "again",
+          "text": "The old man is lying down now. He has turned the bed so that he need not see the beam, and it makes no difference, he says. He can feel where it is. \"Well?\" he asks you. \"I have not got as long as you have.\"",
+          "next": "house" },
+        { "id": "house",
+          "text": "The spear lies under the thatch. The old man waits. Outside two young men, his sons, are mending a boat, and are listening.",
+          "options": [
+            { "text": "...take it down, and look at it closely.", "if": "not state.looked", "do": { "set": "looked", "to": true },
+              "test": { "skill": "Religion", "who": "best", "chance": "skill(chosen, Religion) + 20" }, "next": "old", "otherwise": "iron" },
+            { "text": "...promise to take it to the cathedral.", "do": [ { "giveItem": "seventh-spear:spear", "quality": 65 }, { "set": "spear", "to": 1 } ], "next": "promised", "ifNoRoom": "full" },
+            { "text": "...bury it on the shore, where he can hear it.", "do": { "hours": 3 }, "next": "buried" },
+            { "text": "...ask whether you may carry it yourselves.", "next": "may" },
+            { "text": "...say no, and come back for it at night.", "next": "night" },
+            { "text": "...tell him that you must think about it.", "next": 12 }
+          ] },
+        { "id": "old",
+          "text": "$ChosenOneName rubs the socket with a thumb. The iron is old, older than any church in this country, and it was made for boar. More than that it does not say. There is a dark place on the blade, but there would be, on a spear for boar. \"You see?\" says the old man. $ChosenOneName does not know what to answer.",
+          "next": "house" },
+        { "id": "iron",
+          "text": "$ChosenOneName turns it over and over. It is a spear. It is black, and it is heavy, and it smells of smoked fish. If there is anything written on it, it is not in a hand that anybody here can read.",
+          "next": "house" },
+        { "id": "full",
+          "text": "There is no hand among you free to carry it. You stand under the beam with your arms full, and the old man looks from one of you to the other and begins, quite kindly, to laugh. \"Go and put something down,\" he says.",
+          "do": { "set": "spear", "to": 0 }, "next": 12 },
+        { "id": "promised",
+          "text": "\"To the bishop's own people,\" says the old man, and thinks about it. \"Yes. They have candles there. It ought to have a light, after so long.\" He makes his sons take it down. They hold it as one holds a snake. \"Do not tell them our name,\" he says.",
+          "do": { "journal": "spear", "entry": "promised" }, "next": 12 },
+        { "id": "buried",
+          "text": "You dig where the sand is dark. The sons carry him down in a chair, and he sits with his back to you and listens to the spade. When the hole is filled he asks whether it is level. You say that it is. He is asleep before they have him in the house again, and the sons walk on their toes, and do not know where to look.",
+          "do": [ { "set": "spear", "to": 4 }, { "addAttribute": "DivineFavor", "by": 10, "to": "party" }, { "addSkill": "Virtue", "by": 3, "to": "party" }, { "endQuest": "spear", "outcome": "done", "entry": "shore" } ], "next": 12 },
+        { "id": "may",
+          "text": "He looks at your hands, one after another. \"It has killed one man,\" he says. \"He had nothing in his hands. That is all that is the matter with it.\" He takes hold of your leader's sleeve. \"Swear that you will never raise it against anybody who stands there as he did. Then take it, and let it learn something better.\"",
+          "options": [
+            { "text": "...swear it.", "do": [ { "giveItem": "seventh-spear:spear", "quality": 65 }, { "set": "spear", "to": 2 } ], "next": "sworn", "ifNoRoom": "full-sworn" },
+            { "text": "...tell him that you cannot swear to that.", "next": "house" }
+          ] },
+        { "id": "sworn",
+          "text": "He makes you say it in his language, word by word, and then in yours. Then he lies back. \"You will sleep badly,\" he says, and he is smiling. \"But I think that you did before.\"",
+          "do": [ { "later": "officer", "in": { "days": 30 } }, { "endQuest": "spear", "outcome": "done", "entry": "kept" } ], "next": 12 },
+        // the oath stands, and nothing was given: the scene is as before
+        { "id": "full-sworn",
+          "text": "You have sworn, and now there is not one of you with a hand free to take it. The old man shuts his eyes. \"It has waited four hundred years,\" he says. \"Go and put something down.\"",
+          "do": { "set": "spear", "to": 0 }, "next": 12 },
+        { "id": "night",
+          "text": "You say no, and he turns to the wall. After midnight you come back. The thatch is thin at the back, and the spear slides out as if it had been waiting. Then you hear him breathing, and you know that he is awake. He does not call his sons. He says something in his own language, not very loud, and it is not a curse. That is the worst of it.",
+          "options": [
+            { "text": "...go, quickly, with the spear.", "do": [ { "until": 1 }, { "giveItem": "seventh-spear:spear", "quality": 65 }, { "set": "spear", "to": 3 } ], "next": "thieves", "ifNoRoom": "full" },
+            { "text": "...push it back into the thatch.", "do": { "until": 6 }, "next": 12 }
+          ] },
+        { "id": "thieves",
+          "text": "You carry it along the beach, where the tide will take away your steps. Nobody speaks. In the first light you see that it has left black on the hands of everyone who touched it.",
+          "do": [ { "until": 6 }, { "addSkill": "Virtue", "by": -3, "to": "party" }, { "journal": "spear", "entry": "stolen" }, { "later": "sons", "in": { "days": 2 } }, { "later": "officer", "in": { "days": 30 } } ], "next": 12 }
+      ]
+    },
+
+    {
+      "number": 367, "title": "The canons of K{nigsberg", "name": "$Spear01", "savesAs": 52, "picture": 92,
+      "pages": [
+        { "id": "start", "if": { "has": "seventh-spear:spear", "who": "anyone" }, "next": "canons", "otherwise": "empty" },
+        { "id": "empty",
+          "text": "You have to say that you had it, and that you have it no longer. The canon does not raise his voice. \"Such things find their own way home,\" he says, and sees you to the door. He does not ask your names, and that is a kind of answer too.",
+          "do": [ { "set": "spear", "to": 4 }, { "endQuest": "spear", "outcome": "failed", "entry": "lost" } ], "next": "previous" },
+        { "id": "canons",
+          "text": "Three canons come, and then five. They have a cloth brought, and then a better cloth. One of them kneels at once. Another asks for papers. The oldest of them only puts out a finger, touches the iron, and draws it back as if it were hot.",
+          "options": [
+            { "text": "...give it to them.", "do": [ { "takeItem": "seventh-spear:spear", "from": "anyone" }, { "set": "spear", "to": 4 }, { "reputation": [10, 20] }, { "fame": 2 }, { "addAttribute": "DivineFavor", "by": 5, "to": "party" }, { "addSkill": "Virtue", "by": 1, "to": "party" } ], "next": "bells" },
+            { "text": "...take it away again, for now.", "next": "previous" }
+          ] },
+        { "id": "bells",
+          "text": "They ring the bells for it, all of them, and the whole island comes running to see what is on fire. A canon writes in a book: found on the shore, by the grace of God, by travellers. \"By whom was it kept?\" asks the clerk. You say that you do not know the name. He writes that nobody knows.",
+          "next": "book" },
+        { "id": "book", "if": "quest.spear.active", "next": "kept-word", "otherwise": "after-all" },
+        { "id": "kept-word",
+          "text": "When you come out it is evening, and there is a light behind the high window that was not there before.",
+          "do": { "endQuest": "spear", "outcome": "done", "entry": "cathedral" }, "next": "previous" },
+        { "id": "after-all",
+          "text": "When you come out it is evening, and your shoulder feels light. There is a candle behind the high window that was not there before.",
+          "do": [ { "startQuest": "after", "entry": "cathedral" }, { "endQuest": "after", "outcome": "done", "entry": "cathedral" } ], "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 368, "title": "The Order hears of it", "name": "$Spear02", "savesAs": 12, "picture": 96,
+      "pages": [
+        { "id": "start", "if": { "has": "seventh-spear:spear", "who": "anyone" }, "next": "waits", "otherwise": "late" },
+        { "id": "late",
+          "text": "An officer of the Order is waiting for you, alone, with his gloves in his hand. \"One heard that you carried an old spear,\" he says. He looks at your hands, and at your packs, and at your faces. Then he puts his gloves on again. \"One hears many things,\" he says.",
+          "do": { "set": "spear", "to": 4 }, "next": "previous" },
+        { "id": "waits",
+          "text": "An officer of the Order is waiting for you, alone, with his gloves in his hand. \"One hears that you carry an old spear,\" he says. \"One hears whose blood was on it.\" He does not reach for it. He looks at it the way other men look at bread.",
+          "next": "when" },
+        // the Order gave up Samogitia in the peace of 1411
+        { "id": "when", "if": "year < 1411", "next": "raid", "otherwise": "war" },
+        { "id": "raid",
+          "text": "\"Twelve florins. In winter we ride into Samogitia again. There are knights with us from France and from England, and they want something to follow. A saint's spear, in front, on a white horse. They would go through the ice for it.\"",
+          "next": "offer" },
+        { "id": "war",
+          "text": "\"Twelve florins. There will be war again, there always is. Our men are hired now, and they count their pay twice before they mount. A saint's spear, in front, on a white horse. It might make them forget to count.\"",
+          "next": "offer" },
+        { "id": "offer",
+          "text": "He has the money with him. It lies on his palm, twelve florins in two neat piles.",
+          "options": [
+            // the towns of the Samogitians hear who sold it: city 19 is Raseiniai, city 20 Varniai, by their places in worlds/lithuania/world.json
+            { "text": "...sell it to him.", "do": [ { "florins": 12 }, { "takeItem": "seventh-spear:spear", "from": "anyone" }, { "set": "spear", "to": 4 }, { "reputation": [-10, -20], "at": "city:19" }, { "reputation": [-10, -20], "at": "city:20" }, { "startQuest": "after", "entry": "sold" }, { "endQuest": "after", "outcome": "done", "entry": "sold" } ], "next": "sold" },
+            { "text": "...tell him that it has done enough of that.", "next": "refused" }
+          ] },
+        { "id": "sold",
+          "text": "He wraps it in his own cloak. \"You have done a Christian work,\" he says. You think of the bishop, who came to this country with a book under his arm. By the time you have counted the money the officer has gone.",
+          "next": "previous" },
+        { "id": "refused",
+          "text": "The officer puts the money away, one pile and then the other. \"Then give it to the cathedral, at least,\" he says stiffly. \"It is not a thing to stand in the corner of an inn.\" After a few steps he turns round once more. He is not looking at you.",
+          "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 369, "title": "The fisherman's sons", "name": "$Spear03", "savesAs": 12, "picture": 145,
+      "pages": [
+        { "id": "start", "if": { "has": "seventh-spear:spear", "who": "anyone" }, "next": "sons", "otherwise": "nothing" },
+        { "id": "nothing",
+          "text": "Two young men with boat hooks stop you, and go through your packs without a word. They do not find it. The elder one spits. \"He says to tell you that it will come back,\" he says. \"He says that it always came back.\"",
+          "do": [ { "set": "spear", "to": 4 }, { "endQuest": "spear", "outcome": "failed", "entry": "lost" } ], "next": 12 },
+        { "id": "sons",
+          "text": "Two young men are standing in the road with axes. They have run a long way. \"He wanted it gone,\" says the elder one. \"He did not want it stolen. That is not the same. He has not said a word since.\" His hands are shaking. He has mended boats all his life.",
+          "options": [
+            { "text": "...give them the spear.", "do": [ { "takeItem": "seventh-spear:spear", "from": "anyone" }, { "set": "spear", "to": 4 }, { "addSkill": "Virtue", "by": 1, "to": "party" }, { "endQuest": "spear", "outcome": "failed", "entry": "returned" } ], "next": "back" },
+            { "text": "...draw your weapons.", "next": "fight" },
+            { "text": "...try to outrun them.", "test": { "attribute": "Agility", "who": "worst", "chance": "attr(chosen, Agility) * 2" }, "next": "away", "otherwise": "fight" }
+          ] },
+        { "id": "back",
+          "text": "They had not expected it. The younger one takes it with both hands. \"What shall we tell him?\" he asks. You have no idea. They stand there a while longer, and then they set out for home, one behind the other, with the spear between them.",
+          "next": 12 },
+        { "id": "away",
+          "text": "They are tired, and you are not. For a long time you hear the elder one calling. He is not calling after you. He is calling his brother back.",
+          "do": { "endQuest": "spear", "outcome": "done", "entry": "thief" }, "next": 12 },
+        { "id": "fight",
+          "battle": { "field": "road", "foes": [ { "enemy": "enemy:11", "count": 2, "quality": "lore / 3 + 2" } ] },
+          "won": "won", "fled": "ran", "beaten": "beaten", "surrendered": "beaten" },
+        { "id": "won",
+          "text": "It does not take long. Afterwards somebody has to close their eyes, and none of you moves to do it. There is nobody left now to sweep the sand.",
+          "do": [ { "rejoin": true }, { "addSkill": "Virtue", "by": -2, "to": "party" }, { "endQuest": "spear", "outcome": "done", "entry": "thief" } ], "next": 12 },
+        { "id": "ran",
+          "text": "You get away over the fields, from two fishermen. The spear is still with you. Nobody makes a song about it.",
+          "do": [ { "rejoin": true }, { "endQuest": "spear", "outcome": "done", "entry": "thief" } ], "next": 12 },
+        { "id": "beaten",
+          "text": "They take the spear, and nothing else. The younger one puts a coat over the worst hurt of you before they go. That is how you know that they are his sons.",
+          "do": [ { "dropAway": true }, { "takeItem": "seventh-spear:spear", "from": "anyone" }, { "set": "spear", "to": 4 }, { "hours": 6 }, { "endQuest": "spear", "outcome": "failed", "entry": "returned" } ], "next": 12 }
+      ]
+    }
+  ]
+}

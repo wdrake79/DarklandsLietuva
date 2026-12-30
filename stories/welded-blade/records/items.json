@@ -1,0 +1,8 @@
+{
+  // one in a game, always given with quality 60. The numbers are ours: those of a long sword, lighter to swing, with the point of a two-handed one
+  "welded-blade:blade": {
+    "kind": "weapon", "category": "edged", "name": "Welded blade", "shortName": "Weld.blade", "value": 900, "weight": 5, "notTraded": true,
+    "hands": 1, "blowTime": 50, "damage": 12, "penetration": 4, "leastSkill": 18, "leastStrength": 18, "fullStrength": 29,
+    "animation": "item:3"
+  }
+}
