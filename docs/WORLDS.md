@@ -18,25 +18,33 @@ the party has found a captain who goes there ([The Amber Road](#stories)). The d
 
 ## The eastern map
 
-`worlds/lithuania` runs from Elbing, Warsaw and Riga to Smolensk, and south to Brest, Pinsk and Gomel: 50 towns and 284 other places on
-307 by 676 squares (the original's map has 327 by 931). It is a **first draft**. Coast, lakes and great rivers are real (Natural Earth,
-public domain, without today's reservoirs), and towns and castles stand at their real longitude and latitude. Woods, marshes and fields
-are a guess at the land around 1400, with the Great Wilderness between Prussia and Lithuania and the marshes along the Pripet. The robber
-castles, tombs, lairs and inns are invented, and some of the crossings over the great rivers stand for ferries.
+`worlds/lithuania` runs from Elbing, Warsaw and Riga to Smolensk, and south to Krakow, Lwow, Kiev and Pereiaslav: 92 towns and 322 other
+places on 327 by 931 squares, the size of the original's map and as many as the game can hold. Coast, lakes and great rivers are real (Natural
+Earth, public domain, without today's reservoirs), with some rivers corrected after the Lithuanian encyclopedia, and towns and castles stand at
+their real longitude and latitude, but for a few at the very edge that are moved in so that the party can reach them. Woods, marshes and fields are
+a guess at the land around 1400, with the Great Wilderness between Prussia and Lithuania and the marshes along the Pripet. Most robber castles,
+tombs, lairs and all inns are invented, the lines of many roads are guesses, and some of the crossings over the great rivers stand for ferries.
 
 How far the Grand Duchy reaches follows the map "Lithuania at the Time of Vytautas the Great" in A. Šapoka, *Lithuania Through the Ages*
-(Munich, 1948). Its towns within our map are all on it. The game shows no border: whose land it is, a town's lord says.
+(Munich, 1948). The game shows no border: whose land it is, a town's lord says.
 
 | Lord | Towns |
 |---|---|
 | Teutonic Order, Ermland | Prussia with Memel, down to Neidenburg and Strasburg; Raseiniai and Varniai in Samogitia, but for the uprisings |
 | Livonian Order, Archbishop of Riga | Riga, Libau, Mitau, Goldingen, Kokenhusen |
-| Grand Duke Vytautas | Lithuania; Grodno, Brest, Minsk, Polotsk, Vitebsk, Smolensk and the Dnieper towns |
-| princes under the Grand Duke | Mstislavl, Slutsk, Kobrin, Pinsk |
-| Duke of Mazovia, Bishop of Plock | Warsaw, Plock, Lomza, Pultusk |
+| Grand Duke Vytautas | Lithuania; Grodno, Brest, Minsk, Polotsk, Vitebsk, Smolensk and the Dnieper towns; Volodymyr, Lutsk, Kremenets, Kiev, Chernihiv, Toropets |
+| princes under the Grand Duke | Mstislavl, Slutsk, Kobrin, Pinsk; Ostroh, Dubno, Zaslav, Korets, Dubrovytsia, Starodub, Novhorod-Siversky |
+| Duke of Mazovia, Bishop of Plock | Warsaw, Plock, Lomza, Pultusk; Rawa, Belz, Sokal, Horodlo |
+| King of Poland, his lords and bishops | Krakow, Sandomierz, Lublin and Radom; Lwow, Przemysl and Chelm |
 
-**Beyond this map** the book's Lithuania goes on south to Volhynia, Kiev, Podolia and the Black Sea, and east to Viasma, Briansk and Mtsensk.
-That is another map's worth of land. A passage between two maps of our own is not built yet: today each leads to the game's map.
+The lords of the smaller towns are not each checked, and the game does not change them after 1400.
+
+**Beyond this map** the book's Lithuania goes on to Podolia and the Black Sea, and east to Viasma, Briansk and Mtsensk. This map is full, so
+that land needs a map of its own. A passage between two maps of our own is not built yet: today each leads to the game's map.
+
+**Saved games.** A game that has been to the eastern map keeps the list of places it had then. Loaded with this larger map, it cannot enter the 42 towns
+and 38 places that are new, and 22 places keep the name and kind of the one that stood in their slot. A party that has not sailed yet gets all of it. The places kept
+from the first draft have their old number, and every town and place has a fixed `id` for a later way to match them.
 
 Its towns, castles and villages play as those of the game they are like, so a Lithuanian lord may still have a German title. Scenes of its
 own come with the stories (below).
@@ -141,7 +149,7 @@ What a story can do that is for our maps:
 | `"lithuania:memel"` where a place is asked for in `set`, `clear`, `cityState`, `endCityState` and `state.x(...)`, and in a state's [`in`](MODS.md#city-states) | that place of that map, wherever the party is |
 | `{ "saintHelps": "old-faith:medeina" }` in a `do` | the [saint's help](MODS.md#new-saints) for the leader, without a prayer: no Divine Favor, no chance |
 
-* A town goes by its `id` in `world.json`. A place needs an `id` of its own there (the draw script's `IDS`); most have none yet.
+* A town goes by its `id` in `world.json`. A place goes by its `id` too; on the eastern map every one has one.
 * A story cannot read another story's `state`. What one is to know of another goes by an item: the elders of Samogitia know the oak token of
   The Amber Road (`"requires"` it, and ask for it with `has`).
 * **A story only adds.** One that overrides a card of the game, changes a record or has `places` is left out, and the log says why.
@@ -165,7 +173,7 @@ from one it is *like*, out of the player's own copy, when the game lays the map 
 | `map` | the terrain's file |
 | `crossings` | the sea passages: `city` (an id of this map) and `homeCity` (the number of a city of the game's map; Danzig is 39) |
 | `cities` | 2 to 92: `id`, `name`, `like` (the number of a city of the game), `x`, `y`, `exit` (the square outside the gate), `size`, `docks` (ids of the ports its ships sail to), `description`, `names`, `changesHands` |
-| `places` | at most 322: `name`, `kind`, `x`, `y`; `id` for one that a story names |
+| `places` | at most 322: `name`, `kind`, `x`, `y`; `id`, which a story names it by |
 
 `names` gives a city's own names: `leader`, `ruler`, `square`, `townHall`, `fortress`, `cathedral`, `church`, `market`, `mint`, `slum`,
 `barracks`, `pawnshop`, `monastery`, `inn`, `university`. The game writes "the" before several of them. One that is left out, but that the
@@ -197,8 +205,13 @@ touches those above and below it at its corners: roads and rivers run from corne
 
 A map that cannot be played is left out, and the program says why on its error output.
 
-`tools/worlds/draw_lithuania.py` draws both files of the eastern map from longitudes and latitudes, at the scale of the game's map. Once the
-terrain has been painted by hand, run it with `--places` only: without it, it draws the terrain anew.
+`tools/worlds/extend_lithuania.py` draws both files of the eastern map from longitudes and latitudes, at the scale of the game's map, in about a minute
+and a half. It starts from the first draft, which `draw_lithuania.py` still draws. **It draws the terrain anew**, so do not run it after painting by hand.
+What each new town has is in `lithuania_towns.py`. `check_lithuania.py <game folder>` says whether each town's harbour, castle and cathedral are really there:
+what a town has comes from the town it is `like`, so a cathedral in `names` alone cannot be entered.
+
+`lithuania_ids.json` is the register of every town's and place's `id`. **An id never changes and is never used again**; a place taken out stays in it as `retired`.
+The script stops when a place vanishes without that, or stands too close to a village.
 
 ### Painting a map by hand
 

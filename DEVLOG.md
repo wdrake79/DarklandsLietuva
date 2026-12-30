@@ -35,6 +35,20 @@ The short version, as of 29 December 2026. Details are in the entries below.
 7. **64 state values per mod** is tight for a mod with many quests. `old-faith` uses about 62 with its sixth quest (PR 11).
 8. **GitHub's checks cannot see most of our mistakes.** Without the original's files, tests that need them pass without checking anything.
 
+## 30 December 2026: the eastern map in full
+
+The map grows from 307 by 676 to 327 by 931 squares, the size of the original's, south to Krakow, Lwow and Kiev: 92 towns and 322 places, which is all the game can hold.
+PRs 11, 12 and 13 are merged; the entry below was written before. **The format of `map.txt` and `world.json` is unchanged.**
+
+- **Room had to be made.** 24 places of the first draft gave way to others: some were founded after 1500, some were invented, and Prussia was crowded. Each new one stands in the old one's slot,
+  because saved games hold places by number. Every town and place now has a fixed `id` (`tools/worlds/lithuania_ids.json`), never changed or used again, for the day the engine matches them by it.
+- **Old eastern saves do not grow with the map.** The save holds the whole table of places, so 42 new towns and 38 new places stay empty slots in it. We found this by loading one. Not fixed: it needs an engine change.
+- **Nine towns of the first draft were wrong, and no test had seen it.** What a town has comes from the building bits of the town it is `like`, not from `names` or `docks`. Six named cathedrals could not be entered,
+  Orsha and Mohilev had ships but no harbour, Minsk a harbour without ships, Kokenhusen a cathedral without a name. `check_lithuania.py` now looks, but it needs the original's files, so GitHub's checks do not run it.
+- **Two rivers in one line.** The river data joined the Oster and the Trubizh; other rivers lacked their upper parts. They were drawn by hand after the Lithuanian encyclopedia (vle.lt).
+- **Guesses:** woods, marshes, the lines of many roads, the lords of small towns. Every inn is invented. Elks' Hill and Thunder Hill are still without a source.
+- **Not tested:** nobody has played on the new land by hand, and no fight was fought there. Tried in the headless host: six of the new towns open. Tests: every place can be walked to, and all stories still run.
+
 ## 29 December 2026: this log
 
 Started at the request of Walpurgis's author. The entries for 28 December were put together afterwards from the commits, the pull requests and the notes of those sessions,

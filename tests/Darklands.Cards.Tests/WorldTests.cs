@@ -112,6 +112,19 @@ public sealed class WorldTests
         }
     }
 
+    // a later map finds a saved place again by its id, so none may be without one (two alike, the pack's own check refuses)
+    [Fact]
+    public void Every_town_and_place_of_the_eastern_map_has_an_id()
+    {
+        var pack = WorldPack.Read(Shipped("lithuania"));
+        var places = pack.Compile(MadeUp)["DARKLAND.LOC"];
+        for (var i = 0; i < Location.GameCount; i++)
+        {
+            var place = LocationRecords.Read(i, places.AsSpan(2 + i * 0x3A, 0x3A));
+            Assert.True(place.IsEmptySlot || pack.IdOf(i).Length > 0, place.Name);
+        }
+    }
+
     // a map goes out to an editor of the original's files and comes back
     [Fact]
     public void A_map_painted_by_hand_comes_back_as_its_terrain_file()
