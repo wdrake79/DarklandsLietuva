@@ -127,12 +127,12 @@ St. Adalbert was killed on the coast of Prussia in 997. The theft of the bone, a
 | 13 March 1401 | Samogitia rises; two castles of the Order burn; its elders hold Raseiniai and Varniai | speak to the elders at Raseiniai (their hostages in Königsberg), or to the commander of Memel (a letter to Goldingen) |
 | autumn 1401 | the Order raids by Kaunas, Merkine and Grodno | met on the road there in October and November |
 | January 1402 | Prince Svitrigaila rides to the Order | met on any road in the second half of January; Vilnius pays for the news |
-| 15 May to November 1402 | Memel burns, and lies in ruins | be in Memel that night |
+| night before 25 May to November 1402 | Memel burns, and lies in ruins | be in Memel that night |
 | July 1402 | the Order's raid south of Vilnius | met on the road near Vilnius, Trakai, Lida and Asmena |
 | 22 May 1404 | the peace of Raciaz gives Samogitia back to the Order | each side remembers its friends |
 | 1404 to 1409 | bailiffs take hostages; from autumn 1408 there is hunger | met on the roads of Samogitia |
 | 26 May 1409 | the second uprising; the new castles burn | go with the elders to Christmemel, or stand on the wall of Memel, which holds |
-| 8 September 1409 | a truce until midsummer 1410 | |
+| 8 October 1409 | a truce until midsummer 1410 | |
 | May 1418 | *Sixty Names:* Grand Duke Vytautas has given free farmers to a lord; the farmers at Raseiniai write a complaint and sign it | carry it to Kesgaila at Varniai by day, with the names or without |
 | 23 June 1418 | St. John's Eve: the bishop is driven out and the churches burn | be in Varniai that evening |
 | July and August 1418 | the lords' houses are emptied; Kesgaila's riders are out | met on the roads of Samogitia; refugees at Kaunas and Memel |
@@ -140,8 +140,9 @@ St. Adalbert was killed on the coast of Prussia in 997. The theft of the bone, a
 | October 1418 | the new church at Veliuona is shown to foreign guests | arrive at Veliuona by day |
 
 "News of the war", at any inn of the eastern map, tells how things stand. The party chooses a side, or none, and can change what happens to
-people. It cannot change who wins, and in 1418 the number is always sixty. The dates, the castles and the raids are history; the days given to the autumn raid and to the fire of
-Memel stand for a longer time, of which only the month is known. Every conversation is ours.
+people. It cannot change who wins, and in 1418 the number is always sixty. The dates, the castles and the raids are history; the days given to the autumn raid
+stand for a longer time, of which only the month is known. Every conversation is ours. The night Memel burned and the day of the truce are in the same volume as the
+revolt of 1418 below: pp. 257 (Corpus Christi, with 24 May in the Order's own accounts) and 305 (8 October).
 
 For 1418 the chronicle of Johann von Posilge (*Scriptores rerum Prussicarum*, vol. 3, p. 376) tells of the churches, the bishop, the sixty beheaded
 and the attack on Memel, with no month. St. John's Eve, the days in September, the complaint, the list, the elder and his granddaughter are ours. In that

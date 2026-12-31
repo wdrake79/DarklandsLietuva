@@ -98,7 +98,7 @@
       "dates": [
         { "from": { "day": 15, "month": 9, "year": 1401 }, "until": { "day": 15, "month": 12, "year": 1401 } },
         { "from": { "day": 1, "month": 7, "year": 1402 }, "until": { "day": 1, "month": 9, "year": 1402 } },
-        { "from": { "day": 6, "month": 8, "year": 1409 }, "until": { "day": 8, "month": 9, "year": 1409 } }
+        { "from": { "day": 6, "month": 8, "year": 1409 }, "until": { "day": 8, "month": 10, "year": 1409 } }
       ],
       "in": ["lithuania:kaunas", "lithuania:grodno", "lithuania:vilnius", "lithuania:trakai"]
     },
@@ -107,14 +107,14 @@
       "title": "The Order's towns on their guard", "conditions": ["precautions"],
       "dates": [
         { "from": { "day": 13, "month": 3, "year": 1401 }, "until": { "day": 1, "month": 6, "year": 1401 } },
-        { "from": { "day": 15, "month": 5, "year": 1402 }, "until": { "day": 1, "month": 9, "year": 1402 } },
-        { "from": { "day": 26, "month": 5, "year": 1409 }, "until": { "day": 8, "month": 9, "year": 1409 } }
+        { "from": { "day": 25, "month": 5, "year": 1402 }, "until": { "day": 1, "month": 9, "year": 1402 } },
+        { "from": { "day": 26, "month": 5, "year": 1409 }, "until": { "day": 8, "month": 10, "year": 1409 } }
       ],
       "in": ["lithuania:koenigsberg"]
     },
     "burnt": {
       "title": "Memel burned down", "conditions": ["alert"], "arrival": 373,
-      "dates": [ { "from": { "day": 15, "month": 5, "year": 1402 }, "until": { "day": 1, "month": 11, "year": 1402 } } ],
+      "dates": [ { "from": { "day": 25, "month": 5, "year": 1402 }, "until": { "day": 1, "month": 11, "year": 1402 } } ],
       "in": ["lithuania:memel"],
       "prices": { "buy": 220, "sell": 80 },
       "closedShops": ["foreign-trader", "stable", "clothmaker", "artificer", "swordsmith", "armourer", "bowyer", "pawnshop"],
@@ -127,7 +127,7 @@
     },
     "besieged": {
       "title": "Memel under siege", "conditions": ["siege"], "arrival": 379,
-      "dates": [ { "from": { "day": 1, "month": 6, "year": 1409 }, "until": { "day": 8, "month": 9, "year": 1409 } } ],
+      "dates": [ { "from": { "day": 1, "month": 6, "year": 1409 }, "until": { "day": 8, "month": 10, "year": 1409 } } ],
       "in": ["lithuania:memel"],
       "prices": { "buy": 160 },
       "closedShops": ["foreign-trader", "stable"]
@@ -215,11 +215,11 @@
     { "id": "rising", "on": { "day": 13, "month": 3, "year": 1401 }, "card": 366, "within": { "days": 90 }, "if": "world(lithuania)" },
     { "id": "autumn", "on": { "day": 1, "month": 10, "year": 1401 }, "card": 369, "where": "road", "within": { "days": 60 }, "if": "at(lithuania:kaunas) or at(lithuania:grodno) or at(lithuania:merkine)" },
     { "id": "prince", "on": { "day": 15, "month": 1, "year": 1402 }, "card": 370, "where": "road", "within": { "days": 30 }, "if": "world(lithuania)" },
-    { "id": "memel", "on": { "day": 15, "month": 5, "year": 1402, "hour": 2 }, "card": 372, "where": "city", "within": { "days": 2 }, "if": "at(lithuania:memel)" },
+    { "id": "memel", "on": { "day": 25, "month": 5, "year": 1402, "hour": 2 }, "card": 372, "where": "city", "within": { "days": 2 }, "if": "at(lithuania:memel)" },
     { "id": "summer", "on": { "day": 10, "month": 7, "year": 1402 }, "card": 374, "where": "road", "within": { "days": 30 }, "if": "at(lithuania:vilnius) or at(lithuania:asmena) or at(lithuania:trakai) or at(lithuania:lida)" },
     { "id": "peace", "on": { "day": 22, "month": 5, "year": 1404 }, "card": 375, "within": { "days": 180 }, "if": "world(lithuania)" },
     { "id": "second", "on": { "day": 26, "month": 5, "year": 1409 }, "card": 378, "within": { "days": 90 }, "if": "world(lithuania)" },
-    { "id": "truce", "on": { "day": 8, "month": 9, "year": 1409 }, "card": 380, "within": { "days": 180 }, "if": "world(lithuania)" },
+    { "id": "truce", "on": { "day": 8, "month": 10, "year": 1409 }, "card": 380, "within": { "days": 180 }, "if": "world(lithuania)" },
     { "id": "eve", "on": { "day": 23, "month": 6, "year": 1418, "hour": 20 }, "card": 387, "where": "city", "within": { "hours": 8 }, "if": "at(lithuania:varniai)" },
     { "id": "burned", "on": { "day": 26, "month": 6, "year": 1418 }, "card": 388, "within": { "days": 60 }, "if": "world(lithuania) and state.eve == 0" },
     { "id": "sixty", "on": { "day": 1, "month": 9, "year": 1418 }, "card": 397, "within": { "days": 19 }, "if": "world(lithuania)" },
@@ -321,7 +321,7 @@
         { "id": "peace",
           "text": "The one-eyed elder is blind now, and his granddaughter speaks for him. There are gaps on the benches since Gr|nwald, and nobody has moved up to fill them. But no white mantle has been seen on the road since. \"Now we only have our own lords to be afraid of,\" she says, and the old man laughs.",
           "next": "previous" },
-        { "id": "second1", "if": "year * 10000 + month * 100 + day >= 14090808", "next": "free", "otherwise": "second2" },
+        { "id": "second1", "if": "year * 10000 + month * 100 + day >= 14090908", "next": "free", "otherwise": "second2" },
         { "id": "free",
           "text": "The one-eyed elder is blind now, and his granddaughter speaks for him. The barns are empty, but there are no white mantles on the road. \"They will come once more,\" she says. \"With everyone they have. And everyone we have will be there too. Then we shall see.\"",
           "next": "previous" },
@@ -641,7 +641,7 @@
       "number": 380, "title": "The truce of 1409", "name": "$Samog14", "savesAs": 12, "picture": 92,
       "pages": [
         { "id": "truce",
-          "text": "In August the Grand Master declared war on the King of Poland, and on the eighth of September they made a truce, until midsummer next. Both sides are buying horses. Samogitia is free, for a while. Everyone you meet speaks quietly of the coming summer, as people do of a tree that is about to fall.",
+          "text": "In August the Grand Master declared war on the King of Poland, and on the eighth of October they made a truce, until midsummer next. Both sides are buying horses. Samogitia is free, for a while. Everyone you meet speaks quietly of the coming summer, as people do of a tree that is about to fall.",
           "next": "whose" },
         { "id": "whose", "if": "state.castle or state.side2 > 0", "next": "sung", "otherwise": "whose2" },
         { "id": "whose2", "if": "state.held", "next": "paid", "otherwise": "whose3" },
@@ -659,7 +659,7 @@
         { "id": "t1", "text": "\"Two castles burned in March, one on the Nevezis and one by the Dubysa, and the crews taken alive. The Grand Duke says he knows nothing about it. He says so to anyone who will listen, and his captains are in Samogitia, on leave.\"", "next": "previous" },
         { "id": "n2", "if": "year * 10000 + month * 100 + day < 14020001", "next": "t2", "otherwise": "n3" },
         { "id": "t2", "text": "\"The Order cannot catch the Samogitians, and so it burns the country round Kaunas and Grodno instead. The Grand Duke no longer says that he knows nothing about it.\"", "next": "previous" },
-        { "id": "n3", "if": "year * 10000 + month * 100 + day < 14020415", "next": "t3", "otherwise": "n4" },
+        { "id": "n3", "if": "year * 10000 + month * 100 + day < 14020425", "next": "t3", "otherwise": "n4" },
         { "id": "t3", "text": "\"Prince Svitrigaila has gone over to the Order, dressed as a merchant! He wants to be Grand Duke in his cousin's place, and will pay for it with land that is not his.\"", "next": "previous" },
         { "id": "n4", "if": "year * 10000 + month * 100 + day < 14020610", "next": "t4", "otherwise": "n5" },
         { "id": "t4", "text": "\"Memel is burned to the ground, all but the castle. And the Grand Duke has taken the Order's castle at Gotteswerder, by Kaunas, in three days. The Marshal will want something for that.\"", "next": "previous" },
@@ -673,7 +673,7 @@
         { "id": "t8", "text": "\"War? There is no war. The Order has Samogitia, by treaty, and is building. K{nigsburg on the Susve, Christmemel, Friedeburg, Dobesinburg. A man might ask why they need so many castles, if there is no war.\"", "next": "previous" },
         { "id": "n9", "if": "year * 10000 + month * 100 + day < 14090426", "next": "t9", "otherwise": "n10" },
         { "id": "t9", "text": "\"There is nothing to eat in Samogitia. The King and the Grand Duke have met at Navahrudak, and nobody will say what about. It was not about grain.\"", "next": "previous" },
-        { "id": "n10", "if": "year * 10000 + month * 100 + day < 14090808", "next": "t10", "otherwise": "t11" },
+        { "id": "n10", "if": "year * 10000 + month * 100 + day < 14090908", "next": "t10", "otherwise": "t11" },
         { "id": "t10", "text": "\"They are up again, and this time the Grand Duke does not even pretend. All the new castles have burned, one after another. Only Memel holds.\"", "next": "previous" },
         { "id": "t11", "text": "\"A truce, until midsummer. The King of Bohemia is to judge who is right. I would sell my inn, but nobody is buying anything this year except horses.\"", "next": "previous" }
       ]
@@ -707,8 +707,8 @@
     {
       "number": 383, "title": "The commander of Memel", "name": "$Samog17", "savesAs": 27, "picture": 96,
       "pages": [
-        { "id": "start", "if": "year * 10000 + month * 100 + day >= 14010213 and year * 10000 + month * 100 + day < 14020415 and state.side == 0", "next": "offer", "otherwise": "start2" },
-        { "id": "start2", "if": "year * 10000 + month * 100 + day >= 14090426 and year * 10000 + month * 100 + day < 14090808 and not state.held", "next": "wall", "otherwise": "busy" },
+        { "id": "start", "if": "year * 10000 + month * 100 + day >= 14010213 and year * 10000 + month * 100 + day < 14020425 and state.side == 0", "next": "offer", "otherwise": "start2" },
+        { "id": "start2", "if": "year * 10000 + month * 100 + day >= 14090426 and year * 10000 + month * 100 + day < 14090908 and not state.held", "next": "wall", "otherwise": "busy" },
         { "id": "busy",
           "text": "The commander of Memel is counting barrels, and goes on counting. This is the last corner of Prussia, says his face, and you have not come to improve it.",
           "next": "previous" },
