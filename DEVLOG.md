@@ -35,6 +35,19 @@ The short version, as of 29 December 2026. Details are in the entries below.
 7. **64 state values per mod** is tight for a mod with many quests. `old-faith` uses about 62 with its sixth quest (PR 11).
 8. **GitHub's checks cannot see most of our mistakes.** Without the original's files, tests that need them pass without checking anything.
 
+## 31 December 2026: three pictures the original never shows
+
+Three cards of `stories/samogitia` have a new picture, each one from the original that none of its scenes shows: the hostages in Königsberg castle (165),
+the bailiff's men (83) and the list (191). The project's owner chose them. **Nothing under `src/` changed**, and neither did any text or choice.
+
+- **"No card" in `docs/modding/PICTURE-NUMBERS.md` does not mean unused.** Some of those pictures are shown later in a scene, by a command in the card's script
+  (18, 28, 42, 43, 268, 270 and 272 are examples). We first counted 64 unused pictures; after reading the scripts too, 37 were left.
+- **Picture 97 breaks the colours of a card.** We meant to use it for the bailiff's men. With it the party panel, the frame and the first letter turn white, every time.
+  Picture 83, a similar one, is clean. We have not looked for the cause; no original scene uses 97.
+- **We looked at the wrong cards first.** With all our stories loaded, clashing card numbers are moved, so card 368 of this story was at 416. The start-up log says so.
+- **Checked:** the three cards opened on screen in the headless host, text and choices readable on each; the 188 story tests pass. **Not tested:** nobody has played to these scenes by hand,
+  and only the opening pages were looked at.
+
 ## 30 December 2026: two special weapons
 
 Two new stories, `stories/welded-blade` and `stories/seventh-spear`, each with one weapon and the choices round it. The project's owner approved both plans first. **Nothing under `src/` changed.**
