@@ -1,0 +1,508 @@
+// The battle of Grünwald, 15 July 1410 (docs/WORLDS.md "Stories").
+// History: the army left Vilnius on 3 June, crossed the Vistula at Czerwinsk and stormed Gilgenburg on 13 July; the storm of the night before the battle and
+// the red moon; the king's Masses, the straw bands, the cry, the two swords, the guns; the Lithuanians' retreat; the Grand Master's death; the killing at the
+// wagons; the three days on the field; the Master's body in white cloth and purple; the chapel of March 1413 (Cronica conflictus; Posilge's continuation).
+// Sources disagree whether the retreat was a trick. NOBODY here may settle it. They also disagree whether the two swords were an insult.
+// Invented: every conversation, the cellar, the baker, the carter, the fire for the Samogitian dead, and all that the party does. It never changes who wins.
+// In the cards' texts { is the letter o with two dots and | the letter u with two dots, as in the game's own files.
+// A date in an "if" is year * 10000 + month * 100 + day, with the month counted from 0 (docs/MODS.md "Expressions"): 15 July 1410 is 14100615.
+{
+  "spec": 1,
+  "id": "grunwald",
+  "name": "Grünwald",
+  "version": "0.1.0",
+  "description": "In June 1410 the army of Poland and Lithuania goes west. A party may stand in the battle, or come late and find the field.",
+  "authors": ["Darklands Lietuva"],
+  "licence": "GPL-3.0-or-later",
+  "engine": ">=1.3.0 <2.0.0",
+  "kinds": ["cards"],
+
+  "state": {
+    // the people in the cellar: 1 led out, 2 given to the sergeant, 3 spoken for, 4 left there, 5 caught on the way out, 6 the priest did nothing
+    "cellar": { "kind": "counter" },
+    // where the party stood: 1 with the Grand Duke's men, 2 with the Tatars, 3 carried water, 4 on the hill
+    "side": { "kind": "counter" },
+    // it wears the straw and knows the cry
+    "straw": { "kind": "flag" },
+    "asked": { "kind": "flag" },
+    // when the wing gave way: 1 went back with it, 2 stayed with the men of Smolensk, 3 stood before the wounded, 4 lay down among them
+    "wing": { "kind": "counter" },
+    // the wagons: 1 over the carts, 2 some gave up, 3 the boys got out, 4 went for water, 5 called in vain, 6 the boys were caught
+    "wagons": { "kind": "counter" },
+    // it won a fight that day
+    "fought": { "kind": "flag" },
+    // what was done on the field afterwards; the party has gone from it
+    "master": { "kind": "flag" },
+    "carried": { "kind": "flag" },
+    "fire": { "kind": "flag" },
+    "purses": { "kind": "flag" },
+    "left": { "kind": "flag" },
+    "chapel": { "kind": "flag" }
+  },
+
+  "quests": {
+    "field": {
+      "title": "The field at Grünwald",
+      "journal": {
+        "storm": "The king's army lies by the lake at Gilgenburg, in the storm. The Teutonic Order is said to be an hour's march away.",
+        "straw": "You have straw round your arms. The cry is Cracow and Vilnius.",
+        "after": "The battle is over. The king is staying on the field for three days, until the eighteenth of July.",
+        "fought": "You stood in the battle of Grünwald. It would have been won without you, and you know what you did there.",
+        "seen": "You were at Grünwald, and saw the field. What you did there is not in the chronicles."
+      }
+    }
+  },
+
+  // no mark on the map: the bread tells the way
+  "attachments": [
+    { "at": "inn", "card": 367, "if": "world(lithuania) and year * 10000 + month * 100 + day >= 14100503 and year < 1412", "text": "...ask for news of the king's army." }
+  ],
+
+  "events": [
+    { "id": "west", "on": { "day": 3, "month": 6, "year": 1410 }, "card": 366, "where": "city", "within": { "days": 35 }, "if": "at(lithuania:kaunas) or at(lithuania:grodno) or at(lithuania:trakai) or at(lithuania:vilnius)" },
+    // asked for by the storm and by the wagons
+    { "id": "cellar", "card": 374, "where": "city", "if": "world(lithuania)" },
+    { "id": "carter", "card": 375, "where": "road", "if": "world(lithuania)" }
+  ],
+
+  "arrivals": [
+    { "at": "lithuania:gilgenburg", "card": 368, "if": "year == 1410 and month == 6 and day >= 9 and day < 19 and not state.left" },
+    { "at": "lithuania:gilgenburg", "card": 376, "if": "year == 1410 and (month == 6 and day >= 14 or month == 7 or month == 8)" },
+    { "at": "lithuania:gilgenburg", "card": 377, "if": "year * 10000 + month * 100 + day >= 14130212 and not state.chapel" }
+  ],
+
+  "cards": [
+    {
+      "number": 366, "title": "The army goes west", "name": "$Grunw00", "savesAs": 12, "picture": 22,
+      "pages": [
+        { "id": "news",
+          "text": "There is hay in every street of $PlaceName, and the smiths have been working by night. Grand Duke Vytautas is going west, with everybody who owns a horse. The Samogitians are with him, and the men of Smolensk, and Jalal al-Din's Tatars, who look at the houses as if somebody had put them in the way.",
+          "next": "bread" },
+        { "id": "bread",
+          "text": "Nobody may say where to. \"I certainly may not,\" says a baker. \"I may only say where the bread goes. Czerwinsk on the Vistula, by the end of June. Then Soldau, over the border. Then Gilgenburg, by the middle of July. After that nobody has ordered any.\"",
+          "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 367, "title": "News of the king's army", "name": "$Grunw01", "savesAs": 29, "picture": 71,
+      "pages": [
+        { "id": "n1", "if": "year * 10000 + month * 100 + day < 14100609", "next": "t1", "otherwise": "n2" },
+        { "id": "t1", "text": "\"The King of Poland and the Grand Duke are going to Marienburg, and nobody is to know. But the bread has been ordered: for Czerwinsk by the end of June, for Soldau after that, and for Gilgenburg by the middle of July. An army can keep a secret. Bread cannot.\"", "next": "previous" },
+        { "id": "n2", "if": "year * 10000 + month * 100 + day < 14100620", "next": "t2", "otherwise": "n3" },
+        { "id": "t2", "text": "\"They went over the Vistula on a bridge made of boats, and now they are over the border too. They are said to be by Gilgenburg, and the Order with everyone it has is a day from there. It is not a good week to travel. It is a very good week to stay in.\"", "next": "previous" },
+        { "id": "n3", "if": "year * 10000 + month * 100 + day < 14100820", "next": "t3", "otherwise": "n4" },
+        { "id": "t3", "text": "\"The Grand Master is dead! And most of the white mantles with him. At Gr|nwald, on the fifteenth of July. The king has gone on to Marienburg, and is standing in front of it. I have met forty men who were in the battle, and every one of them was in the first row.\"", "next": "previous" },
+        { "id": "n4", "if": "year * 10000 + month * 100 + day < 14110101", "next": "t4", "otherwise": "t5" },
+        { "id": "t4", "text": "\"The king stood in front of Marienburg until September, and then he went home. The walls are thick there. The Order has been getting its castles back since then, one after another. It is said that it only had to ask.\"", "next": "previous" },
+        { "id": "t5", "text": "\"Peace, made at Thorn on the first of February. Samogitia belongs to the Grand Duke, for as long as he and the king are alive. The Order has already asked after their health.\"", "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 368, "title": "Gilgenburg in July 1410", "name": "$Grunw02", "savesAs": 12, "picture": 27,
+      "pages": [
+        { "id": "start", "if": "day < 14", "next": "late", "otherwise": "start2" },
+        { "id": "start2", "if": "day == 14 and hour < 21", "next": 378, "otherwise": "start3" },
+        { "id": "start3", "if": "day == 14 or day == 15 and hour < 4", "next": 369, "otherwise": "start4" },
+        { "id": "start4", "if": "day == 15 and hour < 9", "next": 370, "otherwise": "start5" },
+        { "id": "start5", "if": "day == 15 and hour < 18", "next": 378, "otherwise": 373 },
+
+        // before the army is here. The wait is counted in days from an hour before nine in the evening
+        { "id": "late", "if": "hour >= 21 and day < 13", "next": "bed", "otherwise": "early" },
+        { "id": "bed",
+          "text": "The gate of Gilgenburg is shut for the night. Under the wall stand carts, and under the carts lie farmers with everything they own. You find a cart that has room under it.",
+          "do": { "until": 6 }, "next": "start" },
+        { "id": "early", "if": "day == 13", "next": 378, "otherwise": "full" },
+        { "id": "full",
+          "text": "Gilgenburg has a wall, a church, a lake, and this week four times as many people as beds. They have come in from the border with their cows. The king's army has burned Soldau, says one. It has not, says another, for he is from Soldau. But they all agree that it is coming.",
+          "options": [
+            { "text": "...camp in the woods across the lake, and wait for it.", "if": "day == 9", "do": [ { "days": 5 }, { "until": 21 } ], "next": 369 },
+            { "text": "...camp in the woods across the lake, and wait for it.", "if": "day == 10", "do": [ { "days": 4 }, { "until": 21 } ], "next": 369 },
+            { "text": "...camp in the woods across the lake, and wait for it.", "if": "day == 11", "do": [ { "days": 3 }, { "until": 21 } ], "next": 369 },
+            { "text": "...camp in the woods across the lake, and wait for it.", "if": "day == 12", "do": [ { "days": 2 }, { "until": 21 } ], "next": 369 },
+            { "text": "...be somewhere else.", "next": 12 }
+          ] }
+      ]
+    },
+
+    // the same place from the evening of the thirteenth on
+    {
+      "number": 378, "title": "Gilgenburg burns", "name": "$Grunw12", "savesAs": 12, "picture": 128,
+      "pages": [
+        { "id": "start", "if": "day == 13", "next": "stormed", "otherwise": "start2" },
+        { "id": "start2", "if": "day == 14", "next": "evening", "otherwise": "noise" },
+        { "id": "stormed",
+          "text": "The army has come. It is all round Gilgenburg, and part of it is already on the wall. Nobody has time for you. You see a ladder with nobody on it, and then with too many. Toward evening the first roof catches, and the cows come out through the gate by themselves.",
+          "options": [
+            { "text": "...keep to the woods until it is over, and then see who is left.", "if": "hour < 21", "do": [ { "days": 1 }, { "until": 21 } ], "next": 369 },
+            { "text": "...keep to the woods until it is over, and then see who is left.", "if": "hour >= 21", "do": [ { "until": 12 }, { "until": 21 } ], "next": 369 },
+            { "text": "...be somewhere else.", "next": 12 }
+          ] },
+        { "id": "evening",
+          "text": "Gilgenburg was a town until yesterday. The king's army lies along the lake, and is drying its shirts. Men of ten countries look you over, and find that you are too few to be the enemy. The sky in the west is the colour of slate.",
+          "options": [
+            { "text": "...look for a roof before the rain comes.", "do": { "until": 21 }, "next": 369 },
+            { "text": "...be somewhere else.", "next": 12 }
+          ] },
+        { "id": "noise",
+          "text": "Gilgenburg has burned down, and there is nobody in it. But there is a noise, from the north, as if somewhere a hundred smithies were working at once. It comes and goes with the wind. A horse with a very good saddle trots past you, going the other way.",
+          "options": [
+            { "text": "...wait until it stops, and then go and look.", "do": { "until": 18 }, "next": 373 },
+            { "text": "...follow the horse.", "next": 12 }
+          ] }
+      ]
+    },
+
+    {
+      "number": 369, "title": "The storm", "name": "$Grunw03", "savesAs": 12, "picture": 61,
+      "pages": [
+        { "id": "storm",
+          "text": "What is left of Gilgenburg smokes in the rain. The wind has got into the king's camp by the lake, and is taking down the tents one after another. You have found a roof, or half of one, and under it a floor with a door in it.",
+          "do": { "startQuest": "field", "entry": "storm" }, "next": "moon" },
+        { "id": "moon",
+          "text": "Then the clouds tear, and the moon comes out as red as blood. There is a sword in it, a red one, cries somebody outside. All over the camp they are standing in the rain and looking up. So nobody but you hears that someone is coughing under the floor.",
+          "next": "cellar" },
+        { "id": "cellar",
+          "text": "Eleven people sit in the cellar: women, children, a miller with flour on his sleeves. They were here when the town fell, and have been quiet for a night and a day. A sergeant of the king is coming along the street with a lantern. He looks into every house.",
+          "options": [
+            { "text": "...lead them out to the woods, in the dark and the wind.", "test": { "skill": "Stealth", "who": "best", "chance": "skill(chosen, Stealth) + 35" }, "next": "out", "otherwise": "caught" },
+            { "text": "...fetch a priest from the camp, and speak for them.", "test": { "skill": "SpeakCommon", "who": "best", "chance": "(skill(chosen, SpeakCommon) + skill(chosen, Virtue)) / 2 + 25" }, "next": "spoken", "otherwise": "nothing" },
+            { "text": "...call the sergeant.", "next": "given" },
+            { "text": "...shut the door again, and say nothing.", "next": "shut" }
+          ] },
+        { "id": "out",
+          "text": "They go in a row, and each one holds on to the coat in front. A sentry calls out. $ChosenOneName calls back something about the sentry's mother, and he laughs. At the edge of the woods the miller counts his people twice, and both times there are eleven. He has nothing to give you. He gives you his hat, for the rain.",
+          "do": [ { "set": "cellar", "to": 1 }, { "addSkill": "Virtue", "by": 1, "to": "party" }, { "later": "cellar", "in": { "days": 60 } } ], "next": "sleep" },
+        { "id": "caught",
+          "text": "A child sneezes. It is quite a small sneeze, but the lantern stops, and turns round, and there are more men behind it than you had thought. $ChosenOneName is hit on the head with the flat of a sword. The eleven are taken to the churchyard, where the others are.",
+          "do": [ { "set": "cellar", "to": 5 }, { "injure": "chosen", "endurance": 6, "strength": 1 } ], "next": "sleep" },
+        { "id": "spoken",
+          "text": "The priest is wet through and wants to go to bed. But the king will hear Mass in the morning, $ChosenOneName tells him, and would surely like to do it with a light heart. The priest thinks about that. The eleven are brought to what is left of the church, and a guard is put at the door, to keep people out.",
+          "do": [ { "set": "cellar", "to": 3 }, { "addSkill": "Virtue", "by": 1, "to": "party" }, { "later": "cellar", "in": { "days": 60 } } ], "next": "sleep" },
+        { "id": "nothing",
+          "text": "The priest is wet through and wants to go to bed. He will see about it in the morning, he says. When you come back the door in the floor stands open, and the cellar is empty. There is a hat on the stairs. Nobody can tell you who has been here.",
+          "do": { "set": "cellar", "to": 6 }, "next": "sleep" },
+        { "id": "given",
+          "text": "The sergeant has his orders, and is an honest man. He gives you a florin. They come up one by one into the light of the lantern. The last is a boy with a cough. He says thank you to each of you, for he thinks that you have opened the door for them.",
+          "do": [ { "florins": 1 }, { "set": "cellar", "to": 2 }, { "addSkill": "Virtue", "by": -2, "to": "party" }, { "later": "cellar", "in": { "days": 60 } } ], "next": "sleep" },
+        { "id": "shut",
+          "text": "You spread your blankets over the door and lie down on it. The sergeant shines his lantern in your faces, and wishes you a good night. Under you there is a cough, and later another. In the morning you put the blankets together without looking at the floor.",
+          "do": { "set": "cellar", "to": 4 }, "next": "sleep" },
+        { "id": "sleep",
+          "text": "Toward morning the wind drops. Then there are trumpets, and somebody kicks the wall of the house, quite politely, to wake it. The whole army is getting up.",
+          "do": [ { "until": 4 }, { "heal": "party", "attribute": "Endurance", "percent": 100 } ], "next": 370 }
+      ]
+    },
+
+    {
+      "number": 370, "title": "The waiting", "name": "$Grunw04", "savesAs": 12, "picture": 102,
+      "pages": [
+        { "id": "start", "if": "quest.field.started", "next": "march", "otherwise": "join" },
+        { "id": "join",
+          "text": "Gilgenburg has burned down. But the road to the north is so wide this morning that it takes up the fields on both sides, and it is still warm. You follow it. Before long you have caught up with the end of the army, which is a man carrying a goose.",
+          "do": { "startQuest": "field", "entry": "storm" }, "next": "march" },
+        { "id": "march",
+          "text": "The army has stopped at a wood between two villages. One is called Tannenberg and the other Gr|nwald. On the far side of the wet fields stands the Teutonic Order, in rows, in iron. It has been standing there for hours, and has nobody to fight.",
+          "next": "mass" },
+        { "id": "mass",
+          "text": "For the king is hearing Mass. When it is over he hears another. Lords ride up to ask him for the sign to begin, and are told to kneel down. Along the rows go boys with armfuls of straw. It is to be tied round the arm, so that nobody kills his own side. And the cry is Cracow and Vilnius.",
+          "next": "swords" },
+        { "id": "swords",
+          "text": "Two heralds come over from the Order, each with a bare sword in his hand, one for the king and one for his cousin Vytautas. It is to help them fight, say the heralds. Some of the men round you call it a custom, and others call it an insult. The king thanks them, and keeps the swords.",
+          "next": "where" },
+        { "id": "where",
+          "text": "The right wing is Vytautas's: Lithuanians, Samogitians, the men of Smolensk, and Jalal al-Din's Tatars, who are to go first. A captain looks at you, and at your weapons. \"You can stand with somebody,\" he says. \"Or you can stand somewhere else. But not here.\"",
+          "options": [
+            { "text": "...take the straw, and stand with the Lithuanians.", "do": [ { "set": "side", "to": 1 }, { "set": "straw", "to": true }, { "journal": "field", "entry": "straw" } ], "next": 371 },
+            { "text": "...take the straw, and go first, with the Tatars.", "do": [ { "set": "side", "to": 2 }, { "set": "straw", "to": true }, { "journal": "field", "entry": "straw" } ], "next": 371 },
+            { "text": "...take the straw, carry water, and bring in the wounded.", "do": [ { "set": "side", "to": 3 }, { "set": "straw", "to": true }, { "journal": "field", "entry": "straw" } ], "next": 371 },
+            { "text": "...go no farther, and watch from the hill.", "do": { "set": "side", "to": 4 }, "next": 371 }
+          ] }
+      ]
+    },
+
+    {
+      "number": 371, "title": "The right wing", "name": "$Grunw05", "savesAs": 12, "picture": 87,
+      "pages": [
+        { "id": "start", "if": "state.side == 1", "next": "line", "otherwise": "start2" },
+        { "id": "start2", "if": "state.side == 2", "next": "riders", "otherwise": "start3" },
+        { "id": "start3", "if": "state.side == 3", "next": "water", "otherwise": "hill" },
+
+        { "id": "line",
+          "text": "It begins three hours before noon, in a thin warm rain. The Order has guns. They go off twice, and hit a field. Then the whole right wing gives a shout and starts to run, and since you are standing in it you run too. At the other end there is somebody to run into.",
+          "do": { "until": 9 }, "next": "fight1" },
+        { "id": "fight1",
+          "battle": { "field": "road", "foes": [ { "enemy": "enemy:21", "count": { "from": 3, "to": 5 }, "quality": "lore / 3 + 1" }, { "enemy": "enemy:33", "count": 1, "quality": "lore / 3 + 1" } ] },
+          "won": "won1", "fled": "ran", "beaten": "fallen", "surrendered": "fallen" },
+        { "id": "riders",
+          "text": "They are small men on small horses, and each of them takes one of you up behind his saddle. Yours laughs the whole way across the field, and shouts something at you over his shoulder. It may be advice. The guns go off twice, over everybody's head. Then the men beside the guns are quite near, and he puts you down.",
+          "do": { "until": 9 }, "next": "fight2" },
+        { "id": "fight2",
+          "battle": { "field": "road", "foes": [ { "enemy": "enemy:2", "count": { "from": 2, "to": 3 }, "quality": "lore / 3 + 1" }, { "enemy": "enemy:21", "count": { "from": 2, "to": 3 }, "quality": "lore / 3 + 1" } ] },
+          "won": "won1", "fled": "ran", "beaten": "fallen", "surrendered": "fallen" },
+        { "id": "won1",
+          "text": "Then there is nobody in front of you. You had not expected that, and stand about. Somebody gives you a drink out of a helmet, and asks where you are from, and is killed by a crossbow bolt before you can tell him.",
+          "do": [ { "rejoin": true }, { "set": "fought", "to": true }, { "fame": 2 }, { "heal": "party", "attribute": "Endurance", "percent": 50 } ], "next": "turn" },
+
+        // nobody ever says whether it was meant
+        { "id": "turn",
+          "text": "It has gone on for the best part of an hour when the whole wing turns round. The Lithuanians are going back. The Tatars are going back, some at a trot, and some faster. Behind them come white mantles, a great many of them, and they are singing.",
+          "options": [
+            { "text": "...go back with the others.", "do": { "set": "wing", "to": 1 }, "next": "back" },
+            { "text": "...stay with the men of Smolensk, who are not going anywhere.", "do": { "set": "wing", "to": 2 }, "next": "stay" },
+            { "text": "...ask a rider whether this is meant.", "if": "not state.asked", "do": { "set": "asked", "to": true }, "next": "ask" }
+          ] },
+        { "id": "ask",
+          "text": "He reins in, with an arrow in his saddle and his face quite wet. \"Meant?\" he shouts. \"What would you like it to be?\" His shoulders are shaking. He is laughing, or he is weeping, and it has not stopped raining, so that you cannot tell. Then he is gone, and the singing is nearer.",
+          "next": "turn" },
+        { "id": "back",
+          "text": "You go back past the wood, past the baggage, and through a brook that was not so deep this morning. The white mantles come after you for so long that they lose one another. At last some of them stop, and stop singing, and look round for the rest. There is no rest. There are only you.",
+          "next": "fight3" },
+        { "id": "fight3",
+          "battle": { "field": "roadside", "foes": [ { "enemy": "enemy:21", "count": { "from": 3, "to": 4 }, "quality": "lore / 3 + 1" }, { "enemy": "enemy:33", "count": 2, "quality": "lore / 3 + 1" } ] },
+          "won": "won3", "fled": "ran", "beaten": "fallen", "surrendered": "fallen" },
+        { "id": "won3",
+          "text": "And then the Lithuanians are there again, with their straw and their small horses, as if they had only gone to fetch something. \"There,\" says one of them. \"What did I tell you?\" He had told you nothing.",
+          "do": [ { "rejoin": true }, { "set": "fought", "to": true }, { "fame": 2 }, { "reputation": [5, 15], "at": "city:9" } ], "next": 372 },
+        { "id": "stay",
+          "text": "The men of Smolensk stand in three blocks, and do not turn their heads. The first block is cut to pieces where it stands. You are in the second. It is very loud, and then for a while you hear nothing at all, and only see that people's mouths are open.",
+          "next": "fight4" },
+        { "id": "fight4",
+          "battle": { "field": "roadside", "foes": [ { "enemy": "enemy:21", "count": { "from": 4, "to": 5 }, "quality": "lore / 3 + 1" }, { "enemy": "enemy:33", "count": 2, "quality": "lore / 3 + 1" } ] },
+          "won": "won4", "fled": "ran", "beaten": "fallen", "surrendered": "fallen" },
+        { "id": "won4",
+          "text": "They have not taken one step back. A few of them now see that you are not from Smolensk. It is discussed, with the hands. An old man takes hold of $LeaderName by both ears and kisses the forehead between them, and with that you are.",
+          "do": [ { "rejoin": true }, { "set": "fought", "to": true }, { "fame": 3 }, { "reputation": [10, 20], "at": "city:28" }, { "reputation": [5, 15], "at": "city:9" } ], "next": 372 },
+        { "id": "ran",
+          "text": "You run until nobody is running beside you. There is a ditch, with a man of the Order in it who has done the same. You look at one another. Then you all sit down for a while, at some distance.",
+          "do": { "rejoin": true }, "next": 372 },
+        { "id": "fallen",
+          "text": "A friar is going from one man to the next along a row, and has got as far as you. When you open your eyes he drops the lamp. It is night. The battle has been won, he says, and the Grand Master is dead. Somebody has already been through your purse, but has left you your boots.",
+          "do": [ { "dropAway": true }, { "florins": -2 }, { "until": 6 }, { "heal": "party", "attribute": "Endurance", "percent": 50 } ], "next": 373 },
+
+        // with the wounded
+        { "id": "water",
+          "text": "You carry water in helmets, and men on doors. It rains a little. Those who can still ask for something can wait. The others call for their mothers, in five languages, and it is the same word in nearly all of them.",
+          "do": { "until": 9 }, "next": "tend" },
+        { "id": "tend", "test": { "skill": "Healing", "who": "best", "chance": "skill(chosen, Healing) + 30" }, "next": "tended", "otherwise": "held" },
+        { "id": "tended",
+          "text": "$ChosenOneName ties up what can be tied up. A boy from Vilnius is going to keep his leg. He takes it for granted, and tells you about his cow.",
+          "do": { "addSkill": "Virtue", "by": 1, "to": "party" }, "next": "mantle" },
+        { "id": "held",
+          "text": "There is not much that you can do for most of them. It turns out that they do not mind so much, if somebody is there.",
+          "next": "mantle" },
+        { "id": "mantle",
+          "text": "Then the whole right wing turns round and comes back, straight through your brook, and behind it come the white mantles, singing. One of them rides toward the row of wounded, with his men running beside him. He is not looking at them. He is simply going that way.",
+          "options": [
+            { "text": "...stand in front of the wounded.", "do": { "set": "wing", "to": 3 }, "next": "fight5" },
+            { "text": "...lie down among them, and keep still.", "do": { "set": "wing", "to": 4 }, "next": "still" }
+          ] },
+        { "id": "fight5",
+          "battle": { "field": "roadside", "foes": [ { "enemy": "enemy:21", "count": { "from": 3, "to": 4 }, "quality": "lore / 3 + 1" }, { "enemy": "enemy:33", "count": 1, "quality": "lore / 3 + 1" } ] },
+          "won": "won5", "fled": "ran", "beaten": "fallen", "surrendered": "fallen" },
+        { "id": "won5",
+          "text": "You go on carrying water. One of the men who came running with the knight is lying in the row now, next to the boy from Vilnius. By noon he has heard about the cow.",
+          "do": [ { "rejoin": true }, { "set": "fought", "to": true }, { "fame": 2 }, { "addSkill": "Virtue", "by": 1, "to": "party" } ], "next": 372 },
+        { "id": "still",
+          "text": "The horse steps over you, one hoof after another. It is a careful horse. The men who run beside it are less careful. Afterwards you get up, and look who else does.",
+          "do": { "injure": "leader", "endurance": 5 }, "next": 372 },
+
+        { "id": "hill",
+          "text": "From the hill it looks like weather. The right wing goes forward, and an hour later it goes back, and a part of the Order goes after it. That part comes home again in small pieces, or not at all. A shepherd stands next to you. He says that it is his field.",
+          "do": { "until": 15 }, "next": 372 }
+      ]
+    },
+
+    {
+      "number": 372, "title": "The wagons", "name": "$Grunw06", "savesAs": 12, "picture": 160,
+      "pages": [
+        { "id": "start",
+          "text": "In the afternoon the Grand Master comes himself, with fifteen banners that have not fought yet. They ride round the edge of the field, and turn, and turn again, as if they could not agree. Then everything closes over them. What is left of the Order runs for its wagons, and the king's whole army runs after it.",
+          "do": [ { "until": 18 }, { "heal": "party", "attribute": "Endurance", "percent": 50 } ], "next": "known" },
+        { "id": "known", "if": "state.straw", "next": "wagons", "otherwise": "down" },
+        { "id": "down",
+          "text": "The shepherd says that he would not go down there now. He says it without turning his head.",
+          "options": [
+            { "text": "...go down.", "next": "cry" },
+            { "text": "...stay on the hill until morning.", "next": 373 }
+          ] },
+        // without the straw the party is anybody
+        { "id": "cry", "test": { "attribute": "Charisma", "who": "leader", "chance": "attr(leader, Charisma) + 20" }, "next": "let", "otherwise": "struck" },
+        { "id": "let",
+          "text": "\"The cry!\" says a rider with straw round his arm, and puts his lance to the leader's chest. You do not know any cry. He looks at your clean hands, and at your clean boots. \"Idiots,\" he says in the end, and throws you some straw.",
+          "do": { "set": "straw", "to": true }, "next": "wagons" },
+        { "id": "struck",
+          "text": "\"The cry!\" says a rider with straw round his arm. You say good evening. It is not what he was waiting for. When $LeaderName is on the ground he sees that you have hardly any iron on, and is sorry about it, and leaves you his straw.",
+          "do": [ { "set": "straw", "to": true }, { "injure": "leader", "endurance": 8, "strength": 3 } ], "next": "wagons" },
+
+        // The Lot of the Captive may give the party a ring that the knight on the wagon knows: its option belongs on this page. So he has no name here
+        { "id": "wagons",
+          "text": "Behind the wagons stand knights without horses, servants with tent poles, and drivers who only came to drive. Foot soldiers are climbing in from every side, and nobody takes prisoners. On a load of flour stands a knight of the Order, who holds one whole row by himself. From under the next wagon somebody small is looking at you.",
+          "options": [
+            { "text": "...go over the wagons.", "next": "fight" },
+            { "text": "...call to them to give up.", "test": { "skill": "SpeakCommon", "who": "leader", "chance": "(attr(leader, Charisma) + skill(leader, SpeakCommon)) / 2 + 15" }, "next": "called", "otherwise": "vain" },
+            { "text": "...get the drivers and the boys out at the back.", "test": { "skill": "Stealth", "who": "best", "chance": "skill(chosen, Stealth) + 25" }, "next": "boys", "otherwise": "seen" },
+            { "text": "...turn away, and look for water to drink.", "next": "brook" }
+          ] },
+        { "id": "fight",
+          "battle": { "field": "camp", "foes": [ { "enemy": "enemy:21", "count": { "from": 5, "to": 6 }, "quality": "lore / 3 + 1" }, { "enemy": "enemy:36", "count": 1, "quality": "lore / 3 + 1" } ] },
+          "won": "won", "fled": "fled", "beaten": "fallen", "surrendered": "fallen" },
+        { "id": "won",
+          "text": "When the knight falls the others stop fighting. That does not help all of them. There was nothing on the wagon but flour, and now it is on everybody, so that friend and enemy look very much alike. Later you find a silver cup in your hand, and cannot say how it got there.",
+          "do": [ { "rejoin": true }, { "set": "wagons", "to": 1 }, { "set": "fought", "to": true }, { "florins": 2 }, { "fame": 3 }, { "reputation": [5, 15], "at": "city:9" } ], "next": 373 },
+        { "id": "fled",
+          "text": "You come down again on the side where you went up, only faster. Others go over the wagons in your place. There are enough of them.",
+          "do": [ { "rejoin": true }, { "set": "wagons", "to": 1 } ], "next": 373 },
+        { "id": "called",
+          "text": "First one throws out his spear, and then another. In the end there are nineteen. $LeaderName stands in front of them until a lord comes by who can use a ransom, and it is the longest hour of the day. The knight on the flour has heard you too. He shakes his head, not unkindly, and stays where he is.",
+          "do": [ { "set": "wagons", "to": 2 }, { "fame": 2 }, { "addSkill": "Virtue", "by": 1, "to": "party" } ], "next": 373 },
+        { "id": "vain",
+          "text": "Somebody in there answers with a crossbow. By the time $LeaderName is standing again there is no one left to call to.",
+          "do": [ { "set": "wagons", "to": 5 }, { "injure": "leader", "endurance": 6, "strength": 2 } ], "next": 373 },
+        { "id": "boys",
+          "text": "Seven boys and an old carter creep out between the wheels. You walk to the woods with them in the middle of everything, as if somebody had told you to. There the carter takes out a bottle. He pours some on the ground first, for his horses, and then he cannot stop pouring.",
+          "do": [ { "set": "wagons", "to": 3 }, { "addSkill": "Virtue", "by": 1, "to": "party" }, { "later": "carter", "in": { "days": 90 } } ], "next": 373 },
+        { "id": "seen",
+          "text": "Five of them are between the wheels when the foot soldiers come round at the back. They wear straw like you, and you shout the cry at them, but they have stopped listening for it. Two of the boys get as far as the trees.",
+          "do": [ { "set": "wagons", "to": 6 }, { "injure": "chosen", "endurance": 6, "strength": 2 } ], "next": 373 },
+        { "id": "brook",
+          "text": "The brook is brown. You go up along it until it is not brown any more, and that is a long way. Behind you it is growing quiet, first in one place and then in the next. When it is quiet everywhere you drink.",
+          "do": { "set": "wagons", "to": 4 }, "next": 373 },
+        { "id": "fallen",
+          "text": "A friar is going from one man to the next along a row, and has got as far as you. When you open your eyes he drops the lamp. You are white from head to foot, and he had taken you for something else. It is only flour. Somebody has already been through your purse.",
+          "do": [ { "dropAway": true }, { "set": "wagons", "to": 1 }, { "florins": -2 }, { "until": 6 }, { "heal": "party", "attribute": "Endurance", "percent": 50 } ], "next": 373 }
+      ]
+    },
+
+    {
+      "number": 373, "title": "The field", "name": "$Grunw07", "savesAs": 12, "picture": 38,
+      "pages": [
+        { "id": "start", "if": "quest.field.started", "next": "start2", "otherwise": "came" },
+        { "id": "came",
+          "text": "The road north of Gilgenburg leads to a field between two villages, Tannenberg and Gr|nwald. You need nobody to tell you what has happened here. But everybody does: the Order is beaten, the Grand Master is dead, and it was on the fifteenth of July, and you have missed it.",
+          "do": { "startQuest": "field", "entry": "after" }, "next": "start2" },
+        { "id": "start2", "if": "hour >= 18", "next": "night", "otherwise": "count" },
+        { "id": "night",
+          "text": "Nobody sleeps, and nobody talks much. More men lie at the wagons than on all the rest of the field, somebody says in the dark. Somebody else has begun to count them, to have something to do, and you can hear him until it gets light.",
+          "do": [ { "until": 6 }, { "heal": "party", "attribute": "Endurance", "percent": 100 } ], "next": "count" },
+        { "id": "count",
+          "text": "The king is staying here for three days, for that is how one shows that one has won. His men look for what can be carried away, and priests for those who can be saved. Women from the villages go from row to row, and turn people over.",
+          "do": { "journal": "field", "entry": "after" }, "next": "days" },
+        { "id": "days", "if": "day < 19", "next": "field", "otherwise": "over" },
+
+        // The Song of the Swans may end here: its option, with an "if" on what the sisters gave the party, belongs on this page. Nobody here is named, and
+        // no brother's fate is told, for that reason
+        { "id": "field",
+          "text": "There is a great deal to do on a field like this, and nobody will ask you what you are doing. Whatever it is, it will take you until evening.",
+          "options": [
+            { "text": "...look for the Grand Master, for the king's men.", "if": "not state.master", "do": { "set": "master", "to": true }, "test": { "attribute": "Perception", "who": "best", "chance": "attr(chosen, Perception) + 25" }, "next": "found", "otherwise": "unfound" },
+            { "text": "...help to carry the dead to the church.", "if": "not state.carried", "do": { "set": "carried", "to": true }, "next": "church" },
+            { "text": "...help the Samogitians, who have a cart but no wood.", "if": "not state.fire and not state.purses", "next": "elder" },
+            { "text": "...go through the purses.", "if": "not state.purses", "do": { "set": "purses", "to": true }, "next": "purses" },
+            { "text": "...go away from here.", "next": "leave" }
+          ] },
+        { "id": "found",
+          "text": "He lies where the fifteen banners stopped, on his face, and $ChosenOneName knows him by the gold on his collar, which nobody has dared to take. The king looks at him for some time. Then he has him washed, and wrapped in white cloth with royal purple over it, and sends him home to Marienburg on a cart. You are given three florins.",
+          "do": [ { "florins": 3 }, { "fame": 1 }, { "reputation": [5, 15], "at": "city:9" }, { "until": 20 }, { "until": 6 } ], "next": "days" },
+        { "id": "unfound",
+          "text": "You turn over some two hundred men, and will know about forty of them again. Toward evening there is shouting at the other end of the field. Somebody else has found him.",
+          "do": [ { "until": 20 }, { "until": 6 } ], "next": "days" },
+        { "id": "church",
+          "text": "The lords of both sides are to lie in the church, and they are put down there side by side, as they come. There is no room to do it in any other way. The sexton worries about it at first. By evening he is only worried about the door, which will not shut.",
+          "do": [ { "addSkill": "Virtue", "by": 1, "to": "party" }, { "addAttribute": "DivineFavor", "by": 10, "to": "party" }, { "until": 20 }, { "until": 6 } ], "next": "days" },
+
+        { "id": "elder",
+          "text": "An old man has thirty dead on the cart. They were baptized, he says, most of them, some of them twice. But their fathers all went up in smoke, and they would not like to be the first who did not. He needs somebody to break up the Order's wagons. And somebody to talk to the two priests over there, until it has burned down.",
+          "options": [
+            { "text": "...break up wagons, and talk to the priests.", "do": { "set": "fire", "to": true }, "test": { "skill": "Religion", "who": "best", "chance": "skill(chosen, Religion) + 25" }, "next": "burned", "otherwise": "smelled" },
+            { "text": "...tell him that you are Christians.", "do": { "set": "fire", "to": true }, "next": "refused" }
+          ] },
+        { "id": "burned",
+          "text": "$ChosenOneName asks the priests to explain the Trinity, and they begin at once, and soon they do not agree. When they next look round there is only a black place on the ground, and some men who are warming their hands over it, in July. The old man says all thirty names, and you hear every one of them.",
+          "do": [ { "reputation": [10, 20], "at": "city:19" }, { "reputation": [10, 20], "at": "city:20" }, { "until": 20 }, { "until": 6 } ], "next": "days" },
+        { "id": "smelled",
+          "text": "The priests have noses. They come over, and one of them calls it a thing of the Devil, and the other wants to know what you are called. The old man goes on putting wood on the fire. It does not go out. But by evening your names are written down, and people make room for you when you eat.",
+          "do": [ { "addSkill": "Virtue", "by": -1, "to": "party" }, { "reputation": [10, 20], "at": "city:19" }, { "reputation": [-5, -10], "at": "city:9" }, { "until": 20 }, { "until": 6 } ], "next": "days" },
+        { "id": "refused",
+          "text": "\"So are they,\" says the old man. He takes hold of the cart again, and pushes it on.",
+          "next": "days" },
+        { "id": "purses",
+          "text": "Hardly any of them is rich, but there are a great many. You have a good day. An old woman is working along the next row in the same way as you. When you meet at the end of it, she nods to you as one does to a neighbour.",
+          "do": [ { "florins": 4 }, { "groschen": 7 }, { "addSkill": "Virtue", "by": -2, "to": "party" }, { "until": 20 }, { "until": 6 } ], "next": "days" },
+
+        { "id": "over",
+          "text": "The king's trumpets blow, and the army goes north to Marienburg. It goes slowly, for it has a great deal to carry. The field is left to the two villages, and to the crows. They have been waiting politely until now.",
+          "next": "leave" },
+        { "id": "leave", "if": "state.fought", "next": "fought", "otherwise": "seen" },
+        { "id": "fought",
+          "text": "On the road somebody asks whether you have come from the battle. You say yes. \"What was it like?\" he asks. You think about it as far as the next village, and by then he has gone another way.",
+          "do": [ { "set": "left", "to": true }, { "endQuest": "field", "outcome": "done", "entry": "fought" } ], "next": 12 },
+        { "id": "seen",
+          "text": "On the road somebody asks whether you have come from the battle. \"From the field,\" you say. He would like to know what the difference is.",
+          "do": [ { "set": "left", "to": true }, { "endQuest": "field", "outcome": "done", "entry": "seen" } ], "next": 12 }
+      ]
+    },
+
+    {
+      "number": 374, "title": "The people from the cellar", "name": "$Grunw08", "savesAs": 12, "picture": 107,
+      "pages": [
+        { "id": "start", "if": "state.cellar == 1", "next": "miller", "otherwise": "start2" },
+        { "id": "start2", "if": "state.cellar == 3", "next": "well", "otherwise": "boy" },
+        { "id": "miller",
+          "text": "In the middle of $PlaceName a man with flour on his sleeves stops in front of you, and begins to count on his fingers. He gets to eleven. \"All of them,\" he says. \"And by Martinmas it will be twelve.\" He has a new hat, and will not take back the old one. After that you do not have to pay for bread here.",
+          "do": { "reputation": [5, 15] }, "next": "previous" },
+        { "id": "well",
+          "text": "At the well of $PlaceName a woman turns round to you. She was in the church at Gilgenburg, she says, for nine days, with a man at the door who let nobody in. \"We did not know which of them had sent him,\" she says. \"So we prayed for the whole army. It was a great deal of work.\"",
+          "do": { "addAttribute": "DivineFavor", "by": 5, "to": "party" }, "next": "previous" },
+        { "id": "boy",
+          "text": "Across the street a boy with a cough stands still and points at you. \"Those are the ones who opened the door for us!\" he tells everybody, and waves. The old woman beside him looks at you for much longer than he does. Then she takes him by the hand, and tells the people round her something, quietly.",
+          "do": { "reputation": [-5, -15] }, "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 375, "title": "The carter", "name": "$Grunw09", "savesAs": 12, "picture": 100,
+      "pages": [
+        { "id": "met",
+          "text": "A wagon stops beside you, and the driver looks down from it. He has new horses, and does not think much of them. \"Three of the boys are at home,\" he says without a greeting. \"Two are in the king's kitchen, and getting fat. Two are asleep behind me.\" Then he moves over. \"Get up. I still owe you a road.\"",
+          "do": [ { "hours": 6 }, { "heal": "party", "attribute": "Endurance", "percent": 100 }, { "heal": "party", "attribute": "Strength", "percent": 25 } ], "next": 12 }
+      ]
+    },
+
+    {
+      "number": 376, "title": "What is left of Gilgenburg", "name": "$Grunw10", "savesAs": 12, "picture": 128,
+      "pages": [
+        { "id": "ash",
+          "text": "Where Gilgenburg was, there are chimneys, and a lake. A few people have come back, and live in cellars. They look out when they hear you, and go down again. There is nothing here to buy, and nobody to ask.",
+          "next": 12 }
+      ]
+    },
+
+    {
+      "number": 377, "title": "The chapel on the field", "name": "$Grunw11", "savesAs": 12, "picture": 182,
+      "pages": [
+        { "id": "chapel",
+          "text": "On the way to Gilgenburg you pass the field of Gr|nwald. A chapel stands on it now. The Order had it built, and it was blessed in March of the year 1413. Under it and round it they all lie together, whoever they were. Nobody was able to sort them.",
+          "do": { "set": "chapel", "to": true }, "next": "who" },
+        { "id": "who", "if": "quest.field.started", "next": "known", "otherwise": "stranger" },
+        { "id": "known",
+          "text": "\"Had you somebody here?\" asks the sexton. He asks everyone, and has a candle ready.",
+          "options": [
+            { "text": "...say yes, and give two groschen for the candle.", "if": { "groschen": 2 }, "do": [ { "groschen": -2 }, { "addAttribute": "DivineFavor", "by": 5, "to": "party" } ], "next": "candle" },
+            { "text": "...say that you were here yourselves.", "next": "selves" },
+            { "text": "...say no, and go on.", "next": 133 }
+          ] },
+        { "id": "candle",
+          "text": "He does not ask for whom, or for which side. It burns down as quickly as the others. The grass outside is very green, and there are cows in it. The shepherd says that it was always his field.",
+          "next": 133 },
+        { "id": "selves",
+          "text": "\"Oh,\" says the sexton. He looks for something to say to that. Then he puts the candle away, comes out with you, and points out what one can see from here: two villages, a wood, a brook. You look at all of it. It is much smaller than it was.",
+          "next": 133 },
+        { "id": "stranger",
+          "text": "\"Had you somebody here?\" asks the sexton. You say no. \"That is rare,\" he says, and shows you the roof.",
+          "next": 133 }
+      ]
+    }
+  ]
+}
