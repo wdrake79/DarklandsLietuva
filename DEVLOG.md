@@ -35,6 +35,17 @@ The short version, as of 29 December 2026. Details are in the entries below.
 7. **64 state values per mod** is tight for a mod with many quests. `old-faith` uses about 62 with its sixth quest (PR 11).
 8. **GitHub's checks cannot see most of our mistakes.** Without the original's files, tests that need them pass without checking anything.
 
+## 31 December 2026, late night: The Lot of the Captive
+
+A new story, `stories/captive`: 13 cards and one new item (20 of the 55 are used now). **Nothing changed under `src/`.** `stories/grunwald` has one more choice at the wagons, and requires `captive`.
+
+**What got in the way**
+
+* **A scene that leads to another story's card and comes back** (`"next": "previous"`) starts its own card again from the first page. The wagons at Grünwald needed a new first page that asks whether they are over.
+* **Three ways for one lot:** two chance pages after each other, 34 and then 50 in 100. Our test plays each card with one fixed roll, so it could never see the middle one. That one has a test of its own, high roll first.
+
+**Not tested by hand:** the quest from start to end, and the two fights in the grove. How hard they are must be found by playing, as William asked.
+
 ## 31 December 2026, late night: The Bone Comes Home
 
 Nine cards more in `stories/amber-road` (377 to 385), no new item, and **nothing changed under `src/`**.

@@ -52,7 +52,7 @@ own come with the stories (below).
 ## Stories
 
 A story is what there is to do on a map of ours. It is an ordinary mod ([MODS.md](MODS.md)) in the folder `stories/`, beside `worlds/`, and
-it is played without being switched on. There are eight: `old-faith`, `amber-road`, `samogitia`, `swans`, `grunwald`,
+it is played without being switched on. There are nine: `old-faith`, `amber-road`, `captive`, `samogitia`, `swans`, `grunwald`,
 `eastern-arms`, `welded-blade` and `seventh-spear`.
 
 **How a scene is written.** New scenes keep to the manner of the 1992 texts: "you" and the present tense; short sentences (about eleven words) and some 250 to 350 letters a
@@ -197,6 +197,25 @@ the old man of The Spear of St. Adalbert waits until it is over.
 What the Prussians said to the bishop ("because of such men our land will give no fruit"), "What do you want, father?", the seven wounds, the eagle and the shining column are in the early lives, printed in
 *Scriptores rerum Prussicarum*, vol. 1 (1861), pp. 228-232; the translations are ours. The pike with the finger is a legend of the shore. The Amber Master at Lochstedt and the Order's hold on all amber are
 history; the first known chapel is of 1422 to 1424. That he was killed for entering a holy wood is a historian's guess, not in the sources. The light in our years and everyone in the story are invented.
+
+**The Lot of the Captive** plays in the woods between Varniai and the Dubysa, from 1402 to the peace of 22 May 1404, or from June to September 1409. The landlord at Varniai tells the way; a party that rides
+through that wood meets the people with their loads of birch without him. A knight of the Teutonic Order is to be burned for the gods in two days. An old man who saw it done in 1389, the captive
+and the woman who cast the lots can each be heard, and what they say opens more choices:
+
+| Choice | Needs | What follows (`fate`) |
+|---|---|---|
+| give the gods the armour, and not the man | the old man's story | 1; 10 fame, +2 Virtue |
+| have the lots cast again | the woman's story | the lot falls on the knight, on her son or on one of the party, who may pay, fight or walk to the horse alone |
+| name the guide of the raid | the knight's story, and sharp eyes | he burns (2), or the party speaks for him as well (3) |
+| free the captive by night | Stealth, Riding, or a fight | 4; ten florins in Königsberg after 20 days, a raid that knows the path after 60 |
+| buy him | twenty florins | 5 |
+| stand and watch | nothing | 6; -2 Virtue and -25 Divine Favor for everybody, as at a witches' sabbat |
+
+Who lets the guide burn pays the same as who watches the knight. Without the party he burns after two days (7). A knight who lives swears what he is told to (`oath`) and gives the party his ring. At Grünwald the ring opens one
+more choice at the wagons (card 372 of `grunwald` leads to card 377 here): he comes down without a fight, and says what became of the oath. Without the ring he is one more knight on a wagon.
+
+The burning of Marquard von Raschau on 28 February 1389, the traitor who gave the warning, the deep snow, the harness and the horse tied to the trees are in Posilge (*Scriptores rerum Prussicarum*, vol. 3, p. 158); the old man says it
+nearly in his words, in our translation. About twenty such cases are counted in all and none after 1389, so here the village revives a dead custom, and knows it. Dietrich, the village, the lots and the guide are invented.
 
 **The Song of the Swans** follows an old Lithuanian song through the war, from May 1409 to the autumn of 1410. Wild swans fly over the road; whoever asks learns of Nemunaitis, a
 village just south of Alytus. What the party finds there depends on the day:

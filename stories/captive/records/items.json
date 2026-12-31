@@ -1,0 +1,4 @@
+{
+  // given by the captive knight to the party that kept him out of the fire; he knows it again at the wagons of Grünwald
+  "captive:ring": { "kind": "trinket", "name": "Dietrich's ring", "shortName": "Iron ring", "value": 1, "notTraded": true }
+}

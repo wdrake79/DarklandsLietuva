@@ -16,8 +16,8 @@
   "licence": "GPL-3.0-or-later",
   "engine": ">=1.3.0 <2.0.0",
   "kinds": ["cards"],
-  // for the one line on the field that belongs to The Song of the Swans
-  "requires": { "swans": ">=0.1.0" },
+  // for the one line on the field that belongs to The Song of the Swans, and the one at the wagons that belongs to The Lot of the Captive
+  "requires": { "swans": ">=0.1.0", "captive": ">=0.1.0" },
 
   "state": {
     // the people in the cellar: 1 led out, 2 given to the sergeant, 3 spoken for, 4 left there, 5 caught on the way out, 6 the priest did nothing
@@ -319,6 +319,8 @@
     {
       "number": 372, "title": "The wagons", "name": "$Grunw06", "savesAs": 12, "picture": 160,
       "pages": [
+        // back from the scene with the ring
+        { "id": "done", "if": "state.wagons > 0", "next": 373, "otherwise": "start" },
         { "id": "start",
           "text": "In the afternoon the Grand Master comes himself, with fifteen banners that have not fought yet. They ride round the edge of the field, and turn, and turn again, as if they could not agree. Then everything closes over them. What is left of the Order runs for its wagons, and the king's whole army runs after it.",
           "do": [ { "until": 18 }, { "heal": "party", "attribute": "Endurance", "percent": 50 } ], "next": "known" },
@@ -338,13 +340,14 @@
           "text": "\"The cry!\" says a rider with straw round his arm. You say good evening. It is not what he was waiting for. When $LeaderName is on the ground he sees that you have hardly any iron on, and is sorry about it, and leaves you his straw.",
           "do": [ { "set": "straw", "to": true }, { "injure": "leader", "endurance": 8, "strength": 3 } ], "next": "wagons" },
 
-        // The Lot of the Captive may give the party a ring that the knight on the wagon knows: its option belongs on this page. So he has no name here
+        // the knight on the wagon has no name here: a party with the ring of The Lot of the Captive knows him
         { "id": "wagons",
           "text": "Behind the wagons stand knights without horses, servants with tent poles, and drivers who only came to drive. Foot soldiers are climbing in from every side, and nobody takes prisoners. On a load of flour stands a knight of the Order, who holds one whole row by himself. From under the next wagon somebody small is looking at you.",
           "options": [
             { "text": "...go over the wagons.", "next": "fight" },
             { "text": "...call to them to give up.", "test": { "skill": "SpeakCommon", "who": "leader", "chance": "(attr(leader, Charisma) + skill(leader, SpeakCommon)) / 2 + 15" }, "next": "called", "otherwise": "vain" },
             { "text": "...get the drivers and the boys out at the back.", "test": { "skill": "Stealth", "who": "best", "chance": "skill(chosen, Stealth) + 25" }, "next": "boys", "otherwise": "seen" },
+            { "text": "...hold up the iron ring.", "if": { "has": "captive:ring", "who": "anyone" }, "do": { "set": "wagons", "to": 2 }, "next": "captive:377" },
             { "text": "...turn away, and look for water to drink.", "next": "brook" }
           ] },
         { "id": "fight",
