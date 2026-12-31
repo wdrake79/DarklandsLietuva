@@ -35,6 +35,21 @@ The short version, as of 29 December 2026. Details are in the entries below.
 7. **64 state values per mod** is tight for a mod with many quests. `old-faith` uses about 62 with its sixth quest (PR 11).
 8. **GitHub's checks cannot see most of our mistakes.** Without the original's files, tests that need them pass without checking anything.
 
+## 31 December 2026, late night: The Bone Comes Home
+
+Nine cards more in `stories/amber-road` (377 to 385), no new item, and **nothing changed under `src/`**.
+
+**What got in the way**
+
+* **`"reputation"` with `"at"` can't name a place of our map by its id** ("cannot be a place of the map"), only by number (`city:9`), and the whole mod is left out when it is written, with every mod that
+  needs it. A choice on the shore should change what Königsberg thinks. Instead of a silent number the story remembers it, and an event tells it in Königsberg three days later.
+* **An expression can't ask for a mod's own item** (`has(anyone, item:58)` takes the game's items only), and an option has only one `if`. So the card looks for the bone first and keeps a flag for the options.
+* **A test that set an attribute lost it again:** when hours pass the game brings attributes back toward their maximum. Set `AttributeMaximums` as well.
+
+**Pictures.** The church at sunset (92) made a bad night: white letters on yellow. We tried some seventy of the game's pictures on one card and took the water (50) for the shore by day, the docks at night (68), the grove at night (48) and the candles (233).
+
+**Not tested by hand:** the quest from start to end, and the fight with the beach riders. A game that buried the bone or sold it before this version has no record of it: the shore then takes the bone to be far away.
+
 ## 31 December 2026, night: The Song of the Swans
 
 A new story, `stories/swans`: 17 cards and two new items (19 of the 55 are used now). **Nothing under `src/` changed.** `stories/grunwald` has one line more on the field, and requires `swans`.

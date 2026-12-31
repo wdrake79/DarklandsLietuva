@@ -178,6 +178,26 @@ death, the killing at the wagons, the three days and the white cloth are in the 
 retreat was flight or a trick, and whether the swords were an insult; the story lets people in it disagree and settles neither. Invented: the cellar, the baker's orders for bread, the carter,
 the fire for the Samogitian dead, the shepherd, and every conversation.
 
+**The Bone Comes Home** (cards 377 to 385 of `amber-road`) shows what the end of The Amber Road did to the shore where St. Adalbert was killed. A light burns under the sea at night. The
+party hears of it from a fish seller at the docks of Königsberg, or in any eastern town twenty days after it buried the bone, or sees it by coming to the shrine at night. It can begin until the end of 1421.
+
+| What became of the bone (`bone`) | What the party finds by day |
+|---|---|
+| buried on the shore (1) | half the crowd digging, and only the party knows where |
+| sold to the Order (2) | the finger in a silver hand in a striped tent, for a fee |
+| still in a pack (`carry`) | everybody asking for what the party has with it |
+| in Danzig, or lost (0) | the light all the same, and nothing to hide |
+
+The party may show the place (or give the bone) to a poor priest who builds a chapel, or to the Amber Master, who builds a fence and uses the gallows, or help an old woman and her grandsons to
+hide the bone from the beach riders. By night a bishop comes out of the sea and stops where the grass begins: he waits to be asked in. The party can say it, or bring the old woman to say it.
+`end` is 1 a chapel, 2 a fence, 3 hidden, 4 said by the party, 5 said by her; a month later the shore shows it once (card 384), and Königsberg hears of it after three days (card 385, `heard`),
+and only then does its opinion of the party change. A bone still carried ends The Amber Road too, with an entry of its own. While the quest is open the shrine shows its scenes, so
+the old man of The Spear of St. Adalbert waits until it is over.
+
+What the Prussians said to the bishop ("because of such men our land will give no fruit"), "What do you want, father?", the seven wounds, the eagle and the shining column are in the early lives, printed in
+*Scriptores rerum Prussicarum*, vol. 1 (1861), pp. 228-232; the translations are ours. The pike with the finger is a legend of the shore. The Amber Master at Lochstedt and the Order's hold on all amber are
+history; the first known chapel is of 1422 to 1424. That he was killed for entering a holy wood is a historian's guess, not in the sources. The light in our years and everyone in the story are invented.
+
 **The Song of the Swans** follows an old Lithuanian song through the war, from May 1409 to the autumn of 1410. Wild swans fly over the road; whoever asks learns of Nemunaitis, a
 village just south of Alytus. What the party finds there depends on the day:
 
