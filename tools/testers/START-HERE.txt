@@ -26,7 +26,7 @@ A. From the beginning. Choose Quickstart or Create a New World and travel to
    St. Adalbert's curtained shrine. It opens the boat to Königsberg.
 
 B. Straight to a quest. Close the game and double-click Make-test-saves. It makes
-   20 saved games from your own copy of Darklands, in a few seconds. Then start
+   21 saved games from your own copy of Darklands, in a few seconds. Then start
    Walpurgis again and choose "The Story Continues".
 
 Leave the rules on "Fixed": with the "Original" rules there is no eastern map.
@@ -70,6 +70,9 @@ They let you see the quests; they do not show how hard a quest is.
    Rising of 1409
       Raseiniai, 25 May 1409. Sleep two or three times at the inn. The second part
       of The Last Fire of Samogitia belongs to this year.
+   Battle of 1410
+      12 July 1410. Gilgenburg is just north of you. Wait there for the king's army
+      and the battle of Grünwald, on 15 July.
    Last Fire 3
       2 November 1413. The village of Betygala is just north-west of you; go to
       the king's camp by the river.

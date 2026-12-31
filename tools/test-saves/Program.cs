@@ -78,6 +78,7 @@ int Run()
         (67, "Last Fire 1", null, 80, 177, 20, 3, 1401, 9),
         (68, "Fire at Memel", "memel", 0, 0, 13, 5, 1402, 9),
         (69, "Rising of 1409", "raseiniai", 0, 0, 25, 5, 1409, 9),
+        (80, "Battle of 1410", null, 19, 478, 12, 7, 1410, 9),
         (70, "Last Fire 3", null, 99, 236, 2, 11, 1413, 9),
         (71, "Sixty Names 1", "raseiniai", 0, 0, 1, 5, 1418, 9),
         (72, "Sixty Names 2", "varniai", 0, 0, 23, 6, 1418, 15),

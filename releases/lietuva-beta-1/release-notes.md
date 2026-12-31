@@ -14,7 +14,7 @@ Mechanika Labs. It is not made or endorsed by them or by the owners of Darklands
 3. Open the new folder and double-click **Walpurgis**. Windows may say "Windows protected your PC", because the program is not signed: click **More info**, then **Run anyway**.
 4. A settings screen finds your Darklands by itself, or lets you name its folder. Press **Play**.
 
-To go straight to a quest, double-click **Make-test-saves** first. It makes 20 saved games from your own copy of Darklands, with a strong
+To go straight to a quest, double-click **Make-test-saves** first. It makes 21 saved games from your own copy of Darklands, with a strong
 party, at the start of the quests and in six towns. `START-HERE.txt` in the ZIP file lists them.
 
 Your own saved games are not touched: this version keeps its saves in its own folder.
@@ -25,6 +25,7 @@ Your own saved games are not touched: this version keeps its saves in its own fo
 - **The Amber Road:** begins at the church in Danzig and opens the boat to Königsberg.
 - **The Old Faith:** the grove at Kernave and its rite, The Women of the Grove, The Smith and the Stolen Sun, The Stone at Rambynas, The Ashes of Algirdas, The Last Fire of Samogitia.
 - **The Samogitian Uprisings** of 1401 to 1404 and 1409, which happen by the calendar, and **Sixty Names**, the revolt of 1418.
+- **Grünwald:** the battle of 15 July 1410. Be at Gilgenburg in time to stand in it, or come late and find the field.
 - **The Welded Blade** and **The Spear of St. Adalbert**, each with a weapon of its own, and seven everyday eastern weapons in the shops.
 
 There are no quest markers on the map. The people tell you the way.
