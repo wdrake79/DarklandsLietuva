@@ -208,7 +208,7 @@
     { "at": "fortress", "when": "day", "card": 383, "if": "at(lithuania:memel)", "text": "...ask for the commander of Memel." },
     { "at": "fortress", "when": "day", "card": 384, "if": "at(lithuania:goldingen) and quest.letter.active", "text": "...deliver the commander's letter." },
     { "at": "fortress", "when": "day", "card": 371, "if": "at(lithuania:vilnius) and state.prince", "text": "...tell the Grand Duke's people about the merchant with the fine hands." },
-    { "at": "inn", "card": 381, "if": "world(lithuania) and year * 10000 + month * 100 + day >= 14010213 and year < 1411", "text": "...ask for news of the war in Samogitia." }
+    { "at": "inn", "card": 381, "if": "world(lithuania) and year * 10000 + month * 100 + day >= 14010213 and year * 10000 + month * 100 + day < 14100503", "text": "...ask for news of the war in Samogitia." }
   ],
 
   "events": [

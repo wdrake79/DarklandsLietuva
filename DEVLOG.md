@@ -52,6 +52,24 @@ small things under `src/` did, all in the launcher and the problem report:
 - **Tested** under Wine, with the game in a folder it found by itself: the 20 saves are made, listed and one was loaded, and a report was made. **Not tested:** real Windows, sound, a Steam or GOG
   installation, Windows' warning about unsigned programs, and the report form in a browser.
 
+## 31 December 2026, evening: the battle of Grünwald
+
+A new story, `stories/grunwald`: 13 cards, 83 pages with text, and six fights, of which a party meets three at most. **Nothing under `src/` changed.**
+
+- **How a large battle fits into a small one.** Before writing we tried the battle engine for its limits: five of the party, eight foes, two looks of foe, nobody fighting on the party's side.
+  Field 0x53 sends one further wave, but has a city wall in view; no open field does it for a card's own foes. So the story is several small fights with the battle told round them.
+  Waves on an open field, or allies, would need an engine change. We have not made one.
+- **A test that walks every way.** `StoryTests.Grunwald.cs` takes every open choice, with every test passed and failed and every fight won, fled and lost, and then counts that every text was reached.
+  The scripted choices of our earlier tests only go where we thought of going.
+- **It found this at once:** `{ "until": 6 }` at six o'clock lets no time pass. The field was meant to last three days, and one could do everything on the first. Now it is `until` 20 and then 6.
+- **A first run of the new tests passed in a third of a second**, and had checked nothing: the game's folder was not set in that shell. It is the same trap as on GitHub (point 8 above).
+- **Fights were balanced by letting them run** with the Quickstart party, each member set on the nearest foe, four to six seeds each, once as it is and once with 25 more in every weapon skill.
+  The stand with the men of Smolensk was lost 8 times out of 8, and the wagons 6 out of 8. Both are one step easier now: about 5 of 12 and, for the wagons, between 5 and 10 of 12 won. A player fights better than that, but comes to the wagons wounded.
+- **The picture has to follow the story too.** Gilgenburg "had burned down" over a green village with a thatched roof, until we looked at it. A card has one picture, so it became two cards.
+- **Not tested:** nobody has played it by hand. The fights were seen on screen only at their beginning, on a wooded field; there are no wagons to be seen in the fight at the wagons.
+  The way from Lithuania to Gilgenburg has not been walked. By the map it is some 300 km, and there are
+  forty days between the news and the battle, so there should be time enough.
+
 ## 31 December 2026, later: two dates put right
 
 Two days in `stories/samogitia` were wrong. A summary of the whole project, with every date set beside its source, showed it. **Nothing under `src/` changed.**
