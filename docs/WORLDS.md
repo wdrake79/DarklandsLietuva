@@ -52,8 +52,8 @@ own come with the stories (below).
 ## Stories
 
 A story is what there is to do on a map of ours. It is an ordinary mod ([MODS.md](MODS.md)) in the folder `stories/`, beside `worlds/`, and
-it is played without being switched on. There are six: `old-faith`, `amber-road`, `samogitia`, `eastern-arms`,
-`welded-blade` and `seventh-spear`.
+it is played without being switched on. There are seven: `old-faith`, `amber-road`, `samogitia`, `grunwald`,
+`eastern-arms`, `welded-blade` and `seventh-spear`.
 
 **The Old Faith**, first part: the oak wood at Kernave has a keeper. Go in unarmed, work for the keeper, look for poachers' snares, and in
 time a leader who knows the woods can learn the **Rite of Medeina**, the goddess of the forest. It stands with the saints on the character
@@ -148,6 +148,30 @@ For 1418 the chronicle of Johann von Posilge (*Scriptores rerum Prussicarum*, vo
 and the attack on Memel, with no month. St. John's Eve, the days in September, the complaint, the list, the elder and his granddaughter are ours. In that
 year Raseiniai and Varniai look and sell differently (city states `newChurch`, `uneasy`, `churchBurned`, `soldiers`). A lost complaint does not end the quest:
 the clerk then makes his list from memory.
+
+**Grünwald** is the battle of 15 July 1410. There is no mark on the map: in June people in Kaunas, Grodno, Trakai and Vilnius, and every inn, say where the army's
+bread has been ordered to, and the last place is Gilgenburg. What the party finds there depends on the day:
+
+| Arrival at Gilgenburg | What the party finds |
+|---|---|
+| 9 to 14 July 1410 | wait, and be there for the storm of the night before |
+| 15 July before nine in the morning | the waiting before the battle |
+| later on the 15th, to 18 July | the field, when it is over |
+| to the end of September | a burned town, and nobody |
+| from 12 March 1413 | the chapel on the field, once, on the way |
+
+*The storm:* people of the town sit in a cellar while a sergeant goes from house to house. *The waiting:* stand with the Lithuanians, ride out first with Jalal al-Din's Tatars, carry
+water, or watch from the hill; whoever takes the straw knows the cry, and is not struck by its own side. *The right wing:* a fight, then the wing gives way; go back with it, or stay
+with the men of Smolensk (the harder fight). *The wagons:* go over them, call to the men behind them, get the drivers out, or turn away. *The field:* one errand a day for three days.
+There is a way through without a fight, and a beaten party wakes among the wounded and goes on. The victory never depends on the party. State: `cellar`, `side`, `wing`, `wagons`,
+and a flag for each errand; the people from the cellar and the carter are met again within months. A battle holds five of the party and eight foes, so each fight is one small
+part of the field.
+
+History: the army's way and its days, the storm and the red moon, the king's Masses, the straw and the cry, the two swords, the guns, the retreat of the right wing, the Grand Master's
+death, the killing at the wagons, the three days and the white cloth are in the *Cronica conflictus* (*Scriptores rerum Prussicarum*, vol. 3, pp. 434 to 439) and in Posilge's continuation
+(pp. 315 to 317). That the men of Smolensk stood in three bodies, of which one was destroyed, is Dlugosz's account, taken here from modern summaries. Sources and historians disagree whether the
+retreat was flight or a trick, and whether the swords were an insult; the story lets people in it disagree and settles neither. Invented: the cellar, the baker's orders for bread, the carter,
+the fire for the Samogitian dead, the shepherd, and every conversation.
 
 **Weapons of the East** has no quest. In the streets of the arms makers, by day, sellers have the weapons of the country:
 
