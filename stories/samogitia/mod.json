@@ -353,7 +353,7 @@
     },
 
     {
-      "number": 368, "title": "The hostages in Königsberg castle", "name": "$Samog02", "savesAs": 27, "picture": 67,
+      "number": 368, "title": "The hostages in Königsberg castle", "name": "$Samog02", "savesAs": 27, "picture": 165,
       "pages": [
         { "id": "start", "if": "night", "next": "pond", "otherwise": "marshal" },
         { "id": "marshal",
@@ -564,7 +564,7 @@
     },
 
     {
-      "number": 376, "title": "The bailiff's men", "name": "$Samog10", "savesAs": 12, "picture": 102,
+      "number": 376, "title": "The bailiff's men", "name": "$Samog10", "savesAs": 12, "picture": 83,
       "pages": [
         { "id": "met",
           "text": "Four men of the Order are walking three boys along the road on a cord. The boys are clean and have bundles with them, so that somebody has packed for them. \"Hostages,\" says the sergeant, to be friendly. \"It keeps the villages quiet. They learn a trade.\"",
@@ -996,7 +996,7 @@
     },
 
     {
-      "number": 392, "title": "The list", "name": "$Sixty07", "savesAs": 6, "picture": 193,
+      "number": 392, "title": "The list", "name": "$Sixty07", "savesAs": 6, "picture": 191,
       "pages": [
         { "id": "yard",
           "text": "There are more horses than people in Raseiniai. Grand Duke Vytautas has come in person, and he will not go home before sixty men have lost their heads. It is so that nobody can say that he wished it. Under the lime trees, where the elders used to sit, a clerk has set up his table.",
