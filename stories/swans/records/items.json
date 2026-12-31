@@ -1,0 +1,6 @@
+{
+  // woven by the two sisters and cut in two: the brother wears one half, the party carries the other, and by it he is known on the field of Grünwald
+  "swans:half-sash": { "kind": "trinket", "name": "Half a woven sash", "shortName": "Half sash", "value": 1, "notTraded": true },
+  // both halves: from his body, or sewn together again for a party that brought him home
+  "swans:sash": { "kind": "trinket", "name": "The sisters' sash", "shortName": "Sash", "value": 1, "notTraded": true }
+}

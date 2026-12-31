@@ -35,6 +35,21 @@ The short version, as of 29 December 2026. Details are in the entries below.
 7. **64 state values per mod** is tight for a mod with many quests. `old-faith` uses about 62 with its sixth quest (PR 11).
 8. **GitHub's checks cannot see most of our mistakes.** Without the original's files, tests that need them pass without checking anything.
 
+## 31 December 2026, night: The Song of the Swans
+
+A new story, `stories/swans`: 17 cards and two new items (19 of the 55 are used now). **Nothing under `src/` changed.** `stories/grunwald` has one line more on the field, and requires `swans`.
+
+- **The project's owner asked for the manner of the 1992 texts**, because some of our scenes had become too dry and too general. So we measured before writing: the original's pages have some 270 letters on average, eleven words a
+  sentence, an exclamation mark on every fourth page and somebody speaking on two of five. What we took from that is in docs/WORLDS.md, "How a scene is written". The older stories have not been rewritten.
+- **Two stories meet through an item.** A story cannot read another's state, but it can ask for its item and lead to its card (`"next": "swans:371"`), and `"previous"` leads back. That is enough for one story to hold a
+  scene inside another. The new line went before the last one, so the number in one test of `grunwald` moved by one.
+- **`inCity` is no way to tell the road from a town.** While a card runs on the road the nearest place counts as "here". Two events with `"where": "road"` and `"where": "city"` do it.
+- **A companion who is gone may be dead or dismissed**, and a story cannot see which. On the road we take him for dead, in a town for sent away at the inn. A companion killed in a street at night is therefore told wrongly.
+- **The test that walks every way found a circle**: a page that led back to its question with nothing changed. A player would not mind, a test does; there is a flag for it now.
+- **Picture 127 is a village in blood red with eyes in the sky.** The list calls it "the village square". Only looking at the screen showed it.
+- **An event with a year does not come if its hour had passed when the story was first played.** A ready-made saved game for 1 May must start before six in the morning.
+- **Not tested:** nobody has played it by hand. The fight with the five robbers was not fought. The way from Nemunaitis to Grodno and to Gilgenburg and back was not walked.
+
 ## 31 December 2026, evening: the battle of Grünwald
 
 A new story, `stories/grunwald`: 13 cards, 83 pages with text, and six fights, of which a party meets three at most. **Nothing under `src/` changed.**

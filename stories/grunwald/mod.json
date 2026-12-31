@@ -16,6 +16,8 @@
   "licence": "GPL-3.0-or-later",
   "engine": ">=1.3.0 <2.0.0",
   "kinds": ["cards"],
+  // for the one line on the field that belongs to The Song of the Swans
+  "requires": { "swans": ">=0.1.0" },
 
   "state": {
     // the people in the cellar: 1 led out, 2 given to the sergeant, 3 spoken for, 4 left there, 5 caught on the way out, 6 the priest did nothing
@@ -391,14 +393,14 @@
           "do": { "journal": "field", "entry": "after" }, "next": "days" },
         { "id": "days", "if": "day < 19", "next": "field", "otherwise": "over" },
 
-        // The Song of the Swans may end here: its option, with an "if" on what the sisters gave the party, belongs on this page. Nobody here is named, and
-        // no brother's fate is told, for that reason
+        // the line with the sash leads to stories/swans, where the brother's fate is decided, and comes back here a day later
         { "id": "field",
           "text": "There is a great deal to do on a field like this, and nobody will ask you what you are doing. Whatever it is, it will take you until evening.",
           "options": [
             { "text": "...look for the Grand Master, for the king's men.", "if": "not state.master", "do": { "set": "master", "to": true }, "test": { "attribute": "Perception", "who": "best", "chance": "attr(chosen, Perception) + 25" }, "next": "found", "otherwise": "unfound" },
             { "text": "...help to carry the dead to the church.", "if": "not state.carried", "do": { "set": "carried", "to": true }, "next": "church" },
             { "text": "...help the Samogitians, who have a cart but no wood.", "if": "not state.fire and not state.purses", "next": "elder" },
+            { "text": "...look for the man who wears the other half of the sash.", "if": { "has": "swans:half-sash", "who": "anyone" }, "next": "swans:371" },
             { "text": "...go through the purses.", "if": "not state.purses", "do": { "set": "purses", "to": true }, "next": "purses" },
             { "text": "...go away from here.", "next": "leave" }
           ] },
