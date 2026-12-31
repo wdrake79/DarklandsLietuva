@@ -1,5 +1,6 @@
 // The everyday weapons of the eastern map (docs/WORLDS.md "Stories"). The weapons are history; every fighting number is ours, set between those of the game's
 // own weapons. None has "shops": a shop's cities go by number, and the same number is another city on the game's own map. The sellers in mod.json have them.
+// "standIn" gives the character sheet its picture (the long sword's, the falchion's) and is what a saved game holds without this story.
 {
   // Henry of Livonia, for 1208: Lithuanians threw spears and long-handled clubs
   "eastern-arms:throwing-club": {
@@ -15,7 +16,7 @@
   },
   // the blade in the museum of Ukmerge is of a type used from about 1410 to 1510
   "eastern-arms:thrusting-sword": {
-    "kind": "weapon", "category": "edged", "name": "Thrusting sword", "shortName": "Thr. sword", "value": 260, "weight": 5,
+    "kind": "weapon", "category": "edged", "standIn": "item:3", "name": "Thrusting sword", "shortName": "Thr. sword", "value": 260, "weight": 5,
     "hands": 1, "blowTime": 60, "damage": 11, "penetration": 4, "leastSkill": 19, "leastStrength": 18, "fullStrength": 29,
     "animation": "item:3"
   },
@@ -27,7 +28,7 @@
   },
   // the rider's curved sword of the steppe
   "eastern-arms:sabre": {
-    "kind": "weapon", "category": "edged", "name": "Sabre", "shortName": "Sabre", "value": 190, "weight": 4,
+    "kind": "weapon", "category": "edged", "standIn": "item:4", "name": "Sabre", "shortName": "Sabre", "value": 190, "weight": 4,
     "hands": 1, "blowTime": 45, "damage": 11, "penetration": 2, "leastSkill": 16, "leastStrength": 16, "fullStrength": 29,
     "animation": "item:4"
   },

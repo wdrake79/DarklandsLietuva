@@ -46,7 +46,8 @@ with the broken sword (`welded-blade`). They are one man now, with new words by 
 - **The welded blade looked like a dagger on the character sheet.** `animation` changes a new weapon's picture in battle only; the sheet draws the picture of the
   item's type, which for every new edged weapon is the dagger's. The older field `standIn` still works beside a kind, so the blade now stands in for the
   falchion (`item:4`) and has its picture; its own fighting numbers stay. A field for the sheet's picture would say this more plainly.
-- A game saved with the blade in hand loads with "No Weapon" there, and the blade in the pack: it has to be equipped once more. The engine says so in its log.
+  The thrusting sword (long sword, `item:3`) and the sabre (falchion) of `eastern-arms` have the same change.
+- A game saved with one of the three in hand loads with "No Weapon" there, and the weapon in the pack: it has to be equipped once more. The engine says so in its log.
 - The owner played The Welded Blade to its end by hand, in the version before these changes, and got the blade.
 - **Not tested:** the new pages were played by the tests and looked at in the headless host, not played by hand.
 

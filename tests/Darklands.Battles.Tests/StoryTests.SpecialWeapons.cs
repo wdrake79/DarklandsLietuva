@@ -166,19 +166,22 @@ public sealed partial class StoryTests
         Assert.Null(DueOf(game, Weld));
     }
 
-    // the character sheet draws a weapon by its type: the falchion's, and not the dagger's; it fights with its own numbers
-    [Fact]
-    public void The_welded_blade_looks_like_a_falchion_and_is_none()
+    // the character sheet draws a weapon by its type: a sword's, and not the dagger's; it fights with its own numbers
+    [Theory]
+    [InlineData(Blade, 4, 12, 4, 50)]
+    [InlineData("eastern-arms:thrusting-sword", 3, 11, 4, 60)]
+    [InlineData("eastern-arms:sabre", 4, 11, 2, 45)]
+    public void A_sword_of_ours_looks_like_a_sword_and_keeps_its_numbers(string item, int like, int damage, int penetration, int blowTime)
     {
         if (Files is null)
         {
             return;
         }
         var game = new Journey();
-        var blade = game.State.Item(game.Code("item", Blade));
-        Assert.Equal(game.State.Item(4).Type, blade.Type);
-        var own = blade.NewItem!.Weapon!.Value;
-        Assert.Equal((12, 4, 50), (own.Damage, own.Penetration, own.Speed));
+        var ours = game.State.Item(game.Code("item", item));
+        Assert.Equal(game.State.Item(like).Type, ours.Type);
+        var own = ours.NewItem!.Weapon!.Value;
+        Assert.Equal((damage, penetration, blowTime), (own.Damage, own.Penetration, own.Speed));
     }
 
     // how the call ends: the choices, every roll, the battle's result, whether the party still has the blade
