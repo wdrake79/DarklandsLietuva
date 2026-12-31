@@ -35,6 +35,22 @@ The short version, as of 29 December 2026. Details are in the entries below.
 7. **64 state values per mod** is tight for a mod with many quests. `old-faith` uses about 62 with its sixth quest (PR 11).
 8. **GitHub's checks cannot see most of our mistakes.** Without the original's files, tests that need them pass without checking anything.
 
+## 31 December 2026: one cutler in Vilnius
+
+The project's owner played the start of The Welded Blade and met two cutlers in the same street: the seller of long knives (`eastern-arms`) and the old man
+with the broken sword (`welded-blade`). They are one man now, with new words by the owner. **Nothing under `src/` changed.**
+
+- **One story cannot add a line to another story's card, or ask for its state.** So the whole man moved to `welded-blade`, which now requires `eastern-arms`
+  for its two weapons, and `eastern-arms` no longer has a seller in Vilnius. The selling pages stand in both files.
+- He stays when the quest is over, so the knife and (from 1410) the thrusting sword can still be bought. Before, only the other cutler made that sure.
+- **The welded blade looked like a dagger on the character sheet.** `animation` changes a new weapon's picture in battle only; the sheet draws the picture of the
+  item's type, which for every new edged weapon is the dagger's. The older field `standIn` still works beside a kind, so the blade now stands in for the
+  falchion (`item:4`) and has its picture; its own fighting numbers stay. A field for the sheet's picture would say this more plainly.
+  The thrusting sword (long sword, `item:3`) and the sabre (falchion) of `eastern-arms` have the same change.
+- A game saved with one of the three in hand loads with "No Weapon" there, and the weapon in the pack: it has to be equipped once more. The engine says so in its log.
+- The owner played The Welded Blade to its end by hand, in the version before these changes, and got the blade.
+- **Not tested:** the new pages were played by the tests and looked at in the headless host, not played by hand.
+
 ## 31 December 2026: three pictures the original never shows
 
 Three cards of `stories/samogitia` have a new picture, each one from the original that none of its scenes shows: the hostages in Königsberg castle (165),

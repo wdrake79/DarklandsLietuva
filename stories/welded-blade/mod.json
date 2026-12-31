@@ -6,12 +6,14 @@
   "spec": 1,
   "id": "welded-blade",
   "name": "The Welded Blade",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A cutler in Vilnius cannot join iron so that it holds. A smith in the marsh can.",
   "authors": ["Darklands Lietuva"],
   "licence": "GPL-3.0-or-later",
   "engine": ">=1.3.0 <2.0.0",
   "kinds": ["cards", "records"],
+  // the cutler of Vilnius sells its long knife and its thrusting sword
+  "requires": { "eastern-arms": ">=0.2.0" },
 
   "state": {
     // the party knows how iron is joined; it learned it by a month's work; it was caught looking
@@ -37,8 +39,9 @@
     }
   },
 
+  // one old cutler for the long knives and for the errand; he stays when it is over (William, 31 December 2026)
   "attachments": [
-    { "at": "militaryQuarter", "when": "day", "card": 366, "if": "at(lithuania:vilnius) and (not quest.blade.started or quest.blade.active)", "text": "...an old cutler with a broken sword on his knees." }
+    { "at": "militaryQuarter", "when": "day", "card": 366, "if": "at(lithuania:vilnius)", "text": "...an old cutler with very long knives." }
   ],
 
   // the marsh west of Medininkai. No mark on the map: the cutler tells the way
@@ -54,7 +57,26 @@
     {
       "number": 366, "title": "The cutler's broken sword", "name": "$Weld00", "savesAs": 23, "picture": 36,
       "pages": [
-        { "id": "start", "if": "quest.blade.active", "next": "known", "otherwise": "broken" },
+        { "id": "start", "if": "year >= 1410", "next": "later", "otherwise": "stall" },
+        { "id": "stall",
+          "text": "The old cutler sells knives as long as your forearm. \"This one cuts bread,\" he says, \"and it cuts whoever wants your bread. The swordsmiths won't let me call it a sword. They threw me out, and I landed here.\"",
+          "options": [
+            { "text": "...buy a long knife for eight groschen.", "if": { "groschen": 8 }, "do": { "groschen": -8, "giveItem": "eastern-arms:long-knife" }, "next": "sold", "ifNoRoom": "noRoom" },
+            { "text": "...ask about the broken sword.", "if": "not quest.blade.started", "next": "broken" },
+            { "text": "...speak with him about the forge.", "if": "quest.blade.active", "next": "known" },
+            { "text": "...go back to the arms makers' streets.", "next": "previous" }
+          ] },
+        { "id": "later",
+          "text": "The old cutler sells knives as long as your forearm. Behind him, out of reach, hang a few narrow swords that taper to a point like an awl. \"For men in plate,\" he says. \"You do not cut those. You look for the gap.\"",
+          "options": [
+            { "text": "...buy a long knife for eight groschen.", "if": { "groschen": 8 }, "do": { "groschen": -8, "giveItem": "eastern-arms:long-knife" }, "next": "sold", "ifNoRoom": "noRoom" },
+            { "text": "...buy a thrusting sword for thirty groschen.", "if": { "groschen": 30 }, "do": { "groschen": -30, "giveItem": "eastern-arms:thrusting-sword" }, "next": "sold", "ifNoRoom": "noRoom" },
+            { "text": "...ask about the broken sword.", "if": "not quest.blade.started", "next": "broken" },
+            { "text": "...speak with him about the forge.", "if": "quest.blade.active", "next": "known" },
+            { "text": "...go back to the arms makers' streets.", "next": "previous" }
+          ] },
+        { "id": "sold", "text": "He draws the edge once across his thumbnail, nods, and wraps the blade in a greased rag.", "next": "start" },
+        { "id": "noRoom", "text": "He holds it out, but there is no room left in your packs, and he gives you back your money.", "next": "start" },
         { "id": "broken",
           "text": "The cutler has a sword on his knees, in two pieces. It did not break. It came apart along the middle, like a plank that was badly glued. \"Iron outside and steel inside,\" he says. \"I heat them, I beat them together, and they lie there like man and wife after a quarrel. All of mine do it.\"",
           "options": [
@@ -62,13 +84,13 @@
             { "text": "...wish him better iron.", "next": "previous" }
           ] },
         { "id": "grandfather",
-          "text": "\"My grandfather knew of a forge,\" he says. \"South on the big road until you see the tower of Medininkai, and then west, straight into the marsh. By day there is nothing. At night you hear the hammer. He never has a cracked blade, that smith.\" He looks for the right words. \"And never the same customer twice.\"",
+          "text": "\"My grandfather spoke of a forge,\" he says. \"Go south down the main road until you see the tower of Medininkai. Then west, straight into the marsh.\" He grins in thought for a moment. \"By night you'll hear his hammer; his blade's never cracked.\"",
           "options": [
             { "text": "...say that you will go and listen for it.", "do": { "startQuest": "blade", "entry": "asked" }, "next": "warned" },
             { "text": "...leave him to his quarrel.", "next": "previous" }
           ] },
         { "id": "warned",
-          "text": "\"Look at how he does it, that is all I ask,\" says the cutler. \"I have good iron, and an anvil, and nobody at home who would miss me for a week. And eat before you go. Grandfather always said that. Do not eat there.\"",
+          "text": "\"Watch him, watch him work,\" he says. \"Oh, what I'd give for a chance to work his forge.\" He looks wonderingly at your party. \"I've good iron, and an anvil, and who would miss me for a week? But,\" he pauses, \"I'm too old; you can go and be my eyes.\"",
           "next": "previous" },
 
         { "id": "known", "if": "state.blade == 2", "next": "who", "otherwise": "made" },

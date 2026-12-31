@@ -14,7 +14,7 @@ public sealed partial class StoryTests
     [Theory]
     [InlineData(366, 0, "item:24", 1, "raseiniai")]
     [InlineData(366, 1, "throwing-club", 1, "varniai")]
-    [InlineData(367, 0, "long-knife", 8, "vilnius")]
+    [InlineData(367, 0, "long-knife", 8, "trakai")]
     [InlineData(368, 0, "russian-bow", 52, "polotsk")]
     [InlineData(368, 1, "feathered-mace", 32, "kiev")]
     [InlineData(369, 0, "sabre", 22, "lwow")]

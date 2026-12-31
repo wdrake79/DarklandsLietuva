@@ -40,9 +40,61 @@ public sealed partial class StoryTests
         SetDate(game, 1405, 6, 1);
         game.State.Party.Purse = Money.From(20, 0, 0);
         Assert.NotEmpty(Lines(game, Weld, ArmsMakers));
-        Play(game, Weld, 366, 0, 0, 0);
+        Play(game, Weld, 366, 0, 1, 0, 0);
         Assert.Equal("asked", At(game, Weld, "blade"));
         return game;
+    }
+
+    // he stands there by day, and offers these lines and no others; the hidden ones count too
+    private static void AtTheCutlers(Journey game, params int[] shown)
+    {
+        Assert.Single(Lines(game, Weld, ArmsMakers));
+        Assert.Empty(Lines(game, Arms, ArmsMakers));
+        var screen = new Choices(game.State.Date.Year >= 1410 ? 4 : 3);
+        game.Mods.Cards.Find(game.Mods.Cards.NumberOf(Weld, 366)!.Value)!.Run(Context(game, screen, 0));
+        Assert.Equal(shown.Order(), Enumerable.Range(0, screen.Offered.Count).Where(i => screen.Offered[i] == OptionState.Enabled));
+    }
+
+    // one cutler in Vilnius: the knife is to be had before, during and after the errand
+    [Theory]
+    [InlineData(1409, "long-knife", 0, 8)]
+    [InlineData(1410, "long-knife", 0, 8)]
+    [InlineData(1410, "thrusting-sword", 1, 30)]
+    public void The_cutler_of_Vilnius_always_sells_his_knives(int year, string item, int line, int groschen)
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        var late = year >= 1410 ? 1 : 0;
+        var game = new Journey();
+        var s = game.State;
+        s.CurrentLocation = Vilnius;
+        SetDate(game, year, 6, 1, hour: 23);
+        Assert.Empty(Lines(game, Weld, ArmsMakers));
+        SetDate(game, year, 6, 1);
+        s.Party.Purse = Money.From(20, 0, 0);
+        var code = game.Code("item", $"{Arms}:{item}");
+        void Buy(int held, params int[] shown)
+        {
+            AtTheCutlers(game, shown);
+            var before = s.Party.Purse.TotalPfennigs;
+            Play(game, Weld, 366, 0, line, 3 + late);
+            Assert.Equal((before - (groschen * 12), held), (s.Party.Purse.TotalPfennigs, Inventory.Count(s, s.Party.LeaderIndex, code)));
+        }
+
+        int[] always = late == 1 ? [0, 1, 4] : [0, 3];
+        Buy(1, [.. always, 1 + late]);
+        Play(game, Weld, 366, 0, 1 + late, 0, 0);
+        Assert.Equal("asked", At(game, Weld, "blade"));
+        Buy(2, [.. always, 2 + late]);
+        // asked again, he says which way
+        Play(game, Weld, 366, 0, 2 + late);
+        Play(game, Weld, 367, 0, 2);
+        Assert.Equal("cold", At(game, Weld, "blade"));
+        s.CurrentLocation = Vilnius;
+        SetDate(game, year, 7, 1);
+        Buy(3, always);
     }
 
     [Fact]
@@ -94,16 +146,16 @@ public sealed partial class StoryTests
         // a cracked blade costs the money; the next one holds
         s.CurrentLocation = Vilnius;
         s.Party.Purse = Money.From(20, 0, 0);
-        Play(game, Weld, 366, 99, 0);
+        Play(game, Weld, 366, 99, 2, 0);
         Assert.Equal((17 * 240L, 0), (s.Party.Purse.TotalPfennigs, Held(game, Blade)));
         var standing = s.Locations[Vilnius].Reputation;
         var fame = s.Party.Fame;
-        Play(game, Weld, 366, 0, 0, 0, 0);
+        Play(game, Weld, 366, 0, 2, 0, 0, 0);
         Assert.Equal((14 * 240L, 1, "taught"), (s.Party.Purse.TotalPfennigs, Held(game, Blade), At(game, Weld, "blade")));
         Assert.Equal(10, s.Party.Fame - fame);
         Assert.InRange(s.Locations[Vilnius].Reputation - standing, 5, 12);
         SetDate(game, s.Date.Year, s.Date.Month + 1, s.Date.Day);
-        Assert.Empty(Lines(game, Weld, ArmsMakers));
+        AtTheCutlers(game, 0, 3);
         Assert.Equal(60, Inventory.BestQuality(s, s.Party.LeaderIndex, game.Code("item", Blade)));
 
         Assert.Null(DueOf(game, Weld));
@@ -112,6 +164,24 @@ public sealed partial class StoryTests
         Assert.Equal(TheMap, Play(game, Weld, 368, 0, 0));
         Assert.Equal(0, Held(game, Blade));
         Assert.Null(DueOf(game, Weld));
+    }
+
+    // the character sheet draws a weapon by its type: a sword's, and not the dagger's; it fights with its own numbers
+    [Theory]
+    [InlineData(Blade, 4, 12, 4, 50)]
+    [InlineData("eastern-arms:thrusting-sword", 3, 11, 4, 60)]
+    [InlineData("eastern-arms:sabre", 4, 11, 2, 45)]
+    public void A_sword_of_ours_looks_like_a_sword_and_keeps_its_numbers(string item, int like, int damage, int penetration, int blowTime)
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        var game = new Journey();
+        var ours = game.State.Item(game.Code("item", item));
+        Assert.Equal(game.State.Item(like).Type, ours.Type);
+        var own = ours.NewItem!.Weapon!.Value;
+        Assert.Equal((damage, penetration, blowTime), (own.Damage, own.Penetration, own.Speed));
     }
 
     // how the call ends: the choices, every roll, the battle's result, whether the party still has the blade
@@ -152,9 +222,9 @@ public sealed partial class StoryTests
         s.CurrentLocation = Vilnius;
         s.Party.Purse = Money.From(20, 0, 0);
         // left on its nails first, and fetched later
-        Play(game, Weld, 366, 0, 0, 1);
+        Play(game, Weld, 366, 0, 2, 0, 1);
         Assert.Equal((1, 0), (Val(game, Weld, "blade"), Held(game, Blade)));
-        Play(game, Weld, 366, 0, 0, 1);
+        Play(game, Weld, 366, 0, 2, 0, 1);
         Assert.Equal((19 * 240L, 1, "kept"), (s.Party.Purse.TotalPfennigs, Held(game, Blade), At(game, Weld, "blade")));
         TimePassage.AdvanceDays(s, 200);
         Assert.Null(DueOf(game, Weld));
@@ -168,7 +238,7 @@ public sealed partial class StoryTests
         Assert.Equal("cold", At(caught, Weld, "blade"));
         caught.State.CurrentLocation = Vilnius;
         SetDate(caught, 1405, 7, 20);
-        Assert.Empty(Lines(caught, Weld, ArmsMakers));
+        AtTheCutlers(caught, 0, 3);
         SetDate(caught, 1405, 7, 20, hour: 23);
         Assert.Null(ForgeAt(caught, 143, 333));
     }
