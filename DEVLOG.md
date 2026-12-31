@@ -35,6 +35,17 @@ The short version, as of 29 December 2026. Details are in the entries below.
 7. **64 state values per mod** is tight for a mod with many quests. `old-faith` uses about 62 with its sixth quest (PR 11).
 8. **GitHub's checks cannot see most of our mistakes.** Without the original's files, tests that need them pass without checking anything.
 
+## 31 December 2026, later: two dates put right
+
+Two days in `stories/samogitia` were wrong. A summary of the whole project, with every date set beside its source, showed it. **Nothing under `src/` changed.**
+
+- **The truce of 1409 is of 8 October, not 8 September.** The siege of Memel, the war's precautions and the inn news now last a month longer, and the commander's wall can be manned until then.
+- **Memel burned in the night before 25 May 1402, not on 15 May.** The chronicle says Corpus Christi; the Order's accounts say the day before. The letter to Goldingen can be taken up until then.
+- **The tests had the wrong days too**, because they were written from the same notes as the story. A test can hold a date, but not tell whether it is the right one.
+- **Dates stand in two forms in one file**: `{ "day": 8, "month": 10 }` in a list, and `14090908` in an expression, where the month counts from 0. Every change has to be made twice, and they look alike when they differ.
+- A game saved between the old and the new day may have had its scene already; Memel then goes back to its older state until the new day.
+- **Not tested:** nobody has played these weeks by hand.
+
 ## 31 December 2026: one cutler in Vilnius
 
 The project's owner played the start of The Welded Blade and met two cutlers in the same street: the seller of long knives (`eastern-arms`) and the old man

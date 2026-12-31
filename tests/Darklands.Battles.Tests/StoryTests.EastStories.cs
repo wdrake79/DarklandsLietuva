@@ -197,8 +197,8 @@ public sealed partial class StoryTests
     [Theory]
     [InlineData(1401, 3, 12, false, false)]
     [InlineData(1401, 3, 13, true, false)]
-    [InlineData(1402, 5, 14, true, false)]
-    [InlineData(1402, 5, 15, true, true)]
+    [InlineData(1402, 5, 24, true, false)]
+    [InlineData(1402, 5, 25, true, true)]
     [InlineData(1402, 11, 1, true, false)]
     [InlineData(1404, 5, 21, true, false)]
     [InlineData(1404, 5, 22, false, false)]
@@ -308,7 +308,7 @@ public sealed partial class StoryTests
             foreach (var (year, month, day, town) in new[]
                      {
                          (1401, 3, 12, "kaunas"), (1401, 3, 14, "kaunas"), (1401, 10, 5, "kaunas"), (1402, 1, 20, "minsk"), (1402, 7, 12, "asmena"), (1404, 5, 30, "riga"),
-                         (1409, 6, 1, "riga"), (1409, 10, 1, "riga"),
+                         (1409, 6, 1, "riga"), (1409, 10, 7, "riga"), (1409, 10, 9, "riga"),
                      })
             {
                 SetDate(game, year, month, day);
@@ -318,6 +318,8 @@ public sealed partial class StoryTests
                     seen.Add($"{year}: {Enumerable.Range(366, 19).First(n => game.Mods.Cards.NumberOf(War, n) == card)}");
                     ModStates.SetEncounterUnderWay(s, false);
                 }
+                // the truce is of 8 October, not a day before
+                Assert.Equal(abroad && (year, month, day) == (1409, 10, 9), seen.Contains("1409: 380"));
             }
             Assert.Equal(abroad ? ["1401: 366", "1401: 369", "1402: 370", "1402: 374", "1404: 375", "1409: 378", "1409: 380"] : [], seen);
         }
