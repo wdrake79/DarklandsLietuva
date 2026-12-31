@@ -166,6 +166,21 @@ public sealed partial class StoryTests
         Assert.Null(DueOf(game, Weld));
     }
 
+    // the character sheet draws a weapon by its type: the falchion's, and not the dagger's; it fights with its own numbers
+    [Fact]
+    public void The_welded_blade_looks_like_a_falchion_and_is_none()
+    {
+        if (Files is null)
+        {
+            return;
+        }
+        var game = new Journey();
+        var blade = game.State.Item(game.Code("item", Blade));
+        Assert.Equal(game.State.Item(4).Type, blade.Type);
+        var own = blade.NewItem!.Weapon!.Value;
+        Assert.Equal((12, 4, 50), (own.Damage, own.Penetration, own.Speed));
+    }
+
     // how the call ends: the choices, every roll, the battle's result, whether the party still has the blade
     [Theory]
     [InlineData(new[] { 0 }, 0, Won, 0)]

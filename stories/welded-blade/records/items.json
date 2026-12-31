@@ -1,7 +1,9 @@
 {
   // one in a game, always given with quality 60. The numbers are ours: those of a long sword, lighter to swing, with the point of a two-handed one
+  // "standIn", the falchion: the character sheet draws a weapon by it, and without one an edged weapon looks like a dagger there (William,
+  // 31 December 2026). It also is what a saved game holds without this story. The blade does not fight with its numbers
   "welded-blade:blade": {
-    "kind": "weapon", "category": "edged", "name": "Welded blade", "shortName": "Weld.blade", "value": 900, "weight": 5, "notTraded": true,
+    "kind": "weapon", "category": "edged", "standIn": "item:4", "name": "Welded blade", "shortName": "Weld.blade", "value": 900, "weight": 5, "notTraded": true,
     "hands": 1, "blowTime": 50, "damage": 12, "penetration": 4, "leastSkill": 18, "leastStrength": 18, "fullStrength": 29,
     "animation": "item:3"
   }
