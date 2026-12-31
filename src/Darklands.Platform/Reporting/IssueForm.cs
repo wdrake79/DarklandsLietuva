@@ -7,7 +7,8 @@ namespace Darklands.Platform.Reporting;
 /// </summary>
 public static class IssueForm
 {
-    public const string Repository = "https://github.com/Arkana-Mechanika-Studios/walpurgis";
+    /// <summary>This version's own repository: problems with a modified Walpurgis are reported here, not to Walpurgis (README.md).</summary>
+    public const string Repository = ProjectLinks.LietuvaRepository;
 
     public const string Template = "bug_report.yml";
 

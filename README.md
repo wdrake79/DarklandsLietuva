@@ -12,6 +12,8 @@ on a map of Prussia, Livonia, the Grand Duchy of Lithuania and southern Poland, 
 Three stories go with it: **The Amber Road**, which begins at the church in Danzig and leads to that boat, **The Old Faith**, and **The
 Samogitian Uprisings** of 1401 to 1404 and 1409, which happen by the calendar whether the party takes a side or not.
 
+To try it without building it, see the [releases](https://github.com/wdrake79/DarklandsLietuva/releases); `tools/testers/pack.sh` packs one.
+
 How it was made, with what went wrong on the way, is in the [development log](DEVLOG.md).
 
 Everything below is Walpurgis's own description; its links and downloads are Walpurgis's, not this version's.

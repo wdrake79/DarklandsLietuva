@@ -35,6 +35,23 @@ The short version, as of 29 December 2026. Details are in the entries below.
 7. **64 state values per mod** is tight for a mod with many quests. `old-faith` uses about 62 with its sixth quest (PR 11).
 8. **GitHub's checks cannot see most of our mistakes.** Without the original's files, tests that need them pass without checking anything.
 
+## 31 December 2026, evening: a download for testers
+
+`tools/testers/pack.sh` packs a Windows download with no file of the original in it, for people who own the game. The project's owner asked for it. **No rule, card, story or map changed**, but four
+small things under `src/` did, all in the launcher and the problem report:
+
+- **The report form opened on Walpurgis's repository.** Reports about this modified version now go to ours (`IssueForm`), and so does the launcher's link to the release notes.
+- **The launcher did not say that this is a modified version.** Its "About this project" does now. Our first text was one line too long and pushed out the details of the release
+  notes; three layout tests caught it.
+- **A problem report left out `DKSAVEn.WORLDS.JSON`**, our own file beside a game saved on the eastern map. Without it such a game does not load, so no report from the east could have been
+  looked into. We found it by making a report as a tester would.
+- **Our ready-made saves cannot be passed on.** A saved game holds the original's list of places: in one of ours, 21,627 bytes are also in `DARKLAND.LOC`, which has 24,014. So the download has
+  `Make-test-saves` (`tools/test-saves`), which makes the same 20 games on the tester's computer from the tester's own copy. They differ from the ones we used before in a few bytes (dates drawn at random).
+- The game shows as `1.3.0+Lietuva-1`: the version ranges of mods read only what is before the `+`, and nobody takes it for a release of Walpurgis.
+- It keeps its settings and saves in its own folder, so the tester's own saved games are not touched.
+- **Tested** under Wine, with the game in a folder it found by itself: the 20 saves are made, listed and one was loaded, and a report was made. **Not tested:** real Windows, sound, a Steam or GOG
+  installation, Windows' warning about unsigned programs, and the report form in a browser.
+
 ## 31 December 2026, later: two dates put right
 
 Two days in `stories/samogitia` were wrong. A summary of the whole project, with every date set beside its source, showed it. **Nothing under `src/` changed.**

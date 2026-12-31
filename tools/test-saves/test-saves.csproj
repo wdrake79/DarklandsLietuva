@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- one program beside the game's in the testers' download (docs/TESTERS.md) -->
+    <AssemblyName>Make-test-saves</AssemblyName>
+    <DebugType>none</DebugType>
+    <AllowedReferenceRelatedFileExtensions>.none</AllowedReferenceRelatedFileExtensions>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Darklands.Presentation\Darklands.Presentation.csproj" />
+    <ProjectReference Include="..\..\src\Darklands.Platform\Darklands.Platform.csproj" />
+  </ItemGroup>
+</Project>

@@ -48,6 +48,7 @@ public sealed class ReportingTests : IDisposable
         File.WriteAllBytes(Path.Combine(saves, "DKSAVE1.SAV"), [7, 7, 7]);
         File.WriteAllBytes(Path.Combine(saves, "DKSAVE1.BSV"), [8]);
         File.WriteAllText(Path.Combine(saves, "DKSAVE1.MODS.JSON"), "{}");
+        File.WriteAllText(Path.Combine(saves, "DKSAVE1.WORLDS.JSON"), "{}");
         File.SetLastWriteTimeUtc(Path.Combine(saves, "DKSAVE0.SAV"), DateTime.UtcNow.AddHours(-2));
         var settings = Path.Combine(Folder("program"), "walpurgis.settings.json");
         File.WriteAllText(settings, "{ \"gameFolder\": \"C:\\\\Users\\\\Zebediah\\\\Games\\\\Darklands\" }");
@@ -103,8 +104,8 @@ public sealed class ReportingTests : IDisposable
         foreach (var expected in new[]
         {
             "report.txt", "settings/walpurgis.settings.json", "screenshot.png",
-            "saves/last-used/DKSAVE1.SAV", "saves/last-used/DKSAVE1.BSV", "saves/last-used/DKSAVE1.MODS.JSON",
-            "saves/at-load/DKSAVE1.SAV", "saves/at-load/DKSAVE1.BSV", "saves/at-load/DKSAVE1.MODS.JSON",
+            "saves/last-used/DKSAVE1.SAV", "saves/last-used/DKSAVE1.BSV", "saves/last-used/DKSAVE1.MODS.JSON", "saves/last-used/DKSAVE1.WORLDS.JSON",
+            "saves/at-load/DKSAVE1.SAV", "saves/at-load/DKSAVE1.BSV", "saves/at-load/DKSAVE1.MODS.JSON", "saves/at-load/DKSAVE1.WORLDS.JSON",
             "game/CACHE.TMP", "game/CHARACTR.TMP",
         })
         {
@@ -400,7 +401,7 @@ public sealed class ReportingTests : IDisposable
     {
         var url = IssueForm.Url(IssueForm.KindCrash, "1.0.0-rc1 (commit abc1234)", "Windows 11, .NET 10", "line one\nline two & more = 100%", "Crash: X");
 
-        Assert.StartsWith("https://github.com/Arkana-Mechanika-Studios/walpurgis/issues/new?template=bug_report.yml&", url);
+        Assert.StartsWith("https://github.com/wdrake79/DarklandsLietuva/issues/new?template=bug_report.yml&", url);
         Assert.Contains("&kind=Crash&", url);
         Assert.Contains("&version=1.0.0-rc1%20%28commit%20abc1234%29&", url);
         Assert.Contains("&system=Windows%2011%2C%20.NET%2010&", url);

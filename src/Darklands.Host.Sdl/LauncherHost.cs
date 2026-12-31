@@ -63,7 +63,7 @@ internal static class LauncherHost
             soundTest,
             ReleaseNotes(),
             url => SdlNative.SDL_OpenURL(url),
-            ReleasesPage + "/tag/v" + version,
+            ReleasesPage,
             PackFolders,
             DescribePack,
             PackGuide,
@@ -247,8 +247,8 @@ internal static class LauncherHost
             language is { FontsOnly: false, Name: { Length: > 0 } name } ? name : null);
     }
 
-    /// <summary>The project's releases on GitHub (each version's page is /tag/v&lt;version&gt;).</summary>
-    private const string ReleasesPage = Darklands.Platform.ProjectLinks.Releases;
+    /// <summary>The releases of Darklands Lietuva on GitHub (Walpurgis's own are not this version's).</summary>
+    private const string ReleasesPage = Darklands.Platform.ProjectLinks.LietuvaRepository + "/releases";
 
     /// <summary>RELEASE_NOTES.md next to the program (the release's notes, copied there by the build), or nothing.</summary>
     private static string ReleaseNotes()

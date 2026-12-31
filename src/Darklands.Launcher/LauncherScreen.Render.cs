@@ -209,8 +209,8 @@ internal sealed partial class LauncherScreen
             }
         }
         // the notes' first items, as many as leave room for the rest of the card; each with its detail, in two lines or one, when all of them fit so
-        var about = Darklands.Platform.ProgramNames.Introduction + ": the 1992 game rebuilt from its original program. "
-            + "It plays from your own copy of the game: none of it is included.";
+        var about = "Darklands Lietuva, an unofficial, modified Walpurgis with lands in the east, not made by the Walpurgis team. "
+            + "It needs your own copy of the game.";
         var links = 1 + (_context.PackGuide is null ? 0 : 1) + (_context.ReportProblem is null ? 0 : 1);
         var headingHeight = Math.Max(v.Len(46), Face(Assets.Strong, 25, v).LineHeight - v.Len(3) + Face(Assets.Italic, 14, v).LineHeight);
         var rest = (_context.ReleaseNotesLink is null ? 0 : line) + v.Len(4) + v.Len(20) + headingHeight + v.Len(8)

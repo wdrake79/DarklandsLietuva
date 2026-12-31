@@ -17,7 +17,7 @@ GitHub issue yourself**: the program uploads nothing, sends nothing, and has no 
    (F12 here, DOSBox's capture key in the original) if you can.
 
 If the browser or the folder does not open, the program prints the path and the address; open
-https://github.com/Arkana-Mechanika-Studios/walpurgis/issues/new/choose yourself.
+https://github.com/wdrake79/DarklandsLietuva/issues/new/choose yourself.
 
 ## What the zip holds
 
@@ -28,7 +28,7 @@ https://github.com/Arkana-Mechanika-Studios/walpurgis/issues/new/choose yourself
 | `settings\walpurgis.settings.json` | your settings file |
 | `screenshot.png` | the last frame, when there is one: always the game's own 320x200 picture, whatever a picture pack, a font pack or a mod's large picture drew over it in the window |
 | `recording\recording.dlrec` | the input recording of this run (below): what you did since the program started, so that it can be played again |
-| `saves\last-used\` | the saved game you last loaded or saved (`DKSAVEn.SAV`, `.BSV`, `.MODS.JSON`), as it is now |
+| `saves\last-used\` | the saved game you last loaded or saved (`DKSAVEn.SAV`, `.BSV`, `.MODS.JSON`, `.WORLDS.JSON`), as it is now |
 | `saves\at-load\` | a copy of that saved game as it was when you loaded it: the state before the problem |
 | `saves\newest\` | the newest saved game, if it is another |
 | `game\` | `CACHE.TMP` and `CHARACTR.TMP`, if present |
