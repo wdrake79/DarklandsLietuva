@@ -52,7 +52,7 @@ own come with the stories (below).
 ## Stories
 
 A story is what there is to do on a map of ours. It is an ordinary mod ([MODS.md](MODS.md)) in the folder `stories/`, beside `worlds/`, and
-it is played without being switched on. There are nine: `old-faith`, `amber-road`, `captive`, `samogitia`, `swans`, `grunwald`,
+it is played without being switched on. There are ten: `old-faith`, `amber-road`, `captive`, `mercurius`, `samogitia`, `swans`, `grunwald`,
 `eastern-arms`, `welded-blade` and `seventh-spear`.
 
 **How a scene is written.** New scenes keep to the manner of the 1992 texts: "you" and the present tense; short sentences (about eleven words) and some 250 to 350 letters a
@@ -216,6 +216,25 @@ more choice at the wagons (card 372 of `grunwald` leads to card 377 here): he co
 
 The burning of Marquard von Raschau on 28 February 1389, the traitor who gave the warning, the deep snow, the harness and the horse tied to the trees are in Posilge (*Scriptores rerum Prussicarum*, vol. 3, p. 158); the old man says it
 nearly in his words, in our translation. About twenty such cases are counted in all and none after 1389, so here the village revives a dead custom, and knows it. Dietrich, the village, the lots and the guide are invented.
+
+**The Armour of Mercurius** plays in Smolensk while the city holds out against Grand Duke Vytautas under its own prince, from 1 September 1401 to 26 June 1404 (`cityStates` `ownPrince`: another lord, dear goods, bread by
+the slice). The people say that St. Mercurius walks the walls by night, for his iron shoes over the tomb are wet each morning. Who waits on the wall meets the old sexton of the cathedral in the dead man's iron. What the party does is kept in `way`:
+
+| Choice, at midnight on the wall | What follows (`way`) |
+|---|---|
+| keep his secret | 1; +1 Virtue, and his bench by the stove to rest on; many graves in 1404 |
+| tell the people in the morning | 2; families leave for where there is bread. The crowd turns on him: a fight for him, or -2 Virtue |
+| persuade him to tell them himself (Speak Common) | 3; 10 fame, +2 Virtue. If it fails he walks once more and falls from the wall (5) |
+| walk in his place | 4; Vytautas's men climb the wall, a fight or Charisma; 10 fame, two sets of tracks in the mud, and a priest who teaches the prayer of the saint, to a Latin party too |
+| take the armour for Vytautas | 6; 20 florins at the castle in Vilnius while Smolensk holds out, -2 Virtue and -25 Divine Favor for everybody; Smolensk treats the party as banished until 1 July 1406 at the earliest |
+
+When the gates are open the sexton asks whether his walking saved the city or only made it hungry. The three answers earn the same. Who comes to Smolensk later finds dry shoes and a new sexton.
+
+`mercurius:mercurius` is the first new saint who is Orthodox. He helps with weapons, Endurance and Perception for a day. The feast is 24 November; the numbers are ours.
+
+History: the revolt of August 1401, the siege in vain, the hunger, Prince Yury's ride to Moscow and the opening of the gates on 26 June 1404, when Vytautas punished nobody and confirmed the city's rights. Accounts differ on the number of
+sieges; that Yury took the icon with him is in one account only. The legend is of 1238, but its texts are of the 16th and 17th centuries: the icon that calls the sexton, the sexton who calls Mercurius, and the dream about the weapons over the
+grave are from the Life, in our words. The sexton who walks, the wet shoes and the men on the ladder are invented.
 
 **The Song of the Swans** follows an old Lithuanian song through the war, from May 1409 to the autumn of 1410. Wild swans fly over the road; whoever asks learns of Nemunaitis, a
 village just south of Alytus. What the party finds there depends on the day:

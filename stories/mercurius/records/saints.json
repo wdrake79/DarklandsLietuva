@@ -1,0 +1,15 @@
+// St. Mercurius of Smolensk, whom the Orthodox honour and the game does not know. The numbers and the help are ours. His feast is known from the 16th century only
+// (24 November, the day of the older Mercurius whose name he bears; 7 August is kept as well); in 1401 he is the city's own saint.
+{
+  "mercurius:mercurius": {
+    "name": "St.Mercurius", "shortName": "Mercurius",
+    "description": "A Roman knight in the service of the prince of Smolensk. When the Tatars came in 1238 the Mother of God called him from her icon, and he went out against them alone, by night, and saved the city. They cut off his head. His armour hangs over his grave. He strengthens the arms and sharpens the eyes of those who keep watch.",
+    "feastDay": 328, "background": 3, "minFavor": 20, "maxFavor": 70, "minVirtue": 30, "baseChance": 25,
+    "help": [
+      { "raise": "WeaponSkills", "by": [6, 15] },
+      { "raise": "Endurance", "by": [4, 9] },
+      { "raise": "Perception", "by": [5, 10] },
+      { "if": "open-country", "help": [ { "sparedFromAmbush": 24 } ], "else": [ { "protect": "arms-quality", "value": 8 } ] }
+    ]
+  }
+}

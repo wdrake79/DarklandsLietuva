@@ -35,6 +35,18 @@ The short version, as of 29 December 2026. Details are in the entries below.
 7. **64 state values per mod** is tight for a mod with many quests. `old-faith` uses about 62 with its sixth quest (PR 11).
 8. **GitHub's checks cannot see most of our mistakes.** Without the original's files, tests that need them pass without checking anything.
 
+## 31 December 2026, last hour: The Armour of Mercurius
+
+A new story, `stories/mercurius`: 13 cards, one new item (21 of the 55 are used now), one new saint and three city states. **Nothing changed under `src/`.**
+
+**What got in the way**
+
+* **A city state begun by a card lasts 365 days at most, or for ever.** Smolensk should be angry for years, so the state has no end of its own and an event ends it.
+* **An event with a year doesn't come if its day was past when the story was first there.** A game saved before this version and loaded in 1402 doesn't get the baker's news in Smolensk. The tomb in the cathedral starts the quest as well.
+* **`"previous"` after several cards** is the last of them, so the night on the wall leads back to the church district by its number, 19.
+
+**Not tested by hand:** the quest from start to end, and the two fights.
+
 ## 31 December 2026, late night: The Lot of the Captive
 
 A new story, `stories/captive`: 13 cards and one new item (20 of the 55 are used now). **Nothing changed under `src/`.** `stories/grunwald` has one more choice at the wagons, and requires `captive`.
