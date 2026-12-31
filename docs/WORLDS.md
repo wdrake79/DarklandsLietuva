@@ -163,7 +163,8 @@ the clerk then makes his list from memory.
 The weapons are history (the sources stand in `records/items.json`); which town sells which, the sellers, the prices and the fighting numbers are ours. They are sold by cards and
 not with `"shops"`: a shop's cities go by number, and the same number is another city on the game's own map.
 
-**The Welded Blade** begins in Vilnius, by day, with an old cutler in the streets of the arms makers whose swords come apart at the weld. He tells the way
+**The Welded Blade** begins in Vilnius, by day, with an old cutler in the streets of the arms makers. He sells the long knife and, from 1410, the thrusting
+sword of Weapons of the East, before, during and after the quest; asked about the broken sword on his knees, he tells of swords that come apart at the weld, and of the way
 to a forge in the marsh west of Medininkai, which is there only at night. The secret of joining iron is had for a month's work, or by watching from the
 reeds; a prayer ends the forge, and the quest. The blade is then made in Vilnius (three florins, a week, Artifice; a cracked one can be tried again):
 edged, one hand, damage 12, penetration 4, quality 60. The cutler can be taught or paid for his silence. Whoever worked for the smith is called on
