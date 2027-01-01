@@ -1,0 +1,132 @@
+DARKLANDS LIETUVA, beta 1, the first public version, for testers
+
+An unofficial, modified version of Walpurgis, the native engine for Darklands by
+Arkana Mechanika Labs. It is not made or endorsed by them or by the owners of
+Darklands. Please report problems with it to us, not to Walpurgis.
+
+You need your own copy of Darklands (English version 483.07, for example from GOG
+or Steam). Nothing of the game is included here.
+
+
+HOW TO START
+
+1. If you are reading this inside the ZIP file: close it, right-click the ZIP
+   file, choose "Extract All...", and then Extract.
+2. In the new folder, double-click Walpurgis (Walpurgis.exe). Windows may say
+   "Windows protected your PC", because the program is not signed. Click
+   "More info", then "Run anyway".
+3. A settings screen opens and looks for your Darklands. If it does not find it,
+   choose the folder with DARKLAND.EXE there. Press Play. The Esc key or a click
+   skips the opening films.
+
+Two ways to test:
+
+A. From the beginning. Choose Quickstart or Create a New World and travel to
+   Danzig. The Amber Road begins in the church there, by day, with the line about
+   St. Adalbert's curtained shrine. It opens the boat to Königsberg.
+
+B. Straight to a quest. Close the game and double-click Make-test-saves. It makes
+   25 saved games from your own copy of Darklands, in a few seconds. Then start
+   Walpurgis again and choose "The Story Continues".
+
+Leave the rules on "Fixed": with the "Original" rules there is no eastern map.
+Choices are picked by the line under the pointer, so move it before you click.
+
+
+THE TEST SAVES
+
+All have the same party of four, 25 to 27 years old, far stronger than a new party.
+They let you see the quests; they do not show how hard a quest is.
+
+   Ruta                 leader and speaker; long sword, long bow, shield
+   Martin the Smith     two-handed sword, crossbow
+   Jonas the Alchemist  military hammer, crossbow, shield; most of the potions
+   Brother Albert       military flail, crossbow, shield; 31 saints
+
+   Amber Road
+      Danzig, in the church. Choose the line about the curtained shrine by day.
+   Bone Comes Home
+      Königsberg, in the main street. Go to the docks and listen to the fish seller
+      with the crowd round her. This goes on from the end of The Amber Road; here
+      it begins as if the bone had stayed in Danzig.
+   Vilnius: 3 quests
+      In the main street. In the central market: The Women of the Grove (the
+      women by the well) and The Ashes of Algirdas (the blackened sword). In the
+      craft guilds, streets of the arms makers: the old cutler of The Welded Blade.
+   Seventh Spear
+      By the sea, just north of St. Adalbert's shrine. Walk south into it.
+   Medeina's Grove
+      Near Kernave. The grove is just south of you.
+   Rambynas Stone
+      On the road just below Ragnit castle. In the castle, ask for the commander
+      at the building yard. The hill of Rambynas is close by.
+   Stolen Sun
+      Kaunas, December 1400. Craft guilds, then the less violent crafts, then the
+      forge where nobody is working.
+   Rising of 1401
+      Raseiniai, 12 March 1401. Sleep twice at the inn, then look in the main
+      street and go to the elders.
+   Last Fire 1
+      20 March 1401. The hill of Satrija is just north of you.
+   Mercurius
+      Smolensk, 2 September 1401, while the city stands against Vytautas. Go to
+      the tomb of St. Mercurius in the church district, by day.
+   Fire at Memel
+      Memel, 13 May 1402. Sleep at the inn until the night of the fire, the one
+      before 25 May. In the fortress, the commander has a letter for Livonia.
+   Lot of Captive
+      Varniai, 1 June 1402. Go to the inn and ask why the benches are empty.
+   Song of Swans
+      10 May 1409. Nemunaitis, a small village by the river Nemunas, is straight
+      north of you. Walk there by day, with the pointer right above the party.
+   Rising of 1409
+      Raseiniai, 25 May 1409. Sleep two or three times at the inn. The second part
+      of The Last Fire of Samogitia belongs to this year.
+   Battle of 1410
+      12 July 1410. Gilgenburg is just north of you. Wait there for the king's army
+      and the battle of Grünwald, on 15 July.
+   Last Fire 3
+      2 November 1413. The village of Betygala is just north-west of you; go to
+      the king's camp by the river.
+   Sixty Names 1
+      Raseiniai, 1 May 1418. Go to the elders at the meeting ground.
+   Sixty Names 2
+      Varniai, 23 June 1418. Sleep once at the inn.
+   Sixty Names 3
+      Raseiniai, 31 August 1418. Sleep at the inn until it is 1 September by day,
+      then go to the table of the Grand Duke's clerk in the main street.
+   Explore: Krakow, Lwow, Kiev, Smolensk, Polotsk, Warsaw
+      Six games for walking the map, June 1400, each in the main street.
+
+Each later game starts fresh: it does not remember what you chose in an earlier
+one. To play one quest from its first part to its last, stay in the same game.
+
+
+REPORTING A PROBLEM
+
+Press Ctrl-F12 in the game when something is wrong. It makes a ZIP file and opens
+our report form in your browser, where you can attach it. You need a free GitHub
+account for the form. The file holds logs, your settings, a screenshot, a
+recording of your keys and clicks and your saved games of this version. The form is
+public. Nothing is sent by itself. The form is also here:
+
+   https://github.com/wdrake79/DarklandsLietuva/issues/new/choose
+
+Most useful: which quest, which town, what you had just chosen, and also what was
+unclear or dull. What we know already is in RELEASE_NOTES.md.
+
+
+GOOD TO KNOW
+
+- Keys: right mouse button or F10 = menu, Alt-S = save, Alt-L = load, Alt-J = quest
+  journal, F1 to F5 = character sheets, Alt-Q = quit.
+- Your saved games are in the folder SAVES in here. The ones of your own Darklands
+  are not touched. Keep all files of one number together (DKSAVE4 with every
+  ending).
+- A village opens only when you step right onto it. If you walk past one, try
+  again from straight below it.
+- Saved games may not work in later versions.
+- To remove everything, delete this folder.
+
+Licence: GPL-3.0-or-later (LICENSE, THIRD_PARTY_NOTICES.md). Source code:
+https://github.com/wdrake79/DarklandsLietuva

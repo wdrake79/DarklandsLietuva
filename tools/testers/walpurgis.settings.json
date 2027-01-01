@@ -1,0 +1,7 @@
+{
+  // Settings of Darklands Lietuva. The settings screen (the launcher) writes your choices here. Every key: docs/SETTINGS.md.
+  // The folder with DARKLAND.EXE; empty: the program looks for your GOG or Steam copy itself.
+  "gameFolder": "",
+  // Saved games stay in this folder's own SAVES, so the ones of your Darklands are not touched.
+  "savesFolder": "SAVES"
+}

@@ -13,6 +13,9 @@ public static class ProjectLinks
     /// <summary>The repository on GitHub.</summary>
     public const string Repository = "https://github.com/Arkana-Mechanika-Studios/walpurgis";
 
+    /// <summary>The repository of this modified version, Darklands Lietuva: its own downloads and problem reports, which are not Walpurgis's (README.md).</summary>
+    public const string LietuvaRepository = "https://github.com/wdrake79/DarklandsLietuva";
+
     /// <summary>The releases page (the release notes and the downloads).</summary>
     public const string Releases = Repository + "/releases";
 

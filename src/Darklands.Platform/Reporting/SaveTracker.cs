@@ -60,7 +60,7 @@ public sealed class SaveTracker
         }
     }
 
-    /// <summary>The files that make up a saved game: its .SAV, .BSV and .MODS.JSON, whatever the case of the letters.</summary>
+    /// <summary>The files that make up a saved game: its .SAV, .BSV, .MODS.JSON and .WORLDS.JSON (a game saved on another map does not load without that), whatever the case of the letters.</summary>
     public static IReadOnlyList<string> FilesOf(string folder, string fileName)
     {
         var stem = Path.GetFileNameWithoutExtension(fileName);
@@ -73,7 +73,8 @@ public sealed class SaveTracker
                         var n = Path.GetFileName(f);
                         return n.StartsWith(stem + ".", StringComparison.OrdinalIgnoreCase)
                             && (n.EndsWith(".sav", StringComparison.OrdinalIgnoreCase) || n.EndsWith(".bsv", StringComparison.OrdinalIgnoreCase)
-                                || n.EndsWith(".mods.json", StringComparison.OrdinalIgnoreCase));
+                                || n.EndsWith(".mods.json", StringComparison.OrdinalIgnoreCase)
+                                || n.EndsWith(".worlds.json", StringComparison.OrdinalIgnoreCase));
                     })
                     .Order(StringComparer.OrdinalIgnoreCase)]
                 : [];
