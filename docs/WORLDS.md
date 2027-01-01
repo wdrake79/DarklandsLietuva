@@ -52,13 +52,11 @@ own come with the stories (below).
 ## Stories
 
 A story is what there is to do on a map of ours. It is an ordinary mod ([MODS.md](MODS.md)) in the folder `stories/`, beside `worlds/`, and
-it is played without being switched on. There are eight: `old-faith`, `amber-road`, `samogitia`, `swans`, `grunwald`,
+it is played without being switched on. There are ten: `old-faith`, `amber-road`, `captive`, `mercurius`, `samogitia`, `swans`, `grunwald`,
 `eastern-arms`, `welded-blade` and `seventh-spear`.
 
-**How a scene is written.** New scenes keep to the manner of the 1992 texts: "you" and the present tense; short sentences (about eleven words) and some 250 to 350 letters a
-page; something seen, heard or smelled first, then what people do; people who shout, growl, whisper and weep, and a party that feels something too; names of members
-where one of them acts; options that say plainly what is done and with which skill, after a sentence that ends in "You...". No wise closing line. Where an old source has words
-for it, a person in the scene says them, and the story's first comment names the source. What we translate from a chronicle is our own translation.
+**How a scene is written.** In the direct, sensory manner of the 1992 texts: "you" and the present tense, something seen, heard or smelled first, people who act and speak, and no clever last line.
+The rules, the measures and examples are in [WRITING.md](WRITING.md). Read it before you write or change a card.
 
 **The Old Faith**, first part: the oak wood at Kernave has a keeper. Go in unarmed, work for the keeper, look for poachers' snares, and in
 time a leader who knows the woods can learn the **Rite of Medeina**, the goddess of the forest. It stands with the saints on the character
@@ -177,6 +175,64 @@ death, the killing at the wagons, the three days and the white cloth are in the 
 (pp. 315 to 317). That the men of Smolensk stood in three bodies, of which one was destroyed, is Dlugosz's account, taken here from modern summaries. Sources and historians disagree whether the
 retreat was flight or a trick, and whether the swords were an insult; the story lets people in it disagree and settles neither. Invented: the cellar, the baker's orders for bread, the carter,
 the fire for the Samogitian dead, the shepherd, and every conversation.
+
+**The Bone Comes Home** (cards 377 to 385 of `amber-road`) shows what the end of The Amber Road did to the shore where St. Adalbert was killed. A light burns under the sea at night. The
+party hears of it from a fish seller at the docks of Königsberg, or in any eastern town twenty days after it buried the bone, or sees it by coming to the shrine at night. It can begin until the end of 1421.
+
+| What became of the bone (`bone`) | What the party finds by day |
+|---|---|
+| buried on the shore (1) | half the crowd digging, and only the party knows where |
+| sold to the Order (2) | the finger in a silver hand in a striped tent, for a fee |
+| still in a pack (`carry`) | everybody asking for what the party has with it |
+| in Danzig, or lost (0) | the light all the same, and nothing to hide |
+
+The party may show the place (or give the bone) to a poor priest who builds a chapel, or to the Amber Master, who builds a fence and uses the gallows, or help an old woman and her grandsons to
+hide the bone from the beach riders. By night a bishop comes out of the sea and stops where the grass begins: he waits to be asked in. The party can say it, or bring the old woman to say it.
+`end` is 1 a chapel, 2 a fence, 3 hidden, 4 said by the party, 5 said by her; a month later the shore shows it once (card 384), and Königsberg hears of it after three days (card 385, `heard`),
+and only then does its opinion of the party change. A bone still carried ends The Amber Road too, with an entry of its own. While the quest is open the shrine shows its scenes, so
+the old man of The Spear of St. Adalbert waits until it is over.
+
+What the Prussians said to the bishop ("because of such men our land will give no fruit"), "What do you want, father?", the seven wounds, the eagle and the shining column are in the early lives, printed in
+*Scriptores rerum Prussicarum*, vol. 1 (1861), pp. 228-232; the translations are ours. The pike with the finger is a legend of the shore. The Amber Master at Lochstedt and the Order's hold on all amber are
+history; the first known chapel is of 1422 to 1424. That he was killed for entering a holy wood is a historian's guess, not in the sources. The light in our years and everyone in the story are invented.
+
+**The Lot of the Captive** plays in the woods between Varniai and the Dubysa, from 1402 to the peace of 22 May 1404, or from June to September 1409. The landlord at Varniai tells the way; a party that rides
+through that wood meets the people with their loads of birch without him. A knight of the Teutonic Order is to be burned for the gods in two days. An old man who saw it done in 1389, the captive
+and the woman who cast the lots can each be heard, and what they say opens more choices:
+
+| Choice | Needs | What follows (`fate`) |
+|---|---|---|
+| give the gods the armour, and not the man | the old man's story | 1; 10 fame, +2 Virtue |
+| have the lots cast again | the woman's story | the lot falls on the knight, on her son or on one of the party, who may pay, fight or walk to the horse alone |
+| name the guide of the raid | the knight's story, and sharp eyes | he burns (2), or the party speaks for him as well (3) |
+| free the captive by night | Stealth, Riding, or a fight | 4; ten florins in Königsberg after 20 days, a raid that knows the path after 60 |
+| buy him | twenty florins | 5 |
+| stand and watch | nothing | 6; -2 Virtue and -25 Divine Favor for everybody, as at a witches' sabbat |
+
+Who lets the guide burn pays the same as who watches the knight. Without the party he burns after two days (7). A knight who lives swears what he is told to (`oath`) and gives the party his ring. At Grünwald the ring opens one
+more choice at the wagons (card 372 of `grunwald` leads to card 377 here): he comes down without a fight, and says what became of the oath. Without the ring he is one more knight on a wagon.
+
+The burning of Marquard von Raschau on 28 February 1389, the traitor who gave the warning, the deep snow, the harness and the horse tied to the trees are in Posilge (*Scriptores rerum Prussicarum*, vol. 3, p. 158); the old man says it
+nearly in his words, in our translation. About twenty such cases are counted in all and none after 1389, so here the village revives a dead custom, and knows it. Dietrich, the village, the lots and the guide are invented.
+
+**The Armour of Mercurius** plays in Smolensk while the city holds out against Grand Duke Vytautas under its own prince, from 1 September 1401 to 26 June 1404 (`cityStates` `ownPrince`: another lord, dear goods, bread by
+the slice). The people say that St. Mercurius walks the walls by night, for his iron shoes over the tomb are wet each morning. Who waits on the wall meets the old sexton of the cathedral in the dead man's iron. What the party does is kept in `way`:
+
+| Choice, at midnight on the wall | What follows (`way`) |
+|---|---|
+| keep his secret | 1; +1 Virtue, and his bench by the stove to rest on; many graves in 1404 |
+| tell the people in the morning | 2; families leave for where there is bread. The crowd turns on him: a fight for him, or -2 Virtue |
+| persuade him to tell them himself (Speak Common) | 3; 10 fame, +2 Virtue. If it fails he walks once more and falls from the wall (5) |
+| walk in his place | 4; Vytautas's men climb the wall, a fight or Charisma; 10 fame, two sets of tracks in the mud, and a priest who teaches the prayer of the saint, to a Latin party too |
+| take the armour for Vytautas | 6; 20 florins at the castle in Vilnius while Smolensk holds out, -2 Virtue and -25 Divine Favor for everybody; Smolensk treats the party as banished until 1 July 1406 at the earliest |
+
+When the gates are open the sexton asks whether his walking saved the city or only made it hungry. The three answers earn the same. Who comes to Smolensk later finds dry shoes and a new sexton.
+
+`mercurius:mercurius` is the first new saint who is Orthodox. He helps with weapons, Endurance and Perception for a day. The feast is 24 November; the numbers are ours.
+
+History: the revolt of August 1401, the siege in vain, the hunger, Prince Yury's ride to Moscow and the opening of the gates on 26 June 1404, when Vytautas punished nobody and confirmed the city's rights. Accounts differ on the number of
+sieges; that Yury took the icon with him is in one account only. The legend is of 1238, but its texts are of the 16th and 17th centuries: the icon that calls the sexton, the sexton who calls Mercurius, and the dream about the weapons over the
+grave are from the Life, in our words. The sexton who walks, the wet shoes and the men on the ladder are invented.
 
 **The Song of the Swans** follows an old Lithuanian song through the war, from May 1409 to the autumn of 1410. Wild swans fly over the road; whoever asks learns of Nemunaitis, a
 village just south of Alytus. What the party finds there depends on the day:

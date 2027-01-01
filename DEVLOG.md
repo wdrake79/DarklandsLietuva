@@ -35,6 +35,60 @@ The short version, as of 29 December 2026. Details are in the entries below.
 7. **64 state values per mod** is tight for a mod with many quests. `old-faith` uses about 62 with its sixth quest (PR 11).
 8. **GitHub's checks cannot see most of our mistakes.** Without the original's files, tests that need them pass without checking anything.
 
+## 1 January 2027: one way of writing for all stories
+
+The project's owner found some of our scenes too generic beside the original's, and asked for a guide and for every older story to be brought into line. **Words only: nothing changed under `src/`,** and no outcome, sum, date or
+condition of a story.
+
+* New: [docs/WRITING.md](docs/WRITING.md), with the original's measures (letters a page, words a sentence, how often somebody shouts) and examples from our own cards, before and after.
+* Revised: nearly every page of `samogitia`, `old-faith`, `grunwald`, `seventh-spear`, `welded-blade`, `eastern-arms` and the first half of `amber-road`; wry endings trimmed in the four newest quests. Options mostly stay as they were.
+* `StoryTests.Writing.cs` counts what can be counted. It needs no game files, so GitHub's checks run it for real.
+
+**What went wrong on the way**
+
+* **The first drafts shouted.** About three pages in four had an exclamation mark, against 28 in 100 in the original. A script took most of them out again, and we corrected by hand where it had silenced somebody who shouts.
+* **One revision gave a riddle away.** The smith of The Welded Blade left the track of a hoof for an hour, until we read the story's own rule again: nobody says who he is.
+
+**Not tested by hand:** how the new words read over a whole game. They were read through in the files, and a sample was looked at on the screen.
+
+## 31 December 2026, last hour: The Armour of Mercurius
+
+A new story, `stories/mercurius`: 13 cards, one new item (21 of the 55 are used now), one new saint and three city states. **Nothing changed under `src/`.**
+
+**What got in the way**
+
+* **A city state begun by a card lasts 365 days at most, or for ever.** Smolensk should be angry for years, so the state has no end of its own and an event ends it.
+* **An event with a year doesn't come if its day was past when the story was first there.** A game saved before this version and loaded in 1402 doesn't get the baker's news in Smolensk. The tomb in the cathedral starts the quest as well.
+* **`"previous"` after several cards** is the last of them, so the night on the wall leads back to the church district by its number, 19.
+
+**Not tested by hand:** the quest from start to end, and the two fights.
+
+## 31 December 2026, late night: The Lot of the Captive
+
+A new story, `stories/captive`: 13 cards and one new item (20 of the 55 are used now). **Nothing changed under `src/`.** `stories/grunwald` has one more choice at the wagons, and requires `captive`.
+
+**What got in the way**
+
+* **A scene that leads to another story's card and comes back** (`"next": "previous"`) starts its own card again from the first page. The wagons at Grünwald needed a new first page that asks whether they are over.
+* **Three ways for one lot:** two chance pages after each other, 34 and then 50 in 100. Our test plays each card with one fixed roll, so it could never see the middle one. That one has a test of its own, high roll first.
+
+**Not tested by hand:** the quest from start to end, and the two fights in the grove. How hard they are must be found by playing, as William asked.
+
+## 31 December 2026, late night: The Bone Comes Home
+
+Nine cards more in `stories/amber-road` (377 to 385), no new item, and **nothing changed under `src/`**.
+
+**What got in the way**
+
+* **`"reputation"` with `"at"` can't name a place of our map by its id** ("cannot be a place of the map"), only by number (`city:9`), and the whole mod is left out when it is written, with every mod that
+  needs it. A choice on the shore should change what Königsberg thinks. Instead of a silent number the story remembers it, and an event tells it in Königsberg three days later.
+* **An expression can't ask for a mod's own item** (`has(anyone, item:58)` takes the game's items only), and an option has only one `if`. So the card looks for the bone first and keeps a flag for the options.
+* **A test that set an attribute lost it again:** when hours pass the game brings attributes back toward their maximum. Set `AttributeMaximums` as well.
+
+**Pictures.** The church at sunset (92) made a bad night: white letters on yellow. We tried some seventy of the game's pictures on one card and took the water (50) for the shore by day, the docks at night (68), the grove at night (48) and the candles (233).
+
+**Not tested by hand:** the quest from start to end, and the fight with the beach riders. A game that buried the bone or sold it before this version has no record of it: the shore then takes the bone to be far away.
+
 ## 31 December 2026, night: The Song of the Swans
 
 A new story, `stories/swans`: 17 cards and two new items (19 of the 55 are used now). **Nothing under `src/` changed.** `stories/grunwald` has one line more on the field, and requires `swans`.

@@ -279,7 +279,8 @@ public sealed partial class StoryTests
         var shrine = Town("st-adalbert");
         game.State.CurrentLocation = shrine;
         SetDate(game, 1405, 6, 1, hour: 23);
-        Assert.Null(Arrival(game, shrine));
+        // at night it is the light in the sea that is seen (The Bone Comes Home)
+        Assert.Equal(game.Mods.Cards.NumberOf(Road, 379), Arrival(game, shrine));
         SetDate(game, 1405, 6, 1);
         // the way on to the shrine itself
         var screen = new Choices(3);
