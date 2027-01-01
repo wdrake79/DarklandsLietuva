@@ -91,7 +91,7 @@ public sealed partial class StoryTests
     }
 
     // every way through one card, with every test passed or failed and every fight ended in every way; where each led, and what was said
-    private static HashSet<int> Every(int card, Action<Journey> ready, Action<Journey, int> then, bool fights = true)
+    private static HashSet<int> Every(int card, Action<Journey> ready, Action<Journey, int> then, bool fights = true, string story = Grunwald)
     {
         HashSet<int> seen = [];
         foreach (var roll in new[] { 0, 99 })
@@ -104,13 +104,13 @@ public sealed partial class StoryTests
                     var game = new Journey();
                     ready(game);
                     var screen = new Explorer(told, seen);
-                    var next = game.Mods.Cards.Find(game.Mods.Cards.NumberOf(Grunwald, card)!.Value)!.Run(Context(game, screen, roll, () => battle));
+                    var next = game.Mods.Cards.Find(game.Mods.Cards.NumberOf(story, card)!.Value)!.Run(Context(game, screen, roll, () => battle));
                     // Gilgenburg has two pictures, before the fire and after it
-                    if (card == 368 && next == game.Mods.Cards.NumberOf(Grunwald, 378))
+                    if (story == Grunwald && card == 368 && next == game.Mods.Cards.NumberOf(Grunwald, 378))
                     {
                         next = game.Mods.Cards.Find(next)!.Run(Context(game, screen, roll));
                     }
-                    then(game, Enumerable.Range(366, 20).FirstOrDefault(n => game.Mods.Cards.NumberOf(Grunwald, n) == next, next));
+                    then(game, Enumerable.Range(366, 20).FirstOrDefault(n => game.Mods.Cards.NumberOf(story, n) == next, next));
                     for (var i = told.Length; i < screen.Path.Count; i++)
                     {
                         foreach (var other in screen.Path[i].Open.Where(o => o != screen.Path[i].Taken))
@@ -125,11 +125,10 @@ public sealed partial class StoryTests
     }
 
     // the pages of a card that say something
-    private static int Texts(int card)
+    private static int Texts(int card, string story = Grunwald)
     {
-        var story = Stories.First(s => s.Id == Grunwald);
-        using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root, "stories", Grunwald, "mod.json")), new() { CommentHandling = JsonCommentHandling.Skip });
-        Assert.Equal(Grunwald, story.Id);
+        Assert.Contains(Stories, s => s.Id == story);
+        using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root, "stories", story, "mod.json")), new() { CommentHandling = JsonCommentHandling.Skip });
         return json.RootElement.GetProperty("cards").EnumerateArray().First(c => c.GetProperty("number").GetInt32() == card)
             .GetProperty("pages").EnumerateArray().Count(p => p.TryGetProperty("text", out _));
     }
@@ -355,7 +354,7 @@ public sealed partial class StoryTests
         {
             var game = new Journey();
             Be(game, "gilgenburg", 7, 16, 10, 1410);
-            Play(game, Grunwald, 373, 0, 4);
+            Play(game, Grunwald, 373, 0, 5);
             game.State.Party.Purse = Money.From(0, 2, 0);
             Assert.Equal(377, AtGilgenburg(game, 5, 1, 12, 1413));
             Assert.Equal(133, Play(game, Grunwald, 377, 0, choice));
