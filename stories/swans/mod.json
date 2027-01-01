@@ -1,0 +1,552 @@
+// The Song of the Swans (docs/WORLDS.md "Stories"). It follows an old Lithuanian song, from the swans that call the men to war to the nine dark days.
+// The lines in quotation marks that sound like verse are the song's own words, from A. M. Benedictsen, "Lithuania: The Awakening of a Nation"
+// (Copenhagen, 1924), who heard such songs in the 1890s. The song names no battle and no village.
+// History: Grand Duke Vytautas left Vilnius on 3 June 1410 and was joined at Grodno; the battle of Grünwald was on 15 July.
+// Invented: Nemunaitis's part in it, Jonas and his sisters, the cut sash, the priest with the list, and every conversation.
+// The field itself is in stories/grunwald (card 373), which opens card 371 here for a party that carries the half sash.
+// A date in an "if" is year * 10000 + month * 100 + day, with the month counted from 0 (docs/MODS.md "Expressions"): 15 July 1410 is 14100615.
+{
+  "spec": 1,
+  "id": "swans",
+  "name": "The Song of the Swans",
+  "version": "0.1.0",
+  "description": "Wild swans fly over the road, and in a village by the Nemunas two sisters arm their brother for war.",
+  "authors": ["Darklands Lietuva"],
+  "licence": "GPL-3.0-or-later",
+  "engine": ">=1.3.0 <2.0.0",
+  "kinds": ["cards", "records"],
+  "requires": { "old-faith": ">=0.1.0", "amber-road": ">=0.1.0" },
+
+  "state": {
+    // the party has met him and his sisters in 1409
+    "met": { "kind": "flag" },
+    // the brother: 0 at home, 1 rode to the war alone, 2 is with the party, 3 was brought to Grodno, 4 was held back, 5 is known to be dead,
+    // 6 is being brought home wounded
+    "brother": { "kind": "counter" },
+    // he joined the party as its fifth member; without room for him he rides behind
+    "fifth": { "kind": "flag" },
+    // he was given a weapon or mail; his horse was hidden
+    "armed": { "kind": "flag" },
+    "hid": { "kind": "flag" },
+    // nothing was given to him, and it is not asked again
+    "kept": { "kind": "flag" },
+    // he was hurt too badly for his friends: a healer travels with him
+    "healer": { "kind": "flag" },
+    // how he died: he fell while he rode with the party
+    "ours": { "kind": "flag" },
+    // his body comes home with the party
+    "body": { "kind": "flag" },
+    // the horse has come home; the party promised to ask after him; the priest of Grodno was asked
+    "horse": { "kind": "flag" },
+    "asked": { "kind": "flag" },
+    "listed": { "kind": "flag" }
+  },
+
+  "quests": {
+    "song": {
+      "title": "The Song of the Swans",
+      "journal": {
+        "swans": "Wild swans are flying over the road. A peasant says that they summon the men to battle, and that they come down on the Nemunas at Nemunaitis, a village just south of the castle of Alytus.",
+        "young": "In Nemunaitis, just south of Alytus on the Nemunas, two sisters will not let their brother Jonas go to war before the spring of 1410.",
+        "alone": "Jonas of Nemunaitis has ridden to the war. His sisters gave you half of a woven sash. He wears the other half.",
+        "with": "Jonas of Nemunaitis rides with you. He must be in Grodno in the first half of June 1410, where Grand Duke Vytautas gathers his army. You carry half of his sisters' sash.",
+        "grodno": "Jonas has joined the Grand Duke's banners at Grodno. He wears one half of the sash, and you carry the other.",
+        "held": "You kept Jonas out of the war. His horse has gone to it without him.",
+        "wounded": "Jonas is alive, but badly hurt. Bring him home to Nemunaitis, just south of Alytus.",
+        "dead": "Jonas is dead. His sisters wait in Nemunaitis, just south of Alytus.",
+        "horse": "The horse of Jonas has come home alone. You promised his sisters to find out what became of him. The priests at Grodno keep a list of the fallen.",
+        "home": "You brought Jonas home alive, when the roses were red.",
+        "mourned": "Jonas of Nemunaitis fell in the war against the Teutonic Order. His sisters know it from you.",
+        "stranger": "Jonas of Nemunaitis did not go to the war. Another man rode his horse, and did not come back.",
+        "unknown": "Nobody can say where Jonas of Nemunaitis lies. His horse came home without him."
+      }
+    }
+  },
+
+  "events": [
+    { "id": "overhead", "on": { "day": 1, "month": 5, "year": 1409 }, "card": 366, "where": "road", "if": "world(lithuania) and not quest.song.started and year * 10000 + month * 100 + day < 14100503" },
+    // asked for when he joins the party
+    { "id": "muster", "card": 374, "where": "city", "if": "at(lithuania:grodno) and state.brother == 2" },
+    // he left the party: on the road he can only have fallen; in a town he was sent away at an inn
+    { "id": "gone", "card": 375, "where": "road", "if": "state.brother == 2 and state.fifth and not companion" },
+    { "id": "sent", "card": 382, "where": "city", "if": "state.brother == 2 and state.fifth and not companion" },
+    { "id": "late", "on": { "day": 16, "month": 6, "year": 1410 }, "card": 376, "if": "state.brother == 2" },
+    // asked for on the field; asked for by the lie
+    { "id": "fever", "card": 372, "where": "road", "if": "state.brother == 6 and quest.song.active" },
+    { "id": "witness", "card": 380, "where": "city", "if": "world(lithuania)" }
+  ],
+
+  "attachments": [
+    { "at": "church", "when": "day", "card": 377, "if": "at(lithuania:grodno) and state.asked and not state.listed", "text": "...ask the priests for their list of the fallen." }
+  ],
+
+  // the first that holds is taken; when the story is over the village is as any other
+  "arrivals": [
+    { "at": "lithuania:nemunaitis", "card": 373, "if": "state.brother == 6 and quest.song.active" },
+    { "at": "lithuania:nemunaitis", "card": 379, "if": "state.brother == 5 and quest.song.active" },
+    { "at": "lithuania:nemunaitis", "card": 381, "if": "state.brother == 4 and quest.song.active and year * 10000 + month * 100 + day >= 14100709" },
+    { "at": "lithuania:nemunaitis", "card": 367, "if": "state.brother == 0 and not night and year * 10000 + month * 100 + day >= 14090401 and year * 10000 + month * 100 + day < 14100301" },
+    { "at": "lithuania:nemunaitis", "card": 368, "if": "state.brother == 0 and not night and year * 10000 + month * 100 + day >= 14100301 and year * 10000 + month * 100 + day < 14100503" },
+    { "at": "lithuania:nemunaitis", "card": 369, "if": "state.brother <= 3 and state.brother != 2 and not night and year * 10000 + month * 100 + day >= 14100503 and year * 10000 + month * 100 + day < 14100709" },
+    { "at": "lithuania:nemunaitis", "card": 370, "if": "state.brother <= 3 and state.brother != 2 and not night and not state.horse and year * 10000 + month * 100 + day >= 14100709 and (year == 1410 or quest.song.active)" },
+    { "at": "lithuania:nemunaitis", "card": 378, "if": "state.horse and state.listed and quest.song.active and not night" }
+  ],
+
+  "cards": [
+    {
+      "number": 366, "title": "Swans over the road", "name": "$Swans00", "savesAs": 12, "picture": 100,
+      "pages": [
+        { "id": "over",
+          "text": "With a rush of wings, a great flight of wild swans passes over the road, so low that your horses shy! There are scores of them, and still more behind. A peasant pulls off his cap and crosses himself. \"High through the air came the wild swans flying,\" he mutters. \"Forward they summoned the men to battle.\"",
+          "do": { "startQuest": "song", "entry": "swans" }, "next": "where" },
+        { "id": "where",
+          "text": "\"It is an old song,\" he explains, \"and it has never been wrong. My father saw them the summer before the Teutonic Knights burned his farm.\" You ask where the birds are going. \"To the Nemunas,\" he says. \"They come down at Nemunaitis, just south of the castle of Alytus. Pity the sisters there who have a brother!\"",
+          "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 367, "title": "Nemunaitis, 1409", "name": "$Swans01", "savesAs": 133, "picture": 27,
+      "pages": [
+        { "id": "start", "if": "state.met", "next": "wait", "otherwise": "village" },
+        { "id": "village",
+          "text": "Hundreds of swans cover the river at Nemunaitis. The villagers have left their work and stand silent on the bank. \"The swans are counting us,\" whispers a woman. Suddenly a boy of fifteen pushes through the crowd, leading a horse. \"Have we then no one who thirsts for honour?\" he shouts. \"I will go!\"",
+          "do": [ { "startQuest": "song", "entry": "young" }, { "journal": "song", "entry": "young" }, { "set": "met", "to": true } ], "next": "sisters" },
+        { "id": "sisters",
+          "text": "Two young women seize the bridle, one on each side. \"You will not, Jonas,\" says the elder. \"Not this year.\" They are his sisters, Ona and Egle, and he has no other family. The boy turns to you, his face burning. \"You carry swords,\" he pleads. \"Tell them!\" You...",
+          "options": [
+            { "text": "...tell him to grow another year first.", "do": { "reputation": [1, 5] }, "next": "older" },
+            { "text": "...tell him that war is no place for heroes.", "next": "older" },
+            { "text": "...show him how to hold a sword.", "do": { "hours": 3 }, "test": { "skill": "EdgedWeapons", "who": "best", "chance": "skill(chosen, EdgedWeapons) + 30" }, "next": "lesson", "otherwise": "clumsy" },
+            { "text": "...leave the family to its quarrel.", "next": 133 }
+          ] },
+        { "id": "older",
+          "text": "Jonas scowls, but he lets go of the reins. \"In spring, then,\" he says. \"In spring I am sixteen, and nobody shall stop me!\" The sisters thank you with their eyes. Out on the river the swans rise all at once with a noise like thunder, and fly away to the west.",
+          "next": 133 },
+        { "id": "lesson",
+          "text": "$ChosenOneName spends the afternoon with the boy behind the barn. He is quick, and he listens. By evening he can turn a blow without closing his eyes. \"It may save his life,\" $ChosenOneName tells the sisters. \"In spring he will go, whatever we say.\" The elder sister only nods. She knows.",
+          "do": [ { "set": "armed", "to": true }, { "reputation": [1, 5] } ], "next": 133 },
+        { "id": "clumsy",
+          "text": "$ChosenOneName does $his best, but the lesson ends when Jonas trips over his own sword and lands in the duck pond. Everyone laughs except Jonas. \"In spring I am sixteen,\" he growls, dripping, \"and nobody shall stop me!\"",
+          "next": 133 },
+        { "id": "wait",
+          "text": "Jonas is practising against a fence post when you arrive, and the post is losing. His sisters watch from the doorway. They have begun to weave something in red and white, but they hide it when you come near. \"Come again in spring,\" the elder whispers. \"In spring he is sixteen.\"",
+          "next": 133 }
+      ]
+    },
+
+    {
+      "number": 368, "title": "The two sisters arm their brother", "name": "$Swans02", "savesAs": 133, "picture": 27,
+      "pages": [
+        { "id": "yard",
+          "text": "In a yard beside a hedge of ash trees, two sisters are arming their brother for war. One buckles his belt, and the other holds the gate. Grand Duke Vytautas has called his men to Grodno for the first days of June, to march against the Teutonic Order. Jonas is sixteen, and his father's old mail hangs on him like a sack.",
+          "do": { "startQuest": "song", "entry": "young" }, "next": "ask" },
+        { "id": "ask",
+          "text": "\"Oh brother, brother, when will you ride home?\" asks Egle, the younger. Jonas laughs. \"When red the roses, I will be with you!\" But Ona, the elder, draws you aside. \"He has never seen a battle,\" she says. \"You have.\" Considering her fear and his pride, you...",
+          "options": [
+            { "text": "...wish him luck, and let him ride.", "do": { "set": "brother", "to": 1 }, "next": "rides" },
+            { "text": "...offer to take him to Grodno yourselves.", "do": [ { "set": "brother", "to": 2 }, { "joinParty": "Jonas of Nemunaitis", "shortName": "Jonas", "for": { "days": 100 } } ], "next": "joins", "ifNoRoom": "behind" },
+            { "text": "...use your common speech to talk him out of it.", "test": { "skill": "SpeakCommon", "who": "best" }, "next": "stays", "otherwise": "proud" },
+            { "text": "...steal away and hide his horse in the reeds.", "test": { "skill": "Stealth", "who": "best", "chance": "skill(chosen, Stealth) + 20" }, "next": "hidden", "otherwise": "caught" },
+            { "text": "...give him something better to fight with.", "if": "not state.armed and not state.kept", "next": "arms" },
+            { "text": "...promise to think about it, and leave.", "next": 133 }
+          ] },
+        { "id": "arms",
+          "text": "The old mail is torn under one arm, and the sword is a farmer's knife with a longer handle. Neither would stop a knight for long. You decide to...",
+          "options": [
+            { "text": "...give him a long sword.", "if": { "has": "item:3", "who": "anyone" }, "do": [ { "takeItem": "item:3", "from": "anyone" }, { "set": "armed", "to": true } ], "next": "armed" },
+            { "text": "...give him a coat of chainmail.", "if": { "has": "item:42", "who": "anyone" }, "do": [ { "takeItem": "item:42", "from": "anyone" }, { "set": "armed", "to": true } ], "next": "armed" },
+            { "text": "...pay the smith three florins to mend his mail.", "if": { "florins": 3 }, "do": [ { "florins": -3 }, { "hours": 4 }, { "set": "armed", "to": true } ], "next": "armed" },
+            { "text": "...keep what you have. You may need it yourselves.", "do": { "set": "kept", "to": true }, "next": "ask" }
+          ] },
+        { "id": "armed",
+          "text": "Jonas is speechless with joy. He turns this way and that, trying to see himself in the horse trough. For a moment he looks almost like a soldier. His sisters see it too, and it makes them more afraid, not less.",
+          "do": { "addSkill": "Virtue", "by": 1, "to": "party" }, "next": "ask" },
+        { "id": "rides",
+          "text": "Jonas swings into the saddle. His stirrups have been rubbed with yellow wax until they shine like gold. The swans are still calling on the river as he rides out through the gate. He looks back three times. Then the road bends, and he is gone.",
+          "next": "sash" },
+        { "id": "joins",
+          "text": "\"With soldiers? Real soldiers?\" cries Jonas. He has his horse beside yours before you can change your minds. The sisters weep, but some of the fear has left their faces. He must be in Grodno in the first half of June, up the Nemunas to the south.",
+          "do": [ { "set": "fifth", "to": true }, { "later": "muster", "in": { "hours": 1 } }, { "later": "gone", "in": { "hours": 1 } }, { "later": "sent", "in": { "hours": 1 } } ], "next": "sash2" },
+        { "id": "behind",
+          "text": "There are five of you already, so Jonas rides a few lengths behind on his own horse, trying to look like a rear guard. The sisters weep, but some of the fear has left their faces. He must be in Grodno in the first half of June, up the Nemunas to the south.",
+          "do": { "later": "muster", "in": { "hours": 1 } }, "next": "sash2" },
+        // the leader decides who carries it
+        { "id": "sash",
+          "text": "Now the sisters take a sash from the chest, red and white, the work of a whole winter. It is already cut in two! \"He wears the other half,\" says Ona. \"If we do not know his face any more, we shall know that. You travel far. Which of you will carry this?\" $LeaderName decides that...",
+          "options": [
+            { "text": "...the leader should take it.", "do": [ { "giveItem": "swans:half-sash" }, { "journal": "song", "entry": "alone" } ], "next": "taken", "ifNoRoom": "taken" },
+            { "text": "...the most virtuous of you should take it.", "do": [ { "giveItem": "swans:half-sash", "to": "best:Virtue" }, { "journal": "song", "entry": "alone" } ], "next": "taken", "ifNoRoom": "taken" },
+            { "text": "...the one with the sharpest eyes should take it.", "do": [ { "giveItem": "swans:half-sash", "to": "best:Perception" }, { "journal": "song", "entry": "alone" } ], "next": "taken", "ifNoRoom": "taken" }
+          ] },
+        { "id": "sash2",
+          "text": "Before you leave, the sisters take a sash from the chest, red and white, the work of a whole winter. Ona lays it on the chopping block and cuts it in two! One half she ties round her brother. \"Which of you will carry the other?\" she asks. $LeaderName decides that...",
+          "options": [
+            { "text": "...the leader should take it.", "do": [ { "giveItem": "swans:half-sash" }, { "journal": "song", "entry": "with" } ], "next": "taken", "ifNoRoom": "taken" },
+            { "text": "...the most virtuous of you should take it.", "do": [ { "giveItem": "swans:half-sash", "to": "best:Virtue" }, { "journal": "song", "entry": "with" } ], "next": "taken", "ifNoRoom": "taken" },
+            { "text": "...the one with the sharpest eyes should take it.", "do": [ { "giveItem": "swans:half-sash", "to": "best:Perception" }, { "journal": "song", "entry": "with" } ], "next": "taken", "ifNoRoom": "taken" }
+          ] },
+        { "id": "taken",
+          "text": "\"By this you will know him,\" says Ona, \"and by this he will know that we sent you.\" She does not say what else a sash might be needed for. She has no need to.",
+          "next": 12 },
+        { "id": "stays",
+          "text": "$ChosenOneName speaks to him long and earnestly, of wounds and flies and thirst, and of who will plough when he is dead. At last Jonas throws his sword down on the ground. \"Then I am a coward,\" he sobs, \"and everyone will know it!\" His sisters hold him. They do not care who knows it.",
+          "do": [ { "set": "brother", "to": 4 }, { "startQuest": "song", "entry": "held" }, { "journal": "song", "entry": "held" } ], "next": "bailiff" },
+        { "id": "hidden",
+          "text": "$ChosenOneName leads the horse through the shallows and ties it deep among the reeds. By evening Jonas has searched every barn in Nemunaitis. By morning the other men have gone without him. He sits by the empty stall with his face in his hands. You tell the sisters. They kiss your hands, and say nothing to him.",
+          "do": [ { "set": "brother", "to": 4 }, { "set": "hid", "to": true }, { "until": 6 }, { "journal": "song", "entry": "held" } ], "next": "bailiff" },
+        { "id": "bailiff",
+          "text": "Next day the bailiff of Alytus rides into the yard. \"No man from this house?\" he snaps. \"Then the Grand Duke will have the horse!\" A stranger mounts it, a big fair man with a scar, who strokes its neck kindly enough. The gilded stirrups flash in the sun as he rides away to Grodno.",
+          "next": 12 },
+        { "id": "proud",
+          "text": "$ChosenOneName chooses the wrong words. At the mention of his dead father the boy turns white with rage. \"He stood, and I will stand!\" he shouts. Before anyone can stop him he is in the saddle and through the gate, and only the dust shows which way he went.",
+          "do": { "set": "brother", "to": 1 }, "next": "sash" },
+        { "id": "caught",
+          "text": "The horse whinnies, and Jonas is there at once, with a pitchfork! He stares at $ChosenOneName, and at the rope in $his hand. \"I took you for friends,\" he says bitterly. A moment later he is in the saddle, and gone. Your cheeks burn.",
+          "do": [ { "set": "brother", "to": 1 }, { "reputation": [-1, -5] } ], "next": "sash" }
+      ]
+    },
+
+    {
+      "number": 369, "title": "At the hedge of ash trees", "name": "$Swans03", "savesAs": 133, "picture": 100,
+      "pages": [
+        { "id": "start", "if": "state.brother == 0", "next": "missed", "otherwise": "waiting" },
+        { "id": "missed",
+          "text": "Hardly a man is left in Nemunaitis. They have all gone to Grodno, and from there to war against the Teutonic Order. By a hedge of ash trees two sisters are watching the road. Ona and Egle had one brother, and they armed him with their own hands. \"When red the roses, I will be with you,\" he told them.",
+          "do": [ { "startQuest": "song", "entry": "alone" }, { "journal": "song", "entry": "alone" }, { "set": "brother", "to": 1 } ], "next": "sash" },
+        { "id": "sash",
+          "text": "\"His name is Jonas,\" says Ona. \"But half the men of this land were baptized Jonas, a whole crowd at a time, so the name will not help you.\" She holds out half of a sash, woven in red and white. \"He wears the other half. You travel far. If you should see him...\" She cannot finish.",
+          "options": [
+            { "text": "...take the sash, and promise to look for him.", "do": { "giveItem": "swans:half-sash" }, "next": 133, "ifNoRoom": 133 },
+            { "text": "...give it to the one with the sharpest eyes.", "do": { "giveItem": "swans:half-sash", "to": "best:Perception" }, "next": 133, "ifNoRoom": 133 },
+            { "text": "...tell her that you cannot promise anything.", "next": 133 }
+          ] },
+        { "id": "waiting",
+          "text": "The two sisters stand on the hillside, by the hedge of ash trees, the place he knew well. They have bent the branches down so that they can see farther. In the garden the roses are red. \"Have you news of Jonas?\" cries Egle. You have none, and she sees it before you can speak.",
+          "next": 133 }
+      ]
+    },
+
+    {
+      "number": 370, "title": "The horse comes home", "name": "$Swans04", "savesAs": 133, "picture": 27,
+      "pages": [
+        { "id": "horse",
+          "text": "A horse comes down the road to Nemunaitis at a walk, all alone. Its flanks are thin, and there is dried blood on the saddle. \"The gilded stirrups hung loose and chattered,\" says an old woman softly. Two sisters run out from behind a hedge of ash trees and seize the bridle. It is their brother's.",
+          "do": [ { "startQuest": "song", "entry": "horse" }, { "set": "horse", "to": true } ], "next": "ask" },
+        { "id": "ask",
+          "text": "\"Our brother's charger, will you not tell us?\" weeps Egle, the younger, with her arms round its neck. \"Wherefore alone now? Where is your master?\"",
+          "next": "rite" },
+        { "id": "rite", "if": { "knows": "old-faith:medeina", "who": "anyone" }, "next": "speaks", "otherwise": "token" },
+        { "id": "token", "if": { "has": "amber-road:oak-token", "who": "anyone" }, "next": "speaks", "otherwise": "silent" },
+        { "id": "speaks",
+          "text": "The wind drops. The horse raises its head and looks not at the sisters but at you, who have stood in the old groves. And all of you hear it speak! \"Your brother has fallen before the foemen,\" it says. \"They shot my master. Me they let gallop.\" Then it is only a tired horse, and the villagers are staring at you.",
+          "do": { "addAttribute": "DivineFavor", "by": -2, "to": "leader" }, "next": "promise" },
+        { "id": "silent",
+          "text": "The horse only shakes its head, so that the bridle rings. The sisters ask it again and again. The villagers look away, for it is hard to watch. The poor beast knows everything, and can tell them nothing.",
+          "next": "promise" },
+        { "id": "promise",
+          "text": "\"He must lie somewhere,\" says Ona, the elder. \"Somebody must have seen him. The priests who went with the army are back in Grodno, and they have a list of the fallen.\" She looks at you. In answer, you...",
+          "options": [
+            { "text": "...promise to go to Grodno, and find out.", "do": [ { "set": "asked", "to": true }, { "journal": "song", "entry": "horse" } ], "next": "sash" },
+            { "text": "...tell her that you are needed elsewhere.", "next": "no" }
+          ] },
+        { "id": "sash", "if": { "not": { "has": "swans:half-sash", "who": "anyone" } }, "next": "half", "otherwise": "have" },
+        { "id": "half",
+          "text": "She gives you half of a sash, woven in red and white. \"He wore the other half,\" she says. \"There were many men called Jonas in that army. There was only one with this.\"",
+          "do": { "giveItem": "swans:half-sash" }, "next": 133 },
+        { "id": "have",
+          "text": "She touches the half sash that you carry. \"Show them this,\" she says. \"There were many men called Jonas in that army. There was only one with the other half.\"",
+          "next": 133 },
+        { "id": "no",
+          "text": "She nods, as if she had expected nothing else, and leads the horse into the yard. For a long time you can still hear the stirrups. You ride away, and nobody in Nemunaitis bids you farewell.",
+          "do": [ { "reputation": [-1, -5] }, { "endQuest": "song", "outcome": "failed", "entry": "unknown" } ], "next": 12 }
+      ]
+    },
+
+    // opened by stories/grunwald, card 373, with the half sash in somebody's pack
+    {
+      "number": 371, "title": "One man on the field", "name": "$Swans05", "savesAs": 12, "picture": 38,
+      "pages": [
+        { "id": "start", "if": "state.brother == 1 or state.brother == 3", "next": "look", "otherwise": "nobody" },
+        { "id": "nobody",
+          "text": "You search from noon until dusk, but nobody on this field wears the other half of the sash. You are not sure whether that is good news.",
+          "do": [ { "until": 20 }, { "until": 6 } ], "next": "previous" },
+        { "id": "look",
+          "text": "With half a sash in your hands, you go from row to row where the Lithuanian wing broke. You look at belts, for the faces are no longer any help. Red and white, red and white! So many wore something red at the end. The flies are terrible.",
+          "next": "eyes" },
+        { "id": "eyes", "test": { "attribute": "Perception", "who": "best", "chance": "attr(chosen, Perception) + 35" }, "next": "seen", "otherwise": "unseen" },
+        { "id": "unseen",
+          "text": "Darkness falls, and you have not found him. $ChosenOneName kneels to look at one more belt, and one more after that, until you lead $him away. There were many thousands on this field. Tomorrow you could search again.",
+          "do": [ { "until": 20 }, { "until": 6 } ], "next": "previous" },
+        { "id": "seen",
+          "text": "\"Here!\" shouts $ChosenOneName. At the edge of a wood, where the wing gave way, a boy lies on his back with a crossbow bolt through his side. Round his waist is half of a red and white sash. You lay your half against it. The threads meet.",
+          "next": "fate" },
+        // whoever was brought to Grodno in good company was put in the second rank
+        { "id": "fate", "if": "state.brother == 3", "next": "looters", "otherwise": "steel" },
+        { "id": "steel", "if": "state.armed", "next": "luck", "otherwise": "dead" },
+        { "id": "luck", "chance": 50, "next": "looters", "otherwise": "dead" },
+        { "id": "looters",
+          "text": "And his eyes are open! But others have found him before you. Two ruffians are pulling off his boots, and three more stand by with a sack. \"This one is not dead yet,\" says one, and feels for his knife. \"That is soon mended.\" Instantly you decide to...",
+          "options": [
+            { "text": "...draw your weapons, and attack them.", "next": "fight" },
+            { "text": "...frighten them off in the king's name.", "test": { "attribute": "Charisma", "who": "best", "chance": "attr(chosen, Charisma) + 10" }, "next": "fled-them", "otherwise": "laugh" },
+            { "text": "...offer them a florin for him.", "if": { "florins": 1 }, "do": { "florins": -1 }, "next": "sold" }
+          ] },
+        { "id": "laugh",
+          "text": "\"The king is asleep!\" sneers the leader of the ruffians. He drops the sack and raises an axe. \"And nobody will miss a few more on a field like this!\"",
+          "next": "fight" },
+        { "id": "fight",
+          "battle": { "field": "road", "foes": [ { "enemy": "enemy:12", "count": { "from": 4, "to": 5 }, "quality": "lore / 3 + 1" } ] },
+          "won": "won", "fled": "lost", "beaten": "lost", "surrendered": "lost" },
+        { "id": "won",
+          "text": "The ruffians will rob no more dead men. When you turn back to Jonas he is trying to sit up, and failing. \"The sash,\" he croaks. \"Did they send you?\"",
+          "do": { "rejoin": true }, "next": "alive" },
+        { "id": "lost",
+          "text": "You are driven off with blows and curses. When at last you dare to return, the ruffians are gone, and so are his boots, his belt and his life. They have left the sash. Nobody pays for half a sash.",
+          "do": { "rejoin": true }, "next": "dead2" },
+        { "id": "fled-them",
+          "text": "\"Hands off, dogs, in the name of King Wladyslaw!\" thunders $ChosenOneName. The ruffians drop everything and run. They leave a sack with eleven rings in it, which you give to the priests. \"The sash,\" croaks Jonas. \"Did they send you?\"",
+          "next": "alive" },
+        { "id": "sold",
+          "text": "\"A florin? For that?\" The leader bites the coin, and laughs. \"Take him, and the boots too!\" They go off to look for somebody cheaper. \"The sash,\" croaks Jonas, when you bend over him. \"Did they send you?\"",
+          "next": "alive" },
+        { "id": "alive",
+          "text": "The bolt has gone right through, which is good, but the wound is hot and smells of fever, which is not. He may live, if he can be brought home with care. It is a long road to the Nemunas. You...",
+          "do": [ { "set": "brother", "to": 6 }, { "takeItem": "swans:half-sash", "from": "anyone" }, { "journal": "song", "entry": "wounded" }, { "later": "fever", "in": { "days": 5 } } ],
+          "options": [
+            { "text": "...hire a cart, and a barber who knows wounds (4 florins).", "if": { "florins": 4 }, "do": [ { "florins": -4 }, { "set": "healer", "to": true } ], "next": "cart" },
+            { "text": "...use your own healing skills on him.", "test": { "skill": "Healing", "who": "best", "chance": "skill(chosen, Healing) + 20" }, "next": "dressed", "otherwise": "poor" },
+            { "text": "...lift him on a horse, and hope for the best.", "next": "horse" }
+          ] },
+        { "id": "cart",
+          "text": "The barber is a sour little man from Cracow who has not slept for two days. But his hands are quick and clean. He cuts, washes, binds, and climbs up beside the boy. \"Drive slowly,\" he orders. \"I am going to sleep. Wake me if he stops groaning.\"",
+          "do": [ { "until": 20 }, { "until": 6 } ], "next": "previous" },
+        { "id": "dressed",
+          "text": "$ChosenOneName cuts away the shaft, washes the wound with wine, and packs it with moss and honey. It takes half the night. Toward morning the boy sleeps, and his skin is cooler. \"I have seen worse get up again,\" says $ChosenOneName.",
+          "do": [ { "set": "healer", "to": true }, { "until": 20 }, { "until": 6 } ], "next": "previous" },
+        { "id": "poor",
+          "text": "$ChosenOneName does what $he can, but the bleeding begins again twice, and part of the shaft will not come out. You make him as comfortable as you can. In the night he talks to his sisters, who are not there.",
+          "do": [ { "until": 20 }, { "until": 6 } ], "next": "previous" },
+        { "id": "horse",
+          "text": "You tie him to the saddle, so that he cannot fall. He does not complain, although he turns white at every step. \"When red the roses,\" he murmurs. \"Are they red yet?\"",
+          "do": [ { "until": 20 }, { "until": 6 } ], "next": "previous" },
+        { "id": "dead",
+          "text": "Jonas is dead. By the look of the ground he lived for some time, and crawled a little way toward the east. You kneel, and $LeaderName says a prayer for him. He was sixteen years old.",
+          "next": "dead2" },
+        { "id": "dead2",
+          "text": "You untie his half of the sash and lay it with yours. Now you must decide what to do for him. You...",
+          "do": [ { "set": "brother", "to": 5 }, { "takeItem": "swans:half-sash", "from": "anyone" }, { "giveItem": "swans:sash" }, { "journal": "song", "entry": "dead" } ],
+          "options": [
+            { "text": "...bury him under an ash tree, with a cross.", "do": [ { "addAttribute": "DivineFavor", "by": 5, "to": "party" }, { "until": 20 }, { "until": 6 } ], "next": "buried" },
+            { "text": "...buy a cart, and take him home (2 florins).", "if": { "florins": 2 }, "do": [ { "florins": -2 }, { "set": "body", "to": true }, { "until": 20 }, { "until": 6 } ], "next": "carted" }
+          ] },
+        { "id": "buried",
+          "text": "It takes you until dark. You cut his name into the bark, and the year, so that his sisters may find the place if ever they come so far. A swan flies over, very high, going east.",
+          "next": "previous" },
+        { "id": "carted",
+          "text": "You wrap him in waxed cloth, as the king's men are doing for the lords, and lay him on clean straw. The carter takes off his cap. \"Most of them stay here,\" he says. \"His people are lucky, if one may say so.\"",
+          "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 372, "title": "The fever", "name": "$Swans06", "savesAs": 12, "picture": 100,
+      "pages": [
+        { "id": "start", "if": "state.healer", "next": "breaks", "otherwise": "burns" },
+        { "id": "breaks",
+          "text": "In the night the fever takes hold of Jonas, and he throws himself from side to side. But the wound is clean, and toward dawn he begins to sweat. When the sun rises he opens his eyes. \"I'm hungry!\" he announces. You laugh aloud with relief.",
+          "next": 12 },
+        { "id": "burns",
+          "text": "Jonas can no longer sit in the saddle. The wound has swollen, and his skin burns your hand. He calls you by his sisters' names. If nothing is done he will be dead by morning! Desperately, you...",
+          "options": [
+            { "text": "...open the wound again, and clean it.", "do": { "hours": 3 }, "test": { "skill": "Healing", "who": "best", "chance": "skill(chosen, Healing) + 25" }, "next": "saved", "otherwise": "dies" },
+            { "text": "...kneel round him, and pray all night.", "do": [ { "addAttribute": "DivineFavor", "by": -10, "to": "party" }, { "until": 6 } ], "test": { "skill": "Virtue", "who": "best", "chance": "skill(chosen, Virtue) + 20" }, "next": "heard", "otherwise": "dies" },
+            { "text": "...ride on through the night, as fast as you can.", "do": { "until": 6 }, "test": { "attribute": "Endurance", "who": "worst", "chance": 25 }, "next": "ride", "otherwise": "dies" }
+          ] },
+        { "id": "saved",
+          "text": "$ChosenOneName holds a knife in the fire until it glows, and then does what must be done. Jonas screams once and faints. With the foul blood comes a splinter of the shaft, as long as a finger. By morning the swelling is down. He will live!",
+          "do": { "set": "healer", "to": true }, "next": 12 },
+        { "id": "heard",
+          "text": "Hour after hour you pray. Just before dawn a great calm falls over the camp, and you smell roses, though there are none within a mile. Jonas is breathing quietly. The fever has left him.",
+          "do": { "set": "healer", "to": true }, "next": 12 },
+        { "id": "ride",
+          "text": "It is a mad ride, with the boy tied between two horses. At sunrise you find a farm, and in it an old woman with a pot of black salve, who asks no questions. By noon the worst is over. He will live!",
+          "do": { "set": "healer", "to": true }, "next": 12 },
+        { "id": "dies",
+          "text": "It is no use. In the grey of the morning Jonas looks past you, up at the sky, and seems to listen. \"They are coming back,\" he says. You hear nothing. When you look at him again he is dead. You wrap him in a cloak, and go on toward Nemunaitis.",
+          "do": [ { "set": "brother", "to": 5 }, { "set": "body", "to": true }, { "giveItem": "swans:sash" }, { "journal": "song", "entry": "dead" } ], "next": 12 }
+      ]
+    },
+
+    {
+      "number": 373, "title": "When the roses are red", "name": "$Swans07", "savesAs": 133, "picture": 100,
+      "pages": [
+        { "id": "home",
+          "text": "Two figures are standing on the hillside, by the hedge of ash trees. Suddenly one of them begins to run. \"Jonas!\" she screams. \"Jonas!\" He slides down from the horse, takes four steps by himself, and falls into his sisters' arms. All three weep, and so, you notice, does every one of you.",
+          "next": "roses" },
+        { "id": "roses",
+          "text": "\"When red the roses, I said,\" he reminds them. There is one red rose left on the bush, and it is falling to pieces. \"You are late,\" says Ona sternly, and then she cannot be stern any longer. That night the whole village sings. For once it is not the song about the swans.",
+          "do": [ { "fame": 3 }, { "addSkill": "Virtue", "by": 2, "to": "party" }, { "reputation": [20, 40] }, { "until": 8 }, { "heal": "party", "attribute": "Endurance", "percent": 100 } ], "next": "sewn" },
+        { "id": "sewn",
+          "text": "In the morning Egle brings you the sash. She has sewn the two halves together again, and one must look closely to find the seam. \"We have no money,\" she says, \"but this will find you, if ever you are lost.\"",
+          "do": [ { "giveItem": "swans:sash" }, { "endQuest": "song", "outcome": "done", "entry": "home" } ], "next": 133 }
+      ]
+    },
+
+    {
+      "number": 374, "title": "The muster at Grodno", "name": "$Swans08", "savesAs": 12, "picture": 107,
+      "pages": [
+        { "id": "camp",
+          "text": "Grodno is one great camp! Lithuanians, men of Smolensk in pointed helmets, and Tatars with two horses apiece crowd the streets below the castle. A captain of the Grand Duke looks Jonas up and down. \"Another child,\" he sighs. But your weapons impress him. \"Is he with you? Then he shall stand in the second rank.\"",
+          "next": "bye" },
+        { "id": "bye",
+          "text": "Jonas shakes hands with every one of you, twice. He tightens the half sash round his waist. \"When red the roses!\" he calls back over his shoulder, and the crowd closes behind him.",
+          "do": [ { "set": "brother", "to": 3 }, { "journal": "song", "entry": "grodno" }, { "reputation": [1, 5] }, { "leaveParty": true } ], "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 375, "title": "Jonas is no longer with you", "name": "$Swans09", "savesAs": 12, "picture": 100,
+      "pages": [
+        { "id": "fell",
+          "text": "Jonas is dead. He never saw the Grand Duke's army. He fell beside you, in a quarrel that was not even his. You untie the half sash from his waist and lay it with the other. His sisters will have to be told, and nobody but you can do it.",
+          "do": [ { "set": "brother", "to": 5 }, { "set": "ours", "to": true }, { "takeItem": "swans:half-sash", "from": "anyone" }, { "giveItem": "swans:sash" }, { "journal": "song", "entry": "dead" } ], "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 376, "title": "He can wait no longer", "name": "$Swans10", "savesAs": 12, "picture": 100,
+      "pages": [
+        { "id": "goes",
+          "text": "\"The army has left Grodno without me!\" cries Jonas. It is the middle of June, and every traveller says so. He is nearly weeping with rage. Before you can answer he has turned his horse to the west. \"Tell my sisters I will be home when the roses are red!\" he shouts, and gallops off to find the war.",
+          "do": [ { "set": "brother", "to": 1 }, { "journal": "song", "entry": "alone" }, { "leaveParty": true } ], "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 377, "title": "The list of the fallen", "name": "$Swans11", "savesAs": 52, "picture": 92,
+      "pages": [
+        { "id": "list",
+          "text": "The priest unrolls a list as long as he is tall. He marched with the army, and wrote down every name that anybody could tell him. \"Jonas?\" he groans. \"I have sixty men named Jonas! They were baptized by the crowd, and each crowd was given one name.\" He leads you to a chest full of rings, crosses and belts.",
+          "do": [ { "hours": 1 }, { "set": "listed", "to": true } ], "next": "have" },
+        { "id": "have", "if": { "has": "swans:half-sash", "who": "anyone" }, "next": "match", "otherwise": "nothing" },
+        { "id": "match",
+          "text": "At the very bottom lies half of a red and white sash. You lay yours beside it. The threads meet! The priest turns over his list. \"A boy, at the edge of a wood,\" he reads. \"A bolt through the side. We gave him a grave under an ash tree, and all the prayers.\" He presses the sash into your hands. \"Take it home.\"",
+          "do": [ { "takeItem": "swans:half-sash", "from": "anyone" }, { "giveItem": "swans:sash" }, { "set": "brother", "to": 5 }, { "journal": "song", "entry": "dead" } ], "next": "previous" },
+        { "id": "nothing",
+          "text": "You turn over the things in the chest, but you no longer have the half sash to lay beside them, and one scrap of red cloth is much like another. \"I am sorry,\" says the priest. \"I will say a Mass for all sixty. One of them must be yours.\"",
+          "next": "previous" }
+      ]
+    },
+
+    // the half sash was lost, so the priest's list told nothing
+    {
+      "number": 378, "title": "No news", "name": "$Swans12", "savesAs": 133, "picture": 100,
+      "pages": [
+        { "id": "none",
+          "text": "The sisters are waiting by the hedge of ash trees. You must tell them that there were sixty men named Jonas on the list, that you no longer have the sash, and that nobody can say where he lies. Egle puts her hands over her ears. Ona thanks you, as one thanks a stranger, and leads her sister indoors.",
+          "do": { "endQuest": "song", "outcome": "failed", "entry": "unknown" }, "next": 133 }
+      ]
+    },
+
+    {
+      "number": 379, "title": "Who will now help us to mourn?", "name": "$Swans13", "savesAs": 133, "picture": 100,
+      "pages": [
+        { "id": "come",
+          "text": "The two sisters are standing by the hedge of ash trees. They see you, and they see that he is not riding with you. Egle runs a few steps, and stops. You take off your hats. In the garden behind them the rose bush is bare.",
+          "next": "start" },
+        { "id": "start", "if": "state.body", "next": "cart", "otherwise": "sash" },
+        { "id": "cart",
+          "text": "Then they see the long bundle in its cloth. Ona lays her hand on it, quite gently, as one does to a sleeping child. \"You brought him,\" she says. \"So many will never come home.\"",
+          "next": "how" },
+        { "id": "sash", "if": { "has": "swans:sash", "who": "anyone" }, "next": "threads", "otherwise": "bare" },
+        { "id": "threads",
+          "text": "You hold out the sash, both halves of it. Ona takes them and lays the edges together, and tries to smooth the cut away with her thumb. She tries for a long time.",
+          "do": { "takeItem": "swans:sash", "from": "anyone" }, "next": "how" },
+        { "id": "bare",
+          "text": "You have to tell them that you found the sash, and that you have lost it again. Ona looks at your empty hands. \"Then we have only your word,\" she says. But she can see that it is true.",
+          "next": "how" },
+        { "id": "how", "if": "state.ours", "next": "ours", "otherwise": "asks" },
+        { "id": "ours",
+          "text": "\"Was it a great battle?\" asks Egle. You must confess that he never came so far. He fell on the road at your side, in your fight, not his own. Ona is silent for a while. \"We gave him to you because you were soldiers,\" she says at last. You will hear those words again, at night.",
+          "do": [ { "addSkill": "Virtue", "by": 1, "to": "party" }, { "reputation": [-5, -15] } ], "next": "mourn" },
+        { "id": "asks",
+          "text": "\"Tell us how he died,\" says Egle. It was a bolt through the side, and it was not quick, and he was alone. She is looking straight at you. You...",
+          "options": [
+            { "text": "...tell them the truth, all of it.", "do": { "addSkill": "Virtue", "by": 1, "to": "party" }, "next": "truth" },
+            { "text": "...tell them that he fell in the charge, and felt nothing.", "do": [ { "addSkill": "Virtue", "by": -1, "to": "party" }, { "later": "witness", "in": { "days": 45 } } ], "next": "lie" }
+          ] },
+        { "id": "truth",
+          "text": "You tell them everything. Ona listens to the end, and then she kisses you on the forehead, one after another. But Egle has turned away. She does not look at you, and she does not speak to you, neither that day nor ever again.",
+          "do": { "reputation": [5, 15] }, "next": "thanks" },
+        { "id": "lie",
+          "text": "You give them a fine death, with banners and trumpets. Egle's eyes begin to shine. \"At the front!\" she says. \"I knew it!\" Ona looks at you gravely over her sister's head, and does not ask anything more. You hope that nobody from the second rank ever comes this way.",
+          "do": { "reputation": [10, 20] }, "next": "thanks" },
+        { "id": "thanks",
+          "text": "They have no money to give you. But in every house beside the Nemunas people will hear who brought Jonas home.",
+          "do": [ { "fame": 2 }, { "addSkill": "Virtue", "by": 1, "to": "party" } ], "next": "mourn" },
+        { "id": "mourn",
+          "text": "Toward evening the sisters go up the hill. \"Oh God, oh God, thou God of light!\" they cry. \"Who will now help us to mourn and to weep?\" The sun is setting, huge and red. And the old people of the village answer for her, in one voice: \"Lo, I will help you to mourn your brother.\" You...",
+          "options": [
+            { "text": "...stay, and mourn with them for nine days.", "do": { "days": 9 }, "next": "nine" },
+            { "text": "...bow your heads, and leave them in peace.", "next": "leave" }
+          ] },
+        { "id": "nine",
+          "text": "Nine days are shrouded in cloudy darkness. Nobody lights a lamp in Nemunaitis, and nobody asks why. You carry water, mend the roof, and dig the garden that Jonas would have dug. On the tenth morning you wake with light in your eyes. The sunbeams have scattered the clouds, and on the river there is a single swan.",
+          "do": [ { "addAttribute": "DivineFavor", "by": 10, "to": "party" }, { "reputation": [15, 30] }, { "heal": "party", "attribute": "Endurance", "percent": 100 }, { "heal": "party", "attribute": "Strength", "percent": 50 }, { "endQuest": "song", "outcome": "done", "entry": "mourned" } ], "next": 133 },
+        { "id": "leave",
+          "text": "Behind you the singing goes on until it is dark, and then for some time longer. For nine days there is not a gleam of sun on the whole length of the road.",
+          "do": { "endQuest": "song", "outcome": "done", "entry": "mourned" }, "next": 12 }
+      ]
+    },
+
+    {
+      "number": 380, "title": "A man from the second rank", "name": "$Swans14", "savesAs": 12, "picture": 107,
+      "pages": [
+        { "id": "man",
+          "text": "A man with one arm stops you in the street in $PlaceName. \"You are the ones who knew Jonas of Nemunaitis!\" he says. \"I lay beside him. All that night he called for his sisters, and in the morning he was still.\" He shakes his head. \"I passed through their village. They told me a strange tale, about banners and trumpets.\"",
+          "next": "said" },
+        { "id": "said",
+          "text": "\"What did you say to them?\" you ask, and your mouth is dry. \"The younger one was so proud,\" he replies. \"I told her that the trumpets were very loud.\" He spits, wishes you a good day, and goes on down the street.",
+          "do": { "addAttribute": "DivineFavor", "by": -3, "to": "party" }, "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 381, "title": "A stranger's blood", "name": "$Swans15", "savesAs": 133, "picture": 27,
+      "pages": [
+        { "id": "horse",
+          "text": "Jonas is standing in the road, holding a horse. It is his own, the one that went to the war without him. \"The gilded stirrups hung loose and chattered,\" sings a child, until somebody hushes it. There is blood all over the saddle. \"Whose is it?\" Jonas asks you. \"I do not even know his name!\"",
+          "next": "ask" },
+        { "id": "ask",
+          "text": "His sisters watch from the yard. They have their brother, and he has not smiled since June. In the village they call him the man who stayed at home. You...",
+          "options": [
+            { "text": "...help him to find the rider's family.", "do": { "days": 2 }, "test": { "skill": "Streetwise", "who": "best", "chance": "skill(chosen, Streetwise) + 30" }, "next": "widow", "otherwise": "nobody" },
+            { "text": "...admit that you hid his horse in the reeds.", "if": "state.hid", "do": { "addSkill": "Virtue", "by": 1, "to": "party" }, "next": "admit" },
+            { "text": "...tell him to thank God, and plough his fields.", "next": "plough" }
+          ] },
+        { "id": "widow",
+          "text": "$ChosenOneName asks in one village after another for a big fair man with a scar. On the second day a woman opens a door and sees the horse, and you need not say anything. She has three small children. Jonas gives her the bridle. Then he takes the axe from her wall, and begins to chop her wood.",
+          "do": [ { "fame": 2 }, { "addSkill": "Virtue", "by": 1, "to": "party" }, { "reputation": [10, 20] }, { "endQuest": "song", "outcome": "done", "entry": "stranger" } ], "next": 12 },
+        { "id": "nobody",
+          "text": "For two days you ride from village to village. Everywhere somebody is missing, and nobody has lost this man. In the end Jonas washes the saddle in the Nemunas. He says a prayer for the stranger, as well as he can without a name.",
+          "do": [ { "addAttribute": "DivineFavor", "by": 5, "to": "party" }, { "endQuest": "song", "outcome": "done", "entry": "stranger" } ], "next": 12 },
+        { "id": "admit",
+          "text": "Jonas goes as white as chalk. For a moment you believe that he will strike you. \"Then he died instead of me,\" he whispers, \"and I had no say in it.\" He mounts the bloody saddle and rides off to look for the dead man's people. Ona calls after him. He does not turn round.",
+          "do": [ { "reputation": [-5, -15] }, { "endQuest": "song", "outcome": "done", "entry": "stranger" } ], "next": 133 },
+        { "id": "plough",
+          "text": "\"Yes,\" says Jonas. He leads the horse to the field and harnesses it to the plough. It shies at the furrow, for it is a warhorse now. But he speaks to it quietly, and in the end they both begin to walk.",
+          "do": { "endQuest": "song", "outcome": "done", "entry": "stranger" }, "next": 133 }
+      ]
+    },
+
+    {
+      "number": 382, "title": "Jonas goes his own way", "name": "$Swans16", "savesAs": 12, "picture": 107,
+      "pages": [
+        { "id": "sent",
+          "text": "Jonas is not with you any longer, and his horse has gone from the stable. The ostler points to the west. \"That one? He is looking for the war,\" he says. \"God help him, he may find it!\" You still have half of the sash.",
+          "do": [ { "set": "brother", "to": 1 }, { "journal": "song", "entry": "alone" } ], "next": "previous" }
+      ]
+    }
+  ]
+}

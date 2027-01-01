@@ -52,8 +52,13 @@ own come with the stories (below).
 ## Stories
 
 A story is what there is to do on a map of ours. It is an ordinary mod ([MODS.md](MODS.md)) in the folder `stories/`, beside `worlds/`, and
-it is played without being switched on. There are seven: `old-faith`, `amber-road`, `samogitia`, `grunwald`,
+it is played without being switched on. There are eight: `old-faith`, `amber-road`, `samogitia`, `swans`, `grunwald`,
 `eastern-arms`, `welded-blade` and `seventh-spear`.
+
+**How a scene is written.** New scenes keep to the manner of the 1992 texts: "you" and the present tense; short sentences (about eleven words) and some 250 to 350 letters a
+page; something seen, heard or smelled first, then what people do; people who shout, growl, whisper and weep, and a party that feels something too; names of members
+where one of them acts; options that say plainly what is done and with which skill, after a sentence that ends in "You...". No wise closing line. Where an old source has words
+for it, a person in the scene says them, and the story's first comment names the source. What we translate from a chronicle is our own translation.
 
 **The Old Faith**, first part: the oak wood at Kernave has a keeper. Go in unarmed, work for the keeper, look for poachers' snares, and in
 time a leader who knows the woods can learn the **Rite of Medeina**, the goddess of the forest. It stands with the saints on the character
@@ -172,6 +177,27 @@ death, the killing at the wagons, the three days and the white cloth are in the 
 (pp. 315 to 317). That the men of Smolensk stood in three bodies, of which one was destroyed, is Dlugosz's account, taken here from modern summaries. Sources and historians disagree whether the
 retreat was flight or a trick, and whether the swords were an insult; the story lets people in it disagree and settles neither. Invented: the cellar, the baker's orders for bread, the carter,
 the fire for the Samogitian dead, the shepherd, and every conversation.
+
+**The Song of the Swans** follows an old Lithuanian song through the war, from May 1409 to the autumn of 1410. Wild swans fly over the road; whoever asks learns of Nemunaitis, a
+village just south of Alytus. What the party finds there depends on the day:
+
+| Arrival at Nemunaitis, by day | What the party finds |
+|---|---|
+| from 1 May 1409 | the swans on the river, and a boy of fifteen who wants to go to war |
+| 1 April to 2 June 1410 | two sisters arming their brother Jonas |
+| 3 June to 8 August 1410 | the sisters waiting by the hedge of ash trees |
+| from 9 August 1410 | the horse, which has come home alone |
+
+*Before the war* the party may let him ride, take him to Grodno (as a fifth member, if there is room), talk him out of it, hide his horse, or give him better arms. The sisters cut a
+sash in two and give the party one half. *On the field of Grünwald* the half sash opens one more errand (card 373 of `grunwald` leads to card 371 here): he is found alive if he was brought to
+Grodno, one time in two if he was armed and rode alone, and otherwise dead. A wounded man needs a healer on the way home. *Afterwards* the horse comes home; the priests of Grodno keep a list of the
+fallen, and the sash finds him on it. *At home* he is alive when the roses are red, or his sisters ask how he died, and the party may stay for the nine dark days. A brother who was held back
+gets his horse again with a stranger's blood on the saddle. State: `brother` says where he is (0 to 6, in the file). If the half sash is lost, nobody can say where he lies, and the quest ends
+with the horse.
+
+The song is in A. M. Benedictsen, *Lithuania: The Awakening of a Nation* (Copenhagen, 1924); people in the scenes say its lines. It was heard in the 1890s, and names no battle. That Vytautas left Vilnius on 3 June
+1410 and met others at Grodno is history; that crowds were baptized together with one name each is told of the baptism of 1387. Invented: Nemunaitis's part, Jonas and his sisters, the sash, the priest's list
+and every conversation.
 
 **Weapons of the East** has no quest. In the streets of the arms makers, by day, sellers have the weapons of the country:
 
