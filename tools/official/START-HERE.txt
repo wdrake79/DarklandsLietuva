@@ -1,0 +1,62 @@
+DARKLANDS LIETUVA, beta 2, for testers: the eastern map and its stories as mods
+
+Since beta 2, Darklands Lietuva is no longer a program of its own. It is eleven
+mods for the official Walpurgis, the native engine for Darklands by Arkana
+Mechanika Labs: the map (lithuania) and ten stories. It is unofficial, and not
+made or endorsed by them or by the owners of Darklands. Please report problems
+with the map and the stories to us, not to Walpurgis.
+
+You need your own copy of Darklands (English version 483.07, for example from GOG
+or Steam). Nothing of the game is included here.
+
+
+HOW TO START
+
+1. Get Walpurgis 1.3.0-rc3 or later:
+   https://github.com/Arkana-Mechanika-Studios/walpurgis/releases
+   Under "Assets", take the file whose name begins with Walpurgis-1.3.0 (not
+   WalpurgisWorkshop): win-x64.zip for Windows, linux-x64.tar.gz for Linux.
+   Unpack it into a new folder of its own, not over beta 1.
+2. Unpack this ZIP file too. In the folder "mods" are eleven more ZIP files.
+   Leave those as they are.
+3. Start Walpurgis with the Shift key held down, so that the settings screen
+   opens. If it does not find your Darklands, choose the folder with
+   DARKLAND.EXE there.
+4. Open the tab "Mods". Drag the eleven ZIP files onto the window, one after the
+   other. Each gets a tick. All eleven have to be ticked. If one shows red words,
+   they say why.
+5. Leave the rules on "Fixed": with the "Original" rules no ship sails east.
+   Press Play.
+
+Begin a NEW game and travel to Danzig. The Amber Road begins in the church there,
+by day, with the line about St. Adalbert's curtained shrine. It opens the boat to
+Königsberg.
+
+
+SAVED GAMES OF BETA 1
+
+Do not play on from a game that beta 1 saved in the east. It opens without a
+warning, but the party is on the German map and the places are mixed up. Beta 1
+keeps its games in its own folder, so they do not show up here unless you
+copy them. The saved games of Walpurgis are in the SAVES folder of your Darklands,
+together with your other ones.
+
+There is no Make-test-saves for beta 2 yet.
+
+
+REPORTING A PROBLEM
+
+Press Ctrl-F12 in the game when something is wrong. It makes a ZIP file, and then
+opens the report form of Walpurgis in your browser. Close that page if the problem
+is in the east or in one of our stories, and use our form:
+
+   https://github.com/wdrake79/DarklandsLietuva/issues/new/choose
+
+You need a free GitHub account, and you can attach the ZIP file there. It holds
+logs, your settings, a screenshot, a recording of your keys and clicks and your
+saved games. The form is public. Nothing is sent by itself.
+
+Most useful: which quest, which town, what you had just chosen, and also what was
+unclear or dull.
+
+Licence: GPL-3.0-or-later (LICENSE). Source: https://github.com/wdrake79/DarklandsLietuva

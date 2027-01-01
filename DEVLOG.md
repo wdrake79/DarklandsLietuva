@@ -35,6 +35,20 @@ The short version, as of 29 December 2026. Details are in the entries below.
 7. **64 state values per mod** is tight for a mod with many quests. `old-faith` uses about 62 with its sixth quest (PR 11).
 8. **GitHub's checks cannot see most of our mistakes.** Without the original's files, tests that need them pass without checking anything.
 
+## 1 January 2027, night: the move is decided, and beta 2 is packed
+
+The project's owner agreed with the author of Walpurgis that Lietuva becomes a set of mods for the official program and is no longer a fork. **Nothing changed under `src/`, `stories/` or `worlds/`.**
+
+* New: `tools/official/pack.sh` and `START-HERE.txt`, which make the testers' download for beta 2, and its release notes. It is not published: the owner plays it by hand first.
+* What a mod can't do yet becomes a wish to the author of Walpurgis, not a change to our copy of the engine. The first one is a text of the game changed for one map only.
+
+**What got in the way**
+
+* **Ctrl-F12 now opens the report form of Walpurgis**, where reports about our stories don't belong. Testers are told to close it and use our form.
+* `Make-test-saves` is written against our own engine and is not in beta 2.
+
+**Not tested:** nothing was played by hand, on Windows, or with sound.
+
 ## 1 January 2027, evening: a trial as ordinary mods of the official 1.3.0-rc3
 
 The author of Walpurgis wrote that 1.3.0-rc3 takes maps from mods, and had run our map and the ten stories in it. The project's owner asked what to do next, so we tried the move.

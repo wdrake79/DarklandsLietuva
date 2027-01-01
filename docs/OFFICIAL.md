@@ -1,7 +1,8 @@
 # Lietuva as ordinary mods for the official Walpurgis
 
-**A trial, 1 January 2027.** Since 1.3.0-rc3 the official [Walpurgis](https://github.com/Arkana-Mechanika-Studios/walpurgis) lets a mod bring a map of its own. This page says
-what it takes to play Darklands Lietuva there, without our own copy of the program. Nothing in `src/`, `worlds/` or `stories/` is changed by it, and whether we move is not decided.
+**Tried on 1 January 2027.** Since 1.3.0-rc3 the official [Walpurgis](https://github.com/Arkana-Mechanika-Studios/walpurgis) lets a mod bring a map of its own. This page says
+what it takes to play Darklands Lietuva there, without our own copy of the program. Nothing in `src/`, `worlds/` or `stories/` is changed by it.
+**Decided the same evening:** we move. From beta 2 on, Lietuva is a set of mods; `tools/official/pack.sh` packs the testers' download.
 
 ```
 python3 tools/official/convert.py <new folder>
