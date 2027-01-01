@@ -28,5 +28,6 @@
 * [Quests](Quests) *(spoilers folded)*
 
 **Behind the map**
+* [The box and the printed map](The-box-and-the-printed-map)
 * [True and invented](True-and-invented)
 * [Sources](Sources)
