@@ -1,4 +1,4 @@
-DARKLANDS LIETUVA, beta 1, for testers
+DARKLANDS LIETUVA, beta 1, the first public version, for testers
 
 An unofficial, modified version of Walpurgis, the native engine for Darklands by
 Arkana Mechanika Labs. It is not made or endorsed by them or by the owners of
@@ -26,7 +26,7 @@ A. From the beginning. Choose Quickstart or Create a New World and travel to
    St. Adalbert's curtained shrine. It opens the boat to Königsberg.
 
 B. Straight to a quest. Close the game and double-click Make-test-saves. It makes
-   21 saved games from your own copy of Darklands, in a few seconds. Then start
+   25 saved games from your own copy of Darklands, in a few seconds. Then start
    Walpurgis again and choose "The Story Continues".
 
 Leave the rules on "Fixed": with the "Original" rules there is no eastern map.
@@ -45,6 +45,10 @@ They let you see the quests; they do not show how hard a quest is.
 
    Amber Road
       Danzig, in the church. Choose the line about the curtained shrine by day.
+   Bone Comes Home
+      Königsberg, in the main street. Go to the docks and listen to the fish seller
+      with the crowd round her. This goes on from the end of The Amber Road; here
+      it begins as if the bone had stayed in Danzig.
    Vilnius: 3 quests
       In the main street. In the central market: The Women of the Grove (the
       women by the well) and The Ashes of Algirdas (the blackened sword). In the
@@ -64,9 +68,17 @@ They let you see the quests; they do not show how hard a quest is.
       street and go to the elders.
    Last Fire 1
       20 March 1401. The hill of Satrija is just north of you.
+   Mercurius
+      Smolensk, 2 September 1401, while the city stands against Vytautas. Go to
+      the tomb of St. Mercurius in the church district, by day.
    Fire at Memel
       Memel, 13 May 1402. Sleep at the inn until the night of the fire, the one
       before 25 May. In the fortress, the commander has a letter for Livonia.
+   Lot of Captive
+      Varniai, 1 June 1402. Go to the inn and ask why the benches are empty.
+   Song of Swans
+      10 May 1409. Nemunaitis, a small village by the river Nemunas, is straight
+      north of you. Walk there by day, with the pointer right above the party.
    Rising of 1409
       Raseiniai, 25 May 1409. Sleep two or three times at the inn. The second part
       of The Last Fire of Samogitia belongs to this year.
@@ -111,6 +123,8 @@ GOOD TO KNOW
 - Your saved games are in the folder SAVES in here. The ones of your own Darklands
   are not touched. Keep all files of one number together (DKSAVE4 with every
   ending).
+- A village opens only when you step right onto it. If you walk past one, try
+  again from straight below it.
 - Saved games may not work in later versions.
 - To remove everything, delete this folder.
 

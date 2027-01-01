@@ -9,7 +9,7 @@ with this version here, not to Walpurgis. Licence: GPL-3.0-or-later, as Walpurgi
 
 What is new so far: the game can hold more than one map, and a party can sail between them. From Danzig a boat goes to Königsberg,
 on a map of Prussia, Livonia, the Grand Duchy of Lithuania and southern Poland, as far as Smolensk, Krakow and Kiev, and back ([docs/WORLDS.md](docs/WORLDS.md)).
-Three stories go with it: **The Amber Road**, which begins at the church in Danzig and leads to that boat, **The Old Faith**, and **The
+The stories run to the battle of Grünwald in 1410 and a little beyond. Among them are **The Amber Road**, which begins at the church in Danzig and leads to that boat, **The Old Faith**, and **The
 Samogitian Uprisings** of 1401 to 1404 and 1409, which happen by the calendar whether the party takes a side or not.
 
 To try it without building it, see the [releases](https://github.com/wdrake79/DarklandsLietuva/releases); `tools/testers/pack.sh` packs one.

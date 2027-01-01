@@ -69,6 +69,7 @@ int Run()
     (int Number, string Name, string? Town, int X, int Y, int Day, int Month, int Year, int Hour)[] saves =
     [
         (60, "Amber Road", "", 0, 0, 1, 6, 1400, 9),
+        (81, "Bone Comes Home", "koenigsberg", 0, 0, 1, 6, 1400, 9),
         (61, "Vilnius: 3 quests", "vilnius", 0, 0, 1, 6, 1400, 9),
         (62, "Seventh Spear", null, 20, 299, 1, 6, 1400, 9),
         (63, "Medeina's Grove", null, 132, 281, 1, 6, 1400, 9),
@@ -76,7 +77,10 @@ int Run()
         (65, "Stolen Sun", "kaunas", 0, 0, 5, 12, 1400, 9),
         (66, "Rising of 1401", "raseiniai", 0, 0, 12, 3, 1401, 9),
         (67, "Last Fire 1", null, 80, 177, 20, 3, 1401, 9),
+        (83, "Mercurius", "smolensk", 0, 0, 2, 9, 1401, 9),
         (68, "Fire at Memel", "memel", 0, 0, 13, 5, 1402, 9),
+        (82, "Lot of Captive", "varniai", 0, 0, 1, 6, 1402, 9),
+        (84, "Song of Swans", null, 112, 368, 10, 5, 1409, 9),
         (69, "Rising of 1409", "raseiniai", 0, 0, 25, 5, 1409, 9),
         (80, "Battle of 1410", null, 19, 478, 12, 7, 1410, 9),
         (70, "Last Fire 3", null, 99, 236, 2, 11, 1413, 9),

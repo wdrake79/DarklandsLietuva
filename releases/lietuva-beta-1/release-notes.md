@@ -1,5 +1,5 @@
 **Darklands Lietuva** takes *Darklands* (MicroProse, 1992) east, to Prussia, Livonia and the Grand Duchy of Lithuania in the years after 1400.
-This is the first download for testers. The quests are finished enough to play, and most have never been played by hand. Please tell us what breaks,
+This is the first public version, a beta for testers. The quests are finished enough to play, and most have never been played by hand. Please tell us what breaks,
 what is unclear and what is dull.
 
 **You need your own copy of Darklands** (the English version 483.07, for example from GOG or Steam). Nothing of the game is included.
@@ -14,7 +14,7 @@ Mechanika Labs. It is not made or endorsed by them or by the owners of Darklands
 3. Open the new folder and double-click **Walpurgis**. Windows may say "Windows protected your PC", because the program is not signed: click **More info**, then **Run anyway**.
 4. A settings screen finds your Darklands by itself, or lets you name its folder. Press **Play**.
 
-To go straight to a quest, double-click **Make-test-saves** first. It makes 21 saved games from your own copy of Darklands, with a strong
+To go straight to a quest, double-click **Make-test-saves** first. It makes 25 saved games from your own copy of Darklands, with a strong
 party, at the start of the quests and in six towns. `START-HERE.txt` in the ZIP file lists them.
 
 Your own saved games are not touched: this version keeps its saves in its own folder.
@@ -22,9 +22,10 @@ Your own saved games are not touched: this version keeps its saves in its own fo
 ## What there is to test
 
 - **The eastern map:** 92 towns and 322 other places, from Königsberg and Riga to Smolensk, Krakow and Kiev, reached by boat from Danzig.
-- **The Amber Road:** begins at the church in Danzig and opens the boat to Königsberg.
+- **The Amber Road:** begins at the church in Danzig and opens the boat to Königsberg. **The Bone Comes Home** shows what became of its end.
 - **The Old Faith:** the grove at Kernave and its rite, The Women of the Grove, The Smith and the Stolen Sun, The Stone at Rambynas, The Ashes of Algirdas, The Last Fire of Samogitia.
 - **The Samogitian Uprisings** of 1401 to 1404 and 1409, which happen by the calendar, and **Sixty Names**, the revolt of 1418.
+- **The Armour of Mercurius**, in Smolensk from 1401 to 1404, **The Lot of the Captive**, near Varniai from 1402, and **The Song of the Swans**, at Nemunaitis from May 1409.
 - **Grünwald:** the battle of 15 July 1410. Be at Gilgenburg in time to stand in it, or come late and find the field.
 - **The Welded Blade** and **The Spear of St. Adalbert**, each with a weapon of its own, and seven everyday eastern weapons in the shops.
 
@@ -32,15 +33,16 @@ There are no quest markers on the map. The people tell you the way.
 
 ## What we know already
 
-- Most quests have been tried by our tests and looked at, but **not played to their end by a person**. The Amber Road and The Welded Blade have been.
+- Most quests have been gone through by our automatic tests and looked at in part, but **not played to their end by a person**. The Amber Road and The Welded Blade have been, before their texts were revised.
 - The new texts are in English only.
 - Some lines of the original game still speak of Germany on the eastern map.
 - Until the first of the next month, a talking rabbit in the east may name "January 0" as the date of the witches' sabbat.
+- A village opens only when the party steps right onto it. Nemunaitis, squeezed in beside the river, is easy to walk past: come from straight below.
 - The road by the sea north of Riga has too many bridges.
 - The dream of the main story can come in the east, though its places are in Germany.
 - With the **Original** rules there is no eastern map. Leave the rules on **Fixed**.
 - **Saved games may not work in later versions.** A game already in the east keeps the map it began with.
-- Tried under Windows emulation only for this download; sound was not tried.
+- **This download was tried under Windows emulation only**, not yet on a real Windows PC, with sound, or with a GOG or Steam copy. If it does not start for you, please tell us.
 
 ## How to report
 
