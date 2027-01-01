@@ -55,10 +55,8 @@ A story is what there is to do on a map of ours. It is an ordinary mod ([MODS.md
 it is played without being switched on. There are ten: `old-faith`, `amber-road`, `captive`, `mercurius`, `samogitia`, `swans`, `grunwald`,
 `eastern-arms`, `welded-blade` and `seventh-spear`.
 
-**How a scene is written.** New scenes keep to the manner of the 1992 texts: "you" and the present tense; short sentences (about eleven words) and some 250 to 350 letters a
-page; something seen, heard or smelled first, then what people do; people who shout, growl, whisper and weep, and a party that feels something too; names of members
-where one of them acts; options that say plainly what is done and with which skill, after a sentence that ends in "You...". No wise closing line. Where an old source has words
-for it, a person in the scene says them, and the story's first comment names the source. What we translate from a chronicle is our own translation.
+**How a scene is written.** In the direct, sensory manner of the 1992 texts: "you" and the present tense, something seen, heard or smelled first, people who act and speak, and no clever last line.
+The rules, the measures and examples are in [WRITING.md](WRITING.md). Read it before you write or change a card.
 
 **The Old Faith**, first part: the oak wood at Kernave has a keeper. Go in unarmed, work for the keeper, look for poachers' snares, and in
 time a leader who knows the woods can learn the **Rite of Medeina**, the goddess of the forest. It stands with the saints on the character

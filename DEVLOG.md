@@ -35,6 +35,22 @@ The short version, as of 29 December 2026. Details are in the entries below.
 7. **64 state values per mod** is tight for a mod with many quests. `old-faith` uses about 62 with its sixth quest (PR 11).
 8. **GitHub's checks cannot see most of our mistakes.** Without the original's files, tests that need them pass without checking anything.
 
+## 1 January 2027: one way of writing for all stories
+
+The project's owner found some of our scenes too generic beside the original's, and asked for a guide and for every older story to be brought into line. **Words only: nothing changed under `src/`,** and no outcome, sum, date or
+condition of a story.
+
+* New: [docs/WRITING.md](docs/WRITING.md), with the original's measures (letters a page, words a sentence, how often somebody shouts) and examples from our own cards, before and after.
+* Revised: nearly every page of `samogitia`, `old-faith`, `grunwald`, `seventh-spear`, `welded-blade`, `eastern-arms` and the first half of `amber-road`; wry endings trimmed in the four newest quests. Options mostly stay as they were.
+* `StoryTests.Writing.cs` counts what can be counted. It needs no game files, so GitHub's checks run it for real.
+
+**What went wrong on the way**
+
+* **The first drafts shouted.** About three pages in four had an exclamation mark, against 28 in 100 in the original. A script took most of them out again, and we corrected by hand where it had silenced somebody who shouts.
+* **One revision gave a riddle away.** The smith of The Welded Blade left the track of a hoof for an hour, until we read the story's own rule again: nobody says who he is.
+
+**Not tested by hand:** how the new words read over a whole game. They were read through in the files, and a sample was looked at on the screen.
+
 ## 31 December 2026, last hour: The Armour of Mercurius
 
 A new story, `stories/mercurius`: 13 cards, one new item (21 of the 55 are used now), one new saint and three city states. **Nothing changed under `src/`.**

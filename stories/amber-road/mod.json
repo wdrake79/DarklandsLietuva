@@ -149,13 +149,13 @@
       "pages": [
         { "id": "start", "if": "quest.relic.started", "next": "again", "otherwise": "shrine" },
         { "id": "shrine",
-          "text": "The shrine of St. Adalbert stands behind a curtain, and the curtain is sewn shut. A thin priest catches your leader by the sleeve. \"You have the look of people who find things,\" he whispers. \"Not here. Come behind the altar.\"",
+          "text": "A curtain hides the shrine of St. Adalbert, and somebody has sewn it shut with red thread. A thin priest clutches $LeaderName by the sleeve. His eyes are wild. \"You have the look of people who find things,\" he whispers. \"Not here. Come behind the altar.\" You...",
           "options": [
             { "text": "...go with him.", "next": "tale" },
             { "text": "...free your sleeve and leave.", "next": "previous" }
           ] },
         { "id": "tale",
-          "text": "\"The finger of the holy bishop is gone. Three nights ago. The same night they found Hannes the amber carver dead beside his bench. If the bishop hears of it I am finished, and on the saint's feast, the twenty-third of April, I must carry the bone through the streets. Bring it back. Quietly. I can pay eight florins.\"",
+          "text": "\"The finger of the holy bishop is gone. Three nights ago.\" He wrings his hands. \"And on that night they found Hannes the amber carver dead beside his bench. On the saint's feast, the twenty-third of April, I must carry the bone through the streets. If the bishop hears of it I am lost. Bring it back, quietly. I can pay eight florins.\" You...",
           "options": [
             { "text": "...give him your word.", "do": { "startQuest": "relic", "entry": "asked" }, "next": "thanks" },
             { "text": "...say that silence costs more than that.", "do": { "startQuest": "relic", "entry": "asked" },
@@ -163,13 +163,13 @@
             { "text": "...tell him to pray harder, and go.", "next": "previous" }
           ] },
         { "id": "thanks",
-          "text": "He closes his eyes for a moment. \"God reward you. Hannes sold more amber than the Order ever gave him. He had friends at the docks. His workshop is in the crafts' quarter. Nobody has dared to go in.\"",
+          "text": "He shuts his eyes, and his lips move. \"God reward you,\" he breathes. \"Hannes sold more amber than the Order ever gave him, and he had friends at the docks. His workshop is in the crafts' quarter. Nobody has dared to go in.\"",
           "next": "previous" },
         { "id": "more",
-          "text": "He counts something on his fingers, twice. \"Twelve, then. I shall have to sell my own books.\" Then he tells you what he knows. Hannes had more amber than the Order ever gave him, and friends at the docks. His workshop is in the crafts' quarter.",
+          "text": "He counts on his fingers, and turns pale, and counts again. \"Twelve, then. I shall have to sell my books.\" He looks round, and whispers in your ear. Hannes had more amber than the Order ever gave him, and friends at the docks. His workshop is in the crafts' quarter.",
           "do": { "set": "bargained", "to": true }, "next": "previous" },
         { "id": "nomore",
-          "text": "\"Eight,\" says the priest, \"because there are eight in the poor box.\" He is ashamed, and so are you, a little. Hannes had friends at the docks, he tells you, and his workshop in the crafts' quarter is still as it was left.",
+          "text": "\"Eight!\" says the priest, and holds the poor box upside down to show you. \"There is no more.\" The blood rises into your faces. Hannes had friends at the docks, he tells you, and his workshop in the crafts' quarter is still as it was left.",
           "next": "previous" },
 
         { "id": "again", "if": "quest.relic.active", "next": "waiting", "otherwise": "over" },
@@ -177,37 +177,37 @@
         // the bone was in the party's hands and is lost (robbed, or thrown away): it finds its own way
         { "id": "lost", "if": "state.grove > 0", "next": "found", "otherwise": "nothing" },
         { "id": "found",
-          "text": "\"You have lost it,\" says the priest, \"I can see that. But look.\" He opens his hand. \"It lay on the altar step this morning, wrapped in an oak leaf. The door was barred all night.\" He does not ask you anything. You see that he would rather not know.",
+          "text": "\"You have lost it,\" says the priest. \"I can see it in your faces. But look!\" He opens his trembling hand, and on it lies the bone. \"It was on the altar step this morning, wrapped in an oak leaf. And the door was barred all night.\" He stares at you, and crosses himself.",
           "do": [ { "endQuest": "relic", "outcome": "done", "entry": "priest" }, { "fame": 1 } ], "next": "previous" },
         { "id": "nothing",
-          "text": "The priest looks at your hands, sees that they are empty, and goes on trimming a candle that needs no trimming. \"He had friends at the docks,\" he says again. \"And his workshop. Please.\"",
+          "text": "The priest looks at your empty hands, and his shoulders sink. He goes on trimming a candle that is already as short as a thumb. \"He had friends at the docks,\" he says again. \"And there is his workshop. Please! The feast will not wait.\"",
           "next": "previous" },
         { "id": "bone",
-          "text": "The priest sees it in your face before you say a word. He draws you behind the altar, and his hands are shaking.",
+          "text": "The priest sees it in your faces before you say a word. He drags you behind the altar, and his hands are shaking so much that the keys jingle. \"You have it,\" he gasps. You...",
           "options": [
             { "text": "...give him the bone.", "do": [ { "takeItem": "amber-road:bone", "from": "anyone" }, { "payReward": "relic" }, { "endQuest": "relic", "outcome": "done", "entry": "priest" }, { "fame": 2 } ], "next": "pay" },
             { "text": "...say nothing of it yet.", "next": "previous" }
           ] },
         { "id": "pay", "if": "state.feastMissed", "next": "late", "otherwise": "intime" },
         { "id": "late",
-          "text": "He kisses the bone and weeps. \"On the feast I carried an empty box,\" he says, \"and the whole street knelt to it.\" There are four florins left for you. The rest went on Masses. But he sits down with your leader and teaches the prayer he should have said that day.",
+          "text": "He kisses the bone, and weeps aloud. \"On the feast I carried an empty box,\" he sobs, \"and the whole street knelt to it.\" Only four florins are left for you, for the rest went on Masses. But he kneels down with $LeaderName, and teaches the prayer that he should have said on that day.",
           "do": [ { "florins": 4 }, { "teachSaint": "amber-road:adalbert", "to": "leader" } ], "next": "broken" },
         { "id": "intime", "if": "state.bargained", "next": "twelve", "otherwise": "eight" },
         { "id": "twelve",
-          "text": "He kisses the bone and weeps. The twelve florins are in small coin, and he has counted them many times. Then, because twelve florins do not seem enough to him now, he sits down with your leader and teaches the prayer to St. Adalbert.",
+          "text": "He kisses the bone, and weeps aloud. Then he pours out twelve florins in small coin, and they roll all over the altar step. \"It is not enough!\" he cries. \"It is not nearly enough!\" He kneels down with $LeaderName, and teaches the prayer to St. Adalbert.",
           "do": [ { "florins": 12 }, { "teachSaint": "amber-road:adalbert", "to": "leader" } ], "next": "broken" },
         { "id": "eight",
-          "text": "He kisses the bone and weeps. The eight florins are in small coin, and he has counted them many times. Then, because eight florins do not seem enough to him now, he sits down with your leader and teaches the prayer to St. Adalbert.",
+          "text": "He kisses the bone, and weeps aloud. Then he pours out eight florins in small coin, and they roll all over the altar step. \"It is not enough!\" he cries. \"It is not nearly enough!\" He kneels down with $LeaderName, and teaches the prayer to St. Adalbert.",
           "do": [ { "florins": 8 }, { "teachSaint": "amber-road:adalbert", "to": "leader" } ], "next": "broken" },
         // the promise to the old man
         { "id": "broken", "if": "state.grove == 1", "next": "oath", "otherwise": "previous" },
         { "id": "oath",
-          "text": "As you leave the church an oak leaf, brown and dry, is lying on the step. There is no oak in this street. The token the old man gave you has split across the middle, and it falls to dust in your fingers.",
+          "text": "As you leave the church your foot crushes something dry. It is an oak leaf, and no oak grows in this street. A cold wind blows through the door. You reach for the token that the old man gave you. It has split across the middle, and it crumbles to dust between your fingers.",
           "do": [ { "takeItem": "amber-road:oak-token", "from": "anyone" }, { "addSkill": "Virtue", "by": -3, "to": "party" } ], "next": "previous" },
 
         { "id": "over", "if": "quest.relic.done", "next": "end", "otherwise": "previous" },
         { "id": "end",
-          "text": "Candles burn before the shrine again. The priest bows to you a little lower than he bows to the councillors, and does not speak of it.",
+          "text": "Candles blaze before the shrine of St. Adalbert, and it smells of incense. The priest sees you over the heads of the people. He bows to you, more deeply than to any councillor, and lays a finger on his lips.",
           "next": "previous" }
       ]
     },
@@ -216,20 +216,20 @@
       "number": 367, "title": "The carver's workshop", "name": "$Amber01", "savesAs": 26, "picture": 34,
       "pages": [
         { "id": "bench",
-          "text": "The door has been put back on one hinge. Shavings and yellow dust lie on the floor, and there is a dark stain by the bench. Saws, drills and a half-finished rosary are where the dead man left them.",
+          "text": "The door hangs on one hinge, and creaks as you push it open. Yellow dust whirls up in the light. Saws, drills and a half-finished rosary lie as the dead man left them, and beside the bench there is a dark stain on the floor. You...",
           "options": [
             { "text": "...search the room.", "do": [ { "hours": 1 }, { "set": "searched", "to": true } ], "test": { "attribute": "Perception", "who": "best", "chance": "attr(chosen, Perception) * 2 + 10" }, "next": "found", "otherwise": "dust" },
             { "text": "...look at what he was making.", "do": [ { "hours": 1 }, { "set": "searched", "to": true } ], "test": { "skill": "Artifice", "who": "best", "chance": "skill(chosen, Artifice) + 25" }, "next": "box", "otherwise": "dust" },
             { "text": "...leave the dead man's house alone.", "next": "previous" }
           ] },
         { "id": "found",
-          "text": "$ChosenOneName finds it under the bench: a cart nail, tarred against sea water, and a tally stick with nine notches and the mark of a wheel. Somebody fetched the amber from here by cart, and paid by the load. That will open a mouth or two at the docks.",
+          "text": "$ChosenOneName gropes under the bench, and pulls out a cart nail that is tarred against sea water. Beside it lies a tally stick with nine notches, and the mark of a wheel. Somebody fetched the amber from here by cart. That will open a mouth or two at the docks.",
           "do": { "set": "clue", "to": true }, "next": "previous" },
         { "id": "box",
-          "text": "$ChosenOneName turns a little box of amber to the light. It is hollow, a finger long, and lined with oak leaves. It was made to carry the bone, and to someone who would not have it lie in gold. On the lid is a carter's wheel. That will open a mouth or two at the docks.",
+          "text": "$ChosenOneName holds a little box of amber up to the light, and it glows like fire. It is hollow, a finger long, and lined with oak leaves. It was made to carry the bone. And on the lid is carved a carter's wheel. That will open a mouth or two at the docks.",
           "do": { "set": "clue", "to": true }, "next": "previous" },
         { "id": "dust",
-          "text": "You find dust, and splinters, and a neighbour's face at the window. When the neighbour begins to call for the watch, you go.",
+          "text": "You find dust, and splinters, and nothing else. Then you look up. A face is pressed against the window. \"Watch!\" screams the neighbour. \"Thieves! Murderers!\" You run.",
           "next": "previous" }
       ]
     },
@@ -238,7 +238,7 @@
       "number": 368, "title": "Yellow gold", "name": "$Amber02", "savesAs": 31, "picture": 68,
       "pages": [
         { "id": "docks",
-          "text": "All amber on this coast belongs to the Teutonic Order. A man who picks up a piece on the beach and keeps it may be hanged from the nearest tree. So nobody at the docks of Danzig has ever heard of amber, and they tell you so before you have asked.",
+          "text": "The docks of Danzig stink of tar and herring. All amber on this coast belongs to the Teutonic Order, and whoever picks up a piece and keeps it may hang from the nearest tree. \"Amber?\" growls a porter, before you have said a word. \"Never heard of it.\" You...",
           "options": [
             { "text": "...pay for ale until someone remembers. (1 florin)", "if": { "florins": 1 }, "do": [ { "florins": -1 }, { "hours": 3 } ], "next": "bought" },
             { "text": "...lay the carter's wheel on the table and wait.", "if": "state.clue", "do": { "hours": 1 }, "next": "wheel" },
@@ -249,23 +249,23 @@
             { "text": "...leave it for now.", "next": "previous" }
           ] },
         { "id": "bought",
-          "text": "By the fourth jug a ropemaker remembers a good deal. The carts go out by the south gate with fish on top. They stop at a fire in the woods, half a day down the Dirschau road, where the trees come close on the west side.",
+          "text": "At the fourth jug the ropemaker's eyes begin to swim, and his tongue loosens. \"By the south gate!\" he hiccups. \"With fish on top! And there is a fire in the woods, half a day down the Dirschau road, where the trees come close on the west side.\" Then his head sinks on to the table.",
           "next": "know" },
         { "id": "wheel",
-          "text": "The talk stops. A carter with a broken nose looks at the wheel, and then at you, and sits down heavily. \"Hannes was my cousin,\" he says. \"We carried the thing. We did not kill him. Ask at the fire. Half a day down the Dirschau road, in the trees on the west side. Tell them Peter sent you.\"",
+          "text": "All talk stops. A carter with a broken nose stares at the wheel, and drops heavily on to the bench. \"Hannes was my cousin,\" he says hoarsely. \"We carried the thing, but we did not kill him. Ask at the fire, half a day down the Dirschau road, in the trees on the west side. Tell them that Peter sent you.\"",
           "do": { "set": "friends", "to": true }, "next": "know" },
         { "id": "charmed",
-          "text": "$ChosenOneName carries barrels for two hours and is told three lies and one true thing. The amber goes out under fish, by the south gate. There is a fire in the woods, half a day down the Dirschau road, where the trees come close on the west side.",
+          "text": "For two hours $ChosenOneName rolls barrels with the porters, until every muscle aches. \"It goes out by the south gate, under the fish,\" one of them mutters at last. \"There is a fire in the woods, half a day down the Dirschau road, where the trees come close on the west side. You did not hear it from me.\"",
           "next": "know" },
         { "id": "followed",
-          "text": "Two carts go by without a light. You follow them out of the south gate, along the river and into the trees on the west side of the Dirschau road. There is a fire there, and a watchman with a dog. You mark the place, and creep back to the city before dawn.",
+          "text": "Wheels rumble in the dark. Two carts roll past without a light. You follow them out of the south gate, along the river, and into the trees on the west side of the Dirschau road. There a fire is burning, and a watchman's dog lifts its head and growls. You mark the place, and creep back to the city before dawn.",
           "next": "know" },
         { "id": "know", "text": "So that is where the yellow gold goes.", "do": [ { "set": "trail", "to": true }, { "journal": "relic", "entry": "trail" } ], "next": "previous" },
         { "id": "silent",
-          "text": "$ChosenOneName buys, jokes and carries, and learns the price of herring. It is said that tomorrow there will be other porters.",
+          "text": "$ChosenOneName jokes, and buys ale, and carries sacks, and learns nothing but the price of herring. The porters wink at one another. Perhaps others will be here tomorrow.",
           "next": "previous" },
         { "id": "seen",
-          "text": "A stone rolls under $ChosenOneName's foot. The carts stop, somebody whistles, and when you come to the corner there are only wet wheel marks on the cobbles, going two ways. They will be careful tonight. Perhaps not tomorrow.",
+          "text": "A stone clatters away from under $ChosenOneName's foot. The carts stop, and somebody whistles. When you reach the corner nothing is left but wet wheel marks on the cobbles, going two ways. Tonight they will be on their guard.",
           "next": "previous" }
       ]
     },
@@ -274,7 +274,7 @@
       "number": 369, "title": "The smugglers' fire", "name": "$Amber03", "savesAs": 12, "picture": 144,
       "pages": [
         { "id": "fire",
-          "text": "There is the fire, a little way in among the trees. Carts stand around it, stinking of fish. Half a dozen men are eating, and one of them is weighing something yellow in his hand.",
+          "text": "Flames flicker between the trees. Carts stand round the fire, and they reek of fish. Half a dozen rough fellows are tearing at their bread, and one of them weighs something yellow in his hand. It is amber! You...",
           "options": [
             { "text": "...draw your weapons and rush them.", "next": "fight" },
             { "text": "...say that Peter sent you.", "if": "state.friends", "next": "talked" },
@@ -288,28 +288,28 @@
           "battle": { "field": "camp", "foes": [ { "enemy": "enemy:12", "count": { "from": 3, "to": 5 }, "quality": "lore / 3 + 1" }, { "enemy": "enemy:7", "count": 2, "quality": "lore / 3 + 1" } ] },
           "won": "won", "fled": "ran", "beaten": "beaten", "surrendered": "beaten" },
         { "id": "won",
-          "text": "One of them is still able to talk, and wants to go on being able to. \"We only carried it! Hannes was dead when we came for it. We gave it to an old Prussian who walked out of the forest. He never says where he sleeps. There is a knight in Marienburg who asks the same. At the inn. Ask him!\" In the cart, under the fish, is the amber.",
+          "text": "\"Mercy!\" screams the last one. \"We only carried it! Hannes was dead when we came for it. We gave it to an old Prussian who walked out of the forest, and he never says where he sleeps. There is a knight in Marienburg who asks the same. At the inn. Ask him!\" Under the fish in the cart lies the amber.",
           "do": [ { "rejoin": true }, { "journal": "relic", "entry": "handed" } ], "next": "amber" },
         { "id": "ran",
-          "text": "You get away through the trees. Behind you someone laughs. They will be here another night, for the fish is still on the carts.",
+          "text": "Branches whip your faces as you run. Behind you somebody roars with laughter. They will be here another night, for the fish is still on the carts.",
           "do": { "rejoin": true }, "next": 12 },
         { "id": "beaten",
-          "text": "They do not kill you. They have hanging enough to fear as it is. They take what they like, and one of them says, not unkindly, \"The bone? Gone. An old Prussian from the forest has it. Go and ask the white mantle at the inn in Marienburg, he wants to know as well.\"",
+          "text": "They kick you into the leaves, and take what they like. \"Shall we finish them?\" asks one. \"And hang for that as well?\" growls another. He bends over you, and his breath stinks of fish. \"The bone is gone. An old Prussian from the forest has it. Go and ask the white mantle at the inn in Marienburg.\"",
           "do": [ { "dropAway": true }, { "keepItems": "party", "percent": 75 }, { "journal": "relic", "entry": "handed" }, { "set": "fire", "to": true } ], "next": 12 },
         { "id": "fumes",
-          "text": "The horses go first, and then the men, bent double and cursing. When the air clears there is nobody left but the watchman, who is being sick against a wheel. \"An old Prussian,\" he gasps. \"From the forest. He has it. A knight in Marienburg asked too, at the inn.\" The amber is under the fish.",
+          "text": "The stench rolls through the camp. The horses tear loose, and the men run after them, bent double and cursing. Only the watchman is left, and he is being sick against a wheel. \"An old Prussian,\" he gasps. \"From the forest. He has it. A knight in Marienburg asked too, at the inn.\" Under the fish lies the amber.",
           "do": { "journal": "relic", "entry": "handed" }, "next": "amber" },
         { "id": "talked",
-          "text": "They make room at the fire, and it comes out by pieces. They were paid to carry the bone, no more. Hannes had cheated someone, or been cheated. \"An old man has it. He lives in the deep wood west of here, where the oaks are thick. He speaks the old Prussian. My grandmother did.\" They would sooner have you as a friend than a witness, and push a bag across to you.",
+          "text": "They look at your empty hands, and at last they move aside for you. They were paid to carry the bone, and no more. \"An old man has it,\" says one, and lowers his voice. \"He lives in the deep wood west of here, where the oaks are thick. He speaks the old Prussian, as my grandmother did.\" He pushes a heavy bag across to you. \"And you never saw us.\"",
           "do": [ { "set": "friends", "to": true }, { "set": "wood", "to": true }, { "journal": "relic", "entry": "wood" } ], "next": "amber" },
         { "id": "prayed",
-          "text": "$ChosenOneName prays aloud, and at the saint's name one of the men begins to cry. \"I said it would bring us no luck.\" They tell you everything. An old Prussian has the bone, in the deep wood west of here, where the oaks are thickest. And they will not keep the amber. It was the price of the thing, and they push it at you with a stick.",
+          "text": "\"Holy Adalbert!\" prays $ChosenOneName aloud, and one of the men begins to sob. \"I said that it would bring us no luck!\" They tell you everything. An old Prussian has the bone, in the deep wood west of here, where the oaks are thickest. Not one of them wants to keep the amber. They push it over to you with a stick.",
           "do": [ { "set": "wood", "to": true }, { "journal": "relic", "entry": "wood" } ], "next": "amber" },
         { "id": "amber",
-          "text": "Ten pieces, as large as walnuts, and warm to the touch. In one a fly has been washing its legs since before the Flood. To own them is to hang, if the Order hears of it.",
+          "text": "Ten pieces, as large as walnuts, and warm in your hands. In one of them sits a fly, with its legs still lifted. You quickly hide them under your cloaks. If the Order finds them on you, you will hang.",
           "do": [ { "giveItem": "old-faith:amber", "count": 10, "to": "leader" }, { "set": "fire", "to": true } ], "next": 12, "ifNoRoom": "noroom" },
         { "id": "noroom",
-          "text": "But your packs are full to the last strap, and you have to leave the amber to the fish.",
+          "text": "But your packs are full to the last strap. With a groan you have to leave the amber among the fish.",
           "do": { "set": "fire", "to": true }, "next": 12 }
       ]
     },
@@ -319,7 +319,7 @@
       "pages": [
         { "id": "start", "if": "state.knight == 0", "next": "knight", "otherwise": "known" },
         { "id": "knight",
-          "text": "The knight has a white mantle with a black cross, and ink on his fingers. \"Somebody is carrying my Order's amber out of Danzig,\" he says. \"You have been to their fire. I smell the fish. Give me names, and you will have five florins, and a letter that opens doors as far as the Memel.\"",
+          "text": "A knight of the Order sits alone in the corner, in a white mantle with a black cross. There is ink on his fingers. \"You smell of fish,\" he says quietly. \"You have been to their fire. Somebody is carrying my Order's amber out of Danzig. Give me names, and you will have five florins, and a letter that opens doors as far as the Memel.\" You...",
           "options": [
             { "text": "...give him the names.", "do": [ { "set": "knight", "to": 1 }, { "florins": 5 }, { "giveItem": "amber-road:safe-conduct" }, { "reputation": [5, 15] } ], "next": "names" },
             { "text": "...give him names, but not the right ones.", "test": { "skill": "SpeakCommon", "who": "leader", "chance": "(attr(leader, Charisma) + skill(leader, SpeakCommon)) / 2 + 5" }, "next": "believed", "otherwise": "caught" },
@@ -328,35 +328,35 @@
             { "text": "...say that you mistook him for someone else.", "next": "previous" }
           ] },
         { "id": "names",
-          "text": "He writes them down in a small, clear hand, and sands the page. You do not like how little he hurries. \"As for the old man,\" he says, \"we know that wood. It is west of the Dirschau road, where the oaks are thick. My sergeants do not care to go in. Perhaps you will.\"",
+          "text": "He writes them down in a small, clear hand, and sands the page. You feel cold. \"As for the old man,\" he says, \"we know that wood. It is west of the Dirschau road, where the oaks are thick. My sergeants are afraid to go in.\" He looks up at you, and smiles. \"Perhaps you are not.\"",
           "next": "wood" },
         { "id": "believed",
-          "text": "Your leader gives him a drowned man, a man in L|beck, and a man who never was. He writes them all down. \"And the old heathen sits in the oaks west of the Dirschau road. We know. My sergeants will not go in.\" He pays you nothing, but he wishes you a good journey.",
+          "text": "$LeaderName gives him a drowned man, a man in L|beck, and a man who never was. Your hearts hammer. He writes them all down! \"And the old heathen sits in the oaks west of the Dirschau road,\" he says. \"My sergeants will not go in.\" He pays you nothing, and wishes you a good journey.",
           "do": { "set": "knight", "to": 2 }, "next": "wood" },
         { "id": "caught",
-          "text": "\"That man drowned at Martinmas,\" says the knight. \"I buried him.\" He closes his book. \"Go and look for your old heathen in the oaks, west of the Dirschau road. If the wood gives you back, my patrols will know your faces.\"",
+          "text": "\"That man drowned at Martinmas,\" says the knight softly. \"I buried him.\" He claps his book shut. \"Go and look for your old heathen in the oaks, west of the Dirschau road. And if the wood gives you back, my patrols will know your faces.\"",
           "do": [ { "set": "knight", "to": 3 }, { "reputation": [-3, -10] } ], "next": "wood" },
         { "id": "bribed",
-          "text": "He looks at the amber for some time, and then lays his glove over it. \"You found them,\" he agrees. \"On the road. And now they are found again.\" The rest he tells you for nothing. The old heathen lives in the oaks west of the Dirschau road, and the sergeants will not go in.",
+          "text": "He looks at the amber, and the candle flame dances in it. Then he lays his glove over it. \"You found them on the road,\" he says, \"and now they are found again.\" He leans closer to you. \"The old heathen lives in the oaks west of the Dirschau road. My sergeants will not go in.\"",
           "next": "wood" },
         { "id": "refused",
-          "text": "\"No,\" says the knight. \"Hounds are obedient.\" But the girl who brings the ale has been listening, and she follows you out. \"My father cuts wood west of the Dirschau road,\" she says. \"He leaves bread under the oaks, where they stand thickest. He says somebody eats it.\"",
+          "text": "\"No,\" says the knight, and his eyes turn to ice. \"Hounds are obedient.\" You feel his stare in your backs as you leave. The girl who brings the ale runs after you. \"My father cuts wood west of the Dirschau road,\" she whispers. \"He leaves bread under the oaks, where they stand thickest. And somebody eats it.\"",
           "next": "wood" },
         { "id": "wood", "if": "state.grove > 0", "next": "previous", "otherwise": "told" },
         { "id": "told", "text": "West of the Dirschau road, then, a morning's walk into the trees.", "do": [ { "set": "wood", "to": true }, { "journal": "relic", "entry": "wood" } ], "next": "previous" },
 
         { "id": "known", "if": { "has": "amber-road:bone", "who": "anyone" }, "next": "offer", "otherwise": "cold" },
         { "id": "cold",
-          "text": "The knight looks up from his papers, sees who it is, and looks down again. \"When you have something for me,\" he says, \"sit.\"",
+          "text": "The knight looks up from his papers. \"When you have something for me,\" he says, \"sit!\" His pen scratches on.",
           "next": "previous" },
         { "id": "offer",
-          "text": "\"You have it on you,\" says the knight. It is not a question. \"Do not look at the door. I ask politely. The Order would house the bishop's bone as it deserves, in silver, in the greatest castle in Christendom. Twenty florins. Nobody will ask where it came from.\"",
+          "text": "\"You have it on you,\" says the knight in a low voice. \"Do not look at the door.\" Behind you a bench scrapes, and somebody is standing there. \"The Order would house the bishop's bone as it deserves, in silver, in the greatest castle in Christendom. Twenty florins! Nobody will ask where it came from.\" You...",
           "options": [
             { "text": "...sell him the bone.", "do": [ { "takeItem": "amber-road:bone", "from": "anyone" }, { "florins": 20 }, { "addSkill": "Virtue", "by": -5, "to": "party" }, { "endQuest": "relic", "outcome": "done", "entry": "sold" }, { "set": "bone", "to": 2 }, { "reputation": [10, 20] } ], "next": "sold" },
             { "text": "...say that it is already promised.", "next": "previous" }
           ] },
         { "id": "sold",
-          "text": "He wraps it in a clean cloth, and is careful not to touch it. The florins are new, and very heavy. That night none of you sleeps well.",
+          "text": "He wraps it in a clean cloth, and takes great care not to touch it. The florins are new, and very heavy. That night a wind howls round the house, and you lie awake, and hear somebody calling in a language that none of you knows.",
           "next": "previous" }
       ]
     },
@@ -365,7 +365,7 @@
       "number": 371, "title": "The grove", "name": "$Amber05", "savesAs": 12, "picture": 100,
       "pages": [
         { "id": "oak",
-          "text": "The oaks stand so close here that it is evening at noon. Under the greatest of them sits an old man in a coat of skins. In his lap is a little box of amber, and he is talking to it. He stops. You have the feeling that something else has stopped as well, to listen.",
+          "text": "Oaks stand so close here that it is dark at noon. Under the greatest of them sits an old man in a coat of skins. He holds a little box of amber in his lap, and he is murmuring to it. A twig snaps under your feet, and he stops. Something else has stopped as well, and it is listening. You...",
           "options": [
             { "text": "...take the bone from him.", "next": "fight" },
             { "text": "...call on the saint whose bone it is.", "test": { "skill": "Religion", "who": "best", "chance": "(skill(chosen, Religion) + skill(chosen, Virtue)) / 2 + 15" }, "next": "called", "otherwise": "mocked" },
@@ -375,7 +375,7 @@
         // what is seen depends on who looks
         { "id": "sat", "if": "skill(best(Virtue), Virtue) + skill(best(Religion), Religion) >= 90 and not state.fiend", "next": "fiend", "otherwise": "lament" },
         { "id": "fiend",
-          "text": "He smiles at you, and there are too many teeth in it. For a moment there is fire behind his eyes, a long way back, as if through the holes of a mask. The most devout among you makes the sign of the cross. The others see only an old man, blinking.",
+          "text": "He smiles at you, and there are too many teeth in his mouth. Fire glows behind his eyes, far back, as if through the holes of a mask. The most devout among you makes the sign of the cross. \"What is it?\" whisper the others. They see only an old man, blinking. You...",
           "do": { "set": "fiend", "to": true },
           "options": [
             { "text": "...draw steel. It is a devil that sits there.", "next": "fight" },
@@ -383,47 +383,47 @@
             { "text": "...sit where you are, and hear him out all the same.", "next": "lament" }
           ] },
         { "id": "lament",
-          "text": "He speaks for a long time, and after a while it does not seem to be the old man who is speaking. It is older. It had a whole people once. They came with torches, and gave it the first ear of the rye. Then came the men with the black cross, and the oaks were felled, and there was no one left who knew its name.",
+          "text": "He speaks, and his voice grows deep, until it is not the old man who is speaking. It had a whole people once. They came with torches, and brought it the first ear of the rye. Then came the men with the black cross, and the axes rang, and the oaks fell. And nobody was left who knew its name.",
           "next": "lament2" },
         { "id": "lament2",
-          "text": "\"We killed your bishop,\" says the old man, in his own voice. \"On our shore, in a sacred place, because he walked in unasked. It was ill done, and it has gone ill with us since. His bone is not at peace, in gold, in a town. Nor are we. Take him home. Lay him in the sand where he fell, by K{nigsberg as they call it now, and let it be ended.\"",
+          "text": "\"We killed your bishop,\" says the old man, in his own voice. \"On our shore, in a sacred place, because he walked in unasked. It was ill done, and we have had no peace since. And his bone has none, in gold, in a town. Take him home. Lay him in the sand where he fell, by K{nigsberg as they call it now, and let it be ended.\" You...",
           "options": [
             { "text": "...give him a piece of amber, as a pledge that you will.", "if": { "has": "old-faith:amber", "who": "anyone" }, "do": { "takeItem": "old-faith:amber", "from": "anyone" }, "next": "pledge" },
             { "text": "...give him your word.", "test": { "skill": "Virtue", "who": "leader", "chance": "(skill(leader, Virtue) + attr(leader, Charisma)) / 2 + 25" }, "next": "word", "otherwise": "doubt" },
             { "text": "...tell him that the bone belongs to the Church, and take it.", "next": "fight" }
           ] },
         { "id": "pledge",
-          "text": "He holds the amber up to the little light there is, and his face is wet. \"This came from there,\" he says. \"From that very sand.\" He lays the box in your leader's hands, and with it a disc of oak with a cut across it. \"Show this to those of ours who are left. There are more of them in the east.\"",
+          "text": "He holds the amber up to the little light there is, and tears run down into his beard. \"This came from there,\" he whispers. \"From that very sand.\" He lays the box in $LeaderName's hands, and with it a disc of oak with a cut across it. \"Show this to those of ours who are left. There are more of them in the east.\"",
           "next": "promised" },
         { "id": "word",
-          "text": "He looks at your leader for as long as it takes a cloud to cross the sun. Then he nods. He gives you the box, and with it a disc of oak with a cut across it. \"Show this to those of ours who are left,\" he says. \"There are more of them in the east.\"",
+          "text": "He searches $LeaderName's face for a long time. Above you the branches groan. Then he nods, and gives you the box, and with it a disc of oak with a cut across it. \"Show this to those of ours who are left,\" he says. \"There are more of them in the east.\"",
           "next": "promised" },
         { "id": "promised",
-          "text": "\"He prayed, you know,\" says the old man. \"To the end, for us. My people kept the words, though we did not know what they meant.\" He says them, in bad Latin worn smooth like a pebble. Your leader learns them. It is a prayer to forgive the hand that strikes.",
+          "text": "\"He prayed!\" says the old man. \"To the end, and for us. My people kept the words, though we never knew what they meant.\" He speaks them in broken Latin, and his voice shakes. $LeaderName repeats them, line by line. It is a prayer to forgive the hand that strikes.",
           "do": [ { "giveItem": "amber-road:bone" }, { "giveItem": "amber-road:oak-token" }, { "teachSaint": "amber-road:adalbert", "to": "leader" }, { "set": "grove", "to": 1 }, { "journal": "relic", "entry": "promised" } ], "next": 12 },
         { "id": "doubt",
-          "text": "\"Everyone who came here gave his word,\" says the old man. \"The knights gave theirs, on a book.\" He closes his hands over the box. \"Bring me something that knows the sea. Or go home, and think about what you are.\"",
+          "text": "\"Everyone who came here gave his word!\" cries the old man. \"The knights swore theirs on a book!\" His hands close over the box like claws. \"Bring me something that knows the sea. Or go home!\"",
           "next": 12 },
         { "id": "mocked",
-          "text": "$ChosenOneName's voice sounds small among the trees, and something laughs in it. The old man has not moved. But there are men standing between the trunks now, with axes, and they were not there before.",
+          "text": "$ChosenOneName's voice sounds thin among the trees, and something laughs in it. The old man has not moved. But men are standing between the trunks now, with axes in their hands. They were not there before.",
           "next": "fight" },
         { "id": "called",
-          "text": "$ChosenOneName says the bishop's name aloud, and it is as if a door had been opened in a closed room. A wind comes through the oaks and smells of the sea. The old man cries out, not in anger, and holds out the box at arm's length. He is only a very old man, and he is weeping.",
+          "text": "\"Holy Adalbert!\" calls $ChosenOneName. A wind rushes through the oaks, and it smells of the sea. The old man cries out, and holds the box away from him with both arms. All at once he is only a very old man, and he is weeping like a child.",
           "do": [ { "addAttribute": "DivineFavor", "by": 5, "to": "party" } ], "next": "take" },
         { "id": "fight",
           "battle": { "field": "camp", "foes": [ { "enemy": "enemy:13", "count": { "from": 4, "to": 6 }, "quality": "lore / 3 + 1" }, { "enemy": "enemy:41", "count": 1, "quality": "lore / 3 + 2" } ] },
           "won": "won", "fled": "ran", "beaten": "beaten", "surrendered": "beaten" },
         { "id": "won",
-          "text": "It is over, and nobody has touched the old man. He sits as he sat before, but he is dead, and he looks as if he had been dead for a long time. The box is still in his hands. You have to open the fingers one by one.",
+          "text": "It is quiet. Nobody has touched the old man. He sits as he sat before, but he is dead, and his skin is like old leather. He must have been dead for years. His hands still clutch the box. You have to bend the fingers open, one by one, and they crack.",
           "do": [ { "rejoin": true }, { "addSkill": "Virtue", "by": -1, "to": "leader" } ], "next": "take" },
         { "id": "take",
-          "text": "In the box, on a bed of oak leaves, lies the bone of St. Adalbert. It is very small.",
+          "text": "You lift the lid. There, on a bed of oak leaves, lies the bone of St. Adalbert. How small it is. You take off your caps.",
           "do": [ { "giveItem": "amber-road:bone" }, { "set": "grove", "to": 2 }, { "journal": "relic", "entry": "taken" } ], "next": 12 },
         { "id": "ran",
-          "text": "Nobody follows you out of the wood. When you look back you cannot tell where you came in.",
+          "text": "You stumble out of the wood, gasping for breath, and nobody follows you. You look back. There is no path, and no gap in the trees.",
           "do": { "rejoin": true }, "next": 12 },
         { "id": "beaten",
-          "text": "You wake at the edge of the trees with your wounds bound in moss, and some of your things are gone. Whoever carried you here did it gently. You are not wanted in there, that is all.",
+          "text": "You wake in the grass at the edge of the trees. Somebody has bound your wounds with moss. Some of your things are gone. Behind you the oaks rustle, and there is not a breath of wind. You are not wanted in there.",
           "do": [ { "dropAway": true }, { "keepItems": "party", "percent": 80 }, { "hours": 12 } ], "next": 12 }
       ]
     },
@@ -433,10 +433,10 @@
       "pages": [
         { "id": "start", "if": "state.passage", "next": "again", "otherwise": "captain" },
         { "id": "captain",
-          "text": "A broad woman in a tarred coat is shouting at a crane. \"K{nigsberg? I am the only one who goes, now that the Order searches every hull,\" she says. \"Amber, amber, they think of nothing else. But I have a hold full of salt and room on top of it. From here to there, two days, or four if the wind sulks. Four florins for the lot of you.\"",
+          "text": "\"Careful, you clumsy oafs!\" bellows a broad woman in a tarred coat at the crane. Then she looks you over. \"K{nigsberg? I am the only one who goes, now that the Order searches every hull. Two days, or four if the wind sulks. You can sit on the salt. Four florins for the lot of you.\"",
           "next": "deal" },
         { "id": "deal",
-          "text": "\"I sail with the tide,\" says the captain, \"and I will be back. Now that you have a name with me you can find me at this quay, and pay as the others pay.\"",
+          "text": "\"I sail with the tide!\" calls the captain, and slaps you on the back so that you cough. \"And I will be back! Now that you have a name with me, you can find me at this quay, and pay as the others pay.\" You...",
           "do": { "set": "passage", "to": true },
           "options": [
             { "text": "...pay four florins, and go aboard.", "if": { "florins": 4 }, "do": [ { "florins": -4 }, { "sail": "lithuania" } ], "next": 90 },
@@ -445,13 +445,13 @@
             { "text": "...thank her. You will come back.", "next": "previous" }
           ] },
         { "id": "amber",
-          "text": "Her hand closes over it before the crane has turned. \"I never saw that,\" she says. \"And you never saw me look so pleased. Get in, all of you, and the horses too.\"",
+          "text": "Her hand snaps shut over it before the crane has turned. \"I never saw that!\" she says, and grins from ear to ear. \"And you never saw me look so pleased. Get in, all of you, and the horses too!\"",
           "do": { "sail": "lithuania" }, "next": 90 },
         { "id": "free",
-          "text": "\"Peter's people?\" She looks up and down the quay. \"Then why do you stand there like customs men? Get aboard, and keep your money for the other end. You will need it. They tax the air in K{nigsberg.\"",
+          "text": "\"Peter's people?\" She glances up and down the quay, and shoves you toward the plank. \"Then why do you stand there like customs men? Get aboard! And keep your money for the other end. In K{nigsberg they tax the air.\"",
           "do": { "sail": "lithuania" }, "next": 90 },
         { "id": "again",
-          "text": "\"There you are again,\" says the captain. \"Salt out, furs and wax home. Ask for K{nigsberg among the ships, or settle with me here. It is four florins, as before.\"",
+          "text": "\"There you are again!\" roars the captain over the screaming gulls. \"Salt out, furs and wax home! Ask for K{nigsberg among the ships, or settle with me here. It is four florins, as before.\" You...",
           "options": [
             { "text": "...pay four florins, and go aboard.", "if": { "florins": 4 }, "do": [ { "florins": -4 }, { "sail": "lithuania" } ], "next": 90 },
             { "text": "...put a piece of amber in her hand instead.", "if": { "has": "old-faith:amber", "who": "anyone" }, "do": { "takeItem": "old-faith:amber", "from": "anyone" }, "next": "amber" },
@@ -464,7 +464,7 @@
       "number": 373, "title": "The feast of St. Adalbert", "name": "$Amber07", "savesAs": 12, "picture": 92,
       "pages": [
         { "id": "feast",
-          "text": "It is the twenty-third of April. In Danzig the bells are ringing for St. Adalbert, and a frightened priest is carrying a locked box through the streets. The people kneel as it goes by. Only he and you know what is in it.",
+          "text": "Bells! It is the twenty-third of April. Today in Danzig they are ringing for St. Adalbert, and a terrified priest is carrying a locked box through the streets. People fall on their knees as it goes by. Only he and you know what is in it.",
           "do": { "set": "feastMissed", "to": true }, "next": "previous" }
       ]
     },
@@ -474,13 +474,13 @@
       "pages": [
         { "id": "start", "if": { "has": "amber-road:bone", "who": "anyone" }, "next": "shore", "otherwise": 251 },
         { "id": "shore",
-          "text": "A wooden cross stands in the dune grass, bleached like a bone itself. The wind blows from the sea without a stop. Pilgrims have left candle ends here, and someone else, more quietly, a handful of rye. This is where the bishop walked in unasked.",
+          "text": "A wooden cross stands in the dune grass, bleached as white as bone. The wind roars in from the sea, and sand stings your faces. Candle ends lie here, and somebody has left a handful of rye. On this shore they killed the bishop. You...",
           "options": [
             { "text": "...bury the bone in the sand, and say the prayer for those who killed him.", "do": [ { "hours": 2 }, { "takeItem": "amber-road:bone", "from": "anyone" } ], "next": "rest" },
             { "text": "...keep it a while longer.", "next": 12 }
           ] },
         { "id": "rest",
-          "text": "Nothing happens. The hole fills with water, and the sand slides back, and in a little while you could not say where it was. Then you notice that the wind has dropped. For the first time since you came to this coast it is quite still. Far out, the sea is the colour of amber.",
+          "text": "You bury the bone, and say the prayer against the wind. Water fills the hole, and the sand slides back over it. And then the wind drops. For the first time since you came to this coast it is quite still. Far out the sea glows like amber.",
           "do": [ { "endQuest": "relic", "outcome": "done", "entry": "shore" }, { "addAttribute": "DivineFavor", "by": 15, "to": "party" }, { "addSkill": "Virtue", "by": 3, "to": "party" }, { "fame": 3 }, { "teachSaint": "amber-road:adalbert", "to": "party" },
             { "set": "bone", "to": 1 }, { "set": "quiet", "to": true, "for": { "days": 20 } }, { "later": "light", "in": { "days": 20 } } ],
           "next": 12 }
@@ -491,21 +491,21 @@
       "number": 375, "title": "Those you named", "name": "$Amber09", "savesAs": 12, "picture": 145,
       "pages": [
         { "id": "met",
-          "text": "Men step out on both sides of the way. They smell of fish. \"They hanged Peter on Tuesday,\" says the one in front. \"And two who never touched a cart. He asked us to give you something, if we should meet you.\"",
+          "text": "Men step out of the bushes on both sides of the road, and they smell of fish. \"They hanged Peter on Tuesday,\" says the one in front, and his voice shakes with rage. \"And two who never touched a cart. He asked us to give you something, if we should meet you.\" He draws a knife. You...",
           "do": { "set": "smugglersCame", "to": true },
           "options": [
             { "text": "...draw your weapons.", "next": "fight" },
             { "text": "...give them five florins, for the widows.", "if": { "florins": 5 }, "do": { "florins": -5 }, "next": "paid" },
             { "text": "...try to outrun them.", "test": { "attribute": "Agility", "who": "worst", "chance": "attr(chosen, Agility) * 2" }, "next": "away", "otherwise": "fight" }
           ] },
-        { "id": "paid", "text": "The man lets the coins run through his fingers into his cap. \"For the widows,\" he says. \"Not for us. Now go, and be a long time gone.\"", "next": 12 },
-        { "id": "away", "text": "You hear them for a mile, and then you do not hear them. It is some time before anyone speaks.", "next": 12 },
+        { "id": "paid", "text": "The man lets the coins run through his fingers into his cap, one by one. \"For the widows,\" he says. \"Not for us.\" He spits at your feet. \"Now go, before I forget myself.\"", "next": 12 },
+        { "id": "away", "text": "You run until you can run no more. For a mile you hear them behind you, and then you hear only your own gasping breath. Nobody can look at the others.", "next": 12 },
         { "id": "fight",
           "battle": { "field": "road", "foes": [ { "enemy": "enemy:12", "count": { "from": 4, "to": 6 }, "quality": "lore / 3 + 2" } ] },
           "won": "won", "fled": "ran", "beaten": "beaten", "surrendered": "beaten" },
-        { "id": "won", "text": "They lie in the road, and nobody is any better for it.", "do": { "rejoin": true }, "next": 12 },
-        { "id": "ran", "text": "You get away across the fields. The debt is not paid, but they do not come again.", "do": { "rejoin": true }, "next": 12 },
-        { "id": "beaten", "text": "They take what was paid for the names, and more, and leave you in the ditch to think about it.", "do": [ { "dropAway": true }, { "florins": -5 }, { "keepItems": "party", "percent": 75 } ], "next": 12 }
+        { "id": "won", "text": "They lie in the road, and it is quiet. One of them has a child's wooden horse on a string round his neck. You ride on without a word.", "do": { "rejoin": true }, "next": 12 },
+        { "id": "ran", "text": "You race across the fields, and a stone hits $LeaderName in the back. \"Peter!\" they shout after you. \"Peter!\" Then the trees hide you.", "do": { "rejoin": true }, "next": 12 },
+        { "id": "beaten", "text": "They beat you until they are tired, and tear the purses from your belts. \"For Peter!\" says the one in front, and kicks you into the ditch.", "do": [ { "dropAway": true }, { "florins": -5 }, { "keepItems": "party", "percent": 75 } ], "next": 12 }
       ]
     },
 
@@ -513,7 +513,7 @@
       "number": 376, "title": "The Order's patrol", "name": "$Amber10", "savesAs": 12, "picture": 102,
       "pages": [
         { "id": "met",
-          "text": "Riders with black crosses on their shields bar the road, and a sergeant reads something from a paper, looking from the paper to your faces and back. \"These are the ones,\" he says. \"Open your packs. You know what we are looking for.\"",
+          "text": "Riders with black crosses on their shields bar the road. A sergeant holds up a paper, and looks from the paper to your faces, and back again. \"These are the ones!\" he barks. \"Open your packs. You know what we are looking for!\" You...",
           "do": { "set": "patrolCame", "to": true },
           "options": [
             { "text": "...open your packs.", "if": { "has": "old-faith:amber", "who": "anyone" }, "do": { "takeItem": "old-faith:amber", "count": 10, "from": "anyone" }, "next": "searched" },
@@ -521,14 +521,14 @@
             { "text": "...give the sergeant two florins to read more quickly.", "if": { "florins": 2 }, "do": { "florins": -2 }, "next": "clean" },
             { "text": "...refuse, and draw.", "do": { "reputation": [-10, -20] }, "next": "fight" }
           ] },
-        { "id": "searched", "text": "They find the amber, all that is left of it, and the sergeant whistles. \"By rights that is the rope,\" he says. He looks at the amber, and at his four men, and seems to be dividing. \"But I see only honest travellers.\"", "next": 12 },
-        { "id": "clean", "text": "The sergeant folds the paper. \"Not these ones after all,\" he says, and the riders make way.", "next": 12 },
+        { "id": "searched", "text": "They turn your packs upside down, and out rolls the amber. The sergeant whistles through his teeth. \"By rights that means the rope,\" he says. He looks at the amber, and then at his four men, and his lips move as if he were dividing. \"But I see only honest travellers. Be off!\"", "next": 12 },
+        { "id": "clean", "text": "Sweat runs down your backs while he reads. At last the sergeant folds up the paper. \"Not these after all,\" he growls, and the riders make way.", "next": 12 },
         { "id": "fight",
           "battle": { "field": "road", "foes": [ { "enemy": "enemy:21", "count": { "from": 3, "to": 5 }, "quality": "lore / 3 + 2" }, { "enemy": "enemy:0", "count": 1, "quality": "lore / 3 + 3" } ] },
           "won": "won", "fled": "ran", "beaten": "beaten", "surrendered": "beaten" },
-        { "id": "won", "text": "The road is clear. It would be wise not to be seen on it for a while.", "do": { "rejoin": true }, "next": 12 },
-        { "id": "ran", "text": "You leave the road where a horse cannot follow, and hear them shouting to one another until dark.", "do": { "rejoin": true }, "next": 12 },
-        { "id": "beaten", "text": "They take your purse for the Order, and the amber for themselves, and leave you alive as an example.", "do": [ { "dropAway": true }, { "takeItem": "old-faith:amber", "count": 10, "from": "anyone" }, { "florins": -10 } ], "next": 12 }
+        { "id": "won", "text": "The road is clear. You drag the dead into the bushes, and get away as fast as you can. They will be searching for you.", "do": { "rejoin": true }, "next": 12 },
+        { "id": "ran", "text": "You plunge into the thicket, where no horse can follow. Until dark you hear them shouting to one another, now on the left, and now on the right.", "do": { "rejoin": true }, "next": 12 },
+        { "id": "beaten", "text": "They take your purses for the Order, and the amber for themselves. \"We let you live,\" says the sergeant, and wipes his sword on your cloak. \"So that you can tell the others.\"", "do": [ { "dropAway": true }, { "takeItem": "old-faith:amber", "count": 10, "from": "anyone" }, { "florins": -10 } ], "next": 12 }
       ]
     },
 
@@ -623,7 +623,7 @@
             { "text": "...run for your lives!", "next": "run" }
           ] },
         { "id": "run",
-          "text": "You run until the dunes are behind you and your lungs burn. Nobody says a word about it. When you dare to turn round the night is black, and the sea sounds as it always does.",
+          "text": "You run until the dunes are behind you and your lungs burn. Nobody says a word about it. When you dare to turn round the night is black, and the waves roar in from the dark.",
           "next": 12 },
         { "id": "bury",
           "text": "You dig with your bare hands at the foot of the old cross. The finger goes into the sand, and $LeaderName gasps out the prayer for those who killed him. Water fills the hole, and the sand slides over it. When you look up, the light has reached the breakers.",
@@ -682,7 +682,7 @@
           "text": "\"Well, the trees bore,\" says the old woman, and her voice cracks. \"And those who came after you were worse, and never asked at all.\" She looks at the seven wounds, and at the water running down into the sand. Suddenly she holds out her hand. \"You are wet through,\" she sobs. \"Come in!\"",
           "do": { "until": 6 }, "next": "morning" },
         { "id": "morning",
-          "text": "In the morning a line of wet footprints goes inland through the grass, and nobody can find where it ends. No light burns in the sea that night, nor on any night after it. The sick go home, and some of them are walking. The stalls are taken down, and the gallows is chopped up for firewood. Nothing is built.",
+          "text": "In the morning a line of wet footprints goes inland through the grass, and nobody can find where it ends. No light burns in the sea that night, nor on any night after it. The sick go home, and some of them are walking. The stalls are taken down, and the gallows is chopped up for firewood. A child finds one of the iron hooks in the sand, and throws it into the sea.",
           "do": [ { "fame": 2 }, { "addSkill": "Virtue", "by": 2, "to": "party" }, { "addAttribute": "DivineFavor", "by": 15, "to": "party" }, { "teachSaint": "amber-road:adalbert", "to": "party" }, { "set": "end", "to": 5 }, { "set": "fresh", "to": true, "for": { "days": 30 } }, { "endQuest": "bone", "outcome": "done", "entry": "asked" } ], "next": 12 }
       ]
     },

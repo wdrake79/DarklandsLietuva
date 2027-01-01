@@ -107,7 +107,7 @@
           "text": "A slice of bread costs as much as a goose in $PlaceName! The city has driven out the governor of Grand Duke Vytautas, and has its own prince again. \"Let him come with his guns!\" shouts a baker, who has one loaf left on his counter. \"We cannot be taken. Saint Mercurius is walking on the wall!\"",
           "do": { "startQuest": "armour", "entry": "walks" }, "next": "shoes" },
         { "id": "shoes",
-          "text": "\"Every night,\" says a woman with a child on her arm, \"round the whole city, as when the Tatars came. My mother has heard him. Clank, clank! And in the morning his iron shoes are wet, with fresh mud on them. They hang over his tomb in the cathedral. Go and put your finger in it!\" The child is very thin.",
+          "text": "\"Every night,\" says a woman with a child on her arm, \"round the whole city, as when the Tatars came. My mother has heard him. Clank, clank! And in the morning his iron shoes are wet, with fresh mud on them. They hang over his tomb in the cathedral. Go and put your finger in it!\" The child stretches out a thin hand, and begs you for bread.",
           "next": "previous" }
       ]
     },
@@ -134,16 +134,16 @@
           "text": "\"When Batu's Tatars came,\" says the deacon, \"our sexton was praying here alone. And the icon spoke! 'Go to my servant Mercurius,' said the Mother of God. The sexton ran. He found the knight already in his armour. 'Mercurius, go at once,' he panted, 'for the Lady is calling you!'\"",
           "next": "legend2" },
         { "id": "legend2",
-          "text": "\"He went out alone by night, and drove them from the city. They cut off his head. Then he came to the sexton in a dream. 'Tell the people,' he said, 'to hang my weapons over my grave.'\" The deacon points upward with a candle end. \"It has always been the sexton,\" he says. \"To us priests nobody ever speaks.\"",
+          "text": "\"He went out alone by night, and drove them from the city. They cut off his head. Then he came to the sexton in a dream. 'Tell the people,' he said, 'to hang my weapons over my grave.'\" The deacon points upward with a candle end. \"And there they hang!\" he says, and crosses himself.",
           "next": "hub" },
         { "id": "blood",
-          "text": "$ChosenOneName rubs the mud between two fingers. It is river mud, and honest enough. But inside the heel of the shoe the iron is sticky, and it is not with water. It is blood, and there is a thread of grey wool in it. Do saints have blisters? $ChosenOneName looks up. The old sexton is limping away with his oil can.",
+          "text": "$ChosenOneName rubs the mud between two fingers. It is river mud, and honest enough. But inside the heel of the shoe the iron is sticky, and it is not with water. It is blood, and there is a thread of grey wool in it. $ChosenOneName looks up. The old sexton is limping away with his oil can.",
           "next": "hub" },
         { "id": "mud",
           "text": "$ChosenOneName bends over the shoe. There is mud on it. It is brown, and it is wet, and it smells of the Dnieper. \"Do you doubt it, Latin?\" asks the officer sharply, and he hangs the shoe back on its hook.",
           "next": "hub" },
         { "id": "prayed",
-          "text": "You kneel on the cold stones between a tanner and a countess. They cross themselves from right to left, and you from left to right, and nobody minds. A deep voice begins to sing, without an organ, and the hair rises on your arms. For as long as it lasts nobody in Smolensk is hungry.",
+          "text": "You kneel on the cold stones between a tanner and a countess. They cross themselves from right to left, and you from left to right, and nobody minds. A deep voice begins to sing, without an organ, and the hair rises on your arms. Beside you the tanner is weeping.",
           "next": "hub" },
         { "id": "friend", "if": "year * 10000 + month * 100 + day >= 14040001 and not state.icon", "next": "gone", "otherwise": "bench" },
         { "id": "gone",
@@ -156,7 +156,7 @@
           "text": "The shoes hang dry on their hooks, and no officer stands there any more. Fewer candles are burning than before. The old sexton sits beneath the armour with his feet wrapped in rags. People who go by lay something in his lap: a turnip, an egg, half an onion. He nods to you.",
           "next": 19 },
         { "id": "hooks",
-          "text": "The armour hangs over the tomb, and beneath it the lamps have not been filled. There is nobody to do it. An officer sees you, and he looks away first.",
+          "text": "The armour hangs over the tomb, and beneath it the lamps have not been filled. There is nobody to do it. An officer sees you, and quickly looks away.",
           "next": 19 }
       ]
     },
@@ -194,7 +194,7 @@
           "text": "He listens to you to the end. \"You are right,\" he says at last. \"I will tell them. Tomorrow. Let them have this one night more.\" He takes up the lantern. You hear his steps on the wet stones, round the corner of the tower. Clank. Clank. And then a long, scraping sound, and nothing.",
           "do": { "until": 6 }, "next": "fell" },
         { "id": "fell",
-          "text": "They find him at dawn at the foot of the wall, in the saint's iron. The officers carry him in by the back door, and hang up the armour again before the bells ring. At noon it is announced that the old sexton has died in his bed. The shoes are wet, as on every other morning. It rained.",
+          "text": "They find him at dawn at the foot of the wall, in the saint's iron. The officers carry him in by the back door, and hang up the armour again before the bells ring. At noon it is announced that the old sexton has died in his bed. The shoes hang over the tomb, and red water drips from them on to the stones.",
           "do": [ { "set": "way", "to": 5 }, { "set": "dead", "to": true }, { "journal": "armour", "entry": "fell" } ], "next": 19 }
       ]
     },
@@ -218,7 +218,7 @@
           "text": "The loudest of them lie in the mud, and the others remember that they have work to do. Nobody dares to come nearer. The sexton sits among the stones and holds his head. \"They slept so well,\" he sobs. That week many families slip out through the river gate, to where there is bread. Nobody stops them any more.",
           "do": [ { "rejoin": true }, { "fame": 1 } ], "next": 19 },
         { "id": "lost",
-          "text": "There are too many of them. You are pushed down an alley, and you hear the stones, and then you do not hear them. That week many families slip out through the river gate, to where there is bread. You have saved them. It does not feel like that.",
+          "text": "There are too many of them. You are pushed down an alley, and you hear the stones, and then you do not hear them. That week many families slip out through the river gate, to where there is bread. None of them dares to look toward the square.",
           "do": [ { "rejoin": true }, { "set": "dead", "to": true } ], "next": 19 },
         { "id": "beaten",
           "text": "You come to in a cellar, among turnips. The baker is washing the blood from your faces. \"They were hungry,\" he says. \"That is all it was.\" Your purse is lighter. You ask him about the sexton, and he goes on washing. That week many families slip out through the river gate, to where there is bread.",
@@ -239,7 +239,7 @@
           "text": "He tells them everything, the hooks and the rain and the blisters. When he has finished it is so quiet that you hear the candles. \"Four miles?\" asks the baker. \"Every night?\" An old woman kneels down with a groan, takes one of his bleeding feet into her lap, and unwinds the rag. \"And I heard you,\" she says. \"I heard you, and I slept.\"",
           "next": "after" },
         { "id": "after",
-          "text": "No stone is thrown. But that week many families slip out through the river gate, to where there is bread, and nobody stops them. They leave without shame. \"It was a good wall,\" says the baker, with his bundle on his back, \"as long as he was walking on it.\" And he shakes your hands, one after another.",
+          "text": "No stone is thrown. But that week many families slip out through the river gate, to where there is bread, and nobody stops them. They leave without shame. \"It was a good wall,\" says the baker, with his bundle on his back, \"as long as he was walking on it!\" He embraces you, and tears run into his beard.",
           "do": [ { "fame": 2 }, { "addSkill": "Virtue", "by": 2, "to": "party" }, { "reputation": [10, 20] } ], "next": 19 }
       ]
     },
@@ -267,7 +267,7 @@
           "battle": { "field": "street", "foes": [ { "enemy": "enemy:12", "count": { "from": 4, "to": 6 }, "quality": "lore / 3 + 2" } ] },
           "won": "won", "fled": "bells", "beaten": "bells", "surrendered": "bells" },
         { "id": "won",
-          "text": "The last of them goes over the wall backward, and the ladder after him. $ChosenOneName leans on the stones in the saint's iron, bleeding and laughing. All along the lane the windows are open, and nobody dares to look out. Then you walk on. There are still two miles to go, and somebody is counting.",
+          "text": "The last of them goes over the wall backward, and the ladder after him. $ChosenOneName leans on the stones in the saint's iron, bleeding and laughing. All along the lane the windows are open, and nobody dares to look out. Then you walk on. Clank. Clank! \"A hundred and five,\" says the small voice behind the shutter.",
           "do": { "rejoin": true }, "next": "tracks" },
         { "id": "tracks",
           "text": "In the morning half the city is standing on the wall and staring at the mud. There are two sets of tracks! One is that of $ChosenOneName, and it wavers a little. The other goes close beside it all the way round, step for step, in iron shoes. But the shoes were on one pair of feet only, and the sexton was in bed.",
@@ -287,7 +287,7 @@
           "next": "which" },
         { "id": "which", "if": "state.way == 2 or state.way == 3", "next": "few", "otherwise": "many" },
         { "id": "many",
-          "text": "He leads you out behind the choir. There are new crosses there, row upon row, and many of them are very short. \"This spring,\" he says. \"They would not open the gates, because the saint was walking.\" He has to hold on to one of the crosses. \"What we were so afraid of did not happen. This did.\"",
+          "text": "He leads you out behind the choir. There are new crosses there, row upon row, and many of them are very short. \"This spring,\" he says. \"They would not open the gates, because the saint was walking.\" He has to hold on to one of the crosses. \"We were so afraid of the guns,\" he whispers. \"And it was the bread!\"",
           "next": "asks" },
         { "id": "few",
           "text": "He leads you out behind the choir. There are new crosses there, two rows of them. \"There would have been more,\" he says. \"But those who knew the truth went away in time, and now they are coming home again.\" He counts the crosses, as he must do every day. \"These are from the time before,\" he says.",
@@ -321,7 +321,7 @@
       "number": 373, "title": "The Roman", "name": "$Mercu07", "savesAs": 19, "picture": 37,
       "pages": [
         { "id": "asks",
-          "text": "The priest is a huge man with a beard down to his belt. He looks at your boots, at the mud on them, and then for a long time at your hands. \"You cross yourselves from the wrong side,\" he growls. \"You say your prayers in Latin, and you eat cheese in Lent. And you want to learn the prayer of Saint Mercurius?\"",
+          "text": "The priest is a huge man with a beard down to his belt. He looks at your boots, at the mud on them, and then for a long time at your hands. \"You cross yourselves from the wrong side,\" he growls. \"You say your prayers in Latin. And you want to learn the prayer of Saint Mercurius?\" You...",
           "options": [
             { "text": "...say that he walked beside you.", "next": "yes" },
             { "text": "...tell him that you have saints enough.", "do": { "set": "priest", "to": true }, "next": "no" }
@@ -330,7 +330,7 @@
           "text": "He grunts, and scratches his beard, and looks up at the helmet for advice. \"Well,\" he says finally, \"he was a Roman himself.\" He makes you kneel beside the tomb and say it after him, line by line, until your tongues are sore. Then he crosses you, slowly, from the right to the left. \"It will not hurt you,\" he says.",
           "do": [ { "set": "priest", "to": true }, { "hours": 3 }, { "teachSaint": "mercurius:mercurius", "to": "party" } ], "next": 19 },
         { "id": "no",
-          "text": "\"So have we,\" says the priest, and suddenly he laughs so loudly that a pigeon flies up in the dome. \"But none of ours has ever had to borrow somebody's feet.\"",
+          "text": "\"So have we,\" says the priest, and suddenly he laughs so loudly that a pigeon flies up in the dome. He claps $LeaderName on the shoulder. \"Come back when you need one more!\"",
           "next": 19 }
       ]
     },
@@ -348,7 +348,7 @@
           "text": "The rope burns your hands. When the sun comes up you are far down the Dnieper road, and behind you all the bells of Smolensk are ringing, on and on. They have found the hooks. For the whole of that day you keep turning round. There is a sound on the road behind you, like iron on stone, and there is nobody there.",
           "do": [ { "giveItem": "mercurius:armour" }, { "set": "way", "to": 6 }, { "journal": "armour", "entry": "stolen" }, { "addSkill": "Virtue", "by": -2, "to": "party" }, { "addAttribute": "DivineFavor", "by": -25, "to": "party" }, { "reputation": [-40, -50] }, { "cityState": "unforgiven", "at": "lithuania:smolensk" }, { "until": 8 } ], "next": 12, "ifNoRoom": "back" },
         { "id": "back",
-          "text": "He puts it on again without a word, ring by ring. Then he goes on along the wall. You notice only now that it has stopped raining, and that the lantern in his hand has gone out. He does not seem to need it.",
+          "text": "He puts it on again without a word, ring by ring. Then he goes on along the wall. You notice only now that it has stopped raining, and that the lantern in his hand has gone out. Clank. Clank! He walks on through the dark.",
           "next": 19 }
       ]
     },
@@ -371,16 +371,16 @@
         { "id": "start", "if": { "has": "mercurius:armour", "who": "anyone" }, "next": "when", "otherwise": "nothing" },
         { "id": "when", "if": "year * 10000 + month * 100 + day < 14040526", "next": "pays", "otherwise": "over" },
         { "id": "pays",
-          "text": "The steward has the sack emptied on to the floor. He nudges the helmet with his foot. \"And for that they have let their children starve?\" he asks. He counts twenty florins into your hands, and calls for a servant. \"Hang it up somewhere,\" he says, \"where the Grand Duke can see it. No. Where he cannot see it.\"",
+          "text": "The steward has the sack emptied on to the floor. He nudges the helmet with his foot. \"And for that they have let their children starve?\" he asks. He counts twenty florins into your hands, and calls for a servant. \"Hang it up somewhere,\" he says, \"and throw a cloth over it!\" He wipes his foot on the floor, again and again.",
           "do": [ { "takeItem": "mercurius:armour", "from": "anyone" }, { "florins": 20 }, { "reputation": [10, 20] }, { "endQuest": "armour", "outcome": "done", "entry": "sold" } ], "next": "listen" },
         { "id": "listen",
           "text": "On the stairs you stop. Behind the closed door you hear it quite clearly. Clank. Clank! \"Who is there?\" cries the steward, and his voice cracks. Nobody answers him. You go down the rest of the stairs much faster, and none of you looks round.",
           "next": "previous" },
         { "id": "over",
-          "text": "\"Smolensk?\" says the steward. \"But Smolensk is ours again! It opened its gates in June, and the Grand Duke has pardoned everybody.\" He looks at the sack, and then at you, with disgust. \"Everybody except you, I suppose.\" He keeps the armour, to send it home. There is no silver.",
+          "text": "\"Smolensk?\" says the steward. \"But Smolensk is ours again! It opened its gates in June, and the Grand Duke has pardoned everybody.\" He looks at the sack, and then at you, with disgust. \"You have robbed a saint, and for nothing!\" He keeps the armour, to send it home, and has you thrown out without a penny.",
           "do": [ { "takeItem": "mercurius:armour", "from": "anyone" }, { "endQuest": "armour", "outcome": "failed", "entry": "lost" } ], "next": "previous" },
         { "id": "nothing",
-          "text": "\"Where is it, then?\" asks the steward. You have to tell him that you no longer have it. He leans back and looks at you with half-closed eyes. \"You robbed a saint,\" he says slowly, \"and then you lost him on the road.\" Two guards show you the way out. They do not laugh. They cross themselves.",
+          "text": "\"Where is it, then?\" asks the steward. You have to tell him that you no longer have it. He leans back and looks at you with half-closed eyes. \"You robbed a saint,\" he says slowly, \"and then you lost him on the road.\" Two guards show you the way out. They cross themselves, and keep well away from you.",
           "do": { "endQuest": "armour", "outcome": "failed", "entry": "lost" }, "next": "previous" }
       ]
     },
@@ -396,7 +396,7 @@
           "text": "You think of the wall in the rain, and of an old man with blisters. Over the tomb of Saint Mercurius in the cathedral the iron shoes must be hanging now, dry at last.",
           "do": { "journal": "armour", "entry": "open" }, "next": "previous" },
         { "id": "never",
-          "text": "\"And the saint?\" you ask. \"The one who walked on the wall?\" The traveller shrugs. \"On that night nobody heard him,\" he says.",
+          "text": "\"And the saint?\" you ask. \"The one who walked on the wall?\" The traveller shrugs. \"On that night nobody heard him,\" he says, and shivers.",
           "do": { "endQuest": "armour", "outcome": "failed", "entry": "missed" }, "next": "previous" }
       ]
     },
@@ -408,7 +408,7 @@
           "text": "A monk with a beggar's bag stops in the middle of the road and counts you. \"You are the ones with the sack!\" he says. \"I am from Smolensk. The old sexton asks every pilgrim to look out for you.\" You reach for your purse, or for your swords. But he only shakes his head.",
           "next": "message" },
         { "id": "message",
-          "text": "\"I am to tell you that the smith has made new shoes,\" says the monk, \"and that they hang over the tomb. And that he sleeps badly, and prays for you when he lies awake. And that you may come home by the front gate.\" He blesses you from the wrong side, and goes on his way.",
+          "text": "\"I am to tell you that the smith has made new shoes,\" says the monk, \"and that they hang over the tomb. And that he sleeps badly, and prays for you when he lies awake. And that you may come home by the front gate.\" He blesses you, and goes on his way, singing.",
           "do": { "endCityState": "unforgiven", "at": "everywhere" }, "next": "previous" }
       ]
     }
