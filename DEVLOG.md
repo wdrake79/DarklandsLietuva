@@ -35,6 +35,20 @@ The short version, as of 29 December 2026. Details are in the entries below.
 7. **64 state values per mod** is tight for a mod with many quests. `old-faith` uses about 62 with its sixth quest (PR 11).
 8. **GitHub's checks cannot see most of our mistakes.** Without the original's files, tests that need them pass without checking anything.
 
+## 1 January 2027, afternoon: a box and a printed map on the wiki
+
+The project's owner has a box cover and a printed map for the expansion and wanted them on the wiki. **Nothing changed under `src/`, `stories/` or `worlds/`.**
+
+* New: the wiki page "The box and the printed map", three small pictures on the wiki's Home page, and `docs/print/` with the three PDFs. They are outside `docs/wiki/`, so the wiki does not carry a second copy.
+* The PDFs were 63 MB and are 18 MB now: the pictures inside are stored as JPEG, and the letters are still letters.
+
+**What went wrong on the way**
+
+* **The map's PDF had white boxes behind the animals and the key**, though the JPEG of the same page did not. The layout used a "multiply" blend that two PDF readers we tried (Poppler and MuPDF) did not show. The paper colour is in the pictures themselves now, and white is see-through.
+* **The first way of shrinking the covers lost their shadows.** Comparing the page before and after showed it.
+
+**Not tested:** nothing was printed on paper.
+
 ## 1 January 2027, midday: a wiki for the eastern map
 
 The project's owner asked for a wiki, and chose to have it arranged by land. **Nothing changed under `src/`, `stories/` or `worlds/`.**

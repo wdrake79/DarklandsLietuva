@@ -33,6 +33,14 @@ Here the Teutonic Order, the Grand Duke of Lithuania and the King of Poland pull
 * **[Volhynia and Red Ruthenia](Volhynia-and-Red-Ruthenia):** the market road from Lwow to Lutsk
 * **[Kiev and Severia](Kiev-and-Severia):** old Kiev, and the edge of the steppe
 
+## The box and the printed map
+
+| [![Front cover](images/box-front-small.jpg)](The-box-and-the-printed-map) | [![Back cover](images/box-back-small.jpg)](The-box-and-the-printed-map) | [![Printed map](images/printed-map-small.jpg)](The-box-and-the-printed-map) |
+|---|---|---|
+| Front cover | Back cover | Map, 24 x 18 inches |
+
+See them large, or print them yourself: [The box and the printed map](The-box-and-the-printed-map).
+
 ## Reading the map
 
 The colour of a town's roofs shows its lord about 1400.

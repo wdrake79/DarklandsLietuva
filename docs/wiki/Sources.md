@@ -26,4 +26,4 @@ We retell tales in our own words. Dates that are in none of these come from ency
 * [Walpurgis](https://arkana-mechanika-labs.github.io/), the engine on which our version is built.
 * More on how the map works inside: [docs/WORLDS.md](https://github.com/wdrake79/DarklandsLietuva/blob/main/docs/WORLDS.md).
 
-The pictures of this wiki are drawn by a program from our own map. The lettering is IM Fell English by Igino Marini and UnifrakturCook by j. 'mach' wust, both free fonts.
+The maps of this wiki are drawn by a program from our own map data. The paintings on the box and the animals on the printed map were made with OpenArt, an AI picture tool. The lettering is IM Fell English by Igino Marini and UnifrakturCook by j. 'mach' wust, both free fonts.
