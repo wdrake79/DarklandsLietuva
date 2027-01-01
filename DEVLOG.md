@@ -35,6 +35,23 @@ The short version, as of 29 December 2026. Details are in the entries below.
 7. **64 state values per mod** is tight for a mod with many quests. `old-faith` uses about 62 with its sixth quest (PR 11).
 8. **GitHub's checks cannot see most of our mistakes.** Without the original's files, tests that need them pass without checking anything.
 
+## 1 January 2027, midday: a wiki for the eastern map
+
+The project's owner asked for a wiki, and chose to have it arranged by land. **Nothing changed under `src/`, `stories/` or `worlds/`.**
+
+* New: `docs/wiki/`, 22 pages, a sidebar, a footer and 13 pictures, and `.github/workflows/wiki.yml`, which copies them to the GitHub wiki after a merge.
+* The maps are drawn by a script from `world.json` and `map.txt`. No picture, text or data of the original game is in them. The lists of towns, lords, inns, ports and places come from the same files.
+* Lairs and devil's stones are left off the maps and lists; where a quest begins is folded shut.
+
+**What got in the way**
+
+* **A wiki has no repository until somebody saves a first page on the website.** Cloning it before that asks for a login, as if it were private. The workflow says so instead of failing without a word.
+* **River lines had gaps and loops.** In `map.txt` a town or a castle takes the square of the river it stands on. Joining the ends drew loops at first, and a hook at the mouth of the Nemunas. A few small gaps are left, as at Kaunas and Mozyr.
+* **One hermitage is called "Hermitage*"** in `worlds/lithuania/world.json`, with a stray asterisk. Found while making the lists, not changed here.
+
+**Not tested:** the workflow has not run on GitHub; its commands were tried against a local repository only. The pages were looked at in a preview of our own, not on GitHub's wiki. Several dates from encyclopedias were
+left out because we could not check them, and the lords of the small towns were not each checked.
+
 ## 1 January 2027: one way of writing for all stories
 
 The project's owner found some of our scenes too generic beside the original's, and asked for a guide and for every older story to be brought into line. **Words only: nothing changed under `src/`,** and no outcome, sum, date or
