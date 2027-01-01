@@ -1,0 +1,4 @@
+{
+  // the coat, helmet and shoes from the hooks above the tomb in Smolensk, taken for the Grand Duke; nobody could fight in them
+  "mercurius:armour": { "kind": "trinket", "name": "Mercurius's armour", "shortName": "St. armour", "value": 1, "weight": 8, "notTraded": true }
+}

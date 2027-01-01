@@ -327,7 +327,7 @@ public sealed partial class StoryTests
 
     // every page is a page that can be played: cards from anywhere in the stories, at every stage of the war, with whatever is chosen and rolled
     [Theory]
-    [InlineData(Road, 366, 376)]
+    [InlineData(Road, 366, 385)]
     [InlineData(War, 366, 397)]
     [InlineData("old-faith", 366, 397)]
     public void No_choice_in_the_stories_leads_nowhere(string story, int first, int last)

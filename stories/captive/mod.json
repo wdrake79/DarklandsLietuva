@@ -1,0 +1,399 @@
+// The Lot of the Captive (docs/WORLDS.md "Stories"). A village wants to burn a captured knight of the Teutonic Order for the gods, as was done once before.
+// History: on 28 February 1389 the Samogitians, warned by a traitor, trapped a raid from Memel and burned its commander, Marquard von Raschau. The old man's words
+// about it are Johann von Posilge's, in our own translation: "The snow was deep ... they took the commander in his harness, and bound him on his horse, and tied it
+// to the trees, and made a fire all around, and hallowed him to their gods" (Scriptores rerum Prussicarum, vol. 3, Leipzig 1866, p. 158).
+// About twenty such cases are counted in all, and none is known after 1389: the villagers here are bringing back a dead custom, and they say so.
+// Invented: the knight Dietrich, the village, the lots, the guide, and every conversation. In 1402 to 1404 Samogitia is at war with the Order, and in 1409 again.
+// At Grünwald the knight on the wagon is he (stories/grunwald, card 372, opens card 377 here for a party that carries his ring).
+// A date in an "if" is year * 10000 + month * 100 + day, with the month counted from 0 (docs/MODS.md "Expressions"): the peace of 22 May 1404 is 14040422.
+{
+  "spec": 1,
+  "id": "captive",
+  "name": "The Lot of the Captive",
+  "version": "0.1.0",
+  "description": "In the woods near Varniai the lot has fallen on a captured knight, and people are carrying dry birch.",
+  "authors": ["Darklands Lietuva"],
+  "licence": "GPL-3.0-or-later",
+  "engine": ">=1.3.0 <2.0.0",
+  "kinds": ["cards", "records"],
+  "requires": { "old-faith": ">=0.1.0" },
+
+  "state": {
+    // whom the party has heard: the old man who saw it done, the knight, the woman who cast the lots
+    "old": { "kind": "flag" },
+    "knight": { "kind": "flag" },
+    "caster": { "kind": "flag" },
+    // the guide was looked for today; he was found, and with him the false lots
+    "looked": { "kind": "flag" },
+    "son": { "kind": "flag" },
+    // nobody listens a second time to what was refused
+    "refused": { "kind": "flag" },
+    // the lots were cast a second time
+    "cast": { "kind": "flag" },
+    // the party stayed for the fire
+    "watching": { "kind": "flag" },
+    // how it ended: 1 the armour was burned, 2 the guide burned, 3 both live, 4 freed by night, 5 bought, 6 the knight burned while the party watched,
+    // 7 he burned without the party, 8 the party cut its way out with him
+    "fate": { "kind": "counter" },
+    // what he swore: 1 never to ride into Samogitia again, 2 to send back what was stolen, 3 nothing
+    "oath": { "kind": "counter" }
+  },
+
+  "quests": {
+    "lot": {
+      "title": "The Lot of the Captive",
+      "journal": {
+        "birch": "Near Varniai people have caught a knight of the Teutonic Order. They say that he shall be burned. The place is a grove a half day's walk east of the town, on this side of the river Dubysa.",
+        "grove": "In a grove east of Varniai, short of the river Dubysa, a knight of the Order is to be burned for the gods. The lot fell on him. It will be done within two days.",
+        "armour": "The gods had their knight: a suit of armour, on a horse, with nobody in it. The man inside it lives.",
+        "guide": "You named the young man who guided the Order's raid. He burned in the knight's place.",
+        "both": "You named the young man who guided the Order's raid, and you spoke for him too. Nobody was burned.",
+        "freed": "You took the captive out of the grove by night.",
+        "bought": "You bought the captive for twenty florins.",
+        "fought": "You cut your way out of the grove, and the captive with you.",
+        "watched": "The knight was burned in the grove near Varniai, and you stood among those who watched.",
+        "smoke": "The knight was burned in the grove near Varniai. You saw the smoke."
+      }
+    }
+  },
+
+  "attachments": [
+    { "at": "inn", "card": 366, "if": "at(lithuania:varniai) and not quest.lot.started and (year >= 1402 and year * 10000 + month * 100 + day < 14040422 or year == 1409 and month >= 5 and month <= 8)", "text": "...ask why the benches are empty tonight." }
+  ],
+
+  "mapEvents": [
+    { "id": "birch", "at": [85, 191], "within": 2, "card": 367, "repeat": { "days": 1 }, "if": "world(lithuania) and state.fate == 0 and (quest.lot.active or (year >= 1402 and year * 10000 + month * 100 + day < 14040422 or year == 1409 and month >= 5 and month <= 8))" }
+  ],
+
+  "events": [
+    // nobody came back in time
+    { "id": "burned", "card": 374, "if": "state.fate == 0 and quest.lot.active" },
+    // the knight pays his debt, and the raid that knew the path
+    { "id": "debt", "card": 376, "where": "city", "if": "at(lithuania:koenigsberg)" },
+    { "id": "raid", "card": 378, "where": "road", "if": "world(lithuania) and (year >= 1402 and year * 10000 + month * 100 + day < 14040422 or year == 1409 and month >= 5 and month <= 8)" }
+  ],
+
+  "cards": [
+    {
+      "number": 366, "title": "Empty benches in Varniai", "name": "$Lot00", "savesAs": 29, "picture": 27,
+      "pages": [
+        { "id": "empty",
+          "text": "There is nobody in the inn but the landlord. \"They are all in the woods, carrying birch,\" he mutters. \"They have caught a knight of the Order. He burned eleven barns with the rye still in them. Now they say that the gods shall have him.\" He crosses himself, and then he touches the oak of the doorpost as well.",
+          "do": { "startQuest": "lot", "entry": "birch" }, "next": "where" },
+        { "id": "where",
+          "text": "\"In my father's time they did it once,\" he says. \"I did not think that anybody still knew how.\" You ask him where. \"East,\" he whispers. \"Half a day on foot, in the wood on this side of the Dubysa. If you come to the river, you have gone too far. You will smell the birch.\"",
+          "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 367, "title": "Dry birch", "name": "$Lot01", "savesAs": 12, "picture": 47,
+      "pages": [
+        { "id": "start", "if": "state.old or state.knight or state.caster", "next": "again", "otherwise": "birch" },
+        { "id": "birch",
+          "text": "Through the trees comes a line of people, bent under loads of dry birch. Men, women, children! Not one of them speaks. The last is a girl with a single stick. \"It is for the knight,\" she tells you proudly. \"The lot fell on him.\" Her mother slaps her, and looks at your weapons. You...",
+          "options": [
+            { "text": "...take a load of birch, and follow them.", "do": [ { "startQuest": "lot", "entry": "grove" }, { "journal": "lot", "entry": "grove" }, { "later": "burned", "in": { "days": 2 } } ], "next": "follow" },
+            { "text": "...ride after them openly.", "do": [ { "startQuest": "lot", "entry": "grove" }, { "journal": "lot", "entry": "grove" }, { "later": "burned", "in": { "days": 2 } } ], "next": "ride" },
+            { "text": "...turn your horses round.", "next": 12 }
+          ] },
+        { "id": "follow",
+          "text": "The bark scratches your necks, and the dust of it makes you cough. After a mile somebody takes the heaviest bundle from $LeaderName without a word, and carries it himself. When you step out between the oaks you are nobody's enemy.",
+          "next": 368 },
+        { "id": "ride",
+          "text": "Men with axes step out from behind the oaks on both sides. They do not touch you, but they walk beside your horses all the way, and one of them has his hand on $LeaderName's bridle. \"Look at it, then,\" he growls. \"And tell the others what happens to those who burn our bread.\"",
+          "next": 368 },
+        { "id": "again",
+          "text": "You know the way now. The pile between the oaks has grown as high as a man, and the smell of birch hangs under the leaves. The guards let you through. \"Tomorrow, when the sun goes down,\" one of them says.",
+          "next": 368 }
+      ]
+    },
+
+    {
+      "number": 368, "title": "The grove", "name": "$Lot02", "savesAs": 12, "picture": 100,
+      "pages": [
+        { "id": "grove",
+          "text": "Between four oaks stands a horse in full harness, tethered to every tree. Birch is stacked all round it. Under the largest oak lies a young knight with his hands tied, white as wax. On a cloth sits a woman with a leather bag in her lap. And apart from all the rest an old man is staring at the horse. You...",
+          "options": [
+            { "text": "...sit down beside the old man.", "if": "not state.old", "do": { "set": "old", "to": true }, "next": "old" },
+            { "text": "...give the captive some water.", "if": "not state.knight", "do": { "set": "knight", "to": true }, "next": "knight" },
+            { "text": "...ask the woman how the lot was cast.", "if": "not state.caster", "do": { "set": "caster", "to": true }, "next": "caster" },
+            { "text": "...look for the man with the torn ear.", "if": "state.knight and not state.son and not state.looked", "do": { "set": "looked", "to": true, "for": { "hours": 20 } }, "test": { "attribute": "Perception", "who": "best", "chance": "attr(chosen, Perception) + 35" }, "next": "torn", "otherwise": "faces" },
+            { "text": "...speak to all of them about the armour.", "if": "state.old and not state.refused", "next": 369 },
+            { "text": "...demand that the lots be cast again.", "if": "state.caster and not state.cast and not state.refused", "next": 370 },
+            { "text": "...tell the village who guided the raid.", "if": "state.son", "next": 371 },
+            { "text": "...offer twenty florins for the captive.", "if": { "florins": 20 }, "next": 373 },
+            { "text": "...wait for the night, and cut him loose.", "do": { "until": 23 }, "next": 372 },
+            { "text": "...stand among them, and watch.", "do": [ { "until": 20 }, { "set": "watching", "to": true } ], "next": "torch" },
+            { "text": "...leave the grove.", "next": 12 }
+          ] },
+        { "id": "old",
+          "text": "\"I held the horse,\" says the old man. \"The winter that they came from Memel. The snow was deep. We took the commander in his harness, and bound him on his horse, and tied it to the trees, and made a fire all around. So we hallowed him to the gods.\" His jaw is trembling. \"The man did not scream. The horse did.\"",
+          "next": "old2" },
+        { "id": "old2",
+          "text": "\"Nobody here has seen it but me,\" he goes on. \"They ask me how the knots were tied. They think it was a feast. I have heard that horse every night of my life.\" You ask what the gods said to it. He thinks for a long time. \"They asked for a knight,\" he says. \"And then I heard the horse, and I ran.\"",
+          "next": "grove" },
+        { "id": "knight",
+          "text": "He drinks so greedily that he chokes. He cannot be more than twenty. \"I am Dietrich,\" he stammers. \"I set fire to the barns. I was ordered to.\" Then he pulls you closer with his bound hands. \"They must not hear this,\" he whispers. \"One of them led us round the marsh. A young man with a torn ear. He was paid for it.\"",
+          "next": "grove" },
+        { "id": "caster",
+          "text": "\"One chip for every captive and one for the cattle,\" says the woman. \"I threw them on the white cloth, and the black side called the knight.\" You ask to see them. \"They have spoken!\" she snaps, and pulls the bag shut. \"Eleven barns, stranger. Do you know what a winter is like without rye?\" She stares at the ground, and her hands are trembling.",
+          "next": "grove" },
+        { "id": "torn",
+          "text": "$ChosenOneName finds him by the woodpile, a cap pulled down over one ear, stacking birch faster than anybody. When he sees that he is seen, he drops his load. And the woman on the cloth cries out. The bag falls over. The chips roll into the grass, and every one of them is black on both sides. He is her son.",
+          "do": { "set": "son", "to": true }, "next": "begs" },
+        { "id": "begs",
+          "text": "She has swept them up before anyone else can look. \"He is all that I have,\" she breathes, with her nails in $ChosenOneName's arm. \"They promised him a cow. A cow! If the knight burns, nobody will ever ask who showed them the way. I beg you, be silent.\"",
+          "next": "grove" },
+        { "id": "faces",
+          "text": "$ChosenOneName walks round the whole grove, and looks under every cap and shawl. There are scars enough, and burned hands, and eyes red with smoke. But people begin to turn away, and some of them to follow. It would be wiser to stop for today.",
+          "next": "grove" },
+        { "id": "torch",
+          "text": "The sun goes down behind Varniai. Four men lift the knight on to the horse in his harness, and tie his feet together under its belly. He is praying in a high, quick voice, and always the same three words. The old man has been given the torch. He holds it as if it were already burning him.",
+          "next": 374 }
+      ]
+    },
+
+    {
+      "number": 369, "title": "A knight for the gods", "name": "$Lot03", "savesAs": 12, "picture": 100,
+      "pages": [
+        { "id": "speak",
+          "text": "You climb on to the woodpile, and the axes fall silent. \"The gods demand a knight,\" cries $LeaderName. \"They give no mention of how!\" You point to the harness, the helmet and the white mantle. \"There he is! Give them the knight, and keep the man.\" A murmur runs under the oaks. You...",
+          "options": [
+            { "text": "...lay your hand on the oak, and say the rite of Medeina.", "if": { "knows": "old-faith:medeina", "who": "anyone" }, "test": { "skill": "SpeakCommon", "who": "leader", "chance": "(attr(leader, Charisma) + skill(leader, SpeakCommon)) / 2 + 45" }, "next": "yes", "otherwise": "no" },
+            { "text": "...ask the old man to speak for you.", "test": { "skill": "SpeakCommon", "who": "leader", "chance": "(attr(leader, Charisma) + skill(leader, SpeakCommon)) / 2 + 25" }, "next": "yes", "otherwise": "no" },
+            { "text": "...step down again, and say no more.", "next": 368 }
+          ] },
+        { "id": "no",
+          "text": "\"And what did he leave to us?\" screams a woman. \"Did he keep the rye and burn the barn?\" A clod of earth hits $LeaderName in the face. Then there are many of them, and you jump down and hold up your hands. \"Not one word more!\" they roar.",
+          "do": { "set": "refused", "to": true }, "next": 368 },
+        { "id": "yes",
+          "text": "\"I tied the knots the last time,\" says the old man, \"and I say that it is good.\" He unbuckles the armour from the captive with his own hands, piece by piece. They set it on the saddle, stuffed with straw, and tie the helmet on top. In the dusk nobody could tell that it is empty.",
+          "do": { "until": 20 }, "next": "horse" },
+        { "id": "horse",
+          "text": "Then he stops in front of the horse, and his hands begin to shake. \"Not the horse,\" he says. \"Not again!\" But the gods have been promised a knight, and a knight rides. The torch goes from hand to hand. In the end it is the old man who takes it back, and he sings very loudly, to hear nothing else.",
+          "next": "burns" },
+        { "id": "burns",
+          "text": "The flames leap higher than the oaks. The helmet nods once, as if it agreed, and falls into the fire. A great sigh goes through the people. Dietrich stands among them in his shirt, and somebody has put a sheepskin round his shoulders. \"So that is what I look like,\" he whispers.",
+          "do": [ { "fame": 2 }, { "addSkill": "Virtue", "by": 2, "to": "party" }, { "reputation": [10, 20], "at": "city:20" }, { "set": "fate", "to": 1 }, { "cancelLater": "burned" }, { "endQuest": "lot", "outcome": "done", "entry": "armour" } ], "next": 375 }
+      ]
+    },
+
+    {
+      "number": 370, "title": "The lots are cast again", "name": "$Lot04", "savesAs": 12, "picture": 100,
+      "pages": [
+        { "id": "ask",
+          "text": "\"Cast them again,\" you demand. \"Before everybody, and let the old man do it.\" The woman clutches her bag. But the people are nodding. \"With new chips,\" says one, \"and with all who are here. The strangers too. They drank from our well.\" The old man splits an oak twig, and blackens one chip in the ashes. You...",
+          "options": [
+            { "text": "...agree to it.", "do": { "set": "cast", "to": true }, "next": "throw" },
+            { "text": "...take back what you said.", "next": 368 }
+          ] },
+        { "id": "throw", "chance": 34, "next": "his", "otherwise": "throw2" },
+        { "id": "throw2", "chance": 50, "next": "sons", "otherwise": "ours" },
+        { "id": "his",
+          "text": "The chips fly up, and patter down on the white cloth. It is so still that you hear the horse breathing. The black one lies in front of Dietrich. He looks at it, and then at you, and he nods, like someone who has been told the time. The people stand up and reach for the birch. You...",
+          "options": [
+            { "text": "...cry: \"They gave no mention of how!\"", "next": 369 },
+            { "text": "...bow to the lot, and watch.", "do": [ { "until": 20 }, { "set": "watching", "to": true } ], "next": 374 },
+            { "text": "...draw your weapons, and stand before him.", "next": 372 }
+          ] },
+        { "id": "sons",
+          "text": "The chips fly up, and patter down on the white cloth. The black one spins on its edge, and falls at the feet of a young man with a torn ear. \"No!\" shrieks the woman who cast the first lots. \"Not him! They never spoke at all. I blackened both sides!\" And then she sees what she has said.",
+          "do": { "set": "son", "to": true }, "next": 371 },
+        { "id": "ours", "test": { "skill": "Virtue", "who": "best", "chance": 99, "practice": false }, "next": "one", "otherwise": "one" },
+        { "id": "one",
+          "text": "The chips fly up, and patter down on the white cloth. The black one lies against the toe of $ChosenOneName's boot. Nobody cheers. \"The gods have chosen well,\" says somebody at last, almost with pity. Two men come forward with a rope, and wait politely. $ChosenOneName has turned very pale. You...",
+          "options": [
+            { "text": "...draw your weapons, and get out of here.", "next": "fight" },
+            { "text": "...pay twenty florins for $him.", "if": { "florins": 20 }, "do": { "florins": -20 }, "next": "ransom" },
+            { "text": "...let $ChosenOneName walk to the horse alone.", "test": { "skill": "Virtue", "who": "chosen", "chance": "skill(chosen, Virtue) + 20" }, "next": "walks", "otherwise": "breaks" }
+          ] },
+        { "id": "ransom",
+          "text": "You count the coins on to the white cloth, where the chips have been. \"So the gods take silver now,\" says the old man. Nobody laughs. The rope is laid aside. And because somebody must burn, and it is getting dark, all of them turn again to look at the knight. You...",
+          "options": [
+            { "text": "...cry: \"They gave no mention of how!\"", "next": 369 },
+            { "text": "...have done enough here, and watch.", "do": [ { "until": 20 }, { "set": "watching", "to": true } ], "next": 374 }
+          ] },
+        { "id": "walks",
+          "text": "$ChosenOneName hands you $his weapons and walks between the oaks, neither fast nor slowly. The people draw back to make way. $ChosenOneName strokes the horse, and puts a foot in the stirrup. \"Stop!\" thunders the old man. \"In all my days nobody has walked there by himself!\" And he breaks the torch over his knee.",
+          "do": { "addAttribute": "DivineFavor", "by": 10, "to": "chosen" }, "next": "enough" },
+        { "id": "enough",
+          "text": "\"They have been given what they wanted,\" he tells the village. \"Somebody was willing.\" He unties the horse and he unties the knight, and nobody lifts a hand against him. When you ride away the girl with the stick runs beside you as far as the last oak, and waves until you are out of sight.",
+          "do": [ { "fame": 2 }, { "addSkill": "Virtue", "by": 2, "to": "party" }, { "reputation": [10, 20], "at": "city:20" }, { "set": "fate", "to": 3 }, { "cancelLater": "burned" }, { "endQuest": "lot", "outcome": "done", "entry": "both" } ], "next": 375 },
+        { "id": "breaks",
+          "text": "$ChosenOneName takes three steps. Then the horse turns its head and looks at $him, and $his knees give way. \"I cannot!\" gasps $ChosenOneName. The men with the rope come nearer. Somebody puts a blindfold over the horse's eyes.",
+          "next": "fight" },
+        { "id": "fight",
+          "battle": { "field": "camp", "foes": [ { "enemy": "enemy:13", "count": { "from": 4, "to": 6 }, "quality": "lore / 3 + 1" } ] },
+          "won": "won", "fled": "fled", "beaten": "beaten", "surrendered": "beaten" },
+        { "id": "won",
+          "text": "Farmers lie among the birch that they carried here themselves. The others have run into the trees, and you hear a child calling somebody's name. You cut the knight loose, because there is nobody left to forbid it. The old man is standing beside the horse. He buries his face in its mane.",
+          "do": [ { "rejoin": true }, { "addSkill": "Virtue", "by": -1, "to": "party" }, { "reputation": [-30, -40], "at": "city:20" }, { "set": "fate", "to": 8 }, { "cancelLater": "burned" }, { "endQuest": "lot", "outcome": "done", "entry": "fought" } ], "next": 375 },
+        { "id": "fled",
+          "text": "You burst out of the grove with the axes behind you, and branches whip your faces. When at last you dare to look round there is a red glow over the trees. They have not waited for the lots a third time.",
+          "do": [ { "rejoin": true }, { "reputation": [-10, -20], "at": "city:20" }, { "set": "fate", "to": 7 }, { "cancelLater": "burned" }, { "endQuest": "lot", "outcome": "failed", "entry": "smoke" } ], "next": 12 },
+        { "id": "beaten",
+          "text": "You wake in a ditch beside the road, bound with birch bark and covered with a sheepskin. It is cold. Your heads ache, and some of your things are gone. Behind the wood there stands a thin, straight line of smoke. They did not want you in the end. They had their knight.",
+          "do": [ { "dropAway": true }, { "keepItems": "party", "percent": 80 }, { "hours": 12 }, { "reputation": [-10, -20], "at": "city:20" }, { "set": "fate", "to": 7 }, { "cancelLater": "burned" }, { "endQuest": "lot", "outcome": "failed", "entry": "smoke" } ], "next": 12 }
+      ]
+    },
+
+    {
+      "number": 371, "title": "The man with the torn ear", "name": "$Lot05", "savesAs": 12, "picture": 100,
+      "pages": [
+        { "id": "start",
+          "text": "\"It was he who led them round the marsh!\" The name goes from mouth to mouth. For one breath nobody moves. Then they fall upon him, his neighbours, his cousins, the man who taught him to plough. They tear the cap from his ear. \"For a cow!\" they howl. His mother is on her knees, and nobody hears her.",
+          "next": "rope" },
+        { "id": "rope",
+          "text": "The knight has been forgotten. Somebody has pushed him aside like an empty sack. Four men drag the son to the horse, and he is weeping so much that he cannot stand. \"Now it is just!\" shouts a man with burned hands, straight into $LeaderName's face. \"Is it not just?\" You...",
+          "options": [
+            { "text": "...speak for him as well.", "test": { "skill": "SpeakCommon", "who": "leader", "chance": "(attr(leader, Charisma) + skill(leader, SpeakCommon)) / 2 + 20" }, "next": "both", "otherwise": "deaf" },
+            { "text": "...say his mother cheated for him, as yours would.", "test": { "skill": "Virtue", "who": "best", "chance": "skill(chosen, Virtue) + 15" }, "next": "both", "otherwise": "deaf" },
+            { "text": "...say that it is just.", "do": { "until": 20 }, "next": "just" }
+          ] },
+        { "id": "both",
+          "text": "\"He burned your barns with his mouth, and you will burn him with your hands,\" you shout over the noise. \"And tomorrow you will sit beside his mother at the well!\" It becomes quiet, a little at a time. The man with the burned hands looks down at them. \"Then let him build,\" he says hoarsely. \"Eleven barns.\"",
+          "do": [ { "fame": 2 }, { "addSkill": "Virtue", "by": 2, "to": "party" }, { "reputation": [5, 15], "at": "city:20" }, { "set": "fate", "to": 3 }, { "cancelLater": "burned" }, { "endQuest": "lot", "outcome": "done", "entry": "both" } ], "next": 375 },
+        { "id": "deaf",
+          "text": "You shout until your voices crack, but you might as well shout at a flood. \"You told us yourselves!\" they answer, and they push you back with the shafts of their axes. It is true. You told them.",
+          "do": { "until": 20 }, "next": "just" },
+        { "id": "just",
+          "text": "They have no harness for him. They tie him to the horse as he is. When the birch catches fire his mother stops screaming, all at once, and that is worse. She turns her head and looks for you in the crowd. She will go on looking at you for the rest of your lives. The knight has hidden his face.",
+          "do": [ { "addSkill": "Virtue", "by": -2, "to": "party" }, { "addAttribute": "DivineFavor", "by": -25, "to": "party" }, { "set": "fate", "to": 2 }, { "cancelLater": "burned" }, { "endQuest": "lot", "outcome": "done", "entry": "guide" } ], "next": 375 }
+      ]
+    },
+
+    {
+      "number": 372, "title": "By night in the grove", "name": "$Lot06", "savesAs": 12, "picture": 48,
+      "pages": [
+        { "id": "start", "if": "night", "next": "dark", "otherwise": "fight" },
+        { "id": "dark",
+          "text": "The fires have burned down. Two guards sit back to back beside the captive, and one of them is snoring. The horse has smelled you. It lifts its head, and all the little bells on its harness begin to tremble. You...",
+          "options": [
+            { "text": "...creep in, and cut his ropes.", "test": { "skill": "Stealth", "who": "best", "chance": "skill(chosen, Stealth) + 20" }, "next": "out", "otherwise": "bells" },
+            { "text": "...untie the horse, and drive it through the camp.", "test": { "skill": "Riding", "who": "best", "chance": "skill(chosen, Riding) + 15" }, "next": "stampede", "otherwise": "bells" },
+            { "text": "...go away again, as quietly as you came.", "next": 12 }
+          ] },
+        { "id": "out",
+          "text": "$ChosenOneName lies flat on the ground and saws at the ropes. The snoring stops. Your hearts stop with it! Then the guard smacks his lips, turns over, and snores on. Dietrich crawls after you on hands and knees. Only the old man is awake. He watches you go by, and shuts his eyes.",
+          "next": "away" },
+        { "id": "stampede",
+          "text": "$ChosenOneName swings up on to the great horse and drives in the heels. It thunders through the camp in its harness, bells and iron and all, and scatters birch, kettles and guards. \"He has come for it himself!\" screams somebody. In the uproar nobody sees who is cutting the ropes.",
+          "next": "away" },
+        { "id": "bells",
+          "text": "The horse shies, and every bell rings. \"Thieves!\" roars the guard, and burning branches are pulled out of the ashes. They come at you from all sides, half naked, with axes and flails.",
+          "next": "fight" },
+        { "id": "fight",
+          "battle": { "field": "camp", "foes": [ { "enemy": "enemy:13", "count": { "from": 4, "to": 6 }, "quality": "lore / 3 + 1" } ] },
+          "won": "won", "fled": "fled", "beaten": "beaten", "surrendered": "beaten" },
+        { "id": "won",
+          "text": "The last of them runs, and drops his flail. It was made for rye. You step over the men on the ground, and cut Dietrich's ropes. He does not thank you. He is staring at a grey-haired woman who sits among the scattered birch with somebody's head in her lap.",
+          "do": [ { "rejoin": true }, { "addSkill": "Virtue", "by": -1, "to": "party" }, { "reputation": [-15, -25], "at": "city:20" } ], "next": "away" },
+        { "id": "away",
+          "text": "Before the sun is up you have put the river Dubysa behind you. In Samogitia they will hear of it, and they will spit when they say your names. Dietrich looks back only once. \"I know that path round the marsh now,\" he says slowly. \"So do the others who were with me.\"",
+          "do": [ { "until": 6 }, { "reputation": [-10, -20], "at": "city:20" }, { "later": "debt", "in": { "days": 20 } }, { "later": "raid", "in": { "days": 60 } }, { "set": "fate", "to": 4 }, { "cancelLater": "burned" }, { "endQuest": "lot", "outcome": "done", "entry": "freed" } ], "next": 375 },
+        { "id": "fled",
+          "text": "You run, and stones and curses fly after you. They do not come far. When you stop at the edge of the wood you see why. They have not waited for the next evening. Between the oaks it has grown as bright as day.",
+          "do": [ { "rejoin": true }, { "reputation": [-10, -20], "at": "city:20" }, { "set": "fate", "to": 7 }, { "cancelLater": "burned" }, { "endQuest": "lot", "outcome": "failed", "entry": "smoke" } ], "next": 12 },
+        { "id": "beaten",
+          "text": "You wake in a ditch beside the road, bound with birch bark and covered with a sheepskin. It is cold. Your heads ache, and some of your things are gone. Behind the wood there stands a thin, straight line of smoke. They did not want you. They had their knight.",
+          "do": [ { "dropAway": true }, { "keepItems": "party", "percent": 80 }, { "hours": 12 }, { "reputation": [-10, -20], "at": "city:20" }, { "set": "fate", "to": 7 }, { "cancelLater": "burned" }, { "endQuest": "lot", "outcome": "failed", "entry": "smoke" } ], "next": 12 }
+      ]
+    },
+
+    {
+      "number": 373, "title": "Twenty florins", "name": "$Lot07", "savesAs": 12, "picture": 100,
+      "pages": [
+        { "id": "count",
+          "text": "\"Twenty florins!\" The word goes round the grove, and mouths fall open. It is seed corn, and beams, and four cows. A man with burned hands bites on a coin. The woman with the leather bag is the first to say yes. \"The lot is paid,\" she cries, very quickly. \"The gods are content!\"",
+          "do": { "florins": -20 }, "next": "paid" },
+        { "id": "paid",
+          "text": "They push Dietrich over to you with his armour in a sack. Already they are quarrelling about the cows. Only the old man has not taken his share. \"We wanted to give the gods a knight,\" he says, \"and we have sold him at a market price.\" He unties the horse, and leans his forehead against its neck. \"I am glad. God forgive us, I am so glad.\"",
+          "do": [ { "set": "fate", "to": 5 }, { "cancelLater": "burned" }, { "endQuest": "lot", "outcome": "done", "entry": "bought" } ], "next": 375 }
+      ]
+    },
+
+    {
+      "number": 374, "title": "The fire", "name": "$Lot08", "savesAs": 12, "picture": 20,
+      "pages": [
+        // the party is there only when it came here from the grove; the event tells it to a party that is somewhere else
+        { "id": "start", "if": "state.watching", "next": "fire", "otherwise": "smoke" },
+        { "id": "fire",
+          "text": "The birch goes up with a roar, and the heat drives you all back. They sing, but the song has too few verses. The man does not scream. The horse does. It screams for as long as anything can, and children press their hands to their ears. The old man has thrown himself on the ground, with his arms over his head.",
+          "next": "ash" },
+        { "id": "ash",
+          "text": "Afterwards nobody knows what to do. No voice comes from the oaks, and no sign. A woman says that the rye will grow now. People go home one by one, without looking at each other. They nod to you as to neighbours. You stood with them. It makes you sick, and you cannot pray that night.",
+          "do": [ { "addSkill": "Virtue", "by": -2, "to": "party" }, { "addAttribute": "DivineFavor", "by": -25, "to": "party" }, { "reputation": [10, 20], "at": "city:20" }, { "set": "fate", "to": 6 }, { "cancelLater": "burned" }, { "endQuest": "lot", "outcome": "done", "entry": "watched" } ], "next": 12 },
+        { "id": "smoke",
+          "text": "Everybody is talking about the smoke over the woods by Varniai. It stood straight up in the evening sky, they say, and it could be seen from the Dubysa. \"They burned a knight there, horse and all, as in the old days.\" You were in that grove, and you left it. You cannot swallow another bite.",
+          "do": [ { "set": "fate", "to": 7 }, { "cancelLater": "burned" }, { "endQuest": "lot", "outcome": "failed", "entry": "smoke" } ], "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 375, "title": "The oath and the ring", "name": "$Lot09", "savesAs": 12, "picture": 47,
+      "pages": [
+        { "id": "road",
+          "text": "At the edge of the wood Dietrich stops. In the daylight he looks like somebody's younger brother. \"I am a dead man who is standing here,\" he says, and he begins to laugh, and cannot leave off. At last he wipes his eyes. \"I belong to you. Tell me what I must swear.\" You...",
+          "options": [
+            { "text": "...make him swear never to ride into Samogitia again.", "do": { "set": "oath", "to": 1 }, "next": "never" },
+            { "text": "...make him swear to send back what was stolen.", "do": { "set": "oath", "to": 2 }, "next": "cows" },
+            { "text": "...tell him that he need not swear anything.", "do": { "set": "oath", "to": 3 }, "next": "nothing" }
+          ] },
+        { "id": "never",
+          "text": "He kneels down in the wet leaves and swears it by the Mother of God, whose servant he is. \"They will send others,\" he says as he stands up. \"There are always others.\" But his hand has stopped shaking.",
+          "next": "ring" },
+        { "id": "cows",
+          "text": "\"Forty-one cows,\" he says at once. \"And a church bell, and a feather bed. I wrote the list.\" He kneels down and swears it. \"The commander will laugh at me until he falls off his chair,\" he says. \"I shall send them back, if I have to drive them myself.\"",
+          "next": "ring" },
+        { "id": "nothing",
+          "text": "He looks at you as if you had struck him. \"Nothing?\" he says. \"The Order takes an oath from the man who carries out the slops.\" He walks a few steps, and comes back again. \"I would rather that you had asked for something,\" he says. \"Now I shall have to think of it myself.\"",
+          "next": "ring" },
+        { "id": "ring",
+          "text": "He works a ring from his finger. It is iron, with a little cross scratched into it, and worth nothing at all. \"My mother gave it to me when I took the mantle,\" he says. \"If ever you stand before me, and I do not know you, show me this.\" He sets off toward the west. He is barefoot, and he limps. At the bend he turns round once more, and lifts his hand.",
+          "do": { "giveItem": "captive:ring" }, "next": 12 }
+      ]
+    },
+
+    {
+      "number": 376, "title": "A debt is paid", "name": "$Lot10", "savesAs": 12, "picture": 107,
+      "pages": [
+        { "id": "paid",
+          "text": "A sergeant of the Order stops you in the street, and your hands fly to your weapons. But he only holds out a purse. \"From Brother Dietrich,\" he says. \"Ten florins. He sold his saddle.\" He counts them out to you in front of everybody. \"In the castle they drink your health,\" he adds. \"The path was very useful.\"",
+          "do": [ { "florins": 10 }, { "reputation": [10, 20] } ], "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 377, "title": "The knight on the wagon", "name": "$Lot11", "savesAs": 12, "picture": 160,
+      "pages": [
+        { "id": "show",
+          "text": "You push through to the wagon and hold up the iron ring. The knight on the flour sacks has raised his sword. He sees the ring, and the sword stays in the air. \"You!\" he pants. The beard is new, and there is a scar across the nose. But it is Dietrich! All round him men are dying.",
+          "next": "start" },
+        { "id": "start", "if": "state.oath == 1", "next": "never", "otherwise": "second" },
+        { "id": "second", "if": "state.oath == 2", "next": "cows", "otherwise": "nothing" },
+        { "id": "never",
+          "text": "\"I have kept it!\" he shouts down to you over the noise. \"I never rode into Samogitia again. They made me count candles for it, all these years.\" He looks at the blade in his hand. \"But they have come to me instead,\" he says. He lets the sword fall into the flour, and jumps down.",
+          "next": "yields" },
+        { "id": "cows",
+          "text": "\"I sent them back!\" he shouts down to you over the noise. \"Forty cows! One died. And the bell!\" A Samogitian with a club has stopped beside you. \"The bell of Varniai?\" he asks. \"That was you?\" He lowers the club. Dietrich looks from one of you to the other, throws his sword away, and jumps down.",
+          "next": "yields" },
+        { "id": "nothing",
+          "text": "\"I have thought about it all these years,\" he shouts down to you over the noise, \"and I never found out what I owe you!\" An axe splits the board beside his foot. He looks at the ring once more. Then he turns the sword round, and holds the hilt out to you. \"Perhaps it is this,\" he says.",
+          "next": "yields" },
+        { "id": "yields",
+          "text": "When the men behind the wagon see their knight climb down, they throw away their tent poles and spears. You form a ring about them, and shout yourselves hoarse, until a lord comes who can use a ransom. There are twenty-three of them. Dietrich is the last to be led away. He is wearing the iron ring again.",
+          "do": [ { "takeItem": "captive:ring", "from": "anyone" }, { "fame": 2 }, { "addSkill": "Virtue", "by": 1, "to": "party" } ], "next": "previous" }
+      ]
+    },
+
+    {
+      "number": 378, "title": "They knew the path", "name": "$Lot12", "savesAs": 12, "picture": 100,
+      "pages": [
+        { "id": "smoke",
+          "text": "An ox cart comes toward you, piled with beds and hens. A grey-haired woman is leading the ox. \"The Order has been here again,\" she says. \"At night, round the marsh. They did not need a guide. They knew the path.\" She lifts a corner of the cloth to look at something small. \"We should have burned him,\" she says, and drives on.",
+          "do": { "addAttribute": "DivineFavor", "by": -5, "to": "party" }, "next": "previous" }
+      ]
+    }
+  ]
+}
