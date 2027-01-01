@@ -35,6 +35,26 @@ The short version, as of 29 December 2026. Details are in the entries below.
 7. **64 state values per mod** is tight for a mod with many quests. `old-faith` uses about 62 with its sixth quest (PR 11).
 8. **GitHub's checks cannot see most of our mistakes.** Without the original's files, tests that need them pass without checking anything.
 
+## 1 January 2027, evening: a trial as ordinary mods of the official 1.3.0-rc3
+
+The author of Walpurgis wrote that 1.3.0-rc3 takes maps from mods, and had run our map and the ten stories in it. The project's owner asked what to do next, so we tried the move.
+**Nothing changed under `src/`, `stories/` or `worlds/`**, and whether we move is not decided. Walpurgis here: 1.3.0-rc3, built from `454d3e2c`; Workshop 1.3.0-beta.3.
+
+* New: `tools/official/convert.py`, which makes eleven ordinary mods (the map, and ten stories that need it) out of our folders, and [docs/OFFICIAL.md](docs/OFFICIAL.md), which says what it changes and what is different in play.
+* The official mod check accepts all eleven. Our story tests, rewritten for the official program, all pass (239). The crossing from Danzig, a saved game in Königsberg and the ship home work in the real game loop.
+
+**What got in the way**
+
+* **A menu line that stands on a mod's map by `at(...)` alone never shows, and nothing says so.** It only counts there when its `if` has `world(...)`. 75 lines, encounters and events of ours had none.
+  The mod check warns when the map is in the same mod, and is silent when the map belongs to another one. Without this step 127 of the 239 tests fail.
+* **`"at": "city:20"` means something else.** For us it was town 20 of the map the party is on; in the official program it is the game's own town 20, which can't be reached from our map. 34 changes of reputation did nothing.
+* **The Last Fire of Samogitia could not begin.** Satrija was a witches' hill, and those are hidden on a map without the game's main story. The script makes it a pagan altar. Eight other hills and five devil's stones, in no quest, are hidden too.
+* **Companions said goodbye twice**, on our card and on one of the program's, until `leaveParty` got `"quietly"`.
+* **Games saved in the east with beta 1 load without a warning, and wrongly**: the party is on the German map with eastern places in its list.
+* Some of our rewritten tests failed at first because of the tests, not the mods (a voyage nobody had wired up, a clock that jumped 220 days at once).
+
+**Not tested:** nothing was played by hand, on Windows, or with sound.
+
 ## 1 January 2027, afternoon: a box and a printed map on the wiki
 
 The project's owner has a box cover and a printed map for the expansion and wanted them on the wiki. **Nothing changed under `src/`, `stories/` or `worlds/`.**
