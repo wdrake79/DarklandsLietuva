@@ -1,8 +1,8 @@
 DARKLANDS LIETUVA, beta 2, for testers: the eastern map and its stories as mods
 
-Since beta 2, Darklands Lietuva is no longer a program of its own. It is eleven
-mods for the official Walpurgis, the native engine for Darklands by Arkana
-Mechanika Labs: the map (lithuania) and ten stories. It is unofficial, and not
+Since beta 2, Darklands Lietuva is no longer a program of its own. It is a set
+of mods for the official Walpurgis, the native engine for Darklands by Arkana
+Mechanika Labs: the map (lithuania) and its stories. It is unofficial, and not
 made or endorsed by them or by the owners of Darklands. Please report problems
 with the map and the stories to us, not to Walpurgis.
 
@@ -17,15 +17,23 @@ HOW TO START
    Under "Assets", take the file whose name begins with Walpurgis-1.3.0 (not
    WalpurgisWorkshop): win-x64.zip for Windows, linux-x64.tar.gz for Linux.
    Unpack it into a new folder of its own, not over beta 1.
-2. Unpack this ZIP file too. In the folder "mods" are eleven more ZIP files.
-   Leave those as they are.
+2. Unpack this ZIP file too. In the folder "mods" are more ZIP files, one for
+   each mod. Leave those as they are.
 3. Start Walpurgis with the Shift key held down, so that the settings screen
    opens. If it does not find your Darklands, choose the folder with
    DARKLAND.EXE there.
-4. Open the tab "Mods". Drag the eleven ZIP files onto the window, one after the
-   other. Each gets a tick. All eleven have to be ticked. If one shows red words,
-   they say why.
-5. Leave the rules on "Fixed": with the "Original" rules no ship sails east.
+4. Open the tab "Mods". Drag the ZIP files onto the window, one after the other.
+   (Or copy the ZIP files themselves into the "mods" folder of Walpurgis first.)
+   Then see that every mod is ticked: click the box beside the first one, wait a
+   second while Walpurgis checks it, and go on to the next. Scroll down for the
+   last ones.
+   Until a mod is ticked it may say in red that it "requires the mod lithuania",
+   even when that one is ticked. That is harmless: click its box, and the red
+   words go. "Played as number 5" or the like is fine too; Walpurgis puts the
+   mods in the right order by itself.
+   If a ticked mod still shows red words, they say what is wrong.
+5. On the tab "Advanced", leave the rules on "Fixed": with the "Original" rules
+   no ship sails east.
    Press Play.
 
 Begin a NEW game and travel to Danzig. The Amber Road begins in the church there,

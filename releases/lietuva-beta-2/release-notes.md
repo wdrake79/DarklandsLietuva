@@ -1,6 +1,6 @@
 **Darklands Lietuva** takes *Darklands* (MicroProse, 1992) east, to Prussia, Livonia and the Grand Duchy of Lithuania in the years after 1400. This is a beta for testers.
 
-**New in beta 2: it is a set of mods now.** Beta 1 was a program of its own. Beta 2 is eleven mods, the eastern map and ten stories, for the official
+**New in beta 2: it is a set of mods now.** Beta 1 was a program of its own. Beta 2 is the eastern map and its stories as mods for the official
 [Walpurgis](https://github.com/Arkana-Mechanika-Studios/walpurgis/releases) **1.3.0-rc3 or later**. The same files are for Windows and Linux.
 
 **You need your own copy of Darklands** (the English version 483.07, for example from GOG or Steam). Nothing of the game is included.
@@ -9,8 +9,9 @@ This is unofficial, and not made or endorsed by Arkana Mechanika Labs or by the 
 ## How to start
 
 1. Download Walpurgis from [its own page](https://github.com/Arkana-Mechanika-Studios/walpurgis/releases) and unpack it into a new folder, not over beta 1.
-2. Download `DarklandsLietuva-beta-2-mods.zip` below, under Assets, and unpack it. Leave the eleven ZIP files in its `mods` folder as they are.
-3. Start Walpurgis with the **Shift** key held down, open the tab **Mods**, and drag the eleven ZIP files onto the window. All eleven have to be ticked.
+2. Download `DarklandsLietuva-beta-2-mods.zip` below, under Assets, and unpack it. Leave the ZIP files in its `mods` folder as they are.
+3. Start Walpurgis with the **Shift** key held down, open the tab **Mods**, and drag the ZIP files onto the window. Every mod has to be ticked: click a box, wait a second, and go on to the next.
+   Until a mod is ticked it may say in red that it requires "lithuania". That is harmless.
 4. Leave the rules on **Fixed**, press **Play**, and begin a **new game**. The Amber Road begins at the church in Danzig, by day, and opens the boat to Königsberg.
 
 `START-HERE.txt` in the download says the same at more length.

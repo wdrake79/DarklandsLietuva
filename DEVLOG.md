@@ -35,6 +35,13 @@ The short version, as of 29 December 2026. Details are in the entries below.
 7. **64 state values per mod** is tight for a mod with many quests. `old-faith` uses about 62 with its sixth quest (PR 11).
 8. **GitHub's checks cannot see most of our mistakes.** Without the original's files, tests that need them pass without checking anything.
 
+## 1 January 2027, last of the night: the first start of beta 2 on a real Windows PC
+
+The project's owner put the mods into Walpurgis 1.3 and ticked them all; the launcher shows no fault. The story itself is being played.
+
+**Friction.** In the launcher's Mods tab every story said in red "requires the mod lithuania, which is not played", though the map was ticked: a mod without a tick is checked alone, not with the ticked ones
+(`LauncherMods.Check`). It looked like an error, and it was not clear that one can just go on ticking. The testers' guide and the release notes explain it now, and no longer count the mods.
+
 ## 1 January 2027, late night: figures of our own for the eastern fights
 
 **Done.** 29 new kinds of foe with battle figures of our own, in `stories/eastern-figures` (147 sheets). 25 were drawn and shown to the project's owner, who kept them all. Four
