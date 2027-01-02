@@ -8,8 +8,8 @@ what it takes to play Darklands Lietuva there, without our own copy of the progr
 python3 tools/official/convert.py <new folder>
 ```
 
-reads `worlds/lithuania` and `stories/` and writes eleven mods: `lithuania`, the map, and the ten stories, which all need it. `<new folder>/zips` holds the same as zips for the launcher's
-Mods tab. All eleven have to be ticked. The mods hold nothing of the original game.
+reads `worlds/lithuania` and `stories/` and writes twelve mods: `lithuania`, the map, the ten stories, which all need it, and `eastern-figures`, the looks of the foes, which most stories need. `<new folder>/zips` holds the same as zips for the launcher's
+Mods tab. All twelve have to be ticked. (Beta 2, packed before the figures, has eleven. `START-HERE.txt` and the release notes still say eleven: change them with the next beta.) The mods hold nothing of the original game.
 
 ## What the script changes
 
@@ -38,7 +38,8 @@ Mods tab. All eleven have to be ticked. The mods hold nothing of the original ga
 
 On the official 1.3.0-rc3, built from its source at `454d3e2c`:
 
-* its own mod check accepts all eleven mods, as folders and as zips;
+* its own mod check accepts all eleven mods of beta 2, as folders and as zips, and all twelve together since the figures came (folders only);
+* every fight that shows a new figure starts and runs, without a window (21 fights, the battle copied out of its story; the other 8 have the same foes);
 * our story tests, rewritten for the official program: all 239 pass. With only the steps that are easy to see (names, `requires`, the two events, the gates) 112 pass and 127 fail,
   nearly all because a menu line or an event never shows;
 * in the real game loop, without a window: no ship east before the Amber Road, the crossing from Danzig to Königsberg, saving and loading there, and the ship home.

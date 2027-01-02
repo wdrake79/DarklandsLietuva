@@ -10,13 +10,13 @@
   "spec": 1,
   "id": "captive",
   "name": "The Lot of the Captive",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "In the woods near Varniai the lot has fallen on a captured knight, and people are carrying dry birch.",
   "authors": ["Darklands Lietuva"],
   "licence": "GPL-3.0-or-later",
   "engine": ">=1.3.0 <2.0.0",
   "kinds": ["cards", "records"],
-  "requires": { "old-faith": ">=0.1.0" },
+  "requires": { "eastern-figures": ">=0.3.0", "old-faith": ">=0.1.0" },
 
   "state": {
     // whom the party has heard: the old man who saw it done, the knight, the woman who cast the lots
@@ -224,7 +224,7 @@
           "text": "$ChosenOneName takes three steps. Then the horse turns its head and looks at $him, and $his knees give way. \"I cannot!\" gasps $ChosenOneName. The men with the rope come nearer. Somebody puts a blindfold over the horse's eyes.",
           "next": "fight" },
         { "id": "fight",
-          "battle": { "field": "camp", "foes": [ { "enemy": "enemy:13", "count": { "from": 4, "to": 6 }, "quality": "lore / 3 + 1" } ] },
+          "battle": { "field": "camp", "foes": [ { "enemy": "eastern-figures:samogitian", "count": { "from": 4, "to": 6 }, "quality": "lore / 3 + 1" } ] },
           "won": "won", "fled": "fled", "beaten": "beaten", "surrendered": "beaten" },
         { "id": "won",
           "text": "Farmers lie among the birch that they carried here themselves. The others have run into the trees, and you hear a child calling somebody's name. You cut the knight loose, because there is nobody left to forbid it. The old man is standing beside the horse. He buries his face in its mane.",
@@ -284,7 +284,7 @@
           "text": "The horse shies, and every bell rings. \"Thieves!\" roars the guard, and burning branches are pulled out of the ashes. They come at you from all sides, half naked, with axes and flails.",
           "next": "fight" },
         { "id": "fight",
-          "battle": { "field": "camp", "foes": [ { "enemy": "enemy:13", "count": { "from": 4, "to": 6 }, "quality": "lore / 3 + 1" } ] },
+          "battle": { "field": "camp", "foes": [ { "enemy": "eastern-figures:samogitian", "count": { "from": 4, "to": 6 }, "quality": "lore / 3 + 1" } ] },
           "won": "won", "fled": "fled", "beaten": "beaten", "surrendered": "beaten" },
         { "id": "won",
           "text": "The last of them runs, and drops his flail. It was made for rye. You step over the men on the ground, and cut Dietrich's ropes. He does not thank you. He is staring at a grey-haired woman who sits among the scattered birch with somebody's head in her lap.",

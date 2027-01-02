@@ -9,13 +9,13 @@
   "spec": 1,
   "id": "swans",
   "name": "The Song of the Swans",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Wild swans fly over the road, and in a village by the Nemunas two sisters arm their brother for war.",
   "authors": ["Darklands Lietuva"],
   "licence": "GPL-3.0-or-later",
   "engine": ">=1.3.0 <2.0.0",
   "kinds": ["cards", "records"],
-  "requires": { "old-faith": ">=0.1.0", "amber-road": ">=0.1.0" },
+  "requires": { "eastern-figures": ">=0.3.0", "old-faith": ">=0.1.0", "amber-road": ">=0.1.0" },
 
   "state": {
     // the party has met him and his sisters in 1409
@@ -296,7 +296,7 @@
           "text": "\"The king is asleep!\" sneers the leader of the ruffians. He drops the sack and raises an axe. \"And nobody will miss a few more on a field like this!\"",
           "next": "fight" },
         { "id": "fight",
-          "battle": { "field": "road", "foes": [ { "enemy": "enemy:12", "count": { "from": 4, "to": 5 }, "quality": "lore / 3 + 1" } ] },
+          "battle": { "field": "road", "foes": [ { "enemy": "eastern-figures:outlaw-deserter", "count": { "from": 4, "to": 5 }, "quality": "lore / 3 + 1" } ] },
           "won": "won", "fled": "lost", "beaten": "lost", "surrendered": "lost" },
         { "id": "won",
           "text": "The ruffians will rob no more dead men. When you turn back to Jonas he is trying to sit up, and failing. \"The sash,\" he croaks. \"Did they send you?\"",

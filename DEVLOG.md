@@ -35,6 +35,30 @@ The short version, as of 29 December 2026. Details are in the entries below.
 7. **64 state values per mod** is tight for a mod with many quests. `old-faith` uses about 62 with its sixth quest (PR 11).
 8. **GitHub's checks cannot see most of our mistakes.** Without the original's files, tests that need them pass without checking anything.
 
+## 1 January 2027, late night: figures of our own for the eastern fights
+
+**Done.** 29 new kinds of foe with battle figures of our own, in `stories/eastern-figures` (147 sheets). 25 were drawn and shown to the project's owner, who kept them all. Four
+more are the same dresses on another body. They now stand in 29 of the stories' fights: the Order's men, the Samogitians and their leader, the smugglers, robbers and riders. The
+creatures, and people such as the Tatar, wait for scenes of their own, which are shown to the owner first. The drawing script is in `tools/figures`. This works with `records/enemies.json` and `figures/` as
+Walpurgis has them; the engine is unchanged.
+
+**How they are made.** Small models of coloured balls, posed per frame and rendered from eight sides in the battle's fixed colours. No art of the original was used.
+
+**Friction.**
+
+* A figure is tied to the sheets of its base: cell size, number of frames, one sheet per weapon. So "the Order's man" had to be drawn twice, since his fights used foes of two different
+  bodies. A way to say "this look, for these three bases" would spare a modder that.
+* The mod check says nothing of a sheet's look. Only trying it shows that a sword is cut off at the edge of its box. We wrote a count of the dots that did not fit.
+* The first Samogitian was too large beside the party, his head most of all. The owner saw it at once in a battle screenshot; the pictures side by side had not shown it.
+* A mod cannot start one of its fights for a trial, so we wrote a small mod that copies each battle out of its story and puts it behind a city gate line.
+
+**Failed on the way.** `tools/official/convert.py` stopped at the new mod, because it has no `requires` and no cards (fixed). The test of the writing guide failed for the same reason:
+it expected every folder in `stories/` to have cards (fixed). So did the test of the castle Raven's Rest, which copies the castle into a mod of its own: its men are now foes of `eastern-figures`, which
+that mod did not have (fixed). The story tests: 264 of 265 passed, then that one alone.
+
+**Not tested.** Nothing was played by hand, and not on Windows. Whether the figures read well at full speed, and next to each other in a crowd, is for the play-through. Beta 2 as packed
+does not have them.
+
 ## 1 January 2027, night: the move is decided, and beta 2 is packed
 
 The project's owner agreed with the author of Walpurgis that Lietuva becomes a set of mods for the official program and is no longer a fork. **Nothing changed under `src/`, `stories/` or `worlds/`.**

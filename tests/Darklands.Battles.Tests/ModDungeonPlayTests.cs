@@ -29,10 +29,10 @@ public sealed class ModDungeonPlayTests
         { "id": "fled", "text": "$Fled", "next": "{{then}}" }, { "id": "surrendered", "text": "$Surrendered", "next": "{{then}}" }
         """;
 
-    internal static ModSet Mod(GameFiles files, string pages)
+    internal static ModSet Mod(GameFiles files, string pages, params ModManifest[] before)
     {
         var log = new List<string>();
-        var set = ModSet.Load([new ModManifest("x", "test-mod", $$"""
+        var set = ModSet.Load([.. before, new ModManifest("x", "test-mod", $$"""
             { "version": "1.0", "cards": [ { "number": 366, "savesAs": 12, "name": "$Test00", "pages": [ {{pages}} ] } ] }
             """, null)], log.Add, game: GameData.For(files));
         Assert.True(set.Cards.HasModCards, string.Join("\n", log));
