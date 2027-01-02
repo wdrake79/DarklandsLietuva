@@ -9,7 +9,7 @@ python3 tools/official/convert.py <new folder>
 ```
 
 reads `worlds/lithuania` and `stories/` and writes twelve mods: `lithuania`, the map, the ten stories, which all need it, and `eastern-figures`, the looks of the foes, which most stories need. `<new folder>/zips` holds the same as zips for the launcher's
-Mods tab. All twelve have to be ticked. (Beta 2, packed before the figures, has eleven. `START-HERE.txt` and the release notes still say eleven: change them with the next beta.) The mods hold nothing of the original game.
+Mods tab. All twelve have to be ticked. (Beta 2, packed before the figures, has eleven.) The mods hold nothing of the original game.
 
 ## What the script changes
 
