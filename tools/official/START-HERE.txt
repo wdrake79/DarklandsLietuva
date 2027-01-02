@@ -23,8 +23,12 @@ HOW TO START
    opens. If it does not find your Darklands, choose the folder with
    DARKLAND.EXE there.
 4. Open the tab "Mods". Drag the eleven ZIP files onto the window, one after the
-   other. Each gets a tick. All eleven have to be ticked. If one shows red words,
-   they say why.
+   other. Each gets a tick. (Or copy the eleven ZIP files themselves into the
+   "mods" folder of Walpurgis, and tick them here.) All eleven have to be
+   ticked; scroll down for the last ones.
+   A mod without a tick says in red that it "requires the mod lithuania", even
+   when that one is ticked. That is harmless: tick it, and the red words go.
+   If a ticked mod still shows red words, they say what is wrong.
 5. Leave the rules on "Fixed": with the "Original" rules no ship sails east.
    Press Play.
 

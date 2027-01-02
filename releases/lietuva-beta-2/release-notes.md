@@ -11,6 +11,7 @@ This is unofficial, and not made or endorsed by Arkana Mechanika Labs or by the 
 1. Download Walpurgis from [its own page](https://github.com/Arkana-Mechanika-Studios/walpurgis/releases) and unpack it into a new folder, not over beta 1.
 2. Download `DarklandsLietuva-beta-2-mods.zip` below, under Assets, and unpack it. Leave the eleven ZIP files in its `mods` folder as they are.
 3. Start Walpurgis with the **Shift** key held down, open the tab **Mods**, and drag the eleven ZIP files onto the window. All eleven have to be ticked.
+   A mod without a tick says in red that it requires "lithuania". Tick it, and the red words go.
 4. Leave the rules on **Fixed**, press **Play**, and begin a **new game**. The Amber Road begins at the church in Danzig, by day, and opens the boat to Königsberg.
 
 `START-HERE.txt` in the download says the same at more length.
