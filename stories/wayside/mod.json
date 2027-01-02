@@ -1,0 +1,956 @@
+// By the Wayside (docs/WORLDS.md "Stories"): something at every kind of place, and seven chance meetings on the road. Each scene is met once in a game.
+// From folklore, retold in our own words. Lithuanian tales of the devil and of the dead as N. Velius gathers them: the stone where he sews, the smith he taught,
+// the marksman he made, his wedding in the whirlwind, his fear of thunder (the kid), his moves from lake to lake, the lord who drives a team of the dead,
+// money that burns blue, springs and lakes with a will of their own, the lord of wolves who shares out their prey, the army asleep in a hill, the food set out
+// for the dead, and the aitvaras, which carries corn to its master. The log of last year (blukas) is a Christmas Eve custom of the villages. That it is ill luck to harm
+// a house's grass snake is a Lithuanian belief. A sorcerer watched for three nights in a circle is a tale told in many lands of the east.
+// Invented: every person, conversation and choice here, which place each scene comes up at, and the watchman, hermit, priest, visitor and trappers.
+// Nobody says who the gentleman, the tailor and the man with four sledges are, and no scene tells which choice was right.
+// The pictures are the 1992 game's own, by number. Fourteen of them no card of it ever showed: 58, 82, 84, 89, 98, 136, 147,
+// 152, 184, 221, 245, 256, 261 and 352 (docs/modding/PICTURE-NUMBERS.md).
+{
+  "spec": 1,
+  "id": "wayside",
+  "name": "By the Wayside",
+  "version": "0.1.0",
+  "description": "Something may happen at every kind of place, and on the road between them.",
+  "authors": ["Darklands Lietuva"],
+  "licence": "GPL-3.0-or-later",
+  "engine": ">=1.3.0 <2.0.0",
+  "kinds": ["cards"],
+  "requires": { "eastern-figures": ">=0.3.0" },
+
+  // one for each scene: it has been met
+  "state": {
+    "log": { "kind": "flag" }, "coach": { "kind": "flag" }, "marksman": { "kind": "flag" }, "stone": { "kind": "flag" }, "bear": { "kind": "flag" },
+    "flame": { "kind": "flag" }, "spring": { "kind": "flag" }, "lake": { "kind": "flag" }, "candles": { "kind": "flag" }, "hermit": { "kind": "flag" },
+    "feast": { "kind": "flag" }, "serpent": { "kind": "flag" }, "sorcerer": { "kind": "flag" }, "gentleman": { "kind": "flag" },
+    "kid": { "kind": "flag" }, "wind": { "kind": "flag" }, "spruce": { "kind": "flag" }, "time": { "kind": "flag" }, "sledges": { "kind": "flag" }, "farmer": { "kind": "flag" },
+    // 1 seen by day, 2 asked at night
+    "smith": { "kind": "counter" },
+    // what was promised at the inn: 1 to look back on every bridge, 2 to tell the truth
+    "promise": { "kind": "counter" },
+    // the stranger from the bridge owes the party something
+    "favour": { "kind": "flag" },
+    // what the party answered the riders under the hill: 1 sorry, 2 nothing, 3 it ran
+    "answer": { "kind": "counter" },
+    // the goat of this December: 1 left for the wolves, 2 taken, 3 freed
+    "goat": { "kind": "counter" }
+  },
+
+  "attachments": [
+    { "at": "villageSquare", "card": 366, "if": "world(lithuania) and month == 11 and day >= 20 and not state.log", "text": "...the people who are beating a log." },
+    // the lines stand at a few places, so that there is something to find
+    { "at": "castle", "card": 367, "if": "(at(lithuania:dubingiai) or at(lithuania:kreva) or at(lithuania:upyte)) and not state.coach", "text": "...share your wine with the guard on the bridge." },
+    { "at": "castle", "card": 367, "if": "(at(lithuania:osterode) or at(lithuania:mielnik) or at(lithuania:olesko)) and not state.coach", "text": "...share your wine with the guard on the bridge." },
+    { "at": "countryMonastery", "card": 384, "if": "(at(lithuania:asveja) or at(lithuania:czerwinsk)) and not state.sorcerer", "text": "...ask why all the brothers are in the kitchen." },
+    { "at": "countryMonastery", "card": 384, "if": "(at(lithuania:pustynki) or at(lithuania:wachock)) and not state.sorcerer", "text": "...ask why all the brothers are in the kitchen." },
+    { "at": "inn", "card": 387, "if": "(at(lithuania:kaunas) or at(lithuania:elbing)) and not state.gentleman", "text": "...sit down with a smiling German gentleman." },
+    { "at": "inn", "card": 387, "if": "(at(lithuania:brest) or at(lithuania:lublin)) and not state.gentleman", "text": "...sit down with a smiling German gentleman." }
+  ],
+
+  "mapEvents": [
+    // robber castles
+    { "id": "marksman-boars-tusk", "at": [128, 347], "within": 2, "card": 369, "when": "day", "if": "world(lithuania) and not state.marksman" },
+    { "id": "marksman-lynx-hill", "at": [135, 178], "within": 2, "card": 369, "when": "day", "if": "world(lithuania) and not state.marksman" },
+    { "id": "marksman-crow-hill", "at": [270, 422], "within": 2, "card": 369, "when": "day", "if": "world(lithuania) and not state.marksman" },
+    { "id": "marksman-stump-fort", "at": [247, 569], "within": 2, "card": 369, "when": "day", "if": "world(lithuania) and not state.marksman" },
+    // devil's stones. The official program does not draw them, so there the party comes upon one by chance, as in the tales
+    { "id": "stone-teufelstein", "at": [55, 353], "within": 2, "card": 370, "if": "world(lithuania) and not state.stone" },
+    { "id": "stone-puntukas", "at": [136, 220], "within": 2, "card": 370, "if": "world(lithuania) and not state.stone" },
+    { "id": "stone-1", "at": [82, 156], "within": 2, "card": 370, "if": "world(lithuania) and not state.stone" },
+    { "id": "stone-2", "at": [194, 303], "within": 2, "card": 370, "if": "world(lithuania) and not state.stone" },
+    { "id": "stone-3", "at": [155, 122], "within": 2, "card": 370, "if": "world(lithuania) and not state.stone" },
+    // caves
+    { "id": "bear-1", "at": [76, 360], "within": 2, "card": 371, "when": "day", "if": "world(lithuania) and not state.bear" },
+    { "id": "bear-2", "at": [105, 357], "within": 2, "card": 371, "when": "day", "if": "world(lithuania) and not state.bear" },
+    { "id": "bear-3", "at": [282, 322], "within": 2, "card": 371, "when": "day", "if": "world(lithuania) and not state.bear" },
+    { "id": "bear-4", "at": [238, 622], "within": 2, "card": 371, "when": "day", "if": "world(lithuania) and not state.bear" },
+    // iron works, by day and then at night
+    { "id": "smith-1", "at": [155, 397], "within": 2, "card": 373, "when": "day", "if": "world(lithuania) and state.smith == 0" },
+    { "id": "smith-2", "at": [201, 541], "within": 2, "card": 373, "when": "day", "if": "world(lithuania) and state.smith == 0" },
+    { "id": "smith-3", "at": [240, 197], "within": 2, "card": 373, "when": "day", "if": "world(lithuania) and state.smith == 0" },
+    { "id": "smith-night-1", "at": [155, 397], "within": 2, "card": 374, "when": "night", "if": "world(lithuania) and state.smith == 1" },
+    { "id": "smith-night-2", "at": [201, 541], "within": 2, "card": 374, "when": "night", "if": "world(lithuania) and state.smith == 1" },
+    { "id": "smith-night-3", "at": [240, 197], "within": 2, "card": 374, "when": "night", "if": "world(lithuania) and state.smith == 1" },
+    // tombs
+    { "id": "flame-3", "at": [121, 280], "within": 2, "card": 375, "when": "night", "if": "world(lithuania) and not state.flame" },
+    { "id": "flame-5", "at": [148, 234], "within": 2, "card": 375, "when": "night", "if": "world(lithuania) and not state.flame" },
+    { "id": "flame-8", "at": [266, 380], "within": 2, "card": 375, "when": "night", "if": "world(lithuania) and not state.flame" },
+    { "id": "flame-11", "at": [75, 561], "within": 2, "card": 375, "when": "night", "if": "world(lithuania) and not state.flame" },
+    // springs
+    { "id": "spring-2", "at": [104, 216], "within": 2, "card": 377, "when": "day", "if": "world(lithuania) and not state.spring" },
+    { "id": "spring-3", "at": [135, 341], "within": 2, "card": 377, "when": "day", "if": "world(lithuania) and not state.spring" },
+    { "id": "spring-4", "at": [206, 410], "within": 2, "card": 377, "when": "day", "if": "world(lithuania) and not state.spring" },
+    { "id": "spring-6", "at": [112, 572], "within": 2, "card": 377, "when": "day", "if": "world(lithuania) and not state.spring" },
+    // lakes, when the boats can go out
+    { "id": "lake-drysvyaty", "at": [174, 197], "within": 2, "card": 378, "when": "day", "if": "world(lithuania) and not state.lake and month >= 3 and month <= 9" },
+    { "id": "lake-dusia", "at": [102, 366], "within": 2, "card": 378, "when": "day", "if": "world(lithuania) and not state.lake and month >= 3 and month <= 9" },
+    { "id": "lake-narach", "at": [178, 290], "within": 2, "card": 378, "when": "day", "if": "world(lithuania) and not state.lake and month >= 3 and month <= 9" },
+    { "id": "lake-lepel", "at": [220, 288], "within": 2, "card": 378, "when": "day", "if": "world(lithuania) and not state.lake and month >= 3 and month <= 9" },
+    { "id": "lake-svityaz", "at": [156, 468], "within": 2, "card": 378, "when": "day", "if": "world(lithuania) and not state.lake and month >= 3 and month <= 9" },
+    // shrines
+    { "id": "candles-2", "at": [124, 297], "within": 2, "card": 380, "when": "day", "if": "world(lithuania) and not state.candles" },
+    { "id": "candles-3", "at": [148, 391], "within": 2, "card": 380, "when": "day", "if": "world(lithuania) and not state.candles" },
+    { "id": "candles-4", "at": [167, 447], "within": 2, "card": 380, "when": "day", "if": "world(lithuania) and not state.candles" },
+    { "id": "candles-5", "at": [114, 53], "within": 2, "card": 380, "when": "day", "if": "world(lithuania) and not state.candles" },
+    // hermitages
+    { "id": "hermit-2", "at": [132, 266], "within": 2, "card": 381, "when": "night", "if": "world(lithuania) and not state.hermit" },
+    { "id": "hermit-4", "at": [187, 235], "within": 2, "card": 381, "when": "night", "if": "world(lithuania) and not state.hermit" },
+    { "id": "hermit-5", "at": [216, 640], "within": 2, "card": 381, "when": "night", "if": "world(lithuania) and not state.hermit" },
+    { "id": "hermit-6", "at": [279, 353], "within": 2, "card": 381, "when": "night", "if": "world(lithuania) and not state.hermit" },
+    // altars, in the weeks when the dead were fed
+    { "id": "feast-old-altar", "at": [105, 275], "within": 2, "card": 382, "if": "world(lithuania) and not state.feast and month >= 8 and month <= 10" },
+    { "id": "feast-sacred-grove", "at": [99, 172], "within": 2, "card": 382, "if": "world(lithuania) and not state.feast and month >= 8 and month <= 10" },
+    { "id": "feast-elks-hill", "at": [87, 41], "within": 2, "card": 382, "if": "world(lithuania) and not state.feast and month >= 8 and month <= 10" },
+    { "id": "feast-tauralaukis", "at": [48, 178], "within": 2, "card": 382, "if": "world(lithuania) and not state.feast and month >= 8 and month <= 10" },
+    // lairs, which no map shows
+    { "id": "serpent-wall", "at": [256, 878], "within": 2, "card": 383, "when": "day", "if": "world(lithuania) and not state.serpent" },
+    { "id": "serpent-1", "at": [83, 322], "within": 2, "card": 383, "when": "day", "if": "world(lithuania) and not state.serpent" },
+    { "id": "serpent-2", "at": [78, 228], "within": 2, "card": 383, "when": "day", "if": "world(lithuania) and not state.serpent" },
+    { "id": "serpent-4", "at": [130, 403], "within": 2, "card": 383, "when": "day", "if": "world(lithuania) and not state.serpent" },
+    { "id": "serpent-5", "at": [221, 278], "within": 2, "card": 383, "when": "day", "if": "world(lithuania) and not state.serpent" },
+    // hillforts, for "Is it time?"
+    { "id": "time-medvegalis", "at": [75, 193], "within": 2, "card": 393, "when": "night", "if": "world(lithuania) and not state.time" },
+    { "id": "time-punia", "at": [114, 341], "within": 2, "card": 393, "when": "night", "if": "world(lithuania) and not state.time" },
+    { "id": "time-seredzius", "at": [98, 261], "within": 2, "card": 393, "when": "night", "if": "world(lithuania) and not state.time" },
+    { "id": "time-liskiava", "at": [112, 392], "within": 2, "card": 393, "when": "night", "if": "world(lithuania) and not state.time" }
+  ],
+
+  "encounters": [
+    { "card": 389, "terrain": ["road", "woods"], "weight": 2, "if": "world(lithuania) and not state.kid and month >= 3 and month <= 8" },
+    { "card": 390, "terrain": ["road", "plains"], "when": "day", "weight": 2, "if": "world(lithuania) and not state.wind and month >= 5 and month <= 8" },
+    { "card": 392, "terrain": ["road", "woods"], "weight": 3, "if": "world(lithuania) and not state.spruce and (month >= 11 or month <= 1)" },
+    { "card": 395, "terrain": ["road", "woods"], "when": "day", "weight": 3, "if": "world(lithuania) and not state.sledges and (month >= 11 or month <= 1)" },
+    { "card": 396, "terrain": ["road"], "when": "day", "weight": 2, "if": "world(lithuania) and not state.farmer" },
+    { "card": 398, "terrain": ["road", "woods"], "weight": 4, "notAgainDays": 300, "if": "world(lithuania) and month == 11 and state.goat == 0" }
+  ],
+
+  // what comes of it, some days later
+  "events": [
+    { "id": "back", "card": 372, "where": "road", "if": "world(lithuania)" },
+    { "id": "bridge", "card": 388, "where": "road", "if": "world(lithuania) and state.promise == 1" },
+    // on any map: the eyes are the leader's own
+    { "id": "eyes", "card": 391, "if": "world(lithuania) or world(home)" },
+    { "id": "favour", "card": 397, "where": "road", "if": "world(lithuania) and state.favour" },
+    { "id": "wolves", "card": 399, "where": "road", "if": "world(lithuania) and state.goat > 0" }
+  ],
+
+  "cards": [
+    {
+      "number": 366, "title": "The log of last year", "name": "$Ways00", "savesAs": 133, "picture": 160,
+      "pages": [
+        { "id": "start", "text": "A rope groans over the frozen mud. Six men drag a tree trunk through $PlaceName, and the whole village runs after it with sticks and flails. Bark flies! Dogs howl. A grandmother in two shawls whacks it with a ladle. \"Hit it harder!\" she shrieks. \"That is last year in there!\"",
+          "do": {"set": "log", "to": true, "for": {"days": 30}}, "next": "ask" },
+        { "id": "ask", "text": "A boy with a running nose holds a stick out to you. \"First you say what was bad,\" he pants. \"Then you hit.\" You...",
+          "options": [
+            { "text": "...name your dead, and strike once for each.", "next": "dead" },
+            { "text": "...strike until the stick breaks.", "next": "strike" },
+            { "text": "...put your shoulders to the rope.", "next": "pull" },
+            { "text": "...tell them that this is heathen nonsense.", "next": "scold" }
+          ] },
+        { "id": "dead", "text": "You say the names aloud, one for each blow. The sticks around you fall silent. Then the grandmother says a name too, and strikes, and after her a man with one arm. When the log goes onto the fire, the smoke stings in every eye.",
+          "do": [{"hours": 4}, {"addAttribute": "DivineFavor", "by": 2, "to": "party"}, {"reputation": [3, 8]}], "next": "previous" },
+        { "id": "strike", "text": "You swing until your arms burn. Crack! Half the stick flies over a roof, and the children scream with joy. Somebody pushes hot beer into your hands, somebody else a sausage, and you dance round the burning log until your boots steam.",
+          "do": [{"hours": 6}, {"heal": "party", "attribute": "Endurance", "percent": 60}, {"reputation": [2, 6]}], "next": "previous" },
+        { "id": "pull", "text": "The rope cuts into your shoulders. From door to door you haul the log, and at each door more people beat it and throw you a bit of bacon. By dark you can hardly stand. \"Strong as oxen!\" roars the man beside you, and hugs you until your ribs crack.",
+          "do": [{"hours": 6}, {"injure": "party", "endurance": 2}, {"reputation": [6, 12]}], "next": "previous" },
+        { "id": "scold", "text": "The sticks sink. Somewhere a baby cries. \"Then you must carry yours with you,\" says the grandmother. She turns her back, and the rope begins to groan again. The boy takes his stick out of your hand.",
+          "do": {"reputation": [-5, -10]}, "next": "previous" }
+      ]
+    },
+    {
+      "number": 367, "title": "The guard on the bridge", "name": "$Ways01", "savesAs": 242, "picture": 82,
+      "pages": [
+        { "id": "start", "y": 104, "text": "The guard on the bridge of $PlaceName drinks with both hands, and your wine runs into his beard. He is shaking. \"I saw the old lord last night,\" he whispers. \"In his coach, over this bridge. And we buried him at Candlemas!\"",
+          "do": {"set": "coach", "to": true}, "next": 400 }
+      ]
+    },
+    {
+      "number": 368, "title": "Midnight on the bridge", "name": "$Ways02", "savesAs": 242, "picture": 261,
+      "pages": [
+        { "id": "start", "text": "Midnight. Fog crawls up out of the moat. Then you hear it: wheels, a whip, and breath, the hoarse breath of men. A coach comes out of the dark at a run. The four in the harness are grey, and bare to the waist. \"Faster!\" roars the thing on the box. You...",
+          "options": [
+            { "text": "...leap in, and cut the traces.", "test": {"attribute": "Agility", "who": "best", "chance": "attr(chosen, Agility) + 15"}, "next": "cut", "otherwise": "wheel" },
+            { "text": "...hold up a cross, and pray for the four.", "test": {"skill": "Religion", "who": "best", "chance": "skill(chosen, Religion) + 10"}, "next": "pray", "otherwise": "wheel" },
+            { "text": "...throw yourselves flat, and do not look.", "next": "flat" }
+          ] },
+        { "id": "cut", "text": "Leather snaps! For one breath the four stand still on the bridge, and rub their shoulders. The near one lifts a hand to you. Then there are only wisps of fog, and the empty coach goes howling down the road with the old lord on the box.",
+          "do": [{"fame": 1}, {"addSkill": "Virtue", "by": 1, "to": "chosen"}, {"reputation": [6, 12]}], "next": 242 },
+        { "id": "pray", "text": "Your voices shake, but you say it to the end, for the four by the harness and not for the one with the whip. The leather falls slack. Four sighs go past you, warm as the breath of horses in a stable. When the guard dares to look, the bridge is dry and empty.",
+          "do": [{"addAttribute": "DivineFavor", "by": 3, "to": "party"}, {"addSkill": "Religion", "by": 1, "to": "chosen"}, {"reputation": [6, 12]}], "next": 242 },
+        { "id": "wheel", "text": "The wheel is real! It throws $ChosenOneName against the chain, and something heavy rolls over your hands. The whip sings above you. Then the coach is gone into the castle wall, and the guard pulls you out from under the rail by your collars.",
+          "do": [{"injure": "chosen", "strength": 2, "endurance": 6}, {"reputation": [1, 4]}], "next": 242 },
+        { "id": "flat", "text": "You press your faces into the planks. The wheels thunder past a hand's breadth away, and somebody sobs with every step. Long after it is quiet, the guard still holds on to your belt. \"Tomorrow,\" he says hoarsely. \"Tomorrow again.\"",
+          "next": 242 }
+      ]
+    },
+    {
+      "number": 369, "title": "The man who never misses", "name": "$Ways03", "savesAs": 12, "picture": 83,
+      "pages": [
+        { "id": "start", "text": "A crow drops out of the sky at your feet, with a bolt through its eye. You heard no shot. On a stump above the road sits a ragged man with a crossbow on his knees. \"I can't miss,\" he says. \"I have tried. I shut my eyes, and something falls.\"",
+          "do": {"set": "marksman", "to": true}, "next": "ask" },
+        { "id": "ask", "text": "He sold himself for it, to a gentleman in very good boots. \"Now the deer come and cry at my door. Do you know what that does to a man?\" He nods up at the robbers' walls. \"Kill me, but bury me after, with a priest. Up there they would only take my boots.\" You...",
+          "options": [
+            { "text": "...do as he asks, with a priest. (1 florin)", "if": {"florins": 1}, "do": [{"florins": -1}], "next": "bury" },
+            { "text": "...bring him to a church alive, and watch with him.", "do": {"days": 3}, "test": {"skill": "Virtue", "who": "best", "chance": "skill(chosen, Virtue) + 20"}, "next": "alive", "otherwise": "gone" },
+            { "text": "...do as he asks, and keep the crossbow.", "next": "keep" },
+            { "text": "...refuse, and walk on.", "next": "refuse" }
+          ] },
+        { "id": "bury", "text": "He kneels down in the moss, and shuts his eyes. Afterward you carry him two miles to a priest, who takes the coin and asks nothing. As the last earth falls, a doe steps out between the graves. She stands there for a long while. Then she goes quietly back into the trees.",
+          "do": [{"days": 1}, {"addSkill": "Virtue", "by": 2, "to": "party"}], "next": 12 },
+        { "id": "alive", "text": "Three nights you hold his arms before the altar, while good boots walk round and round the church. On the fourth morning he lifts the crossbow, aims at the church door, and shoots. He misses. \"I missed!\" he screams. He laughs until the tears run into his beard.",
+          "do": [{"addSkill": "Virtue", "by": 2, "to": "party"}, {"fame": 1}], "next": 12 },
+        { "id": "gone", "text": "On the second night sleep comes down on you all like a wet sack. In the morning his straw is empty. The church door stands open, and two rows of footprints lead away through the dew. One pair was barefoot. The other wore very good boots.",
+          "next": 12 },
+        { "id": "keep", "text": "He thanks you, and shuts his eyes. You scrape leaves over him, and take the crossbow. It is a good one. At dusk a stag stands across your path and cries like a child. It walks behind you until it is quite dark.",
+          "do": [{"giveItem": "item:30"}, {"addSkill": "Virtue", "by": -2, "to": "party"}], "next": 12, "ifNoRoom": 12 },
+        { "id": "refuse", "text": "\"No,\" he says. \"Nobody does.\" You are far down the road when a goose falls out of the clouds beside you, and then another. Behind you somebody is shouting at the sky.",
+          "next": 12 }
+      ]
+    },
+    {
+      "number": 370, "title": "The tailor's stone", "name": "$Ways04", "savesAs": 12, "picture": 100,
+      "pages": [
+        { "id": "start", "text": "A grey boulder stands in the wood, as big as a cottage. On top of it lies a bolt of good brown cloth, folded, with two coins on it. A charcoal burner stops his cart. \"For the tailor,\" he mutters. \"He sews at night. Nobody has seen him, and nobody wants to!\"",
+          "do": {"set": "stone", "to": true}, "next": "ask" },
+        { "id": "ask", "text": "\"Pay him fairly,\" he calls back over his shoulder. \"The miller did not, and both his sleeves were left ones.\" The cart creaks away between the trees. The cloth smells of rain and sheep. You...",
+          "options": [
+            { "text": "...leave everything as it is, and go on.", "next": "leave" },
+            { "text": "...leave your own torn cloaks, and pay. (5 groschen)", "if": {"groschen": 5}, "do": {"groschen": -5}, "next": "pay" },
+            { "text": "...take the cloth and the coins.", "next": "take" },
+            { "text": "...hide in the bushes, and see who comes.", "do": {"until": 1}, "test": {"skill": "Stealth", "who": "worst", "chance": "skill(chosen, Stealth) + 15"}, "next": "sews", "otherwise": "asleep" }
+          ] },
+        { "id": "leave", "text": "You take off your hats to the stone, and feel a little foolish. From somewhere behind it comes a dry cough, and then the small, quick sound of scissors.",
+          "next": 12 },
+        { "id": "pay", "text": "In the morning your cloaks lie on the stone, folded small. However you turn them to the light, you can't find the old tears. In one hem, in red thread, is $LeaderName's name, and nobody here has said it aloud.",
+          "do": [{"until": 7}, {"addAttribute": "Charisma", "by": 1, "to": "leader"}], "next": 12 },
+        { "id": "take", "text": "The cloth is heavy, and the coins are good. By noon the first sleeve hangs by a thread. By evening every seam that you wear has come undone, and you walk through the next hamlet holding your breeches with both hands. The children follow you, hooting.",
+          "do": [{"groschen": 2}, {"hours": 8}, {"reputation": [-4, -8]}, {"addAttribute": "Charisma", "by": -1, "to": "leader"}], "next": 12 },
+        { "id": "asleep", "text": "A hand on your mouths, you lie in the wet fern and wait. Then it is morning. The cloth is gone, and the coins too. You jump up to look, and crash to the ground all together: somebody has sewn your boots to one another, with very neat stitches.",
+          "do": [{"until": 7}, {"injure": "party", "endurance": 1}], "next": 12 },
+        { "id": "sews", "text": "Past midnight somebody sits on the stone with his legs crossed, and sews. The needle flashes, in and out, without a light. He bites off the thread. \"You may come out,\" he says, \"if you will thread this for me. My eyes are not what they were.\" You...",
+          "options": [
+            { "text": "...go up to him, and thread the needle.", "test": {"attribute": "Agility", "who": "best", "chance": "attr(chosen, Agility) + 25"}, "next": "thread", "otherwise": "prick" },
+            { "text": "...run!", "next": "run" }
+          ] },
+        { "id": "thread", "text": "The needle is so cold that it burns. $ChosenOneName wets the thread, and it goes through at the first try. \"Ah,\" sighs the tailor. All night he shows $him how to cut, how to fold, how to hide a stitch. At cockcrow there is only the stone, and a coat with two right sleeves.",
+          "do": [{"until": 6}, {"addSkill": "Artifice", "by": 3, "to": "chosen"}], "next": 12 },
+        { "id": "prick", "text": "The thread slips, and the needle goes deep into $ChosenOneName's thumb. The tailor licks the drop from the point. \"Good,\" he says thoughtfully. \"Thank you, that will do.\" When you dare to breathe again, he is gone, and the thumb will not stop aching.",
+          "do": [{"until": 6}, {"injure": "chosen", "strength": 1, "endurance": 5}], "next": 12 },
+        { "id": "run", "text": "You run, with branches whipping your faces, until your lungs burn. Behind you nobody follows. Somebody only calls, in a mild and sorrowful voice, \"It was quite a small needle!\"",
+          "do": {"injure": "party", "endurance": 2}, "next": 12 }
+      ]
+    },
+    {
+      "number": 371, "title": "The quiet cave", "name": "$Ways05", "savesAs": 12, "picture": 199,
+      "pages": [
+        { "id": "start", "text": "The smell reaches you first, wet fur and old meat. Claw marks run up the rock beside the cave, higher than any of you can reach. \"Kill it!\" begs a peasant with a pitchfork. \"It has had two of my hives! We will pay, all of us!\"",
+          "do": {"set": "bear", "to": true}, "next": "ask" },
+        { "id": "ask", "text": "Further up the slope an old hermit goes on chopping wood. \"It came at Michaelmas,\" he calls. \"Before that, nobody here could sleep for the howling. Since then, not a sound. Ask yourselves what it was that moved out!\" You...",
+          "options": [
+            { "text": "...go in, and kill the bear.", "next": "fight" },
+            { "text": "...drive it out with smoke.", "test": {"skill": "Woodwise", "who": "best", "chance": "skill(chosen, Woodwise) + 10"}, "next": "smoke", "otherwise": "fight" },
+            { "text": "...pay the man for his hives. (1 florin)", "if": {"florins": 1}, "do": {"florins": -1}, "next": "hives" },
+            { "text": "...leave the bear where it is.", "next": "leave" }
+          ] },
+        { "id": "fight",
+          "battle": {"field": "camp", "foes": [{"enemy": "enemy:58", "count": 1, "quality": "lore / 4 + 1"}]},
+          "won": "won", "fled": "ran", "beaten": "beaten", "surrendered": "beaten" },
+        { "id": "won", "text": "The great beast sighs, and lies still. The peasants dance round it, and press warm coins into your hands. Only the old man has put down his axe. He looks at the black hole in the rock, and listens.",
+          "do": [{"rejoin": true}, {"florins": 2}, {"fame": 1}, {"later": "back", "in": {"days": 3}}], "next": 12 },
+        { "id": "ran", "text": "It comes out of the cave like a falling tree. You run, the peasants run, and the pitchfork stays behind in the grass. From the top of the next hill you can still hear it, snuffling at your tracks.",
+          "do": {"rejoin": true}, "next": 12 },
+        { "id": "beaten", "text": "You come to yourselves beside a cold brook. The old man is washing your wounds with moss. \"It put you out at the door,\" he says. \"One after the other, by the collar. It likes its peace.\"",
+          "do": [{"dropAway": true}, {"days": 2}], "next": 12 },
+        { "id": "smoke", "text": "Green juniper smokes best. Soon the whole cave coughs, and then the bear comes out, weeping like a Christian, and trots away over the hill without a look at you. The peasants cheer, and count out their coins. That evening it is very still.",
+          "do": [{"hours": 4}, {"florins": 1}, {"later": "back", "in": {"days": 3}}], "next": 12 },
+        { "id": "hives", "text": "The man bites on the gold, and his face clears. \"For that he may have the third one too!\" The old hermit laughs so loudly that the bear looks out. Then he cuts you a whole comb of dark honey, and you lick your fingers for miles.",
+          "do": [{"heal": "party", "attribute": "Endurance", "percent": 40}, {"addSkill": "Virtue", "by": 1, "to": "leader"}, {"reputation": [3, 8]}], "next": 12 },
+        { "id": "leave", "text": "\"Cowards!\" the peasant shouts after you, and a clod of earth hits your back. The old hermit walks along with you for a while. He shows you which mushrooms the bear eats, and which it leaves, and why one ought to trust it in that.",
+          "do": [{"hours": 2}, {"addSkill": "Woodwise", "by": 2, "to": "chosen"}, {"reputation": [-2, -5]}], "next": 12 }
+      ]
+    },
+    {
+      "number": 372, "title": "What moved out", "name": "$Ways06", "savesAs": 12, "picture": 126,
+      "pages": [
+        { "id": "start", "text": "For three nights something has walked behind you, and stopped whenever you stopped. Tonight it comes up to the fire. It has a wolf's head and a man's hands. \"You opened my door for me,\" it says hoarsely. \"I have come to thank you.\" It licks its teeth. You...",
+          "options": [
+            { "text": "...draw your weapons!", "next": "fight" },
+            { "text": "...call it by a christened name, and throw a belt over it.", "test": {"skill": "Religion", "who": "best", "chance": "skill(chosen, Religion) + 15"}, "next": "name", "otherwise": "fight" },
+            { "text": "...throw it your meat, and run.", "next": "meat" }
+          ] },
+        { "id": "fight",
+          "battle": {"field": "camp", "foes": [{"enemy": "eastern-figures:vilkolakis", "count": {"from": 1, "to": 2}, "quality": "lore / 4 + 1"}]},
+          "won": "won", "fled": "ran", "beaten": "beaten", "surrendered": "beaten" },
+        { "id": "won", "text": "The last howl breaks off, and becomes a groan. In the trampled snow-pale ash of your fire lies a man with grey hair, and nothing on him but a belt. He looks at the stars. \"At last,\" he says. You dig until morning.",
+          "do": [{"rejoin": true}, {"fame": 2}, {"hours": 4}], "next": 12 },
+        { "id": "ran", "text": "You burst through thorns and water, and it lopes beside you the whole way, laughing. At the first cockcrow the laughter stops. Your clothes hang in rags, and nobody says a word until noon.",
+          "do": [{"rejoin": true}, {"injure": "party", "endurance": 3}], "next": 12 },
+        { "id": "beaten", "text": "You wake in the ashes. Something has gone through your packs, and eaten the leather off the straps. It has covered you with leaves, one by one, as people do with something that they mean to come back for.",
+          "do": [{"dropAway": true}, {"until": 7}], "next": 12 },
+        { "id": "name", "text": "\"Jan! Peter! Michael!\" At Michael it stops, with one hand in the air. The belt falls over its neck, and the fur runs off it like water. A naked man kneels there, shuddering with cold. \"Is the old king still alive?\" he asks. You put a cloak round him. Nobody knows which king he means.",
+          "do": [{"hours": 6}, {"addSkill": "Virtue", "by": 2, "to": "chosen"}, {"fame": 1}], "next": 12 },
+        { "id": "meat", "text": "It catches the ham in the air. For a long time you hear it eat, politely, with small bites. You do not stop running until the sun is up.",
+          "do": {"injure": "party", "endurance": 2}, "next": 12 }
+      ]
+    },
+    {
+      "number": 373, "title": "The smith in the marsh", "name": "$Ways07", "savesAs": 12, "picture": 245,
+      "pages": [
+        { "id": "start", "text": "Clang. Clang. In the middle of the marsh, miles from any house, one man stands at an anvil. A bell hangs beside him that was cracked from rim to crown. Now you can't find the crack with your fingernail. Two hammers lie on the anvil, a heavy one and a light one. Both handles are warm.",
+          "do": {"set": "smith", "to": 1}, "next": "ask" },
+        { "id": "ask", "text": "\"How did you do it?\" asks $LeaderName. The smith wipes his hands. \"Ask me at night,\" he says. \"In the daytime I only know shoes.\" He looks at your feet, and at your horses' feet, and sighs. You...",
+          "options": [
+            { "text": "...have him mend what he can. (3 groschen)", "if": {"groschen": 3}, "do": {"groschen": -3}, "next": "shoes" },
+            { "text": "...wait beside the anvil until night.", "do": {"until": 22}, "next": 374 },
+            { "text": "...go on your way.", "next": 12 }
+          ] },
+        { "id": "shoes", "text": "He works without a word, and hums. The nails go in like butter. When you walk on over the planks, every step is light, as if the marsh pushed you up from below.",
+          "do": [{"hours": 2}, {"heal": "party", "attribute": "Endurance", "percent": 40}], "next": 12 }
+      ]
+    },
+    {
+      "number": 374, "title": "The smith at night", "name": "$Ways08", "savesAs": 12, "picture": 245,
+      "pages": [
+        { "id": "start", "text": "The fire burns blue now. Both hammers ring, clang, cling, clang, cling, but only one man stands at the anvil. He looks up, and his eyes are bright. \"Now I know everything,\" says the smith. \"And I teach whoever can tell me who taught me. You have one answer!\" You...",
+          "options": [
+            { "text": "...say that it was his father.", "do": {"set": "smith", "to": 2}, "next": "father" },
+            { "text": "...say that it was God, who teaches everyone.", "do": {"set": "smith", "to": 2}, "next": "god" },
+            { "text": "...say that it was whoever holds the light hammer.", "do": {"set": "smith", "to": 2}, "next": "right" },
+            { "text": "...say nothing, and back away.", "next": 12 }
+          ] },
+        { "id": "father", "text": "\"My father made shoes,\" says the smith. The fire sinks, and turns red. The second hammer falls silent in the middle of a blow. \"Good night,\" he adds, and throws a bucket of marsh water over the coals, and over you.",
+          "next": 12 },
+        { "id": "god", "text": "The smith takes off his cap. \"Him I asked first,\" he says softly. \"He showed me shoes.\" From the dark behind the anvil comes a snort, like a horse or like a laugh. Then the blue fire goes out.",
+          "do": {"addAttribute": "DivineFavor", "by": 1, "to": "party"}, "next": 12 },
+        { "id": "right", "text": "Cling! The light hammer jumps on the anvil, all by itself. \"It was I who watched, and he who let me,\" the smith says. Until dawn he shows $ChosenOneName how hot, how white, how soon. \"And never say thank you,\" he whispers. \"He can't bear it.\"",
+          "do": [{"until": 6}, {"addSkill": "Artifice", "by": 4, "to": "best:Artifice"}], "next": 12 }
+      ]
+    },
+    {
+      "number": 375, "title": "The blue flame", "name": "$Ways09", "savesAs": 12, "picture": 181,
+      "pages": [
+        { "id": "start", "text": "A small blue flame stands on the grave mound. It gives no heat, and the grass under it is green. A woman crouches behind a thorn bush with a spade. \"Money is drying itself,\" she breathes. \"Once in seven years! Dig, but not one word, and don't look back.\"",
+          "do": {"set": "flame", "to": true}, "next": "ask" },
+        { "id": "ask", "text": "\"Whoever calls your name behind you, it is not me.\" She breaks off, and grips your arm. Down in the wood there are lanterns, and men with picks and loud voices. They have seen the flame too. You...",
+          "options": [
+            { "text": "...dig quickly, in silence.", "do": {"hours": 1}, "next": 376 },
+            { "text": "...stand before the grave, and drive the men off.", "next": "fight" },
+            { "text": "...kneel down, and pray for whoever lies here.", "next": "pray" },
+            { "text": "...slip away.", "next": 12 }
+          ] },
+        { "id": "fight",
+          "battle": {"field": "camp", "foes": [{"enemy": "eastern-figures:outlaw-deserter", "count": {"from": 3, "to": 5}, "quality": "lore / 3 + 1"}]},
+          "won": "won", "fled": "ran", "beaten": "beaten", "surrendered": "beaten" },
+        { "id": "won", "text": "The last of them throws his pick away, and runs. Behind you the blue flame has grown as tall as a man. It bends, once, like somebody who bows, and goes out. Where it stood lie three old coins, side by side.",
+          "do": [{"rejoin": true}, {"florins": 3}, {"fame": 1}, {"addSkill": "Virtue", "by": 1, "to": "party"}], "next": 12 },
+        { "id": "ran", "text": "You stumble away downhill in the dark. Behind you the picks are ringing on stone already. Then you hear a scream, and another, and after that no picks at all.",
+          "do": {"rejoin": true}, "next": 12 },
+        { "id": "beaten", "text": "You wake in the wet grass with empty purses. All round the mound the earth is torn up, but the men have left their picks behind, and their hats, and one shoe. The woman is gone.",
+          "do": [{"dropAway": true}, {"until": 8}, {"florins": -4}], "next": 12 },
+        { "id": "pray", "text": "You say the words for the dead. The lanterns below wander to and fro, and do not find the way up. When you say Amen, the flame is out. \"Seven years,\" groans the woman. Then she looks at the dark mound, and crosses herself after all.",
+          "do": [{"hours": 1}, {"addAttribute": "DivineFavor", "by": 3, "to": "party"}, {"addSkill": "Religion", "by": 1, "to": "leader"}], "next": 12 }
+      ]
+    },
+    {
+      "number": 376, "title": "The man under the mound", "name": "$Ways10", "savesAs": 12, "picture": 184,
+      "pages": [
+        { "id": "start", "text": "Earth flies. \"$LeaderName!\" cries a voice behind you, and it is your mother's. \"Child, I have fallen! Help me up!\" Sweat runs into your eyes. You...",
+          "options": [
+            { "text": "...go on digging.", "test": {"skill": "Virtue", "who": "worst", "chance": "skill(chosen, Virtue) + 30"}, "next": "grave", "otherwise": "looked" },
+            { "text": "...look back. She sounds so close!", "next": "looked" }
+          ] },
+        { "id": "looked", "text": "Nobody is there. Only the thorn bush moves. When you turn round again, the hole is full of water, and something slides down through it, clinking, deeper and deeper. \"Ah,\" says the voice at your ear, and it is not your mother's now.",
+          "do": [{"addAttribute": "DivineFavor", "by": -1, "to": "party"}, {"hours": 1}], "next": 12 },
+        { "id": "grave", "text": "The spade strikes iron. It is no pot. A man lies there in full armour, as if he had gone to sleep last night, and the blue light burns in his folded hands, upon a purse. His lips are moving. You...",
+          "options": [
+            { "text": "...take the purse.", "next": "purse" },
+            { "text": "...bend down, and listen.", "next": "listen" }
+          ] },
+        { "id": "purse", "text": "His fingers open easily. The purse is heavy, and the gold in it is old and good. The woman has her half of it under her apron before you can count. You throw the earth back in, and nobody looks at his face.",
+          "do": [{"florins": 4}, {"addSkill": "Virtue", "by": -1, "to": "party"}], "next": 12 },
+        { "id": "listen", "text": "\"It is for the widow at the ford,\" he says. \"I owe it. I have always owed it.\" There is a widow at the ford. She is old, and it was her great-grandmother. She laughs until she cries, and gives you soup, and that night you sleep like children.",
+          "do": [{"days": 1}, {"heal": "party", "attribute": "Endurance", "percent": 100}, {"addSkill": "Virtue", "by": 2, "to": "party"}, {"reputation": [4, 10]}], "next": 12 }
+      ]
+    },
+    {
+      "number": 377, "title": "The spring behind a fence", "name": "$Ways11", "savesAs": 12, "picture": 256,
+      "pages": [
+        { "id": "start", "text": "An old man holds his bowl under a crack in a high fence, where water drips, and tips it over his clouded eyes. \"It gave my brother his sight back,\" he says. \"Now it is a groschen a bowl, and every week it runs thinner.\" You...",
+          "options": [
+            { "text": "...ask him who built the fence.", "do": {"set": "spring", "to": true}, "next": 402 },
+            { "text": "...wish him better eyes, and go on.", "next": 12 }
+          ] }
+      ]
+    },
+    {
+      "number": 378, "title": "How deep the lake is", "name": "$Ways12", "savesAs": 12, "picture": 50,
+      "pages": [
+        { "id": "start", "text": "Bells ring over the water. The fishing boats lie keel up in the grass, and the men sit beside them in clean shirts. Between them walks a visitor with a red cap, a lead weight, and a very long cord. \"Three times your wage!\" he calls. \"I only want to know how deep it is!\"",
+          "do": {"set": "lake", "to": true}, "next": "ask" },
+        { "id": "ask", "text": "\"On a Sunday?\" An old fisherman spits. \"My father measured it. It told him how deep. It said: deeper than you.\" Nobody gets up. The visitor turns to you, and shakes his purse so that it rings. You...",
+          "options": [
+            { "text": "...row him out.", "do": {"hours": 1}, "next": 379 },
+            { "text": "...ask the old man what his father did then.", "next": "father" },
+            { "text": "...take the oars away from the visitor.", "next": "oars" },
+            { "text": "...go on round the shore.", "next": 12 }
+          ] },
+        { "id": "father", "text": "\"Did? He took off his cap. He said, I beg your pardon, and he rowed home,\" says the old man. \"That is why I was born.\" The visitor laughs aloud. Out on the lake a ring spreads slowly over the smooth water. You...",
+          "options": [
+            { "text": "...row him out.", "do": {"hours": 1}, "next": 379 },
+            { "text": "...take the oars away from the visitor.", "next": "oars" },
+            { "text": "...sit down in the grass with the others.", "next": "sit" }
+          ] },
+        { "id": "oars", "text": "He shouts, he curses, he offers gold and then his fists. You hold on. In the end he throws his lead weight from the landing stage, as far as he can, and stamps away. All night you hear the cord running out into the water. In the morning the fishermen give you eels.",
+          "do": [{"hours": 4}, {"heal": "party", "attribute": "Endurance", "percent": 50}, {"reputation": [4, 9]}], "next": 12 },
+        { "id": "sit", "text": "Somebody breaks a loaf, somebody passes a jug, and the bell goes on ringing. It is long since you sat still for a whole day. When the sun is low, the visitor is asleep with his red cap over his face, and the old man is teaching you to mend a net.",
+          "do": [{"until": 18}, {"heal": "party", "attribute": "Endurance", "percent": 100}, {"addSkill": "Artifice", "by": 1, "to": "leader"}], "next": 12 }
+      ]
+    },
+    {
+      "number": 379, "title": "Deeper than you", "name": "$Ways13", "savesAs": 12, "picture": 221,
+      "pages": [
+        { "id": "start", "text": "The cord runs out, and out, and out. There is not a breath of wind, and yet the water begins to heap itself up round the boat. The lead comes up bitten through. \"Deeper than you,\" says something under the planks. Then the storm comes, out of the lake itself! You...",
+          "options": [
+            { "text": "...row for your lives!", "test": {"attribute": "Strength", "who": "best", "chance": "attr(chosen, Strength) + 20"}, "next": "row", "otherwise": "sink" },
+            { "text": "...throw in the cord, and beg its pardon.", "next": "pardon" },
+            { "text": "...pray as loudly as you can.", "test": {"skill": "Religion", "who": "best", "chance": "skill(chosen, Religion) + 5"}, "next": "pray", "otherwise": "sink" }
+          ] },
+        { "id": "row", "text": "Oars crack, and your hands bleed. The visitor bails with his red cap, and screams numbers. Then the keel grinds on stones, and you fall out into the reeds. \"Two hundred fathoms,\" he sobs, \"and it was still going!\" He pays what he promised, and never looks round.",
+          "do": [{"florins": 2}, {"injure": "party", "endurance": 4}, {"fame": 1}], "next": 12 },
+        { "id": "pardon", "text": "\"We beg your pardon,\" you say into the wind, and the cord goes over the side. At once the boat lies still, on water like glass. Far down something turns over, as a sleeper does. Nobody pays you. On the shore the old man has taken off his cap.",
+          "do": [{"addSkill": "Virtue", "by": 1, "to": "party"}, {"reputation": [3, 8]}], "next": 12 },
+        { "id": "pray", "text": "You shout the words into the spray. A wave lifts the boat, higher and higher, and sets it down softly in a meadow, a long way from the shore. A cow looks at you. The visitor counts out your pay with trembling fingers.",
+          "do": [{"florins": 2}, {"addAttribute": "DivineFavor", "by": -1, "to": "party"}], "next": 12 },
+        { "id": "sink", "text": "The boat stands on its end, and then you are in the water. It is black, and it goes down, and down. Hands seize your hair. The fishermen have come after all, in their Sunday shirts. They got everybody out but the red cap.",
+          "do": [{"injure": "party", "strength": 1, "endurance": 6}, {"days": 1}, {"groschen": -10}], "next": 12 }
+      ]
+    },
+    {
+      "number": 380, "title": "Two candles", "name": "$Ways14", "savesAs": 12, "picture": 233,
+      "pages": [
+        { "id": "start", "text": "Two candles burn at the shrine. One stands before the saint, straight and white. The other is stuck into the ground behind the post, among the nettles, and an old woman shields it with her hand. \"The saint is kind,\" she says. \"The other one lives nearer.\"",
+          "do": {"set": "candles", "to": true}, "next": "ask" },
+        { "id": "ask", "text": "At the hedge stands a priest, with his back to you. He is looking at the clouds. \"Fine weather!\" he says, very loudly. A gust comes over the field, and the candle among the nettles bends low. You...",
+          "options": [
+            { "text": "...light a candle of your own for the saint.", "if": {"has": "item:58", "who": "anyone"}, "do": {"takeItem": "item:58", "from": "anyone"}, "next": "saint" },
+            { "text": "...hold your hats round the second candle.", "next": "second" },
+            { "text": "...stamp the second candle out.", "next": "stamp" },
+            { "text": "...ask the priest what he sees.", "next": "priest" }
+          ] },
+        { "id": "saint", "text": "Your candle catches at the first touch. For a moment the painted face seems to look past you, over your shoulder and down, toward the nettles, and it does not seem angry. The old woman nods to you like a neighbour.",
+          "do": {"addAttribute": "DivineFavor", "by": 4, "to": "party"}, "next": 12 },
+        { "id": "second", "text": "The flame stands up again. \"He will have seen that,\" the old woman whispers, and pats your arm. That night your fire will not go out, though the rain falls into it. Just beyond the light somebody walks slowly round you until morning, and no wolf comes near.",
+          "do": [{"addAttribute": "DivineFavor", "by": -2, "to": "party"}, {"heal": "party", "attribute": "Endurance", "percent": 50}, {"addSkill": "Woodwise", "by": 1, "to": "leader"}], "next": 12 },
+        { "id": "stamp", "text": "It goes out with a hiss. The old woman looks at you as if you had put your foot into her cradle. \"Now I must walk home past him,\" she says. Within a mile $LeaderName steps into a hole that was not there before.",
+          "do": [{"addAttribute": "DivineFavor", "by": 1, "to": "party"}, {"injure": "leader", "strength": 1, "endurance": 5}], "next": 12 },
+        { "id": "priest", "text": "\"I see clouds,\" says the priest between his teeth. \"If I turned round, I should have to see an old woman. Then I should have to write to the bishop, and she should have to walk to him, on those feet.\" He begins to hum a psalm. You...",
+          "options": [
+            { "text": "...look at the clouds with him.", "next": "clouds" },
+            { "text": "...light a candle of your own for the saint.", "if": {"has": "item:58", "who": "anyone"}, "do": {"takeItem": "item:58", "from": "anyone"}, "next": "saint" },
+            { "text": "...stamp the second candle out.", "next": "stamp" }
+          ] },
+        { "id": "clouds", "text": "One looks like a sheep, you agree. One looks like a bishop. Behind you the old woman gathers her skirts, and limps away toward the village. The priest lets out a long breath. \"God go with you,\" he says. \"He goes with her, I think. I have never dared to ask.\"",
+          "do": {"addSkill": "Virtue", "by": 1, "to": "party"}, "next": 12 }
+      ]
+    },
+    {
+      "number": 381, "title": "The quarrel at the hermitage", "name": "$Ways15", "savesAs": 12, "picture": 352,
+      "pages": [
+        { "id": "start", "text": "Two voices quarrel in the dark, one cracked, the other smooth as butter. The cracked one belongs to a hermit, who stands behind his barred door and shakes his fist at the night. \"Christians!\" he cries when he sees you. \"At last! They shall say who has won!\"",
+          "do": {"set": "hermit", "to": true}, "next": "ask" },
+        { "id": "ask", "text": "\"By all means,\" says the smooth voice behind the woodpile. \"I say that whoever leaves the world out of pride has left nothing. He says that he is not proud. He says it every night.\" \"He cheats at Scripture!\" cries the hermit. \"But he does know it.\" You...",
+          "options": [
+            { "text": "...say that the hermit has won.", "next": "hermit" },
+            { "text": "...say that the other one has won.", "next": "other" },
+            { "text": "...answer the woodpile with Scripture.", "test": {"skill": "Religion", "who": "best", "chance": "skill(chosen, Religion) + 0"}, "next": "verse", "otherwise": "wrong" },
+            { "text": "...ask the hermit what he was before.", "next": "before" }
+          ] },
+        { "id": "hermit", "text": "\"Ha!\" The hermit leaps into the air and cracks his heels together. \"I am the humblest man in the whole forest!\" There is a silence behind the woodpile. Then somebody begins to laugh, quietly, and goes on laughing until you are out of hearing.",
+          "do": {"until": 6}, "next": 12 },
+        { "id": "other", "text": "The hermit opens his mouth, and shuts it again. He sits down on his doorstep. \"Eleven years,\" he says. Then he wipes his eyes, goes in, and sleeps like a stone until noon. The voice sounds quite put out. \"And whom am I to talk to now?\"",
+          "do": [{"until": 12}, {"heal": "party", "attribute": "Endurance", "percent": 60}, {"addAttribute": "DivineFavor", "by": -1, "to": "party"}], "next": 12 },
+        { "id": "verse", "text": "$ChosenOneName says one verse, and then the one before it. The woodpile falls over with a crash. Something bolts through the undergrowth, and the smell of singed hair hangs in the air. \"The one before it!\" whispers the hermit. \"Eleven years, and I never thought of the one before it!\"",
+          "do": [{"until": 6}, {"addSkill": "Religion", "by": 2, "to": "chosen"}, {"addAttribute": "DivineFavor", "by": 2, "to": "party"}], "next": 12 },
+        { "id": "wrong", "text": "\"The twelfth chapter,\" says the smooth voice kindly. \"Not the eleventh. And it goes on.\" It goes on for an hour, without a slip, and every word turns round against you. Your ears burn. The hermit pats your hands.",
+          "do": [{"until": 6}, {"addSkill": "Religion", "by": 1, "to": "chosen"}, {"addAttribute": "DivineFavor", "by": -1, "to": "party"}], "next": 12 },
+        { "id": "before", "text": "\"A miller,\" the hermit says at last. \"My thumb lay on the scales.\" It becomes very quiet behind the woodpile. \"You never told me that,\" says the voice. The hermit unbars the door, and takes a lantern and his stick. At dawn you part on the road to his old village.",
+          "do": [{"until": 6}, {"addSkill": "Virtue", "by": 2, "to": "party"}], "next": 12 }
+      ]
+    },
+    {
+      "number": 382, "title": "One place too many", "name": "$Ways16", "savesAs": 12, "picture": 90,
+      "pages": [
+        { "id": "start", "text": "Goose fat hisses in a fire. Under the oaks on the hill a white cloth lies in the grass, with bread and beer and honey, and some twenty people sit around it. Nobody is eating. \"Sit, if you are hungry,\" says an old man. He points to a plate that nobody has taken. \"Do not sit there.\"",
+          "do": {"set": "feast", "to": true}, "next": "ask" },
+        { "id": "ask", "text": "That plate is heaped higher than all the others. A cup stands beside it, filled to the brim, and the foam goes down a little, and then a little more. You...",
+          "options": [
+            { "text": "...sit down with them, and keep silent.", "next": "sit" },
+            { "text": "...ask who is missing.", "next": "ask2" },
+            { "text": "...sit down in the empty place.", "next": "empty" },
+            { "text": "...cross yourselves, and go.", "next": 12 }
+          ] },
+        { "id": "sit", "text": "The bread goes round. Nobody speaks, but a child holds a crust out to the air, and the crust is gone. When the fire has burned down, the old man opens his hand toward the dark. \"You have eaten and drunk,\" he says. \"Go home now.\" The grass bends, all down the hill.",
+          "do": [{"until": 5}, {"heal": "party", "attribute": "Endurance", "percent": 100}, {"reputation": [3, 8]}], "next": 12 },
+        { "id": "ask2", "text": "\"Missing?\" The old man looks round the circle. \"Nobody is missing. They have all come tonight.\" A woman moves over to make room, and her hand is warm. Beside her somebody else moves over too, and the grass there is empty. You...",
+          "options": [
+            { "text": "...say the names of your own dead, and share your bread.", "next": "names" },
+            { "text": "...sit down in the empty place.", "next": "empty" },
+            { "text": "...cross yourselves, and go.", "next": 12 }
+          ] },
+        { "id": "names", "text": "You break the bread, and say the names. At each of them the old man pours a little beer into the grass. The wind is warm for the time of year. Somebody lays a light hand on $LeaderName's hair, the way it was done long ago, and you do not turn round.",
+          "do": [{"until": 5}, {"heal": "party", "attribute": "Endurance", "percent": 100}, {"addSkill": "Virtue", "by": 1, "to": "party"}], "next": 12 },
+        { "id": "empty", "text": "The cold goes up your spine like a knife. Twenty faces stare at you, and twenty more, behind them, that were not there before. They lean in close. They all talk at once! When you can hear again, it is morning, and $LeaderName knows the name of every one of them.",
+          "do": [{"until": 8}, {"injure": "leader", "strength": 1, "endurance": 6}, {"addAttribute": "Perception", "by": 1, "to": "leader"}], "next": 12 }
+      ]
+    },
+    {
+      "number": 383, "title": "The serpent at the well", "name": "$Ways17", "savesAs": 12, "picture": 201,
+      "pages": [
+        { "id": "start", "text": "Sheep bells, and then silence. A grey serpent, thick as a barrel, lies coiled round a well of clear water. On its head sits a little crown of pale horn. It looks at you, and does not stir.",
+          "do": {"set": "serpent", "to": true}, "next": "ask" },
+        { "id": "ask", "text": "\"Leave it alone!\" A shepherd girl drags at your arm. \"It took one sheep a month. The bailiff takes four.\" Behind her the bailiff's man holds up a purse. \"Three florins for its head!\" he shouts, and takes good care to come no closer. You...",
+          "options": [
+            { "text": "...draw your weapons, and attack it.", "next": "fight" },
+            { "text": "...send the bailiff's man away.", "test": {"attribute": "Charisma", "who": "best", "chance": "attr(chosen, Charisma) + 25"}, "next": "send", "otherwise": "word" },
+            { "text": "...set a bowl of milk before the serpent.", "next": "milk" },
+            { "text": "...go round, in a wide circle.", "next": 12 }
+          ] },
+        { "id": "fight",
+          "battle": {"field": "roadside", "foes": [{"enemy": "eastern-figures:snake-king", "count": 1, "quality": "lore / 3 + 2"}]},
+          "won": "won", "fled": "ran", "beaten": "beaten", "surrendered": "beaten" },
+        { "id": "won", "text": "It dies slowly, and its eyes stay open. The crown crumbles to chalk in your hands. The purse lands at your feet. Then the girl bends over the well, and screams. There is nothing at the bottom but mud. By evening the first people load their beds onto carts.",
+          "do": [{"rejoin": true}, {"florins": 3}, {"addAttribute": "DivineFavor", "by": -3, "to": "party"}, {"reputation": [-6, -12]}], "next": 12 },
+        { "id": "ran", "text": "You run until the bells are far behind you. The serpent does not follow. It lays its head on the rim of the well again, and the girl sits down beside it with her spindle.",
+          "do": {"rejoin": true}, "next": 12 },
+        { "id": "beaten", "text": "You lie in the grass, and everything turns. A great weight slides over your legs, slowly, and away. Then water drips onto your mouths. The girl has filled her wooden shoe. \"It let you live,\" she says. \"Would you have?\"",
+          "do": [{"dropAway": true}, {"days": 1}], "next": 12 },
+        { "id": "send", "text": "One look from $ChosenOneName, and his voice fails him. He backs away, steps on his own purse, and runs. The girl dances round and round you, and every sheep comes down to drink. From now on the bailiff takes three.",
+          "do": {"reputation": [4, 9]}, "next": 12 },
+        { "id": "word", "text": "\"Your names!\" he barks, and licks a stub of lead. \"The bailiff will want your names!\" He writes them down with great care. The serpent lifts its head a little, and looks at him, as if it were learning something by heart.",
+          "do": {"reputation": [-2, -5]}, "next": 12 },
+        { "id": "milk", "text": "The tongue flickers. It drinks, and then it lays its heavy head on $LeaderName's knee, and the crown is as warm as a stone in summer. \"That it does only for my grandmother!\" whispers the girl. Where the scales have touched you, old scars stop hurting.",
+          "do": [{"hours": 1}, {"heal": "party", "attribute": "Endurance", "percent": 100}, {"addSkill": "Healing", "by": 2, "to": "leader"}], "next": 12 }
+      ]
+    },
+    {
+      "number": 384, "title": "Three nights for a sorcerer", "name": "$Ways18", "savesAs": 245, "picture": 147,
+      "pages": [
+        { "id": "start", "text": "Forty monks are crammed into the kitchen, and pray at the tops of their voices. The chapel door is nailed shut. \"We had forty acres from him,\" stammers the oldest brother. \"Now he is dead, and must be watched for three nights. It is in the deed! We pray for him from the kitchen.\"",
+          "do": {"set": "sorcerer", "to": true}, "next": "ask" },
+        { "id": "ask", "text": "He draws the nails, and lights you in. A circle has been chalked on the floor, and nobody stands in it. A book lies open in the middle. Beyond the candles waits a black coffin. \"Do not step over the line,\" he whispers, \"whatever he says to you!\" You...",
+          "options": [
+            { "text": "...watch for three nights, inside the circle.", "do": {"days": 3}, "next": 385 },
+            { "text": "...tell them to give the land back.", "test": {"skill": "SpeakLatin", "who": "best", "chance": "skill(chosen, SpeakLatin) + 15"}, "next": "land", "otherwise": "deed" },
+            { "text": "...wish them good luck, and go.", "next": "previous" }
+          ] },
+        { "id": "land", "text": "$ChosenOneName reads the deed aloud, in Latin, slowly, and stops at the widow whose forty acres they were. The kitchen falls silent. \"She lives by the gate,\" says a young monk. \"We give her soup.\" That evening they carry her home over her own field, and in the chapel nothing stirs.",
+          "do": [{"hours": 8}, {"addSkill": "Virtue", "by": 2, "to": "chosen"}, {"reputation": [6, 12]}], "next": "previous" },
+        { "id": "deed", "text": "\"Give it back?\" The brothers look at one another, and at the ham, and at the good new roof. \"It is in the deed,\" the oldest says again, very low. Then they begin to pray once more, and louder.",
+          "do": {"reputation": [-1, -4]}, "next": "previous" }
+      ]
+    },
+    {
+      "number": 385, "title": "The third night", "name": "$Ways19", "savesAs": 245, "picture": 152,
+      "pages": [
+        { "id": "start", "text": "The first night the lid only creaks. The second night he sits up, and asks politely for water. Now he stands at the very edge of the chalk in his long robe, and lifts both arms, and the candles burn black. \"One step!\" he begs. \"Take my hand. I am so cold!\" You...",
+          "options": [
+            { "text": "...read on from the book, as loudly as you can.", "test": {"skill": "ReadWrite", "who": "best", "chance": "skill(chosen, ReadWrite) + 20"}, "next": "read", "otherwise": 386 },
+            { "text": "...hold one another fast, with your eyes shut.", "test": {"attribute": "Endurance", "who": "worst", "chance": "attr(chosen, Endurance) + 25"}, "next": "hold", "otherwise": 386 },
+            { "text": "...take his hand.", "next": "hand" }
+          ] },
+        { "id": "read", "text": "The letters crawl away from under your finger, and you catch them, line by line. He howls. He tears at the air above the chalk! Then a cock crows behind the kitchen, and a handful of grey dust sinks to the floor. The brothers pay you, and sweep him up with a broom.",
+          "do": [{"florins": 3}, {"fame": 1}, {"addSkill": "ReadWrite", "by": 2, "to": "chosen"}], "next": 245 },
+        { "id": "hold", "text": "He calls you by your names. He speaks with the voices of people you have buried. Your nails dig into one another's arms until the blood comes. Then a cock crows, and it is quiet. The oldest brother has to open your fingers, one by one.",
+          "do": [{"florins": 3}, {"fame": 1}, {"addAttribute": "DivineFavor", "by": 2, "to": "party"}], "next": 245 },
+        { "id": "hand", "text": "His fingers are ice. Then they are only an old man's fingers. \"I took those acres from a widow,\" he sobs. \"I thought that if the monks had them, nobody would ask!\" You promise to ask. He lies down by himself, and folds his hands. In the kitchen forty men stop praying.",
+          "do": [{"addSkill": "Virtue", "by": 3, "to": "party"}, {"fame": 1}, {"reputation": [4, 8]}], "next": 245 }
+      ]
+    },
+    {
+      "number": 386, "title": "The broken circle", "name": "$Ways20", "savesAs": 245, "picture": 136,
+      "pages": [
+        { "id": "start", "text": "Somebody's foot has smeared the chalk. The candles go out, all of them at once! You hear the nails screech in the door, and men running in with lanterns, and then a voice that laughs, and laughs.",
+          "next": "after" },
+        { "id": "after", "text": "You wake on red tiles. Three of the brothers came to help you, and they lie beside you and do not move. The coffin is empty. \"He has gone home to his forty acres,\" says the oldest brother, and he does not weep. \"Go. Please, go.\"",
+          "do": [{"injure": "party", "strength": 2, "endurance": 6}, {"addAttribute": "DivineFavor", "by": -2, "to": "party"}, {"reputation": [-4, -8]}], "next": 245 }
+      ]
+    },
+    {
+      "number": 387, "title": "A buyer of promises", "name": "$Ways21", "savesAs": 29, "picture": 58,
+      "pages": [
+        { "id": "start", "text": "A bald gentleman beams at you across a table of good food. His coat is German, his boots are splendid, and the candle in front of him does not flicker. \"I buy promises,\" he says. \"Small ones, and I pay in advance. I never ask for souls. People will offer them.\"",
+          "do": {"set": "gentleman", "to": true}, "next": "ask" },
+        { "id": "ask", "text": "He builds a little tower out of gold. \"For example! Never to cross a bridge without looking back. Two florins. Or to tell nothing but the truth, for a year and a day. Five.\" His smile grows wider. \"You see? Nothing at all.\" You...",
+          "options": [
+            { "text": "...promise to look back on every bridge.", "do": [{"set": "promise", "to": 1}, {"later": "bridge", "in": {"days": 12}}], "next": "bridge" },
+            { "text": "...promise to tell nothing but the truth.", "do": {"set": "promise", "to": 2}, "next": "truth" },
+            { "text": "...ask who else has sold him a promise.", "next": "who" },
+            { "text": "...make the sign of the cross.", "next": "cross" },
+            { "text": "...wish him a good evening.", "next": "previous" }
+          ] },
+        { "id": "bridge", "text": "\"Done!\" The gold clinks into your purse, and his hand is very dry. In the morning the purse stinks. Two warm horse droppings lie in it. The innkeeper has never seen any German gentleman. But on your palm, where you shook hands, there is a small red mark, like a seal.",
+          "do": {"until": 7}, "next": "previous" },
+        { "id": "truth", "text": "In the morning the gold has turned into horse droppings. You want to praise the innkeeper's beer. \"It tastes of feet,\" says your mouth. You want to apologize. \"And so do you!\" You clap both hands over your lips, and all at once it dawns on you how long a year is.",
+          "do": [{"until": 7}, {"reputation": [-3, -6]}, {"addSkill": "SpeakCommon", "by": -3, "to": "leader"}, {"addSkill": "Virtue", "by": 3, "to": "leader"}], "next": "previous" },
+        { "id": "who", "text": "\"Half the council,\" he says fondly. \"One of them promised never to eat standing up. You would not believe what that has cost him.\" He cuts you a slice of his goose. \"The miller promised to be happy. That was cruel of me. I have let him off.\" You...",
+          "options": [
+            { "text": "...promise to look back on every bridge.", "do": [{"set": "promise", "to": 1}, {"later": "bridge", "in": {"days": 12}}], "next": "bridge" },
+            { "text": "...make the sign of the cross.", "next": "cross" },
+            { "text": "...eat the goose, and wish him a good evening.", "next": "goose" }
+          ] },
+        { "id": "goose", "text": "It is excellent goose. He watches every bite. \"You do not promise, and you say thank you,\" he sighs. \"You will be no use to me at all.\" When you look up, the chair is empty, and the candle has begun to flicker like any other.",
+          "do": [{"hours": 1}, {"heal": "party", "attribute": "Endurance", "percent": 40}], "next": "previous" },
+        { "id": "cross", "text": "The smile goes out, and then the candle. Somebody knocks over a bench. When there is light again, a fine German coat hangs over the back of the chair, buttoned up to the neck, with nobody in it. It settles slowly. Nobody in the room will touch the goose.",
+          "do": {"addAttribute": "DivineFavor", "by": 2, "to": "party"}, "next": "previous" }
+      ]
+    },
+    {
+      "number": 388, "title": "The bridge", "name": "$Ways22", "savesAs": 12, "picture": 89,
+      "pages": [
+        { "id": "start", "text": "The old bridge booms under your feet. You are talking about supper. Halfway across, $LeaderName stops dead. You have not looked back. Behind you, on the bank, somebody claps his gloved hands three times. \"Oh dear,\" says a friendly voice. \"Oh dear, oh dear.\" You...",
+          "options": [
+            { "text": "...turn round at once, and look back!", "next": "back" },
+            { "text": "...pay him what he paid. (2 florins)", "if": {"florins": 2}, "do": {"florins": -2}, "next": "pay" },
+            { "text": "...walk on, and keep your eyes in front.", "next": "on" }
+          ] },
+        { "id": "back", "text": "There he stands, in his splendid boots, and he looks disappointed. \"In the middle! That counts as half,\" he says. Half a railing breaks away under your hands, and you go into the river only up to the waist. His laughter floats away with your hats.",
+          "do": [{"set": "promise", "to": 0}, {"injure": "party", "endurance": 3}], "next": 12 },
+        { "id": "pay", "text": "\"But that was not gold that I gave you,\" he says, and for once he does not smile. He weighs your two florins in his glove. \"This is.\" He looks at it for so long that you are over the bridge, and round the bend, before he remembers you.",
+          "do": [{"set": "promise", "to": 0}, {"addSkill": "Virtue", "by": 1, "to": "leader"}], "next": 12 },
+        { "id": "on", "text": "Every step is heavier. The planks groan, and the boots come after you, tap, tap, tap, no faster and no slower. Your necks are stiff with fear. Then there is grass under your feet, and nobody behind you. For three nights you dream of bridges.",
+          "do": [{"set": "promise", "to": 0}, {"addAttribute": "DivineFavor", "by": -2, "to": "party"}, {"injure": "party", "endurance": 4}], "next": 12 }
+      ]
+    },
+    {
+      "number": 389, "title": "The heavy kid", "name": "$Ways23", "savesAs": 12, "picture": 139,
+      "pages": [
+        { "id": "start", "text": "Thunder rolls, and rain drives into your faces. From the ditch comes a thin bleating. A black kid stands there, soaked and shivering, and there is no goat and no farm for miles. \"Poor little thing,\" says $LeaderName, and picks it up. \"Poor little thing,\" says the kid.",
+          "do": {"set": "kid", "to": true}, "next": "ask" },
+        { "id": "ask", "text": "After a hundred steps it weighs as much as a calf, and after two hundred your knees give way. \"What in God's name are you?\" groans $LeaderName. \"What in,\" says the kid, and stops. Lightning tears the sky open! The kid pushes its wet head under your cloak. You...",
+          "options": [
+            { "text": "...carry it, whatever it weighs.", "test": {"attribute": "Strength", "who": "best", "chance": "attr(chosen, Strength) + 15"}, "next": "carry", "otherwise": "fall" },
+            { "text": "...drop it.", "next": "drop" },
+            { "text": "...say the name of St. George in its ear.", "next": "saint" },
+            { "text": "...hide it from the thunder, if it pays.", "next": "hide" }
+          ] },
+        { "id": "carry", "text": "Nobody speaks. You carry it by turns, and your backs crack, and the lightning walks beside you through the fields. At the edge of the storm the arms that hold it are suddenly empty. \"Poor little thing,\" says somebody, and it sounds almost kind. Your legs have never felt so strong.",
+          "do": [{"hours": 4}, {"injure": "party", "endurance": 3}, {"addAttribute": "Endurance", "by": 1, "to": "party"}], "next": 12 },
+        { "id": "fall", "text": "$ChosenOneName goes down in the mud, with the weight of an ox on $his chest. Crash! The oak beside you splits from top to bottom. When you can see again, there are two hoof prints by the ditch, and then only one, and then nothing.",
+          "do": [{"hours": 2}, {"injure": "chosen", "strength": 2, "endurance": 6}], "next": 12 },
+        { "id": "drop", "text": "It lands on its feet, and there are only two of them. It shakes the rain from its ears, and walks away upright across the field. The lightning follows it, stroke after stroke. \"Poor little thing!\" you hear it calling in your own voice, farther and farther off.",
+          "next": 12 },
+        { "id": "saint", "text": "It shrieks like a saw in a wet log! The cloak smokes, and the kid is gone, and a stench of burned horn makes your eyes run. Above you the thunder grumbles, and moves off toward the east. It is still looking.",
+          "do": {"addAttribute": "DivineFavor", "by": 1, "to": "party"}, "next": 12 },
+        { "id": "hide", "text": "\"How much?\" asks the kid at once. You pull your cloaks over it, and lie on top. The lightning strikes to the left, and to the right, and the earth jumps. At last it is still. Where the kid lay stands a hat full of coins. You do not look one another in the eye.",
+          "do": [{"hours": 2}, {"florins": 3}, {"addAttribute": "DivineFavor", "by": -4, "to": "party"}], "next": 12 }
+      ]
+    },
+    {
+      "number": 390, "title": "The wedding whirlwind", "name": "$Ways24", "savesAs": 12, "picture": 140,
+      "pages": [
+        { "id": "start", "text": "Dust begins to turn on the dry field, though not a leaf is moving. It rises as high as a house, and comes skipping toward the road. There is music in it! You hear a fiddle, and stamping feet, and somebody who laughs and laughs.",
+          "do": {"set": "wind", "to": true}, "next": "ask" },
+        { "id": "ask", "text": "\"A wedding,\" gasps a woman in the barley, and throws her apron over her face. \"Theirs, not ours! Let them by!\" The hats are already flying from your heads. You...",
+          "options": [
+            { "text": "...stick two crossed knives in its path.", "next": "knives" },
+            { "text": "...lie down, and let it pass.", "next": "pass" },
+            { "text": "...look at it through your sleeve.", "next": "sleeve" }
+          ] },
+        { "id": "pass", "text": "You press your faces into the clods. Skirts brush over your backs, and small, hard heels. \"Good appetite!\" calls $LeaderName into the dirt. The fiddle misses a note. When you look up, the field is empty, and a warm little loaf lies on each of your hats.",
+          "do": [{"hours": 1}, {"heal": "party", "attribute": "Endurance", "percent": 50}], "next": 12 },
+        { "id": "knives", "text": "The whirlwind stops as if it had run into a wall. The fiddle squeals. \"Take those away!\" scolds a thin voice out of the dust. \"The soup is getting cold! What do you want?\" You...",
+          "options": [
+            { "text": "...say that you want the bride's purse.", "next": "purse" },
+            { "text": "...say that you want to be well, and nothing else.", "next": "well" },
+            { "text": "...pull the knives out, and wish them joy.", "next": "joy" }
+          ] },
+        { "id": "purse", "text": "A purse hits $LeaderName on the nose. \"Misers!\" wails the bride. The dust howls away over the hill. The coins are real, this time. But wherever you go for the next weeks, your bread has sand in it.",
+          "do": [{"florins": 3}, {"addAttribute": "Charisma", "by": -1, "to": "leader"}], "next": 12 },
+        { "id": "well", "text": "\"Is that all?\" The dust leans over you, and something blows into your faces, sour as new wine. Then it is gone. You feel your ribs, your knees, your old bruises. Nothing hurts. Nothing hurts at all!",
+          "do": [{"heal": "party", "attribute": "Endurance", "percent": 100}, {"heal": "party", "attribute": "Strength", "percent": 100}], "next": 12 },
+        { "id": "joy", "text": "For a moment nobody breathes, neither you nor they. Then the whole whirlwind cheers! Something kisses $LeaderName on both cheeks, and it scratches. For the rest of the day you whistle a tune that none of you has ever learned.",
+          "do": [{"hours": 1}, {"addAttribute": "Charisma", "by": 1, "to": "leader"}], "next": 12 },
+        { "id": "sleeve", "text": "Through the sleeve $LeaderName sees them all. The bride is as grey as ash, and dances on a dead horse. The table is laid on gravestones. One of the guests turns round. \"With which eye do you see us?\" he asks, quite politely, and blows.",
+          "do": [{"addAttribute": "Perception", "by": -8, "to": "leader"}, {"later": "eyes", "in": {"days": 21}}, {"addAttribute": "Intelligence", "by": 1, "to": "leader"}], "next": 12 }
+      ]
+    },
+    {
+      "number": 391, "title": "The dust clears", "name": "$Ways25", "savesAs": 12, "picture": 140,
+      "pages": [
+        { "id": "start", "text": "$LeaderName blinks and rubs, as on every morning for three weeks now. Something falls out, as small as a grain of sand, and rolls away into the grass. It is humming a dance. \"I can see the trees!\" $LeaderName shouts. \"Every one of them! I can see the birds!\"",
+          "do": {"heal": "party", "attribute": "Perception", "percent": 100}, "next": 12 }
+      ]
+    },
+    {
+      "number": 392, "title": "The man in the spruce", "name": "$Ways26", "savesAs": 12, "picture": 154,
+      "pages": [
+        { "id": "start", "text": "\"Up here!\" hisses a voice. At the top of a spruce sits a man in his shirt, blue with cold. \"I heard him! The old one on the white horse, who gives the wolves their meat for the winter. Each of them got something. He gave me to the lame one.\"",
+          "do": {"set": "spruce", "to": true}, "next": "ask" },
+        { "id": "ask", "text": "Between the trunks sits a grey wolf with a crooked paw. It does not growl. It yawns, so that you see all its teeth, and lies down in the snow to wait. \"It has sat there for two days,\" the man sobs. You...",
+          "options": [
+            { "text": "...take him between you, and bring him home.", "do": {"hours": 3}, "test": {"skill": "Woodwise", "who": "best", "chance": "skill(chosen, Woodwise) + 10"}, "next": "home", "otherwise": "fight" },
+            { "text": "...call for the old one on the white horse.", "next": "rider" },
+            { "text": "...give the lame wolf all your meat.", "next": "meat" },
+            { "text": "...laugh, and tell him to climb down.", "next": "laugh" }
+          ] },
+        { "id": "fight",
+          "battle": {"field": "roadside", "foes": [{"enemy": "enemy:42", "count": {"from": 3, "to": 5}, "quality": "lore / 4 + 1"}]},
+          "won": "won", "fled": "ran", "beaten": "beaten", "surrendered": "beaten" },
+        { "id": "won", "text": "The snow is red and trampled. The lame wolf is not among the dead. It stands at the edge of the trees, looks at the man, and limps off without any hurry. \"It will come back,\" he whispers, all the way to his door.",
+          "do": [{"rejoin": true}, {"hours": 3}, {"fame": 1}], "next": 12 },
+        { "id": "ran", "text": "You run, and the man runs with you, and then he does not. Behind you it is very quiet in the wood.",
+          "do": {"rejoin": true}, "next": 12 },
+        { "id": "beaten", "text": "You wake under snow. The wolves have gone over you as if you were logs. At the foot of the spruce lies a single shoe.",
+          "do": [{"dropAway": true}, {"until": 9}], "next": 12 },
+        { "id": "home", "text": "You walk with the man in the middle, and the lame wolf walks behind, always at the same distance. On his own doorstep he turns round to jeer at it, and trips, and you catch him by the collar. The wolf looks at you for a long time. Then it goes.",
+          "do": [{"reputation": [4, 9]}, {"addSkill": "Virtue", "by": 1, "to": "party"}], "next": 12 },
+        { "id": "rider", "text": "A white horse stands among the trees, and nobody heard it come. \"I gave her a man who starves his dog,\" says the rider. \"Is that you, up there?\" The man begins to weep. \"He shall eat at my table!\" \"Then the matter is settled,\" says the rider, and the lame wolf gets up, and sighs.",
+          "do": [{"hours": 1}, {"addSkill": "Virtue", "by": 1, "to": "party"}, {"addAttribute": "DivineFavor", "by": 2, "to": "party"}], "next": 12 },
+        { "id": "meat", "text": "She eats the bacon, the sausage and the cheese, and then she licks the cloth. \"Paid,\" says somebody among the trees. The wolf comes up to you, and lays her crooked paw on $LeaderName's boot for a moment. That night she sleeps across your path, and nothing dares to cross it.",
+          "do": [{"until": 7}, {"injure": "party", "endurance": 1}, {"addSkill": "Woodwise", "by": 2, "to": "leader"}], "next": 12 },
+        { "id": "laugh", "text": "He climbs down, red in the face, and laughs along with you. The wolf is nowhere to be seen. \"I must have dreamed it,\" he says, and walks off whistling. He is hardly past the bend when the whistling stops.",
+          "do": {"addSkill": "Virtue", "by": -1, "to": "party"}, "next": 12 }
+      ]
+    },
+    {
+      "number": 393, "title": "Is it time?", "name": "$Ways27", "savesAs": 12, "picture": 84,
+      "pages": [
+        { "id": "start", "text": "A man steps out of the bank of the old hillfort. His mail is of a kind that you know only from tombs, and moss grows in the rings. He holds his sword before him like somebody who has stood so for a very long time. \"Is it time?\" he asks.",
+          "do": {"set": "time", "to": true}, "next": "ask" },
+        { "id": "ask", "text": "Behind him, deep in the hill, a horse stamps, and then another. Leather creaks. Hundreds of people are holding their breath in there. You...",
+          "options": [
+            { "text": "...say yes.", "next": 394 },
+            { "text": "...say not yet.", "next": "not" },
+            { "text": "...ask, \"Time for what?\"", "next": "what" }
+          ] },
+        { "id": "what", "text": "He stares at you. \"Did nobody tell you?\" He sits down on a stone, and his knees crack. \"When there is nobody left who will stand up for this land, somebody will come and say so. Then we ride.\" He looks at you, anxiously, from one to the other. You...",
+          "options": [
+            { "text": "...say that there are still people who stand up.", "next": "not" },
+            { "text": "...say that it is time now.", "next": 394 }
+          ] },
+        { "id": "not", "text": "\"Not yet!\" he calls into the hill, and a sigh runs through it, and then a long, low snoring. He lays his mossy glove on $LeaderName's shoulder. \"Thank you,\" he says. \"We were so tired.\" You sleep by the hillfort that night as if a thousand people were keeping watch.",
+          "do": [{"hours": 8}, {"heal": "party", "attribute": "Endurance", "percent": 100}, {"addSkill": "Virtue", "by": 1, "to": "party"}], "next": 12 }
+      ]
+    },
+    {
+      "number": 394, "title": "The riders under the hill", "name": "$Ways28", "savesAs": 12, "picture": 98,
+      "pages": [
+        { "id": "start", "text": "The bank splits open! Knights ride out between the trees, rank after rank, with roots in their hair. Not one bridle rings. The oldest of them raises his visor, and there is only dark inside. \"Where is the enemy?\" You...",
+          "options": [
+            { "text": "...confess that you spoke too soon.", "do": {"set": "answer", "to": 1}, "next": 401 },
+            { "text": "...point to the empty road, and say nothing.", "do": {"set": "answer", "to": 2}, "next": 401 },
+            { "text": "...run!", "do": {"set": "answer", "to": 3}, "next": 401 }
+          ] }
+      ]
+    },
+    {
+      "number": 395, "title": "Four sledges", "name": "$Ways29", "savesAs": 12, "picture": 219,
+      "pages": [
+        { "id": "start", "text": "Four sledges stand in the road, loaded high and covered with hides. Water drips from them, and does not freeze. A gentleman in a green coat sweeps off his hat to you, and his left sleeve drips too. \"I am moving house,\" he says, \"from one lake to another, and my drivers have run away!\"",
+          "do": {"set": "sledges", "to": true}, "next": "ask" },
+        { "id": "ask", "text": "\"One florin for each sledge. It is not far.\" He hesitates, and turns the wet hat in his hands. \"There is one thing I must ask of you. Please do not look under the hides.\" You...",
+          "options": [
+            { "text": "...drive the sledges, and do not look.", "do": {"hours": 8}, "next": "drive" },
+            { "text": "...drive the sledges, and lift one hide.", "do": {"hours": 6}, "next": "look" },
+            { "text": "...ask what is wrong with the old lake.", "next": "old" },
+            { "text": "...refuse.", "next": "refuse" }
+          ] },
+        { "id": "old", "text": "\"They have built a mill,\" he says. \"Day and night! And each spring somebody's linen, and each summer somebody's oxen.\" He wipes his eyes, which makes them no drier. \"I have nothing against people. I only should like to hear the ice again.\" You...",
+          "options": [
+            { "text": "...drive the sledges, and do not look.", "do": {"hours": 8}, "next": "drive" },
+            { "text": "...drive the sledges, and lift one hide.", "do": {"hours": 6}, "next": "look" },
+            { "text": "...refuse.", "next": "refuse" }
+          ] },
+        { "id": "drive", "text": "The horses snort, and never stop trembling. At nightfall you come to a little black lake. He thanks you on the shore, and counts four florins into your hand, green with age. Then he drives out onto the ice, and it does not break. It only closes over him. In the morning the lake is full of fish.",
+          "do": [{"florins": 4}, {"reputation": [2, 6]}], "next": 12 },
+        { "id": "look", "text": "Under the hide the water stands upright, like a block of glass, and pike hang in it and look at you. Between them are rows of little clay pots, each with its lid tied down. Something in them is crying, very softly. You...",
+          "options": [
+            { "text": "...break the pots.", "next": "pots" },
+            { "text": "...let the hide fall, and drive on.", "next": "fall" }
+          ] },
+        { "id": "pots", "text": "The clay cracks, and sighs rise out of it, one after the other, and drift up through the falling snow. They were people. \"Oh, what have you done?\" he cries. Then the water remembers how to fall. It tears you from the sledge, and ice closes round your clothes.",
+          "do": [{"injure": "party", "strength": 1, "endurance": 6}, {"addSkill": "Virtue", "by": 3, "to": "party"}, {"addAttribute": "DivineFavor", "by": 2, "to": "party"}], "next": 12 },
+        { "id": "fall", "text": "He pays you at the lake, four green florins, and looks at you for a little longer than is polite. \"You have been very kind,\" he says. \"I shall keep a place for you.\" The ice closes over him, and you whip up your horses.",
+          "do": [{"florins": 4}, {"addSkill": "Virtue", "by": -2, "to": "party"}], "next": 12 },
+        { "id": "refuse", "text": "\"Of course,\" he says. \"Of course. You do not know me.\" He puts on his hat, and a little water runs out of it. When you look back, he has harnessed himself to the first sledge, and the snow behind him is wet.",
+          "next": 12 }
+      ]
+    },
+    {
+      "number": 396, "title": "The innocent devil", "name": "$Ways30", "savesAs": 12, "picture": 89,
+      "pages": [
+        { "id": "start", "text": "\"Devil! Thief!\" On the old bridge a farmer beats a stranger with a cudgel. The stranger does not hit back. He only holds on to his hat with both hands. \"For once!\" he wails. \"For once I did nothing!\"",
+          "do": {"set": "farmer", "to": true}, "next": "ask" },
+        { "id": "ask", "text": "\"My cart was stuck up to the axles,\" the farmer roars, \"and he lifted it out. With one hand! And look at his foot!\" It is a hoof. \"I only wanted to know what it feels like,\" sobs the stranger. The cudgel comes down again. You...",
+          "options": [
+            { "text": "...seize the farmer's arm.", "do": {"set": "favour", "to": true}, "next": "arm" },
+            { "text": "...make the farmer say thank you.", "test": {"skill": "SpeakCommon", "who": "best", "chance": "skill(chosen, SpeakCommon) + 10"}, "next": "thank", "otherwise": "arm2" },
+            { "text": "...pick up sticks, and help the farmer.", "next": "beat" },
+            { "text": "...squeeze past them, and go on.", "next": 12 }
+          ] },
+        { "id": "arm", "text": "The cudgel stops in the air. The stranger feels his head, puts his hat on it, and looks at you as nobody has ever looked at you. \"I shall not forget this,\" he says solemnly. The farmer crosses himself. \"Oh, you poor souls,\" he groans. \"Now he owes you something!\"",
+          "do": [{"later": "favour", "in": {"days": 18}}, {"reputation": [-1, -4]}], "next": 12 },
+        { "id": "arm2", "text": "\"Thank him? Him?\" The farmer spits, and swings the cudgel, and you have to hold him by both arms. The stranger picks up his hat. \"I shall not forget this,\" he tells you solemnly. All at once there is a smell of matches round you, and he is gone.",
+          "do": [{"set": "favour", "to": true}, {"later": "favour", "in": {"days": 18}}], "next": 12 },
+        { "id": "thank", "text": "It takes a long time. The farmer chews on it like gristle. \"Thank you,\" he says at last, \"for the cart.\" The stranger turns scarlet. He opens his mouth, he shuts it, and then he runs, hooves clattering, and weeps so loudly that the crows fly up for a mile around.",
+          "do": [{"hours": 1}, {"addSkill": "Virtue", "by": 2, "to": "chosen"}, {"reputation": [3, 8]}], "next": 12 },
+        { "id": "beat", "text": "He takes the blows with his eyes shut, and counts them. At last the farmer is out of breath. \"Nineteen,\" says the stranger. He picks up his hat, and bows to each of you in turn. \"That was the last time I lift a cart.\"",
+          "do": [{"addAttribute": "DivineFavor", "by": 1, "to": "party"}, {"addSkill": "Virtue", "by": -2, "to": "party"}], "next": 12 }
+      ]
+    },
+    {
+      "number": 397, "title": "A favour repaid", "name": "$Ways31", "savesAs": 12, "picture": 21,
+      "pages": [
+        { "id": "start", "text": "A knight in rusty plate bars the road, and men with axes step out of the bushes. \"Your purses,\" he growls, \"and then your boots!\" Somebody coughs politely. On the milestone sits the stranger from the bridge, with his hat on his knees. \"I owe you something,\" he says. \"Only say the word!\" You...",
+          "options": [
+            { "text": "...say the word.", "next": "word" },
+            { "text": "...tell him that you owe him nothing, and fight.", "next": "fight" },
+            { "text": "...throw your money at the robbers, and run. (3 florins)", "if": {"florins": 3}, "do": {"florins": -3}, "next": "pay" }
+          ] },
+        { "id": "word", "text": "He snaps his fingers. The knight's horse sits down like a dog. The axes sprout leaves. Then all of them are running, and their own boots are running after them! \"Now we are quits,\" says the stranger happily. On the milestone lies a purse, and your hands smell of smoke for days.",
+          "do": [{"set": "favour", "to": false}, {"florins": 2}, {"addAttribute": "DivineFavor", "by": -4, "to": "party"}], "next": 12 },
+        { "id": "fight",
+          "battle": {"field": "road", "foes": [{"enemy": "eastern-figures:knight-robber", "count": 1, "quality": "lore / 3 + 1"}, {"enemy": "eastern-figures:outlaw-wood", "count": {"from": 2, "to": 4}, "quality": "lore / 3 + 1"}]},
+          "won": "won", "fled": "ran", "beaten": "beaten", "surrendered": "beaten" },
+        { "id": "won", "text": "The knight drops his sword, and then himself. The stranger claps, alone, for quite a long time. \"You did not need me,\" he says. He sounds astonished. He sets his hat straight, and walks off down the middle of the road, trying to whistle like an honest man.",
+          "do": [{"rejoin": true}, {"set": "favour", "to": false}, {"florins": 3}, {"fame": 2}], "next": 12 },
+        { "id": "ran", "text": "You dive into the thicket, and thorns tear your faces. Behind you the knight curses. Somebody has tied all their bootlaces together.",
+          "do": [{"rejoin": true}, {"set": "favour", "to": false}], "next": 12 },
+        { "id": "beaten", "text": "You wake in the ditch without your purses. A hat lies over $LeaderName's face, against the sun. It is an old hat, and it smells a little of smoke.",
+          "do": [{"dropAway": true}, {"set": "favour", "to": false}, {"days": 1}, {"florins": -5}], "next": 12 },
+        { "id": "pay", "text": "The robbers fall on the coins like hens on corn. \"But I could have,\" says the stranger, and holds out his empty hands. You are running already. For a long while you hear his hooves behind you, and now and then, \"Are you quite sure?\"",
+          "do": [{"set": "favour", "to": false}, {"addSkill": "Virtue", "by": 1, "to": "leader"}], "next": 12 }
+      ]
+    },
+    {
+      "number": 398, "title": "The tethered goat", "name": "$Ways32", "savesAs": 12, "picture": 153,
+      "pages": [
+        { "id": "start", "text": "A bell tinkles in the falling snow. At the crossroads stands a white goat, tied to the post. She has a red ribbon on her horns, and bread and salt at her feet, and there is no house in sight. Among the spruces something moves, and something else, grey on grey.",
+          "next": "ask" },
+        { "id": "ask", "text": "\"Don't touch her!\" A shepherd boy shouts from far up the hill, and dares come no nearer. \"She is for them! One goat at Advent, and then they leave us the rest!\" The goat looks at you, and chews. You...",
+          "options": [
+            { "text": "...leave her, and go on quickly.", "do": [{"set": "goat", "to": 1}, {"later": "wolves", "in": {"days": 9}}], "next": "leave" },
+            { "text": "...take her along. She is fat.", "do": [{"set": "goat", "to": 2}, {"later": "wolves", "in": {"days": 9}}], "next": "take" },
+            { "text": "...cut the rope, and chase her up to the boy.", "do": [{"set": "goat", "to": 3}, {"later": "wolves", "in": {"days": 9}}], "next": "free" }
+          ] },
+        { "id": "leave", "text": "You pull your hoods over your ears. The bell tinkles behind you, and tinkles, and then it stops. Up on the hill the boy has fallen on his knees. \"Until Easter!\" he calls out into the snow, and you hear how his voice shakes.",
+          "next": 12 },
+        { "id": "take", "text": "She trots after you without a murmur. That night there is roast meat and good broth, and somebody hangs the bell on a belt. Around the fire the dark is full of eyes, green and steady. They do not come closer. They only look at the bones.",
+          "do": [{"heal": "party", "attribute": "Endurance", "percent": 80}, {"hours": 6}], "next": 12 },
+        { "id": "free", "text": "The goat bounds uphill with her ribbon flying! Then branches crack. Three men in furs push out of the spruces, with snares on their belts and spears in their fists. \"We sat in that snow since yesterday,\" one of them snarls, \"for the pelts. Who pays us for the bait?\" You...",
+          "options": [
+            { "text": "...pay them. (10 groschen)", "if": {"groschen": 10}, "do": {"groschen": -10}, "next": "paid" },
+            { "text": "...tell them to go home.", "test": {"attribute": "Charisma", "who": "best", "chance": "attr(chosen, Charisma) + 15"}, "next": "home", "otherwise": "fight" },
+            { "text": "...reach for your weapons.", "next": "fight" }
+          ] },
+        { "id": "paid", "text": "They count the coins with stiff fingers, and blow on them. \"The boy's father ties her there,\" says the oldest, \"and we wait beside her. Every year.\" He glances at the wood. \"They have begun to wait for us as well.\" They go off close together, back to back.",
+          "next": 12 },
+        { "id": "home", "text": "$ChosenOneName only looks at them, and says how deep the snow will be tonight. One after the other they lower their spears. \"My wife says the same,\" mutters the oldest. He pulls up his snares, and throws them into the ditch.",
+          "do": {"addSkill": "Virtue", "by": 1, "to": "party"}, "next": 12 },
+        { "id": "fight",
+          "battle": {"field": "roadside", "foes": [{"enemy": "eastern-figures:outlaw-trapper", "count": {"from": 3, "to": 5}, "quality": "lore / 3 + 1"}]},
+          "won": "won", "fled": "ran", "beaten": "beaten", "surrendered": "beaten" },
+        { "id": "won", "text": "The last trapper throws down his spear and runs. In the snow lie snares, and a bundle of grey pelts. You leave them. All round the crossroads the wood is silent, as if it were counting.",
+          "do": [{"rejoin": true}, {"groschen": 8}, {"fame": 1}], "next": 12 },
+        { "id": "ran", "text": "Spears hiss past your ears. You plunge through the drifts, and lose them in the whirling snow.",
+          "do": {"rejoin": true}, "next": 12 },
+        { "id": "beaten", "text": "You are tied to the post when you wake. There is a red ribbon in $LeaderName's hair, and bread at your feet. Something warm breathes on your hands, and gnaws, and gnaws. Then the rope falls off. Grey shapes trot away into the snow.",
+          "do": [{"dropAway": true}, {"until": 8}, {"florins": -2}, {"injure": "party", "endurance": 2}], "next": 12 }
+      ]
+    },
+    {
+      "number": 399, "title": "The wolves remember", "name": "$Ways33", "savesAs": 12, "picture": 126,
+      "pages": [
+        { "id": "start", "if": "state.goat == 1", "next": "pass", "otherwise": "other" },
+        { "id": "other", "if": "state.goat == 2", "next": "hunt", "otherwise": "bell" },
+        { "id": "pass", "text": "Wolves! They stand across the road in the moonlight, a dozen of them, and your breath stops. Then the first one steps aside, and the others after it, left and right. You walk through between them. A cold nose touches $LeaderName's hand, and lets you go.",
+          "do": {"clear": "goat"}, "next": 12 },
+        { "id": "hunt", "text": "Wolves! They come out of the snow on every side, and make no sound at all. In front stands a big grey one. She looks at the little bell on your belt. Then she lays back her ears.",
+          "do": {"clear": "goat"}, "next": "fight" },
+        { "id": "fight",
+          "battle": {"field": "road", "foes": [{"enemy": "enemy:42", "count": {"from": 4, "to": 7}, "quality": "lore / 4 + 1"}]},
+          "won": "won", "fled": "ran", "beaten": "beaten", "surrendered": "beaten" },
+        { "id": "won", "text": "The rest of them melt back into the snow. You stand there, panting, with blood on your sleeves. $LeaderName unhooks the bell, looks at it, and hangs it on a branch by the road. All night long it tinkles behind you.",
+          "do": [{"rejoin": true}, {"fame": 1}], "next": 12 },
+        { "id": "ran", "text": "You climb whatever there is to climb. Until morning they lie below you with their heads on their paws, and when the sun comes up, they are gone, and the bell is gone too.",
+          "do": [{"rejoin": true}, {"until": 8}, {"injure": "party", "endurance": 3}], "next": 12 },
+        { "id": "beaten", "text": "The cold wakes you. Your packs are torn open, and the meat is gone, and the bell. You are alive. They have taken what was theirs.",
+          "do": [{"dropAway": true}, {"until": 9}], "next": 12 },
+        { "id": "bell", "text": "A bell tinkles in the dark, very fast. You jump up from your blankets. Between you and the trees stands a white goat with a red ribbon, and stamps her foot, and behind her eyes gleam, green and hungry. You snatch brands from the fire, and shout. One after another the eyes go out.",
+          "do": [{"clear": "goat"}, {"heal": "party", "attribute": "Endurance", "percent": 20}], "next": 12 }
+      ]
+    },
+    {
+      "number": 400, "title": "What the guard saw", "name": "$Ways34", "savesAs": 242, "picture": 67,
+      "pages": [
+        { "id": "start", "text": "\"Four men in the harness, and he had the whip. The near horse looked at me. It used to be our steward.\" He clutches your sleeve. \"At midnight they come again. Stand with me!\" You...",
+          "options": [
+            { "text": "...stand with him on the bridge tonight.", "do": {"until": 23}, "next": 368 },
+            { "text": "...ask what the old lord did to his people.", "next": "did" },
+            { "text": "...tell the young lord what his guard has seen.", "test": {"skill": "SpeakCommon", "who": "best", "chance": "skill(chosen, SpeakCommon) + 10"}, "next": "lord", "otherwise": "whipped" },
+            { "text": "...leave him the wine, and go.", "next": 242 }
+          ] },
+        { "id": "did", "text": "\"Did? When his oxen died, he had four men pull the plough,\" the guard says. \"The steward held the whip, that spring.\" He turns the wineskin upside down, and nothing comes. \"Now somebody else holds it.\" You...",
+          "options": [
+            { "text": "...stand with him on the bridge tonight.", "do": {"until": 23}, "next": 368 },
+            { "text": "...tell the young lord what his guard has seen.", "test": {"skill": "SpeakCommon", "who": "best", "chance": "skill(chosen, SpeakCommon) + 20"}, "next": "lord", "otherwise": "whipped" },
+            { "text": "...go on your way.", "next": 242 }
+          ] },
+        { "id": "lord", "text": "The young lord turns grey. He asks for the names of the four, and $ChosenOneName says them slowly. Before evening a cart stands at each of four cottages, and men unload flour, a cow, a good coat. \"Tell me if he comes tonight,\" says the lord. He does not come.",
+          "do": [{"hours": 6}, {"reputation": [8, 15]}, {"addSkill": "Virtue", "by": 1, "to": "chosen"}], "next": 242 },
+        { "id": "whipped", "text": "\"My father sleeps in consecrated ground!\" The young lord's fist comes down on the table. As you leave, you hear the whip in the yard, and the guard counting along through his teeth. He does not look at you again.",
+          "do": [{"hours": 2}, {"reputation": [-3, -8]}], "next": 242 }
+      ]
+    },
+    {
+      "number": 401, "title": "What the riders did", "name": "$Ways35", "savesAs": 12, "picture": 84,
+      "pages": [
+        { "id": "start", "if": "state.answer == 1", "next": "words", "otherwise": "still" },
+        { "id": "still", "if": "state.answer == 2", "next": "flat", "otherwise": "run" },
+        { "id": "words", "test": {"skill": "SpeakCommon", "who": "best", "chance": "skill(chosen, SpeakCommon) + 15"}, "next": "sorry", "otherwise": "flat" },
+        { "id": "sorry", "text": "$ChosenOneName finds the words, and $his voice shakes only a little. It is a long time before the old knight nods. \"It is better to be called too soon,\" he says. They turn their horses. Before the hill closes, each of them touches his helmet to you, hundreds of them, until dawn.",
+          "do": [{"until": 6}, {"fame": 1}, {"addSkill": "SpeakCommon", "by": 1, "to": "chosen"}], "next": 12 },
+        { "id": "flat", "text": "They wait. You can hear the dew falling. Then the old knight climbs down, and walks along in front of you, and each of you gets one blow with the flat of his sword. \"We have waited two hundred years,\" he says. The hill shuts behind them like a door.",
+          "do": [{"until": 6}, {"injure": "party", "strength": 1, "endurance": 5}], "next": 12 },
+        { "id": "run", "text": "You run, and a thousand riders run with you, left and right, without a sound. At the first cottage a cock crows. Nobody is there. But all the way back along the road, in the wet grass, there are hoof prints.",
+          "do": [{"until": 6}, {"injure": "party", "endurance": 4}], "next": 12 }
+      ]
+    },
+    {
+      "number": 402, "title": "Whose water it is", "name": "$Ways36", "savesAs": 12, "picture": 51,
+      "pages": [
+        { "id": "start", "text": "\"Springs leave, you know. They go to better people.\" A fat farmer comes running from the big house already, red in the face. Behind him you count three new barns, all full to the roof, though the fields here are nothing but stones. You...",
+          "options": [
+            { "text": "...pay for everyone who is waiting. (6 groschen)", "if": {"groschen": 6}, "do": {"groschen": -6}, "next": "pay" },
+            { "text": "...talk to the farmer about water that leaves.", "test": {"skill": "SpeakCommon", "who": "best", "chance": "skill(chosen, SpeakCommon) + 5"}, "next": "talk", "otherwise": "laugh" },
+            { "text": "...come back at night, and tear down the fence.", "do": {"until": 23}, "next": "night" },
+            { "text": "...wash your own eyes, and go on. (1 groschen)", "if": {"groschen": 1}, "do": {"groschen": -1}, "next": "wash" }
+          ] },
+        { "id": "pay", "text": "They come out of the bushes, more than you had seen, with bandages and sticks and blind children on their arms. The bowl goes round. \"I see your button!\" a little girl shouts at $LeaderName. \"It is brass!\" The farmer counts his money twice, and can't get it right.",
+          "do": [{"hours": 2}, {"addAttribute": "DivineFavor", "by": 2, "to": "party"}, {"reputation": [5, 10]}], "next": 12 },
+        { "id": "talk", "text": "$ChosenOneName kneels, and puts an ear to the ground. \"It is packing,\" $he says. The farmer grows pale. He listens too. Then he runs for his axe, and it is his own fence that he splits, post after post, while the old man laughs and claps his hands.",
+          "do": [{"hours": 1}, {"reputation": [8, 15]}, {"addSkill": "Virtue", "by": 1, "to": "chosen"}], "next": 12 },
+        { "id": "laugh", "text": "\"Let it leave!\" the farmer bellows. \"I have one that brings me more than water.\" He glances up at his chimney, and claps a hand over his mouth. Then he sends you off his land with two dogs.",
+          "do": {"reputation": [-1, -4]}, "next": 12 },
+        { "id": "wash", "text": "The water is so cold that it takes your breath away. When you open your eyes, every leaf has an edge, and you can count the swallows over the farthest hill.",
+          "do": [{"heal": "party", "attribute": "Perception", "percent": 100}], "next": 12 },
+        { "id": "night", "text": "The posts come out of the mud with a sucking noise. Then there is light! Over the farmer's chimney something rises, long as a rope and bright as a forge, and corn pours out of its mouth. \"My luck!\" screams the farmer at the window. It has seen you. You...",
+          "options": [
+            { "text": "...stand your ground!", "next": "fight" },
+            { "text": "...run for the trees.", "next": "ran" }
+          ] },
+        { "id": "fight",
+          "battle": {"field": "roadside", "foes": [{"enemy": "eastern-figures:aitvaras", "count": 1, "quality": "lore / 3 + 2"}]},
+          "won": "won", "fled": "ran", "beaten": "beaten", "surrendered": "beaten" },
+        { "id": "won", "text": "It bursts over the stones like a wet log, and for a moment it rains rye. In the morning the three barns are empty. The farmer sits on his step, and a neighbour brings him bread. But the water leaps out of the ground as high as your knees!",
+          "do": [{"rejoin": true}, {"until": 7}, {"fame": 2}, {"reputation": [8, 15]}], "next": 12 },
+        { "id": "ran", "text": "You run with sparks in your hair. Behind you a hammer goes, knock, knock, all night long. In the morning the fence is higher than before, and the crack is stopped with clay.",
+          "do": [{"rejoin": true}, {"injure": "party", "endurance": 2}], "next": 12 },
+        { "id": "beaten", "text": "You wake in a ditch, with your eyebrows burned away. The old man drips water on your faces out of his bowl. \"He feeds it on omelettes,\" he says. \"Everybody knows it. Nobody says so.\"",
+          "do": [{"dropAway": true}, {"until": 8}], "next": 12 }
+      ]
+    }
+  ]
+}

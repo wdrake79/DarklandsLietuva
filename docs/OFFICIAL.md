@@ -8,8 +8,8 @@ what it takes to play Darklands Lietuva there, without our own copy of the progr
 python3 tools/official/convert.py <new folder>
 ```
 
-reads `worlds/lithuania` and `stories/` and writes twelve mods: `lithuania`, the map, the ten stories, which all need it, and `eastern-figures`, the looks of the foes, which most stories need. `<new folder>/zips` holds the same as zips for the launcher's
-Mods tab. All twelve have to be ticked. (Beta 2, packed before the figures, has eleven.) The mods hold nothing of the original game.
+reads `worlds/lithuania` and `stories/` and writes thirteen mods: `lithuania`, the map, the eleven stories, which all need it, and `eastern-figures`, the looks of the foes, which most stories need. `<new folder>/zips` holds the same as zips for the launcher's
+Mods tab. All thirteen have to be ticked. (Beta 2, packed before the figures and By the Wayside, has eleven.) The mods hold nothing of the original game.
 
 ## What the script changes
 
@@ -38,7 +38,7 @@ Mods tab. All twelve have to be ticked. (Beta 2, packed before the figures, has 
 
 On the official 1.3.0-rc3, built from its source at `454d3e2c`:
 
-* its own mod check accepts all eleven mods of beta 2, as folders and as zips, and all twelve together since the figures came (folders only);
+* its own mod check accepts all eleven mods of beta 2, as folders and as zips, and all thirteen together since the figures and By the Wayside came (folders only);
 * every fight that shows a new figure starts and runs, without a window (21 fights, the battle copied out of its story; the other 8 have the same foes);
 * our story tests, rewritten for the official program: all 239 pass. With only the steps that are easy to see (names, `requires`, the two events, the gates) 112 pass and 127 fail,
   nearly all because a menu line or an event never shows;

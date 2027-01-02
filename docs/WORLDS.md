@@ -291,6 +291,34 @@ Königsberg, or into the sand, or along with the party (a short spear of quality
 offers twelve florins to whoever carries it, and the Samogitians hear of the sale. While the bone of The Amber Road is with the party, the shrine shows that story's scene.
 Neither weapon counts as a relic for the game's own cards, because a new item cannot carry that mark.
 
+**By the Wayside** is not one quest: it is a small scene for every kind of place, and seven chance meetings on the road. Each is met once in a game, none is announced, and nothing
+in the journal points to one. The party must walk by (within two squares), many only by day or by night, some only in one season.
+
+| Where | Scene | Cards |
+|---|---|---|
+| Any village square, the last days of December | the log that is dragged out of the village | 366 |
+| Six castles, by gate | the gate that opens at midnight | 367, 400, 368 |
+| Castles of robbers | the marksman who never misses | 369 |
+| Devil's stones | the tailor who sews there | 370 |
+| Homes of beasts | the bear that wears a belt; three days later, what comes of it | 371, 372 |
+| Mines | the smith by day, and by night | 373, 374 |
+| Ruins, at night | the blue flame, and the man in the mound | 375, 376 |
+| Springs | the shirt on the alder, and what the water guards | 377, 402 |
+| Lakes, April to October | the lake that wants to move | 378, 379 |
+| Shrines | the second candle | 380 |
+| Hermitages, at night | the hermit who does not open | 381 |
+| Holy groves and old altars, September to November | the feast with a place too many | 382 |
+| Hidden lairs | the serpent at the well | 383 |
+| Four monasteries | three nights for a sorcerer | 384 to 386 |
+| Inns of Kaunas, Elbing, Brest and Lublin | the buyer of promises; twelve days later, a bridge | 387, 388 |
+| Hill forts, at night | "Is it time?" | 393, 394, 401 |
+| The road | the heavy kid; the wedding whirlwind, and 21 days later; the man in the spruce; the four sledges; the innocent devil, and 18 days later; the goat tied out for the wolves, and 9 days later | 389 to 392, 395 to 399 |
+
+Rewards are small, and some choices cost something: a grass snake killed brings bad luck, and eyes that saw the whirlwind's guests see less for three weeks. Five of the eastern figures fight here
+for the first time: the vilkolakis, the snake king, the aitvaras, the robber knight and the trappers. The pictures are the original's, by number; fourteen of them no card of the original ever
+showed. Devil's stones and hidden lairs are not drawn on the map in the official program, but their scenes come up there all the same. The tales are Lithuanian folklore retold (N. Velius above all); the head
+of the file says which, and what is invented.
+
 What a story can do that is for our maps:
 
 | In mod.json | Meaning |

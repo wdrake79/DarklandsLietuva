@@ -35,6 +35,23 @@ The short version, as of 29 December 2026. Details are in the entries below.
 7. **64 state values per mod** is tight for a mod with many quests. `old-faith` uses about 62 with its sixth quest (PR 11).
 8. **GitHub's checks cannot see most of our mistakes.** Without the original's files, tests that need them pass without checking anything.
 
+## 2 January 2027: something at every kind of place
+
+**Done.** `stories/wayside`, "By the Wayside": 37 cards, met at 53 spots, in four inns and on the road. The project's owner read the sketches first and asked for the original's artwork in them;
+fourteen of the pictures no card of the original ever showed. They are named by number, so the repository holds none of them. Three of the scenes can end in a fight with one of our new creatures, two with new people.
+
+**Checked.** Every option of every card in our own copy of the engine, each card's picture with its text on screen, and the mod check of the official 1.3.0-rc3 on all thirteen mods together. Each kind of fight was run two or three times
+with a beginning party and a trial player that only attacks the nearest foe: it won them all. The bear is the hardest: once only one of four was still standing. Our figures were stood in for by the foes they are based on.
+
+**Not checked.** Nothing was played by hand. In the official program the cards passed its mod check only; they were not walked to there.
+
+**Friction.**
+
+* Pictures decide where text can stand. Four of the never-shown ones are too busy for the letters; the text had to move down or onto a second card. A hint in PICTURE-NUMBERS.md on which pictures take text would spare trying.
+* `"next": "previous"` goes to the card shown before, which is not the town's menu once a scene has two cards of its own.
+* The mod check looks at an event's bare square on the game's own map as well. A spot that is fine in the east was refused because it is water in Germany.
+* An event without an `if` comes on any map in our copy, but our script for the official program stops at it. It says both worlds now.
+
 ## 1 January 2027, last of the night: the first start of beta 2 on a real Windows PC
 
 The project's owner put the mods into Walpurgis 1.3 and ticked them all; the launcher shows no fault. The story itself is being played.

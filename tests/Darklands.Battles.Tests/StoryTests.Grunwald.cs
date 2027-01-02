@@ -110,7 +110,7 @@ public sealed partial class StoryTests
                     {
                         next = game.Mods.Cards.Find(next)!.Run(Context(game, screen, roll));
                     }
-                    then(game, Enumerable.Range(366, 20).FirstOrDefault(n => game.Mods.Cards.NumberOf(story, n) == next, next));
+                    then(game, Enumerable.Range(366, 40).FirstOrDefault(n => game.Mods.Cards.NumberOf(story, n) == next, next));
                     for (var i = told.Length; i < screen.Path.Count; i++)
                     {
                         foreach (var other in screen.Path[i].Open.Where(o => o != screen.Path[i].Taken))
