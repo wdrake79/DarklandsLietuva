@@ -10,12 +10,13 @@
   "spec": 1,
   "id": "mercurius",
   "name": "The Armour of Mercurius",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Smolensk has shut its gates on the Grand Duke, and a dead saint walks its walls by night.",
   "authors": ["Darklands Lietuva"],
   "licence": "GPL-3.0-or-later",
   "engine": ">=1.3.0 <2.0.0",
   "kinds": ["cards", "records"],
+  "requires": { "eastern-figures": ">=0.3.0" },
 
   "state": {
     // the deacon told the legend; the shoes were looked at; the party prayed at the tomb
@@ -264,7 +265,7 @@
           "text": "\"I AM MERCURIUS!\" booms $ChosenOneName out of the helmet, and is terrified by the sound of it. The knives clatter on the stones. Two of the men leap from the wall into the river, and the others slide down the ladder so fast that it breaks. Then it is quiet. \"A hundred and five,\" says the small voice.",
           "next": "tracks" },
         { "id": "fight",
-          "battle": { "field": "street", "foes": [ { "enemy": "enemy:12", "count": { "from": 4, "to": 6 }, "quality": "lore / 3 + 2" } ] },
+          "battle": { "field": "street", "foes": [ { "enemy": "eastern-figures:outlaw-masked", "count": { "from": 4, "to": 6 }, "quality": "lore / 3 + 2" } ] },
           "won": "won", "fled": "bells", "beaten": "bells", "surrendered": "bells" },
         { "id": "won",
           "text": "The last of them goes over the wall backward, and the ladder after him. $ChosenOneName leans on the stones in the saint's iron, bleeding and laughing. All along the lane the windows are open, and nobody dares to look out. Then you walk on. Clank. Clank! \"A hundred and five,\" says the small voice behind the shutter.",

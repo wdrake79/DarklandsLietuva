@@ -26,7 +26,11 @@ public sealed partial class StoryTests
         using var file = JsonDocument.Parse(File.ReadAllText(Path.Combine(StoriesFolder(), story, "mod.json")), new() { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true });
         List<string> wrong = [];
         var (pages, loud) = (0, 0);
-        foreach (var page in file.RootElement.GetProperty("cards").EnumerateArray().SelectMany(c => c.GetProperty("pages").EnumerateArray()))
+        if (!file.RootElement.TryGetProperty("cards", out var cards))
+        {
+            return; // the battle figures have no scene
+        }
+        foreach (var page in cards.EnumerateArray().SelectMany(c => c.GetProperty("pages").EnumerateArray()))
         {
             if (page.TryGetProperty("options", out var options))
             {

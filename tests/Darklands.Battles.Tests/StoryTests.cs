@@ -770,7 +770,7 @@ public sealed partial class StoryTests
         var story = File.ReadAllText(Path.Combine(Root, "stories", "old-faith", "mod.json"));
         var from = story.IndexOf('{', story.IndexOf("\"dungeon\":", StringComparison.Ordinal)) + 1;
         var castle = story[from..story.IndexOf("\"won\":", from, StringComparison.Ordinal)].TrimEnd().TrimEnd(',').TrimEnd().TrimEnd('}');
-        var mods = ModDungeonPlayTests.Mod(Files, ModDungeonPlayTests.Pages(castle));
+        var mods = ModDungeonPlayTests.Mod(Files, ModDungeonPlayTests.Pages(castle), Stories.Single(s => s.Id == "eastern-figures"));
         var (visits, state, _) = ModDungeonPlayTests.Play(Files, mods, null, ModDungeonPlayTests.WalkOut);
         Assert.Equal((0x7D, 2), (Assert.Single(visits).Type, visits[0].Result));
         Assert.All(state.Party.Slots.Where(m => m.OccupiesSlot), m => Assert.Equal(CharacterStatus.Able, m.Status));

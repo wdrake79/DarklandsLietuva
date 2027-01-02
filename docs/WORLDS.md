@@ -53,7 +53,14 @@ own come with the stories (below).
 
 A story is what there is to do on a map of ours. It is an ordinary mod ([MODS.md](MODS.md)) in the folder `stories/`, beside `worlds/`, and
 it is played without being switched on. There are ten: `old-faith`, `amber-road`, `captive`, `mercurius`, `samogitia`, `swans`, `grunwald`,
-`eastern-arms`, `welded-blade` and `seventh-spear`.
+`eastern-arms`, `welded-blade` and `seventh-spear`. Beside them stands `eastern-figures`, which has no scene, only the looks of people and creatures in battle.
+
+**How the east looks in battle.** `eastern-figures` holds 29 kinds of foe with figures of our own, drawn by [tools/figures](../tools/figures/README.md). Each fights exactly as the
+game's foe in its `base`, so a fight is as hard as before. In the stories' fights the Order's men are serving brothers, sergeants and knights, the
+Samogitians wear linen, fur and a blue hem, and smugglers, robbers and a lord's riders have a dress of their own. Not in any fight yet: the wisent, aurochs, elk, aitvaras, laume,
+vilkolakis and snake king, and the Tatar, the men of Smolensk and of the Grand Duke, the grove elder, the Polish, guest, plate and robber knights, the knight brother with the shield
+and the trapper. The dresses follow what is known of the time in broad lines: the white mantle with the black cross was the knights' own, and serving brothers wore grey with a
+cross of three arms. Colours of single men, the deserter, the pirate, the masked robber and the looks of the spirits are invented.
 
 **How a scene is written.** In the direct, sensory manner of the 1992 texts: "you" and the present tense, something seen, heard or smelled first, people who act and speak, and no clever last line.
 The rules, the measures and examples are in [WRITING.md](WRITING.md). Read it before you write or change a card.

@@ -99,6 +99,7 @@ def a_story(source, out, towns):
     name = source.name
     text = (source / "mod.json").read_text(encoding="utf-8")
     kept = text
+    figures_only = '"cards": [' not in text        # the mod of the battle figures has no scene, and needs no map
     # names of the land and of places there, as words of the format only
     text = re.sub(r'(?<=["(])lithuania:(?=[a-z])', f"{MAP}:", text)
     text = re.sub(r"\bworld\(lithuania\)", f"world({MAP})", text)
@@ -115,7 +116,9 @@ def a_story(source, out, towns):
         if where := block(text, key):
             lines = text[where[0]:where[1]].split("\n")
             text = text[:where[0]] + "\n".join(l if l.strip().startswith("//") else asks_for_the_land(l) for l in lines) + text[where[1]:]
-    if '"requires": {' in text:
+    if figures_only:
+        pass
+    elif '"requires": {' in text:
         text = once(r'"requires": \{ ', f'"requires": {{ "{MOD}": ">={VERSION}", ', text, name)
     else:
         text = once(r'^(  "kinds": \[[^\]]*\],)', rf'\1\n  "requires": {{ "{MOD}": ">={VERSION}" }},', text, name)
